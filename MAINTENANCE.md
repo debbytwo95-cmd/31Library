@@ -14,7 +14,7 @@
 6. 详情页说明输入能力、依赖、最少接入步骤，以及 `reset()`、`destroy()` 等实际提供的操作；没有可调参数时不增加空面板。
 7. 参数区使用 `.settings` 与关联原生输入的 `label`；通过公共外框自动加载 `assets/property-controls.css`、`assets/property-controls.js`，统一滑块、开关、下拉、文本和颜色属性样式，不在项目内另写参数控件外观。程序修改滑块值时同步原有 `--progress`，或提供 `input` / `change` 及预设、重置入口，使公共进度同步。
 8. 背景分类使用 `data-category="background"`；公共外框会按 URL 中的分类目录同步标记。背景铺满圆角预览面板，外层浅灰模块仍保留 20px 留白。
-9. 公用工作台基础样式放在 `assets/workbench-base.css`，字体与图标放在 `assets/fonts/`、`assets/icons/`。项目只维护自身效果和必要的布局差异，不从其他项目目录借用公共样式或字体。
+9. 公用工作台基础样式放在 `assets/workbench-base.css`，字体、图标与共用示例图片放在 `assets/fonts/`、`assets/icons/`、`assets/images/`。项目只维护自身效果和必要的布局差异，不从其他项目目录借用公共样式或字体。
 
 10. 所有图标均从仓库根目录的 `assets/icons/` 选取实际存在且含义匹配的资源，并使用相对 URL。需要的图标缺失时留空，等待用户补充；不自行绘制，不使用其他图标库、Emoji、Unicode 符号、CSS 图形或临时 SVG 替代，不创建不存在的资源引用。保留必要布局空间、文字及可访问名称；复制代码与下载示例同步遵循此规则，详见 `DESIGN.md` 的“图标”一节。
 
