@@ -3,11 +3,18 @@
 .title-row{height:auto;padding:18px 0 0}
 .stage-themes{margin-left:auto}
 .field{inset:0;display:grid;place-items:center}
-.field .library-elliptical-gallery{height:100%}
+/* The canvas keeps the reference 1440x900 viewport ratio; the code panel matches the stage (canvas + 20px padding). */
+.demo-column{height:auto;container-type:inline-size}
+.field .library-elliptical-gallery{height:auto;min-height:0;max-height:none;aspect-ratio:1440/900}
+.code-panel{height:calc((100cqw - 40px) / 1.6 + 40px)}
+html[data-cover] .field .library-elliptical-gallery{height:100%;aspect-ratio:auto}
 .settings{height:auto;min-height:0}
 .settings-intro{margin:0 0 18px}
 .settings-actions{display:flex;gap:8px;grid-column:1/-1;align-items:center}
 .principles{height:auto;min-height:230px}
+.integration-notes code{overflow-wrap:anywhere}
 html[data-cover] .stage{--cover-component-height:160px}
 @media(max-width:759px){.intro h1{white-space:normal;font-size:clamp(34px,8vw,64px)}.title-row{padding:19px 0 16px}}
+/* Phones use the reference's 840px canvas. */
+@media(max-width:699px){.field .library-elliptical-gallery{aspect-ratio:auto;height:840px}.code-panel{height:365px}}
 @media(max-width:600px){.principle-grid{display:grid;grid-template-columns:1fr;gap:20px}}

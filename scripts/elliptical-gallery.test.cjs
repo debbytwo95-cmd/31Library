@@ -42,20 +42,39 @@ const scaleOf=node=>Number(node.style.transform.match(/scale\(([\d.]+)\)/)[1]);
 const xOf=node=>Number(node.style.transform.match(/translate\(([-\d.]+)px/g)[0].match(/[-\d.]+/)[0]);
 test('projection keeps reference depth, image ratios, counter-clockwise travel, entrance and bounds',()=>{
     const {api}=environment(),config=api.normalize(),front=api.project(0,0,config,1100,520),back=api.project(0,Math.PI,config,1100,520),g=api.geometry(1100,520,config);
-    assert.deepEqual([config.ellipse,config.depth,config.direction,config.intro],[44,41,-1,true]);
+    assert.deepEqual([config.ellipse,config.size,config.depth,config.direction,config.intro],[31.3,13.9,40.7,-1,true]);
     assert.ok(front.scale>back.scale);assert.ok(front.layer>back.layer);assert.equal(front.blur,0);assert.ok(back.blur>0);assert.ok(front.opacity>back.opacity);
     assert.ok(Math.abs(g.back/g.front-.84)<1e-9);
     assert.ok(api.project(0,.1,config,1100,520).x>front.x,'increasing phase moves the front of the orbit to the right');
     const portrait=api.project(0,0,config,1100,520,{ratio:.75}),landscape=api.project(0,0,config,1100,520,{ratio:16/9});
     assert.ok(Math.abs(portrait.height/portrait.width-4/3)<1e-9);assert.ok(Math.abs(landscape.width/portrait.width-1.5)<1e-9);
     const start=api.project(3,0,config,1100,520,{reveal:0}),hovered=api.project(0,Math.PI,config,1100,520,{hover:1,lift:1.7});
-    assert.equal(start.opacity,0);assert.equal(Math.abs(start.y),0);assert.ok(Math.abs(start.x)<=api.geometry(1100,520,config).rx*.35+1e-9);
+    assert.equal(start.opacity,0);assert.equal(start.y,g.center);assert.ok(Math.abs(start.x)<=g.rx*.35+1e-9);
     assert.equal(hovered.blur,0);assert.equal(hovered.opacity,1);assert.ok(Math.abs(hovered.scale/back.scale-1.7)<1e-9);
-    for(const sample of [config,api.normalize({size:150,depth:50,spread:94,ellipse:70,count:24})])for(const [width,height] of [[1100,520],[295,320],[255,325]])for(let step=0;step<100;step++)for(let i=0;i<sample.count;i++)for(const ratio of [.5,.75,1,16/9,3]){
-        const base=api.project(i,step/100*Math.PI*2,sample,width,height,{ratio}),lift=api.liftLimit(base,width,height),p=api.project(i,step/100*Math.PI*2,sample,width,height,{ratio,hover:1,lift});
-        assert.ok(lift>=1&&lift<=(base.z>0?1.3:1.7)+1e-9);
-        for(const q of [base,p]){assert.ok(Math.abs(q.x)+q.width*q.scale/2<width/2);assert.ok(Math.abs(q.y)+q.height*q.scale/2<height/2);}
+    for(const sample of [config,api.normalize({size:20,depth:50,spread:94,ellipse:40,count:24}),api.normalize({size:8,depth:0,spread:50,ellipse:15,count:6})])for(const [width,height] of [[1440,900],[1100,520],[348,320],[295,320],[255,325],[270,840],[640,840],[390,844]]){
+        const g=api.geometry(width,height,sample);
+        for(let step=0;step<100;step++)for(let i=0;i<g.count;i++)for(const ratio of [.5,.75,1,16/9,3]){
+            const base=api.project(i,step/100*Math.PI*2,sample,width,height,{ratio}),lift=api.liftLimit(base,width,height,sample),p=api.project(i,step/100*Math.PI*2,sample,width,height,{ratio,hover:1,lift});
+            assert.ok(lift>=1&&lift<=(base.z>0?1.3:1.7)+1e-9);
+            // The phone layout runs past the side edges, as in the reference.
+            for(const q of [base,p]){if(!g.compact)assert.ok(Math.abs(q.x)+q.width*q.scale/2<width/2);assert.ok(Math.abs(q.y)+q.height*q.scale/2<height/2);}
+        }
     }
+});
+test('canvas geometry follows the reference viewport: 1440x900 desktop, scaled frames and the phone layout',()=>{
+    const {api}=environment(),config=api.normalize(),near=(a,b,tolerance)=>assert.ok(Math.abs(a-b)<=tolerance,a+' vs '+b);
+    // Measured on melius.com at 1440x900: radii 633.6 / 282 / 237, card width 124.8, orbit centre 486px, perspective 0.9 x 633.6 / 1400.
+    const g=api.geometry(1440,900,config);
+    near(g.rx,633.6,1e-9);near(g.front,282,.5);near(g.back,237,.5);near(g.base,124.8,.5);near(g.center+450,486,1e-9);near(g.perspective,.9*633.6/1400,.001);
+    assert.equal(g.compact,false);assert.equal(g.count,17);
+    const scaled=api.geometry(1160,725,config),k=725/900;
+    for(const key of ['rx','front','back','base','center'])near(scaled[key],g[key]*k,.6);near(scaled.perspective,g.perspective,.001);
+    near(api.geometry(1920,1080,config).rx,700,1e-9);
+    // Phones (390x844): 10 cards, radius 105% of the width, 164px cards, centre at 104 + 47% of the band, perspective 0.9 x rx / 1400 scaled by height.
+    const phone=api.geometry(390,844,config);
+    assert.equal(phone.compact,true);assert.equal(phone.count,10);near(phone.rx,409.5,1e-9);near(phone.base,164,1e-9);near(phone.center+422,104+724*.47,1e-9);near(phone.front,268,5);
+    assert.equal(api.geometry(348,320,config).compact,false,'a near-square cover keeps the desktop orbit');
+    assert.equal(api.geometry(640,700,config).compact,false);assert.equal(api.geometry(699,840,config).compact,true);assert.equal(api.geometry(700,1200,config).compact,false);
 });
 test('images cycle through cards, labels come from alt text and missing ratios use the loaded size',()=>{
     const env=environment(),a=env.create({intro:false});
@@ -66,6 +85,9 @@ test('images cycle through cards, labels come from alt text and missing ratios u
     a.runtime.update({},[{src:'d.jpg',alt:'丁',ratio:1},{src:''}]);assert.equal(a.root.children.length,17);assert.ok(a.root.children.every(card=>card.children[0].src==='d.jpg'));
     const empty=env.create({intro:false},[]);assert.equal(empty.root.children[0].children.length,0);assert.equal(empty.root.children[0].attributes['aria-label'],'图片 1，暂停或继续旋转');
     a.runtime.destroy();empty.runtime.destroy();
+    const phone=new Node();phone.rect={width:270,height:840};const runtime=env.api.mount(phone,{intro:false},items);assert.equal(phone.children.length,10,'the phone layout shows 10 of 17 cards');
+    phone.rect={width:1100,height:520};env.resizes.at(-1).fn();assert.equal(phone.children.length,17);runtime.update({count:24});assert.equal(phone.children.length,24);
+    phone.rect={width:270,height:840};env.resizes.at(-1).fn();assert.equal(phone.children.length,14);runtime.destroy();
 });
 test('entrance spirals in once, waits for the host page to settle and is skipped for reduced motion',async()=>{
     const env=environment(),a=env.create({autoplay:false});
@@ -126,7 +148,7 @@ test('keyboard, focus, offscreen, blur and reduced motion retain correct state',
 });
 test('instances, parameter changes, remount and destroy clean up independent resources',()=>{
     const env=environment(),a=env.create({intro:false}),b=env.create({intro:false});a.runtime.pause();const still=a.root.dataset.phase;env.tick(30);assert.equal(a.root.dataset.phase,still);assert.notEqual(b.root.dataset.phase,still);
-    a.runtime.update({count:24,speed:999,depth:NaN,palette:'vivid'});assert.equal(a.root.children.length,24);assert.equal(a.runtime.getConfig().speed,24);assert.equal(a.runtime.getConfig().depth,41);
+    a.runtime.update({count:24,speed:999,depth:NaN,palette:'vivid'});assert.equal(a.root.children.length,24);assert.equal(a.runtime.getConfig().speed,24);assert.equal(a.runtime.getConfig().depth,40.7);
     const old=a.runtime,replacement=env.api.mount(a.root,{autoplay:false,intro:false},items);old.resume();assert.equal(a.root.children.length,17);replacement.destroy();b.runtime.destroy();
     assert.equal(env.frames.size,0);assert.ok(env.resizes.every(observer=>observer.disconnected));assert.ok(env.intersections.every(observer=>observer.disconnected));
     a.root.emit('keydown',{key:' '});assert.equal(env.frames.size,0);assert.equal(a.root.children.length,0);assert.equal(a.root.attributes.role,undefined);

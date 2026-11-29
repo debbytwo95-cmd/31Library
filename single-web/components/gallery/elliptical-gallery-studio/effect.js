@@ -1,8 +1,8 @@
 /* Face-on images moving through an elliptical orbit, after the Melius hero orbit. */
 (() => {
     'use strict';
-    const defaults=Object.freeze({count:17,speed:8,spread:88,ellipse:44,size:104,depth:41,blur:2.2,autoplay:true,direction:-1,intro:true});
-    const limits={count:[6,24],speed:[2,24],spread:[50,94],ellipse:[20,70],size:[56,150],depth:[0,50],blur:[0,5]};
+    const defaults=Object.freeze({count:17,speed:8,spread:88,ellipse:31.3,size:13.9,depth:40.7,blur:2.2,autoplay:true,direction:-1,intro:true});
+    const limits={count:[6,24],speed:[2,24],spread:[50,94],ellipse:[15,40],size:[8,20],depth:[0,50],blur:[0,5]};
     // Card proportions of the reference orbit, used for cards without an image ratio.
     const ratios=[9/16,1,16/9,.746,.748,16/9,9/16,.798,.75,2/3,9/16,16/9,9/16,1,16/9,9/16,16/9];
     const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -20,26 +20,43 @@
         return (Array.isArray(items)?items:[]).filter(item=>item&&typeof item.src==='string'&&item.src)
             .map(item=>({src:item.src,alt:String(item.alt||''),ratio:Number(item.ratio)>0?clamp(Number(item.ratio),.2,5):0}));
     }
+    // The reference orbit fills the viewport. Its 1440x900 layout is scaled by canvas height (k = height / 900):
+    // a 96px top band and 24px bottom band, radii and card width follow the height, the horizontal radius
+    // follows the width (44%, at most 700px). The perspective distance (1400px) scales with k.
+    // A narrow portrait canvas (under 700px wide, at least 1.2x as tall) uses the phone layout: 10 of 17 cards,
+    // a horizontal radius of 105% of the width (at most 480px) running past the edges, and 164px cards.
     function geometry(width,height,config){
-        const fit=Math.min(1,width/1100,height/520),base=config.size*fit,near=.72/(1-config.depth/100);
-        const rx=Math.max(1,Math.min(width*config.spread/200,width/2-base*1.5*near/2-16));
-        const front=Math.max(1,Math.min(rx*config.ellipse/100,height/2-base*1.4*near/2-24));
-        return {rx,front,back:front*.84,base,fit};
+        const compact=width<700&&height>=width*1.2,k=Math.max(height,1)/900,spread=config.spread/88,size=config.size/defaults.size;
+        let rx,base,top,bottom,center;
+        if(compact){
+            const c=Math.min(1,height/840);
+            rx=Math.min(width*1.05,480)*spread;base=Math.min(164*c,width*.44)*size;top=104*c;bottom=height-16*c;center=top+(bottom-top)*.47;
+        }else{
+            base=height*config.size/100;top=96*k;bottom=height-24*k;center=(top+bottom)/2;
+            // Side cards (scale .72, up to 1.5x wide) stay 12px inside the canvas.
+            rx=Math.min(width*config.spread/200,700*spread,width/2-base*1.5*.36-12);
+        }
+        rx=Math.max(1,rx);
+        const perspective=clamp(config.depth/100*(rx/k)/633.6,0,.5),near=.72/(1-perspective),far=.72/(1+perspective);
+        // Front cards keep their full height above the bottom band, back cards below the top band.
+        const front=Math.max(1,Math.min(height*config.ellipse/100,bottom-center-base*1.4*near/2));
+        const back=Math.max(1,Math.min(front*.84,center-top-base*1.4*far/2));
+        return {rx,front,back,base,top,bottom,center:center-height/2,perspective,compact,count:compact?Math.max(4,Math.round(config.count*10/17)):config.count};
     }
-    // state: ratio, reveal (0-1 entrance), hover (0-1 progress) and lift (largest hover scale).
+    // state: ratio, reveal (0-1 entrance), hover (0-1 progress), lift (largest hover scale) and an optional geometry.
     function project(index,phase,config,width,height,state={}){
-        const g=geometry(width,height,config),reveal=state.reveal??1,ratio=state.ratio||ratios[index%ratios.length];
-        const angle=phase+index/config.count*Math.PI*2+(1-reveal)*1.2,z=Math.cos(angle),front=z>0;
+        const g=state.geometry||geometry(width,height,config),reveal=state.reveal??1,ratio=state.ratio||ratios[index%ratios.length];
+        const angle=phase+index/g.count*Math.PI*2+(1-reveal)*1.2,z=Math.cos(angle),front=z>0;
         const eased=easeInOut(clamp(state.hover||0,0,1)),depth=Math.min(1,(z+1)/2+eased),soft=!front&&depth<=.98;
         const w=g.base*clamp(.85*ratio,1,1.5),h=Math.min(w/ratio,w*1.4);
-        return {x:Math.sin(angle)*g.rx*(.35+.65*reveal),y:z*(front?g.front:g.back)*reveal,scale:.72/(1-z*config.depth/100)*(1+((state.lift||1)-1)*eased),width:w,height:h,z,
+        return {x:Math.sin(angle)*g.rx*(.35+.65*reveal),y:g.center+z*(front?g.front:g.back)*reveal,scale:.72/(1-z*g.perspective)*(1+((state.lift||1)-1)*eased),width:w,height:h,z,
             opacity:(.35+.65*depth)*reveal,blur:soft?(1-depth)*config.blur:0,saturation:soft?.6+.4*depth:1,layer:front?150+Math.round(z*40):10+Math.round(depth*40)};
     }
-    // Front cards grow up to 30%, back cards up to 70%, staying 12px inside every edge. The reference caps a
-    // lifted card at 30% of a viewport where cards are 14% tall; stage cards reach 20%, so the cap is 43%.
-    function liftLimit(p,width,height){
-        const w=p.width*p.scale/2,h=p.height*p.scale/2;
-        return Math.max(1,Math.min(p.z>0?1.3:1.7,.43*height/(2*h),(width/2-12-Math.abs(p.x))/w,(height/2-12-Math.abs(p.y))/h));
+    // Front cards grow up to 30%, back cards up to 70%, no taller than 30% of the canvas, below the top band
+    // and 12px inside the other edges, as in the reference.
+    function liftLimit(p,width,height,config=defaults){
+        const g=geometry(width,height,config),w=p.width*p.scale/2,h=p.height*p.scale/2,x=width/2+p.x,y=height/2+p.y;
+        return Math.max(1,Math.min(p.z>0?1.3:1.7,.3*height/(2*h),(y-g.top)/h,(height-12-y)/h,(x-12)/w,(width-12-x)/w));
     }
     const instances=new WeakMap();
     function mount(root,input={},items=[]){
@@ -68,8 +85,9 @@
         function render(){
             if(destroyed)return;
             root.dataset.phase=phase.toFixed(4);root.dataset.playing=String(running());
+            const g=geometry(width,height,config);
             cards.forEach((card,index)=>{
-                const p=project(index,phase,config,width,height,state(card)),style=card.node.style;
+                const p=project(index,phase,config,width,height,{...state(card),geometry:g}),style=card.node.style;
                 const filter=p.blur>0?`blur(${p.blur.toFixed(2)}px) saturate(${p.saturation.toFixed(3)})`:'none';
                 style.width=p.width.toFixed(2)+'px';style.height=p.height.toFixed(2)+'px';
                 style.transform=`translate(-50%,-50%) translate(${p.x.toFixed(2)}px,${p.y.toFixed(2)}px) scale(${p.scale.toFixed(3)})`;
@@ -93,10 +111,12 @@
             if(animating())frame=requestAnimationFrame(tick);else previous=0;
         }
         function schedule(){if(destroyed||suspended||!visible||document.hidden||frame||!animating())return;previous=performance.now();frame=requestAnimationFrame(tick);}
-        function measure(){if(destroyed)return;const rect=root.getBoundingClientRect();width=Math.max(1,rect.width);height=Math.max(1,rect.height);render();}
+        function size(){const rect=root.getBoundingClientRect();width=Math.max(1,rect.width);height=Math.max(1,rect.height);}
+        // Crossing into the phone layout changes the number of cards.
+        function measure(){if(destroyed)return;size();if(cards.length!==geometry(width,height,config).count)build();render();}
         function select(index){
             if(active===index)return;
-            if(index>=0&&cards[index].hover===0)cards[index].lift=liftLimit(project(index,phase,config,width,height,{...state(cards[index]),hover:0}),width,height);
+            if(index>=0&&cards[index].hover===0)cards[index].lift=liftLimit(project(index,phase,config,width,height,{...state(cards[index]),hover:0}),width,height,config);
             active=index;
             if(media.matches){cards.forEach((card,i)=>card.hover=i===index?1:0);render();}else schedule();
         }
@@ -107,7 +127,7 @@
         function reset(){clearDrag();paused=true;phase=.22;velocity=0;entrance=reveal=1;settle();stop();render();}
         function build(){
             active=-1;clearDrag();
-            cards=Array.from({length:config.count},(_,index)=>{
+            cards=Array.from({length:geometry(width,height,config).count},(_,index)=>{
                 const item=list.length?list[index%list.length]:null,node=document.createElement('button');
                 node.type='button';node.className='elliptical-card';node.dataset.index=String(index);
                 node.setAttribute('aria-label',(item?.alt||'图片 '+(index+1))+'，暂停或继续旋转');
@@ -129,8 +149,8 @@
             if(previousAutoplay!==config.autoplay)paused=!config.autoplay;
             if(nextItems)list=normalizeItems(nextItems);
             clearDrag();settle();
-            if(cards.length!==config.count||nextItems)build();
-            measure();if(!running())velocity=0;stop();schedule();
+            size();if(cards.length!==geometry(width,height,config).count||nextItems)build();
+            render();if(!running())velocity=0;stop();schedule();
         }
         on(root,'pointerover',event=>{if(event.pointerType!=='touch'&&!drag)select(cardIndex(event.target));});
         on(root,'pointerleave',event=>{if(event.pointerType!=='touch'&&!drag)select(-1);});
@@ -194,7 +214,7 @@
             for(const [name,value] of [['tabindex',oldTab],['aria-label',oldLabel],['role',oldRole]])if(value===null)root.removeAttribute(name);else root.setAttribute(name,value);
             root.removeAttribute('data-phase');root.removeAttribute('data-playing');root.removeAttribute('data-dragging');instances.delete(root);
         }};
-        build();measure();schedule();instances.set(root,api);root.libraryComponent=api;return api;
+        size();build();render();schedule();instances.set(root,api);root.libraryComponent=api;return api;
     }
     window.LibraryEllipticalGallery={defaults,normalize,geometry,project,liftLimit,mount};
 })();
