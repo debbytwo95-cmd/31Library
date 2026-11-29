@@ -7,12 +7,16 @@
 | 文件 | 尺寸 | 宽高比 | 画面 |
 | --- | --- | --- | --- |
 | `apple-gradient-blur.jpg` | 896 × 1344 | 0.667（2:3） | 红苹果柔焦渐变 |
+| `orange-petals-macro.jpg` | 1080 × 720 | 1.500（3:2） | 橙色花瓣微距 |
 | `red-flower-motion-blur.jpg` | 1200 × 1593 | 0.753（约 3:4） | 红色花影动态模糊 |
-| `yellow-lily-sky.jpg` | 928 × 1201 | 0.773（约 4:5） | 黄色百合与蓝天 |
-| `peach-gradient-blur.jpg` | 1080 × 1920 | 0.563（9:16） | 粉橙渐变柔焦 |
+| `yellow-lily-sky.jpg` | 928 × 1201 | 0.773（约 3:4） | 黄色百合与蓝天 |
+| `face-orange-petals-blur.jpg` | 1200 × 675 | 1.778（16:9） | 橙色花影中的侧脸 |
+| `peach-gradient-blur.jpg` | 1080 × 1920 | 0.562（9:16） | 粉橙渐变柔焦 |
 | `orange-lily-blur.jpg` | 1200 × 1593 | 0.753（约 3:4） | 橙色百合柔焦 |
+| `white-flower-motion-blur.jpg` | 1160 × 776 | 1.495（约 3:2） | 白色花朵动态模糊 |
 | `coral-bloom-grain.jpg` | 736 × 1308 | 0.563（9:16） | 珊瑚色花蕊颗粒渐变 |
 | `peach-flower-blur.jpg` | 1200 × 1593 | 0.753（约 3:4） | 浅橙花朵与蓝天柔焦 |
+| `pink-petals-motion-blur.jpg` | 499 × 333 | 1.498（3:2） | 粉色花瓣动态模糊 |
 | `doves-orange-silhouette.jpg` | 736 × 919 | 0.801（4:5） | 橙色人影与白鸽 |
 
 ## 使用位置

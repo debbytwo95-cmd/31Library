@@ -20,7 +20,7 @@ class Node{
     hasPointerCapture(id){return this.capture.has(id);}
     releasePointerCapture(id){this.capture.delete(id);}
 }
-const images=['apple-gradient-blur.jpg','red-flower-motion-blur.jpg','yellow-lily-sky.jpg','peach-gradient-blur.jpg','orange-lily-blur.jpg','coral-bloom-grain.jpg','peach-flower-blur.jpg','doves-orange-silhouette.jpg'];
+const images=['apple-gradient-blur.jpg','orange-petals-macro.jpg','red-flower-motion-blur.jpg','yellow-lily-sky.jpg','face-orange-petals-blur.jpg','peach-gradient-blur.jpg','orange-lily-blur.jpg','white-flower-motion-blur.jpg','coral-bloom-grain.jpg','peach-flower-blur.jpg','pink-petals-motion-blur.jpg','doves-orange-silhouette.jpg'];
 const items=[{src:'a.jpg',alt:'甲',ratio:.75},{src:'b.jpg',alt:'乙',ratio:16/9},{src:'c.jpg',alt:'丙'}];
 function environment(reduced=false){
     let now=1,id=0;const frames=new Map(),resizes=[],intersections=[],timers=[];
