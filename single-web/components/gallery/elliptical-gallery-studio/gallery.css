@@ -1,5 +1,5 @@
 /* Canvas: the reference 1440x900 viewport ratio, at most one screen tall; phones use a full screen, at least 840px tall. */
-.library-elliptical-gallery{position:relative;isolation:isolate;display:block;width:100%;min-width:0;aspect-ratio:1440/900;max-height:100vh;max-height:100svh;overflow:hidden;touch-action:pan-y;cursor:grab;border-radius:14px;background:#f7f7f8;-webkit-user-select:none;user-select:none}
+.library-elliptical-gallery{position:relative;isolation:isolate;display:block;width:100%;min-width:0;aspect-ratio:1440/900;max-height:100vh;max-height:100svh;overflow:hidden;touch-action:pan-y;cursor:grab;border-radius:14px;background:#fff;-webkit-user-select:none;user-select:none}
 .library-elliptical-gallery[data-appearance=dark]{background:#18181c}
 .library-elliptical-gallery[data-dragging],.library-elliptical-gallery[data-dragging] .elliptical-card{cursor:grabbing}
 .library-elliptical-gallery .elliptical-card{position:absolute;left:50%;top:50%;display:block;overflow:hidden;margin:0;padding:0;border:0;border-radius:8px;background:#d9d9d9;outline:1px solid rgba(10,10,10,.12);box-shadow:0 14px 34px rgba(26,22,22,.14);cursor:pointer;touch-action:pan-y;will-change:transform;transform-origin:center;-webkit-tap-highlight-color:transparent}
