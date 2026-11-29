@@ -14,9 +14,9 @@ window.LibraryCatalog = [
       "CSS",
       "JavaScript"
     ],
-    "description": "纯色块沿椭圆轨道自动环绕，近大远小、后景柔化；悬停减速放大，水平拖拽改变位置。",
+    "description": "图片沿椭圆轨道旋入并自动环绕，近大远小、后景柔化；悬停减速放大，拖拽松手带惯性滑行。",
     "source": "https://www.melius.com/?ref=minimal.gallery",
-    "keywords": "椭圆 环绕 画廊 图片 旋转 色块 轨道 自动 纵深 Melius elliptical gallery orbit carousel",
+    "keywords": "椭圆 环绕 画廊 图片 照片 旋转 轨道 自动 纵深 惯性 拖拽 开场 Melius elliptical gallery orbit carousel image photo inertia",
     "previewHeight": 320,
     "href": "./single-web/components/gallery/elliptical-gallery-studio/index.html"
   },

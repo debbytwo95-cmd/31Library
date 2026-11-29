@@ -2,20 +2,25 @@
     'use strict';
     const $=id=>document.getElementById(id),config={...LibraryEllipticalGallery.defaults};
     const root=$('elliptical-gallery'),stage=$('preview-panel'),cover=document.documentElement.hasAttribute('data-cover');
-    const runtime=LibraryEllipticalGallery.mount(root,config);
+    // Shared sample images in assets/images; ratios are width / height of each file.
+    const images=[['flower-field-vortex.jpg','花海与旋涡天空',960/1280],['tennis-motion-blur.jpg','网球运动模糊',1122/1402],['reaching-hand-blur.jpg','伸手的模糊人影',1199/672],
+        ['earphones-cable.jpg','耳机与线缆',1080/1357],['doves-orange-silhouette.jpg','橙色人影与白鸽',736/919],['pink-bottle.jpg','粉色产品瓶',1700/1152],['hand-metal-pebble.jpg','手持金属卵石',736/984]];
+    const items=images.map(([file,alt,ratio])=>({src:'../../../../assets/images/'+file,alt,ratio}));
+    if(cover)config.intro=false;
+    const runtime=LibraryEllipticalGallery.mount(root,config,items);
     let codeVisible=false,delivery;
-    const units={count:'块',speed:'°/s',spread:'%',ellipse:'%',size:'px',depth:'%',blur:'px'};
+    const units={count:'张',speed:'°/s',spread:'%',ellipse:'%',size:'px',depth:'%',blur:'px'};
     function sync(){
         runtime.update(config);
         for(const [key,unit] of Object.entries(units)){
             const input=$(key);input.value=config[key];input.style.setProperty('--progress',(100*(config[key]-Number(input.min))/(Number(input.max)-Number(input.min)))+'%');
             $(key+'-output').replaceChildren(document.createTextNode(config[key]),Object.assign(document.createElement('span'),{textContent:unit}));
         }
-        $('palette').value=config.palette;$('direction').value=String(config.direction);
+        $('direction').value=String(config.direction);
         if(codeVisible)delivery?.refresh();
     }
     Object.keys(units).forEach(key=>$(key).addEventListener('input',event=>{config[key]=Number(event.target.value);sync();}));
-    ['palette','direction'].forEach(key=>$(key).addEventListener('change',event=>{config[key]=key==='direction'?Number(event.target.value):event.target.value;sync();}));
+    $('direction').addEventListener('change',event=>{config.direction=Number(event.target.value);sync();});
     $('reset').addEventListener('click',()=>{Object.assign(config,LibraryEllipticalGallery.defaults);sync();runtime.reset();});
     $('play').addEventListener('click',()=>{if(!codeVisible)runtime.resume();});$('pause').addEventListener('click',()=>runtime.pause());
     document.querySelectorAll('[data-stage-theme]').forEach(button=>button.addEventListener('click',()=>{
@@ -35,15 +40,21 @@
         event.preventDefault();const code=event.key==='Home'?false:event.key==='End'?true:!codeVisible;setTab(code);$(code?'code-tab':'preview-tab').focus();
     });
     function prompt(snapshot={...config},appearance=root.dataset.appearance){
-        return '制作 Elliptical Gallery · 椭圆环绕画廊，参考 Melius 首页图片轨道旋转。只用纯色块代替所有图片和视频，不加载外部媒体，不添加中央文案、标识、卡片标签或图标。'+snapshot.count+' 个朝向屏幕的圆角矩形，混合竖幅、方形和横幅，圆角 7px，无投影。颜色依次循环 '+JSON.stringify(LibraryEllipticalGallery.palettes[snapshot.palette])+'，主题 '+appearance+'。色块沿同一椭圆轨道环绕，默认自动旋转 '+snapshot.speed+' 度/秒，方向 '+(snapshot.direction<0?'逆时针':'顺时针')+'；水平展开 '+snapshot.spread+'%，椭圆比例 '+snapshot.ellipse+'%，色块桌面基准宽度 '+snapshot.size+' px，透视系数 '+snapshot.depth+'%，后景最大模糊 '+snapshot.blur+' px。x=sin(角度)*横向半径，y=cos(角度)*前景或后景半径，后景半径为前景的 85%；缩放 .72/(1-cos(角度)*透视系数)，前景大而清晰，后景缩小、降透明度、模糊和减饱和，层级随深度变化。小屏等比缩小并限制边界。悬停或键盘聚焦单块时，轨道减速停驻，当前块渐放大最多 30%，移出恢复旋转；真实鼠标或触屏水平拖拽改变相位，触屏纵向仍滚动页面。点击色块或空格切换暂停和继续，左右键步进，Home/Escape 复位并暂停；重置保留主题和页签。失焦、隐藏或滚出视口暂停，返回恢复，减少动态效果时停止自动转动和放大动画，保留手动操作。原生 HTML/CSS/JavaScript、requestAnimationFrame、ResizeObserver、IntersectionObserver，无第三方依赖和资源文件。LibraryEllipticalGallery.mount(root,config) 提供 update/reset/pause/resume/getConfig/destroy，多实例隔离，重复挂载清理旧实例，销毁清除动画、事件和观察器。封面、预览和交付共用实现。';
+        return '制作 Elliptical Gallery · 椭圆环绕画廊，参考 Melius 首页图片轨道。'+snapshot.count+' 张朝向屏幕的图片卡片沿同一椭圆环绕，循环使用 '+items.length+' 张图片（'+images.map(([file,alt])=>alt+' '+file).join('、')+'），卡片比例取图片宽高比：宽度=基准宽×clamp(0.85×比例,1,1.5)，高度=min(宽/比例,宽×1.4)，图片 object-fit: cover；圆角 8px，1px rgba(10,10,10,.12) 描边，投影 0 14px 34px rgba(26,22,22,.14)，加载前显示 #d9d9d9 占位。不添加中央文案、卡片标签、图标或链接。主题 '+appearance+'，浅色背景 #f7f7f8，深色背景 #18181c。默认自动旋转 '+snapshot.speed+' 度/秒，方向 '+(snapshot.direction<0?'逆时针（前景从左向右）':'顺时针（前景从右向左）')+'；水平展开 '+snapshot.spread+'%（横向半径=宽×展开/2），前景纵向半径=横向半径×'+snapshot.ellipse+'%，后景纵向半径为前景的 84%；桌面基准宽度 '+snapshot.size+' px，透视系数 '+snapshot.depth+'%，后景最大模糊 '+snapshot.blur+' px，小屏等比缩小并限制在容器内。角度=相位+序号/数量×2π，x=sin(角度)×横向半径，y=cos(角度)×前景或后景半径；缩放=.72/(1-cos(角度)×透视系数)。深度 v=min(1,(cos+1)/2+悬停进度)，透明度 .35+.65v，后景 blur((1-v)×最大模糊) saturate(.6+.4v)，前景与悬停卡片清晰；层级前景 150+40cos、后景 10+40v、悬停 300。'+(snapshot.intro?'开场 1.14 秒内按 easeOutCubic 旋入：角度额外偏移 (1-进度)×1.2，横向半径从 35% 展开、纵向从 0 展开，透明度同步淡入。':'')+'速度按每 16ms 帧插值：平时以 2.5% 趋向巡航速度，悬停时以 12% 减速至停驻。悬停或键盘聚焦单张时，卡片在 340ms 内按 easeInOutCubic 放大，前景最多 30%、后景最多 70%，且不超过容器高度 30% 与四边 12px；移出后恢复旋转。真实鼠标或触屏水平拖拽改变相位（位移/(1.2×横向半径)），松手保留拖拽角速度并逐渐回到巡航速度，停住 80ms 后松手不滑行；触屏纵向仍滚动页面。触屏无悬停：轻触图片放大并停驻，再次轻触或轻触空白处释放。鼠标点击图片或空格切换暂停和继续，左右键步进，Home/Escape 复位并暂停；重置保留主题和页签。失焦、隐藏或滚出视口暂停，返回恢复；减少动态效果时取消开场、自动旋转、惯性和放大过渡，保留手动操作。原生 HTML/CSS/JavaScript、requestAnimationFrame、ResizeObserver、IntersectionObserver，无第三方依赖，图片以 data URI 内嵌。LibraryEllipticalGallery.mount(root,config,items) 接收 {src,alt,ratio} 列表（缺少 ratio 时按图片加载尺寸），提供 update/reset/pause/resume/getConfig/destroy，多实例隔离，重复挂载清理旧实例，销毁清除动画、事件和观察器。封面、预览和交付共用实现。';
+    }
+    async function embed(item){
+        const bytes=new Uint8Array(await LibraryDelivery.read(new URL(item.src,location.href).href,true));let binary='';
+        for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+        return {...item,src:'data:image/jpeg;base64,'+btoa(binary)};
     }
     if(!cover)delivery=LibraryDelivery.register({
         id:'elliptical-gallery',title:'Elliptical Gallery · 椭圆环绕画廊',
         async bundle(){
+            // Capture the parameters before reading the stylesheet, script and images.
             const snapshot={...config},appearance=root.dataset.appearance;
-            const [styles,effect]=await Promise.all([LibraryDelivery.read(new URL('gallery.css',location.href).href),LibraryDelivery.read(new URL('effect.js',location.href).href)]);
+            const [styles,effect,embedded]=await Promise.all([LibraryDelivery.read(new URL('gallery.css',location.href).href),LibraryDelivery.read(new URL('effect.js',location.href).href),Promise.all(items.map(embed))]);
             return {html:'<div class="library-elliptical-gallery" data-appearance="'+appearance+'"></div>',css:styles,
-                js:effect+'\n(() => { const config = '+JSON.stringify(snapshot)+'; document.querySelectorAll(".library-elliptical-gallery").forEach(root => LibraryEllipticalGallery.mount(root,config)); })();',
+                js:'/* Sample images: provided for interface demonstration; rights remain with the original creators. Replace them before publishing. */\n'+effect+'\n(() => {\n const config = '+JSON.stringify(snapshot)+';\n const items = '+JSON.stringify(embedded)+';\n document.querySelectorAll(".library-elliptical-gallery").forEach(root => LibraryEllipticalGallery.mount(root,config,items));\n})();',
                 prompt:prompt(snapshot,appearance),background:appearance==='dark'?'#18181c':'#f7f7f8'};
         },prompt
     });
