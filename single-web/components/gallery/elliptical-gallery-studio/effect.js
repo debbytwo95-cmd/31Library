@@ -1,7 +1,7 @@
 /* Face-on images moving through an elliptical orbit, after the Melius hero orbit. */
 (() => {
     'use strict';
-    const defaults=Object.freeze({count:17,speed:8,spread:88,ellipse:31.3,size:13.9,depth:40.7,blur:2.2,autoplay:true,direction:-1,intro:true});
+    const defaults=Object.freeze({count:17,speed:8,spread:88,ellipse:31.3,size:20,depth:40.7,blur:2.2,autoplay:true,direction:-1,intro:true});
     const limits={count:[6,24],speed:[2,24],spread:[50,94],ellipse:[15,40],size:[8,20],depth:[0,50],blur:[0,5]};
     // Card proportions of the reference orbit, used for cards without an image ratio.
     const ratios=[9/16,1,16/9,.746,.748,16/9,9/16,.798,.75,2/3,9/16,16/9,9/16,1,16/9,9/16,16/9];
@@ -9,6 +9,8 @@
     const easeInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     // The reference eases once per 16 ms frame; scale that rate to the real frame time.
     const blend=(rate,ms)=>1-Math.pow(1-rate,ms/16);
+    // Card width on melius.com: 124.8px on a 900px canvas (13.9%). The default is widened to 20% on request.
+    const REFERENCE_SIZE=13.9;
     const REVEAL_MS=1143,HOVER_MS=340,FLING_MAX=6,HOLD_MS=1500;
     function normalize(input={}){
         const config={...defaults,...input};
@@ -26,6 +28,7 @@
     // A narrow portrait canvas (under 700px wide, at least 1.2x as tall) uses the phone layout: 10 of 17 cards,
     // a horizontal radius of 105% of the width (at most 480px) running past the edges, and 164px cards.
     function geometry(width,height,config){
+        // The phone layout keeps the reference 164px cards at the default width and scales with the width setting.
         const compact=width<700&&height>=width*1.2,k=Math.max(height,1)/900,spread=config.spread/88,size=config.size/defaults.size;
         let rx,base,top,bottom,center;
         if(compact){
@@ -52,11 +55,11 @@
         return {x:Math.sin(angle)*g.rx*(.35+.65*reveal),y:g.center+z*(front?g.front:g.back)*reveal,scale:.72/(1-z*g.perspective)*(1+((state.lift||1)-1)*eased),width:w,height:h,z,
             opacity:(.35+.65*depth)*reveal,blur:soft?(1-depth)*config.blur:0,saturation:soft?.6+.4*depth:1,layer:front?150+Math.round(z*40):10+Math.round(depth*40)};
     }
-    // Front cards grow up to 30%, back cards up to 70%, no taller than 30% of the canvas, below the top band
-    // and 12px inside the other edges, as in the reference.
+    // Front cards grow up to 30%, back cards up to 70%, below the top band and 12px inside the other edges, as in the
+    // reference. A lifted card stays under 30% of the canvas height, widened in proportion for cards wider than the reference.
     function liftLimit(p,width,height,config=defaults){
         const g=geometry(width,height,config),w=p.width*p.scale/2,h=p.height*p.scale/2,x=width/2+p.x,y=height/2+p.y;
-        return Math.max(1,Math.min(p.z>0?1.3:1.7,.3*height/(2*h),(y-g.top)/h,(height-12-y)/h,(x-12)/w,(width-12-x)/w));
+        return Math.max(1,Math.min(p.z>0?1.3:1.7,.3*Math.max(1,config.size/REFERENCE_SIZE)*height/(2*h),(y-g.top)/h,(height-12-y)/h,(x-12)/w,(width-12-x)/w));
     }
     // Images cycle through the cards. When one card is left over, the last card would repeat the first card's
     // image right beside it on the orbit, so it takes the middle image instead.

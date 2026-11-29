@@ -42,7 +42,7 @@ const scaleOf=node=>Number(node.style.transform.match(/scale\(([\d.]+)\)/)[1]);
 const xOf=node=>Number(node.style.transform.match(/translate\(([-\d.]+)px/g)[0].match(/[-\d.]+/)[0]);
 test('projection keeps reference depth, image ratios, counter-clockwise travel, entrance and bounds',()=>{
     const {api}=environment(),config=api.normalize(),front=api.project(0,0,config,1100,520),back=api.project(0,Math.PI,config,1100,520),g=api.geometry(1100,520,config);
-    assert.deepEqual([config.ellipse,config.size,config.depth,config.direction,config.intro],[31.3,13.9,40.7,-1,true]);
+    assert.deepEqual([config.ellipse,config.size,config.depth,config.direction,config.intro],[31.3,20,40.7,-1,true]);
     assert.ok(front.scale>back.scale);assert.ok(front.layer>back.layer);assert.equal(front.blur,0);assert.ok(back.blur>0);assert.ok(front.opacity>back.opacity);
     assert.ok(Math.abs(g.back/g.front-.84)<1e-9);
     assert.ok(api.project(0,.1,config,1100,520).x>front.x,'increasing phase moves the front of the orbit to the right');
@@ -64,12 +64,17 @@ test('projection keeps reference depth, image ratios, counter-clockwise travel, 
 test('canvas geometry follows the reference viewport: 1440x900 desktop, scaled frames and the phone layout',()=>{
     const {api}=environment(),config=api.normalize(),near=(a,b,tolerance)=>assert.ok(Math.abs(a-b)<=tolerance,a+' vs '+b);
     // Measured on melius.com at 1440x900: radii 633.6 / 282 / 237, card width 124.8, orbit centre 486px, perspective 0.9 x 633.6 / 1400.
-    const g=api.geometry(1440,900,config);
+    // The reference card width is 13.9%; the default is widened to 20%.
+    const reference=api.normalize({size:13.9}),g=api.geometry(1440,900,reference);
     near(g.rx,633.6,1e-9);near(g.front,282,.5);near(g.back,237,.5);near(g.base,124.8,.5);near(g.center+450,486,1e-9);near(g.perspective,.9*633.6/1400,.001);
     assert.equal(g.compact,false);assert.equal(g.count,17);
-    const scaled=api.geometry(1160,725,config),k=725/900;
+    const scaled=api.geometry(1160,725,reference),k=725/900;
     for(const key of ['rx','front','back','base','center'])near(scaled[key],g[key]*k,.6);near(scaled.perspective,g.perspective,.001);
     near(api.geometry(1920,1080,config).rx,700,1e-9);
+    // At 20% the cards are 180px on a 900px canvas; the front radius narrows so front cards keep above the bottom band.
+    const wide=api.geometry(1440,900,config),near20=.72/(1-wide.perspective);near(wide.base,180,1e-9);near(wide.front,876-486-180*1.4*near20/2,1e-6);near(wide.back,wide.front*.84,1e-9);
+    const portrait=api.project(0,0,config,1440,900,{ratio:.5,geometry:{...wide,base:200,center:0,front:0}});
+    const lift=api.liftLimit(portrait,1440,900,config);near(lift,.3*20/13.9*900/(portrait.height*portrait.scale),1e-9);assert.ok(lift>1.1&&lift<1.3,'a tall front card still lifts when cards are wider than the reference');
     // Phones (390x844): 10 cards, radius 105% of the width, 164px cards, centre at 104 + 47% of the band, perspective 0.9 x rx / 1400 scaled by height.
     const phone=api.geometry(390,844,config);
     assert.equal(phone.compact,true);assert.equal(phone.count,10);near(phone.rx,409.5,1e-9);near(phone.base,164,1e-9);near(phone.center+422,104+724*.47,1e-9);near(phone.front,268,5);
