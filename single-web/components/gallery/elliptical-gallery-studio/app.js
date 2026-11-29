@@ -3,8 +3,8 @@
     const $=id=>document.getElementById(id),config={...LibraryEllipticalGallery.defaults};
     const root=$('elliptical-gallery'),stage=$('preview-panel'),cover=document.documentElement.hasAttribute('data-cover');
     // Shared sample images in assets/images; ratios are width / height of each file.
-    const images=[['flower-field-vortex.jpg','花海与旋涡天空',960/1280],['tennis-motion-blur.jpg','网球运动模糊',1122/1402],['reaching-hand-blur.jpg','伸手的模糊人影',1199/672],
-        ['earphones-cable.jpg','耳机与线缆',1080/1357],['doves-orange-silhouette.jpg','橙色人影与白鸽',736/919],['pink-bottle.jpg','粉色产品瓶',1700/1152],['hand-metal-pebble.jpg','手持金属卵石',736/984]];
+    const images=[['apple-gradient-blur.jpg','红苹果柔焦渐变',896/1344],['red-flower-motion-blur.jpg','红色花影动态模糊',1200/1593],['yellow-lily-sky.jpg','黄色百合与蓝天',928/1201],['peach-gradient-blur.jpg','粉橙渐变柔焦',1080/1920],
+        ['orange-lily-blur.jpg','橙色百合柔焦',1200/1593],['coral-bloom-grain.jpg','珊瑚色花蕊颗粒渐变',736/1308],['peach-flower-blur.jpg','浅橙花朵与蓝天柔焦',1200/1593],['doves-orange-silhouette.jpg','橙色人影与白鸽',736/919]];
     const items=images.map(([file,alt,ratio])=>({src:'../../../../assets/images/'+file,alt,ratio}));
     if(cover)config.intro=false;
     const runtime=LibraryEllipticalGallery.mount(root,config,items);
