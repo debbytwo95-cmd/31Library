@@ -58,6 +58,9 @@
         const g=geometry(width,height,config),w=p.width*p.scale/2,h=p.height*p.scale/2,x=width/2+p.x,y=height/2+p.y;
         return Math.max(1,Math.min(p.z>0?1.3:1.7,.3*height/(2*h),(y-g.top)/h,(height-12-y)/h,(x-12)/w,(width-12-x)/w));
     }
+    // Images cycle through the cards. When one card is left over, the last card would repeat the first card's
+    // image right beside it on the orbit, so it takes the middle image instead.
+    const imageIndex=(index,count,length)=>length>2&&index===count-1&&index%length===0?Math.floor(length/2):index%length;
     const instances=new WeakMap();
     function mount(root,input={},items=[]){
         instances.get(root)?.destroy();
@@ -127,8 +130,9 @@
         function reset(){clearDrag();paused=true;phase=.22;velocity=0;entrance=reveal=1;settle();stop();render();}
         function build(){
             active=-1;clearDrag();
-            cards=Array.from({length:geometry(width,height,config).count},(_,index)=>{
-                const item=list.length?list[index%list.length]:null,node=document.createElement('button');
+            const total=geometry(width,height,config).count;
+            cards=Array.from({length:total},(_,index)=>{
+                const item=list.length?list[imageIndex(index,total,list.length)]:null,node=document.createElement('button');
                 node.type='button';node.className='elliptical-card';node.dataset.index=String(index);
                 node.setAttribute('aria-label',(item?.alt||'图片 '+(index+1))+'，暂停或继续旋转');
                 const card={node,ratio:item?.ratio||ratios[index%ratios.length],hover:0,lift:1,filter:''};

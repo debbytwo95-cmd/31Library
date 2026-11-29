@@ -20,7 +20,7 @@ class Node{
     hasPointerCapture(id){return this.capture.has(id);}
     releasePointerCapture(id){this.capture.delete(id);}
 }
-const images=['flower-field-vortex.jpg','tennis-motion-blur.jpg','reaching-hand-blur.jpg','earphones-cable.jpg','doves-orange-silhouette.jpg','pink-bottle.jpg','hand-metal-pebble.jpg'];
+const images=['apple-gradient-blur.jpg','orange-petals-macro.jpg','red-flower-motion-blur.jpg','yellow-lily-sky.jpg','face-orange-petals-blur.jpg','peach-gradient-blur.jpg','orange-lily-blur.jpg','white-flower-motion-blur.jpg','coral-bloom-grain.jpg','peach-flower-blur.jpg','pink-petals-motion-blur.jpg','doves-orange-silhouette.jpg'];
 const items=[{src:'a.jpg',alt:'甲',ratio:.75},{src:'b.jpg',alt:'乙',ratio:16/9},{src:'c.jpg',alt:'丙'}];
 function environment(reduced=false){
     let now=1,id=0;const frames=new Map(),resizes=[],intersections=[],timers=[];
@@ -85,6 +85,8 @@ test('images cycle through cards, labels come from alt text and missing ratios u
     a.runtime.update({},[{src:'d.jpg',alt:'丁',ratio:1},{src:''}]);assert.equal(a.root.children.length,17);assert.ok(a.root.children.every(card=>card.children[0].src==='d.jpg'));
     const empty=env.create({intro:false},[]);assert.equal(empty.root.children[0].children.length,0);assert.equal(empty.root.children[0].attributes['aria-label'],'图片 1，暂停或继续旋转');
     a.runtime.destroy();empty.runtime.destroy();
+    const eight=env.create({intro:false},Array.from({length:8},(_,i)=>({src:i+'.jpg',ratio:.75}))),src=i=>eight.root.children[i].children[0].src;
+    assert.equal(src(8),'0.jpg');assert.equal(src(16),'4.jpg','the last card does not repeat the first card beside it');eight.runtime.destroy();
     const phone=new Node();phone.rect={width:270,height:840};const runtime=env.api.mount(phone,{intro:false},items);assert.equal(phone.children.length,10,'the phone layout shows 10 of 17 cards');
     phone.rect={width:1100,height:520};env.resizes.at(-1).fn();assert.equal(phone.children.length,17);runtime.update({count:24});assert.equal(phone.children.length,24);
     phone.rect={width:270,height:840};env.resizes.at(-1).fn();assert.equal(phone.children.length,14);runtime.destroy();
@@ -168,7 +170,7 @@ test('workbench images exist, delivery embeds them with the edited parameters, r
     const read=async(url,binary)=>{const file=new URL(url).pathname.replace('/31Library/','');return binary?new Uint8Array(fs.readFileSync(file)).buffer:fs.readFileSync(file,'utf8');};
     Object.assign(env.context,{LibraryEllipticalGallery:env.api,LibraryDelivery:{read,register:options=>{delivery=options;return{refresh(){}};}},location:{href:'http://library.test/31Library/'+directory+'index.html'},URL,btoa});
     vm.runInContext(app,env.context);
-    assert.equal(ids.get('elliptical-gallery').children.length,17);assert.match(ids.get('elliptical-gallery').children[0].children[0].src,/^\.\.\/\.\.\/\.\.\/\.\.\/assets\/images\/flower-field-vortex\.jpg$/);
+    assert.equal(ids.get('elliptical-gallery').children.length,17);assert.match(ids.get('elliptical-gallery').children[0].children[0].src,/^\.\.\/\.\.\/\.\.\/\.\.\/assets\/images\/apple-gradient-blur\.jpg$/);
     ids.get('count').value='21';ids.get('count').emit('input');ids.get('speed').value='12';ids.get('speed').emit('input');ids.get('direction').value='1';ids.get('direction').emit('change');themes[1].emit('click');ids.get('code-tab').emit('click');
     const pending=delivery.bundle();ids.get('speed').value='20';ids.get('speed').emit('input');const bundle=await pending;
     assert.match(bundle.js,/"count":21/);assert.match(bundle.js,/"speed":12/);assert.match(bundle.js,/"direction":1/);assert.match(bundle.prompt,/12 度\/秒/);assert.match(bundle.prompt,/顺时针/);assert.match(bundle.html,/data-appearance="dark"/);
