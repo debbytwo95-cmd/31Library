@@ -1,4 +1,5 @@
-.library-elliptical-gallery{position:relative;isolation:isolate;display:block;width:100%;min-width:0;height:520px;overflow:hidden;touch-action:pan-y;cursor:grab;border-radius:14px;background:#f7f7f8;-webkit-user-select:none;user-select:none}
+/* Canvas: the reference 1440x900 viewport ratio, at most one screen tall; phones use a full screen, at least 840px tall. */
+.library-elliptical-gallery{position:relative;isolation:isolate;display:block;width:100%;min-width:0;aspect-ratio:1440/900;max-height:100vh;max-height:100svh;overflow:hidden;touch-action:pan-y;cursor:grab;border-radius:14px;background:#f7f7f8;-webkit-user-select:none;user-select:none}
 .library-elliptical-gallery[data-appearance=dark]{background:#18181c}
 .library-elliptical-gallery[data-dragging],.library-elliptical-gallery[data-dragging] .elliptical-card{cursor:grabbing}
 .library-elliptical-gallery .elliptical-card{position:absolute;left:50%;top:50%;display:block;overflow:hidden;margin:0;padding:0;border:0;border-radius:8px;background:#d9d9d9;outline:1px solid rgba(10,10,10,.12);box-shadow:0 14px 34px rgba(26,22,22,.14);cursor:pointer;touch-action:pan-y;will-change:transform;transform-origin:center;-webkit-tap-highlight-color:transparent}
@@ -8,5 +9,5 @@
 .library-elliptical-gallery[data-appearance=dark]:focus-visible{outline-color:#fff}
 .library-elliptical-gallery .elliptical-card:focus-visible{outline:2px solid #18181c;outline-offset:5px}
 .library-elliptical-gallery[data-appearance=dark] .elliptical-card:focus-visible{outline-color:#fff}
-@media(max-width:600px){.library-elliptical-gallery{height:360px}}
+@media(max-width:699px){.library-elliptical-gallery{aspect-ratio:auto;height:100vh;height:100svh;min-height:840px;max-height:none}}
 @media(prefers-reduced-motion:reduce){.library-elliptical-gallery .elliptical-card{will-change:auto}}
