@@ -24,6 +24,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Install gallery test dependencies
+        run: |
+          npm ci --prefix single-web/components/gallery/depth-field-studio
+          npm ci --prefix single-web/components/gallery/fan-gallery-studio
       - run: npm run check
       - run: npm test
       - run: npm run build
