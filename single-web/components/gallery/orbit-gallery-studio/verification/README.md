@@ -1,5 +1,14 @@
 # 验证记录
 
+## 2026-11-30 共用图片替换
+
+- 在 `http://127.0.0.1:8080/` 验证详情预览与组件索引中的真实封面 iframe：18 张卡片循环使用 `assets/images/` 中的 12 张图片，全部加载成功；相对 URL、图片标题与替换后的画面一致。
+- 详情点击“橙色人影与白鸽”后可聚焦并显示关闭按钮，关闭后正常退出。
+- `npm --prefix single-web/components/gallery/orbit-gallery-studio run check`、`node scripts/check.mjs`、`node scripts/runtime.test.cjs`、`node scripts/orbit-gallery.test.cjs` 均通过。交付测试核对预览路径与每张内嵌图片的实际字节，确认导出不再包含旧图片来源。
+- 以下为替换前的历史验证，11 张原始作品图的数量和来源不再适用于当前示例。
+
+## 2026-11-26 初次收录
+
 日期：2026-11-26。服务：仓库 `node scripts/serve.mjs`，端口 4173，仓库子路径 `/31Library/`。使用实际浏览器进行页面、鼠标和键盘验证。
 
 ## 两个索引入口

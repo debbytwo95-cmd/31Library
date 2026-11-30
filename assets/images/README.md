@@ -1,6 +1,6 @@
 # 示例图片
 
-本目录存放可跨项目复用的示例图片，用于画廊、卡片、轮播等组件的演示内容。网页通过相对 URL 引用这些图片，路径按页面或样式文件的位置计算，例如组件目录 `single-web/components/<category>/<project>/` 引用 `../../../../assets/images/<file>`。
+本目录统一提供仓库所有版块、公共界面、封面、详情及组件使用的图片，包括画廊、卡片、轮播等演示内容。后续需要图片时从本目录选取实际存在的资源，不引用外部图片或在项目内另存一份。网页通过相对 URL 引用这些图片，路径按页面或样式文件的位置计算，例如组件目录 `single-web/components/<category>/<project>/` 引用 `../../../../assets/images/<file>`。
 
 图片由仓库维护者提供，文件名描述画面内容。JPEG 保持原始压缩和尺寸，只去除 EXIF 元数据。版权归原作者，仓库内仅作界面演示素材，对外发布前请替换或确认授权。
 
@@ -21,6 +21,11 @@
 
 ## 使用位置
 
+- `single-web/components/gallery/fan-gallery-studio/`（Fan Gallery · 扇形画廊）：五张卡片依次使用 apple-gradient-blur、red-flower-motion-blur、yellow-lily-sky、peach-gradient-blur、doves-orange-silhouette 五张 JPEG；封面与预览共用，复制代码与下载示例以 data URI 内嵌。
+
 - `single-web/components/gallery/elliptical-gallery-studio/`（Elliptical Gallery · 椭圆环绕画廊）：17 张卡片按上表顺序循环使用，复制代码与下载示例以 data URI 内嵌。
+- `single-web/components/gallery/orbit-gallery-studio/`（Orbit Gallery · 环绕画廊）：18 张卡片按上表顺序循环使用 12 张图片，封面与预览共用；复制代码与下载示例以 data URI 内嵌。
+
+- `single-web/components/gallery/depth-field-studio/`（Depth Field · 纵深图场）：36 张图片面片独立分配 apple-gradient-blur、orange-petals-macro、face-orange-petals-blur、white-flower-motion-blur、coral-bloom-grain、doves-orange-silhouette 六张 JPEG，封面与预览共用；复制代码与下载示例以 data URI 内嵌。
 
 新增使用位置时，在上方列表中补充。新增图片时，使用描述画面内容的 kebab-case 文件名，并在表格中登记尺寸与宽高比；删除图片前，先确认没有页面仍在引用。

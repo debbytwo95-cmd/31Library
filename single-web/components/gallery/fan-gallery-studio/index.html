@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fan Gallery · 扇形画廊，等尺寸图片沿对称曲线展开，悬停与聚焦时弹性抬起、两侧让位。">
+  <title>Fan Gallery — 31Library</title>
+  <link rel="icon" href="../../../../assets/favicon.png">
+  <script src="../../../../assets/cover.js"></script>
+  <script src="../../../../assets/site-motion.js"></script>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="../../../../assets/site.css">
+  <link rel="stylesheet" href="../../../../assets/cover.css">
+</head>
+<body>
+  <header class="library-header"></header>
+  <div class="main-shell">
+    <header class="topbar"><nav class="breadcrumbs" aria-label="面包屑"><a href="../../index.html">组件</a><span class="slash">/</span><a href="../../index.html?category=gallery">画廊</a><span class="slash">/</span><strong>Fan Gallery</strong></nav></header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span>FAN GALLERY · 扇形画廊</span><span class="tag">悬停 / 弹性让位</span></div>
+        <div class="title-row"><h1>Fan Gallery<span class="title-period">.</span></h1></div>
+        <p class="intro-copy">把每一张，展开来看。<span>图片沿曲线铺陈，指尖经过，轻盈抬起。</span></p>
+      </section>
+      <section class="workspace" aria-label="扇形画廊工作台">
+        <div class="demo-column">
+          <div class="demo-toolbar">
+            <div class="tabs" role="tablist" aria-label="展示模式">
+              <button id="preview-tab" class="tab selected" role="tab" aria-selected="true" aria-controls="preview-panel"><img class="library-icon design-icon" src="../../../../assets/icons/preview.svg" width="14" height="16" alt="">实时预览</button>
+              <button id="code-tab" class="tab" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1"><img class="library-icon design-icon" src="../../../../assets/icons/code.svg" width="16" height="16" alt="">代码</button>
+            </div>
+            <button class="toolbar-copy" id="copy-code"><img class="library-icon design-icon" src="../../../../assets/icons/copy.svg" width="16" height="16" alt=""><span>复制组件代码</span></button>
+          </div>
+          <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
+            <div class="stage-top"><div class="stage-themes" role="group" aria-label="演示区主题">
+              <button class="selected" data-stage-theme="light" aria-label="浅色演示区" aria-pressed="true"><img class="library-icon design-icon" src="../../../../assets/icons/sun.svg" width="14" height="14" alt=""></button>
+              <button data-stage-theme="dark" aria-label="深色演示区" aria-pressed="false"><img class="library-icon design-icon" src="../../../../assets/icons/moon.svg" width="14" height="14" alt=""></button>
+            </div></div>
+            <div class="field"><div id="fan-gallery" data-library-fan-gallery></div></div>
+          </div>
+          <div id="code-panel" class="code-panel" role="tabpanel" aria-labelledby="code-tab" hidden>
+            <div class="code-heading"><span>fan-gallery.html</span><span>React · CSS · Spring</span></div>
+            <pre><code id="source-code"></code></pre>
+            <div class="code-bottom">组件代码同步当前参数<span>React 与图片已内嵌</span></div>
+          </div>
+        </div>
+        <aside class="settings" id="controls" aria-label="扇形画廊参数">
+          <div class="settings-heading"><h2>调试你的参数</h2><button class="icon-button" id="reset" aria-label="重置所有参数"><img class="library-icon design-icon" src="../../../../assets/icons/reset.svg" width="20" height="20" alt=""></button></div>
+          <p class="settings-intro">滚动至可见区域时入场一次；调整参数不重播。窄屏先压缩间距，再等比缩小。</p>
+          <div class="settings-actions"><button id="replay" class="library-button" data-variant="secondary" type="button">重新入场</button></div>
+        </aside>
+      </section>
+      <section class="principles">
+        <div class="section-heading"><h2>一条曲线，五个视角<span>每张图片都有自己的弹簧</span></h2></div>
+        <div class="principle-grid">
+          <article><div class="principle-top">01 / FAN</div><h3>对称铺陈</h3><p>等尺寸卡片的中心沿对称曲线分布，外侧逐渐下落并向外倾斜。间距以卡宽为单位，左侧默认叠在前方。</p></article>
+          <article><div class="principle-top">02 / SPACE</div><h3>整侧让位</h3><p>指针进入固定的横向槽位，卡片抬起、转正、置顶。两侧各自整体滑开，按每张旋转卡片的实际边缘计算留白。</p></article>
+          <article><div class="principle-top">03 / ARRIVE</div><h3>六种抵达</h3><p>色卡展开、弧线发牌、下方升起、侧面翻转、圆弧扫入与整叠到达。时长、弹性与逐张延迟分别可调。</p></article>
+        </div>
+      </section>
+      <section class="guide">
+        <div class="guide-icon"><img class="library-icon design-icon" src="../../../../assets/icons/code.svg" width="22" height="22" alt=""></div>
+        <div><h2>把扇形画廊，带进你的项目</h2><p>当前参数与同一组本地图片同步交付，附 React 原组件与静态示例。</p></div>
+        <button id="download" class="download-button"><span>下载示例</span><img class="library-icon design-icon" src="../../../../assets/icons/download.svg" width="13" height="13" alt=""></button>
+      </section>
+      <section class="integration-notes"><h2>交互与接入</h2>
+        <p>鼠标按卡片静止位置的横向槽位选择；触屏轻触选择卡片，轻触外侧或取消操作可清除。Tab 聚焦，左右方向键切换，Home / End 直达两端，Escape 收回。可选 items.href 将卡片变成真实链接。移出后保留键盘焦点，失焦或窗口失去焦点时清除临时交互。</p>
+        <p>默认 trigger 为 scroll，viewportStart 为 75%，once 为 true；显式保留滚动入场。可改为手动或悬停触发，通过“重新入场”主动播放。不加入自动巡演或闲置循环。减少动态效果时直接展示终态，选择反馈即时完成。重置恢复指定参数、清除选择并展示静止扇形，保留主题和页签。</p>
+        <p>React 项目从 <code>./components/fan-gallery</code> 导入 <code>FanGallery</code>，传入 items 和参数，组件自动引入 CSS。静态页面引入 <code>dist/fan-gallery.css</code> 与 <code>dist/fan-gallery.js</code>，调用 <code>LibraryFanGallery.mount(element, config, items)</code>；返回 update、play、replay、finish、reset、getConfig 和 destroy。多实例独立，移除前调用 destroy；重复挂载先清理旧实例。</p>
+        <p>复制代码排除公共导航与工作台；图片、React 运行时和许可内嵌，可接入已有页面。下载包内 index.html 可离线打开，Example.tsx 为本次参数的 React 用法。修改源码后运行 npm install、npm run build，静态部署无需构建。图片来自仓库 assets/images，仅供界面演示。</p>
+      </section>
+    </main>
+  </div>
+  <footer class="library-footer"></footer>
+  <script src="dist/fan-gallery.js"></script>
+  <script src="../../../../assets/copy-springs.js"></script>
+  <script src="../../../../assets/delivery.js"></script>
+  <script src="app.js"></script>
+  <script src="../../../../assets/site-shell.js" data-section="components" data-category="gallery"></script>
+</body>
+</html>

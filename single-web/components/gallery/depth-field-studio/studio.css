@@ -1,0 +1,22 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("dist/depth-field.css");
+@font-face{font-family:'Inter Variable';font-style:normal;font-weight:100 900;font-display:swap;src:url('../../../../assets/fonts/inter-variable.woff2') format('woff2')}
+.title-row{height:auto;padding:18px 0 0}
+.stage-themes{margin-left:auto}
+.field{inset:0;display:block}
+#depth-field{width:100%;min-width:0}
+.stage-top{z-index:5}
+.code-panel{height:min(100svh,800px)}
+.settings{height:auto;min-height:0}
+.settings-intro{margin:0 0 18px}
+.settings-actions{display:flex;gap:8px;flex-wrap:wrap}
+.principles{height:auto;min-height:230px}
+.integration-notes code{overflow-wrap:anywhere}
+html[data-cover] .stage{--cover-component-height:220px}
+html[data-cover] #depth-field,html[data-cover] .depth-field{height:100%!important}
+html[data-cover] .depth-field-copy{width:90%}
+html[data-cover] .depth-field .depth-field-copy h2{font-size:clamp(1.5rem,7cqw,2.2rem)!important}
+html[data-cover] .depth-field-actions{gap:6px;margin-top:16px}
+html[data-cover] .depth-field .depth-field-button{font-size:10px;min-height:30px;padding:6px 12px}
+@media(max-width:759px){.intro h1{white-space:normal;font-size:clamp(34px,8vw,64px)}.title-row{padding:19px 0 16px}}
+@media(max-width:600px){.principle-grid{display:grid;grid-template-columns:1fr;gap:20px}}

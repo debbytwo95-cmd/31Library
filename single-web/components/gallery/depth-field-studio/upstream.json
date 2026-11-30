@@ -1,0 +1,23 @@
+{
+  "files": [
+    {
+      "sha256": "51de5928a529112b5020d4c31029a8e374be1ae483a6dc951d6babc014361d82",
+      "path": "components/depth-field.tsx"
+    },
+    {
+      "sha256": "4ed23d6ab8a3eeaa0ecdeec7b231317bb83a18a0f61facdd6450134af3927b32",
+      "path": "components/depth-model.ts"
+    },
+    {
+      "sha256": "50320b763130e7620bb6bb1b6a2551b7bd7bccb420933be9aeff51eb7583a244",
+      "path": "components/depth-renderer.ts"
+    },
+    {
+      "sha256": "f51376e73ad5c7bb2a7406cf91b8aef36ee0a43fbbe5b2bd6e256d6400b57f75",
+      "path": "components/depth-field.css"
+    }
+  ],
+  "version": "1.4.19",
+  "registry": "https://reactdrops.dev/r/depth-field.json",
+  "installedVia": "npx shadcn@latest add https://reactdrops.dev/r/depth-field.json"
+}

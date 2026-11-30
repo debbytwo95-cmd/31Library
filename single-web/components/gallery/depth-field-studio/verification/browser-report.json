@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "index.html: category, search, scroll filter, cover hover/leave, open and return",
+    "single-web/components/index.html: category, search, scroll filter, cover hover/leave, open and return",
+    "desktop: 36 decoded images, no text/buttons, real DOM rendering",
+    "real page scroll, pause and keyboard tab/button controls",
+    "edited parameters synchronized in code, actual clipboard, prompt and downloaded source ZIP",
+    "reset preserves theme/tab and pauses; replay restores motion",
+    "refresh loads all resources under /31Library/",
+    "text-free scene stays empty before decoding, then emerges after the configured delay",
+    "copied component works in an existing page; two instances update/destroy independently with no remaining frames, observers or document listeners",
+    "downloaded example runs with inline images, fonts and React",
+    "390px touch viewport, no text/buttons or horizontal overflow, touch controls",
+    "prefers-reduced-motion disables entry, continuous motion and scroll boost",
+    "no page errors or HTTP 4xx/5xx during browser navigation"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "nativeTransitionAborts": [
+    "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+    "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+  ]
+}

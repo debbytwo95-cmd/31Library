@@ -1,6 +1,46 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "fan-gallery-studio",
+    "section": "components",
+    "category": "gallery",
+    "title": "Fan Gallery · 扇形画廊",
+    "interactions": [
+      "hover",
+      "press",
+      "scroll"
+    ],
+    "technologies": [
+      "React",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "等尺寸图片沿对称曲线铺开，悬停与聚焦时抬起转正、两侧整体让位；六种弹簧入场，窄屏自动拟合。",
+    "source": "https://reactdrops.dev/r/fan-gallery.json",
+    "keywords": "fan gallery ReactDrops 扇形 画廊 卡片 色卡 弹簧 曲线 让位 stack deal rise flip circular deck",
+    "previewHeight": 360,
+    "href": "./single-web/components/gallery/fan-gallery-studio/index.html"
+  },
+  {
+    "id": "depth-field-studio",
+    "section": "components",
+    "category": "gallery",
+    "title": "Depth Field · 纵深图场",
+    "interactions": [
+      "scroll"
+    ],
+    "technologies": [
+      "React",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "图片从画面中心逐张浮现，旋转中持续向前穿行；原生 CSS 透视与自然图片比例，真实滚动平滑加速。",
+    "source": "https://reactdrops.dev/r/depth-field.json",
+    "keywords": "depth field ReactDrops 深度 纵深 图场 图片云 透视 穿行 旋转 标题 hero",
+    "previewHeight": 380,
+    "href": "./single-web/components/gallery/depth-field-studio/index.html"
+  },
+  {
     "id": "elliptical-gallery-studio",
     "section": "components",
     "category": "gallery",

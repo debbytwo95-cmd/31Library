@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "index.html: search, gallery category, hover filter, static cover, real hover/leave, open and return",
+    "single-web/components/index.html: search, gallery category, hover filter, static cover, real hover/leave, open and return",
+    "desktop: exact five project images, hidden title, scroll entrance, idle static, stable-slot hover and leave",
+    "keyboard arrows, Home/End, Escape, window blur, pointer cancellation and workbench tab controls",
+    "all six entrances play and settle after the real replay button",
+    "changed geometry and theme synchronize to displayed code, real clipboard, prompt and downloaded source archive",
+    "reset restores requested defaults and static fan without replay, preserves dark theme and code tab",
+    "refresh and relative resources under /31Library/",
+    "actual copied code in an existing page: independent instances, isolated host styles, repeated mount and full destroy cleanup",
+    "downloaded example works offline with embedded images, React and manual playback trigger",
+    "real scroll triggers repeat only with once=false; once=true survives exit; hover trigger remains functional",
+    "390px responsive layout without horizontal overflow; real touch selection and outside-tap dismissal",
+    "reduced motion shows final fan, replay stays static and focus responds without animation",
+    "no component page errors or HTTP 4xx/5xx during both-index navigation and workbench use"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "nativeTransitionAborts": [
+    "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+    "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
+    "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
+  ]
+}

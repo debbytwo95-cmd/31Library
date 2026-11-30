@@ -127,12 +127,22 @@ test('delivery captures edited parameters before I/O and embeds every local reso
         fontCSS:async () => '/* Inter SIL OFL */ @font-face{font-family:LibraryButtonInter;src:url(data:font/ttf;base64,AA==)}'
     };
     vm.runInContext(fs.readFileSync(directory + 'app.js','utf8'),env.context);
+    const sampleFiles = fs.readdirSync('assets/images').filter(file => file.endsWith('.jpg'));
+    const previewSources = cards(nodes.get('orbit-gallery')).map(card => card.children[0].src);
+    assert.equal(new Set(previewSources).size,sampleFiles.length);
+    for (const src of previewSources) {
+        const resource = path.posix.normalize(path.posix.join(directory,src));
+        assert.ok(resource.startsWith('assets/images/'));
+        assert.ok(fs.existsSync(resource));
+    }
     nodes.get('size').emit('input',{target:{value:'110'}}); nodes.get('count').emit('input',{target:{value:'12'}});
     const pending = options.bundle(); nodes.get('size').emit('input',{target:{value:'90'}});
     const bundle = await pending;
     assert.match(bundle.js,/"size":110/); assert.match(bundle.js,/"count":12/); assert.match(bundle.prompt,/110 px/);
     assert.match(options.prompt(),/90 px/); assert.match(bundle.css,/data:font\/ttf;base64/);
-    assert.equal((bundle.js.match(/data:image\//g) || []).length,11);
+    assert.equal((bundle.js.match(/data:image\//g) || []).length,sampleFiles.length);
+    for (const file of sampleFiles) assert.ok(bundle.js.includes(fs.readFileSync('assets/images/' + file).toString('base64')));
+    assert.match(bundle.prompt,/assets\/images\//);
     assert.doesNotMatch(bundle.html,/main-shell|library-header|id=/); assert.doesNotMatch(bundle.js,/G:\\|C:\\|AppData|\/31Library\/assets/);
-    assert.ok(!bundle.css.includes('../../')); assert.match(bundle.js,/cdn.sanity.io/);
+    assert.ok(!bundle.css.includes('../../')); assert.doesNotMatch(bundle.js,/cdn\.sanity\.io|media\/work-|Reference artwork: Gionatan Nese/);
 });
