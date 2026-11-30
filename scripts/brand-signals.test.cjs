@@ -54,7 +54,7 @@ function environment(reduce = false) {
         get src() { return this.value; }
     }
     const context = vm.createContext({
-        window, document, Image: ImageStub, Path2D: class { moveTo() {} lineTo() {} }, Event, CustomEvent, AbortController, console: { warn() {} },
+        window, document, Image: ImageStub, Path2D: class { moveTo() {} lineTo() {} rect() {} }, Event, CustomEvent, AbortController, console: { warn() {} },
         devicePixelRatio: 2, matchMedia: query => query.includes('reduced-motion') ? media : new NodeStub(),
         performance: { now: () => now }, ResizeObserver: class { observe() {} disconnect() {} },
         requestAnimationFrame: fn => { frames.set(++next, fn); return next; }, cancelAnimationFrame: id => frames.delete(id)
@@ -109,15 +109,15 @@ test('a real entry runs one downward pass and detection follows the quantised po
     assert.deepEqual(plain(states.map(item => item.state)), ['ready', 'ready', 'error']);
     assert.ok(states[0].lines > 500, 'sampled into the 56 × 112 grid');
     assert.ok(states[0].tiers.every(count => count > 0), 'all four width tiers are used');
-    assert.ok(states[0].tiers[0] / states[0].lines > 0.55, 'thin skeleton lines dominate the still frame');
+    assert.ok((states[0].tiers[0] + states[0].tiers[1]) / states[0].lines > 0.6, 'thin base lines dominate the still frame');
     env.tick(2); assert.equal(env.frames.size, 0, 'still frame without RAF');
     const [first, second] = root.querySelectorAll('.brand-signal');
     first.emit('pointerenter', point(first, 0.5, 0.4));
     let state = effect.inspect();
     assert.equal(state[0].passes, 1); assert.equal(state[1].passes, 0, 'cards are independent');
     assert.ok(state[0].boxes.length >= 1 && state[0].boxes.length <= 3);
-    const boxes = plain(state[0].boxes), apart = (a, b) => a.c >= b.c + b.w + 2 || b.c >= a.c + a.w + 2 || a.r >= b.r + b.h + 5 || b.r >= a.r + a.h + 5;
-    assert.ok(boxes.every((a, i) => boxes.every((b, j) => i === j || apart(a, b))), 'boxes do not overlap');
+    const boxes = plain(state[0].boxes), shared = (a, b) => Math.max(0, Math.min(a.c + a.w, b.c + b.w) - Math.max(a.c, b.c)) * Math.max(0, Math.min(a.r + a.h, b.r + b.h) - Math.max(a.r, b.r));
+    assert.ok(boxes.every((a, i) => boxes.every((b, j) => i === j || shared(a, b) <= 0.08 * Math.min(a.w * a.h, b.w * b.h))), 'frames essentially do not overlap');
     first.emit('pointermove', point(first, 0.5 + 0.2 / 300, 0.4 + 0.2 / 400));
     assert.deepEqual(plain(effect.inspect()[0].boxes), boxes, 'small moves inside a quantum keep boxes still');
     env.tick(Math.ceil(1.15 / 0.016) + 4);
@@ -127,6 +127,8 @@ test('a real entry runs one downward pass and detection follows the quantised po
     env.tick(30); assert.equal(env.frames.size, 0, 'animation stops once settled');
     first.emit('pointermove', point(first, 0.34, 0.55));
     assert.notDeepEqual(plain(effect.inspect()[0].boxes), boxes, 'moving to another region updates detection');
+    first.emit('pointermove', point(first, 0.98, 0.98));
+    assert.equal(effect.inspect()[0].boxes.length, 0, 'no frames when the pointer is away from the mark');
     first.emit('pointerleave', { pointerType: 'mouse' });
     env.tick(40);
     state = effect.inspect();

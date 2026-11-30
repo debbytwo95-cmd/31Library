@@ -13,8 +13,8 @@ window.LibraryCatalog = [
     "technologies": [
       "Canvas 2D"
     ],
-    "description": "品牌图形栅格化为 56 × 112 规则短竖线，指针进入触发一次向下的噪声信号流，检测框同步放大当前画面。",
-    "source": "用户提供的需求说明（未附参考源码）；Formance、Xata、Postqued 图形由用户提供，位于 assets/icons/",
+    "description": "品牌图形栅格化为 56 × 112 半透明短竖线，指针进入触发一次自上而下的扫描，检测框在同一网格上放大当前画面。",
+    "source": "用户提供的需求说明与 oguzyagizkara 参考视频（背景图形动效视觉研究）；Formance、Xata、Postqued 图形由用户提供，位于 assets/icons/",
     "keywords": "品牌 标志 logo 竖线 扫描 信号 噪声 检测框 放大 栅格 Formance Xata Postqued brand signals scan lines detection lens canvas",
     "previewHeight": 166
   },
