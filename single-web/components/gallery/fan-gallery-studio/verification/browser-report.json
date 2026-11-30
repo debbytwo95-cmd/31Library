@@ -17,9 +17,5 @@
   ],
   "errors": [],
   "badResponses": [],
-  "nativeTransitionAborts": [
-    "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
-    "Transition was aborted because of invalid state. ViewTransition opt-in disabled",
-    "Transition was aborted because of invalid state. ViewTransition opt-in disabled"
-  ]
+  "nativeTransitionAborts": []
 }

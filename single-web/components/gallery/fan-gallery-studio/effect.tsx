@@ -23,7 +23,7 @@ function mount(element: HTMLElement, initial: Partial<FanGalleryProps> = {}, ite
     play() { if (!destroyed) handle.current?.play(); },
     replay() { if (!destroyed) handle.current?.replay(); },
     finish() { if (!destroyed) handle.current?.finish(); },
-    reset() { if (destroyed) return; config = { ...defaults, items: config.items }; render(); api.finish(); },
+    reset() { if (destroyed) return; config = { ...defaults, items: config.items, onLayout: config.onLayout }; render(); api.finish(); },
     getConfig() { return { ...config, items: config.items.map(item => ({ ...item })) }; },
     destroy() {
       if (destroyed) return;

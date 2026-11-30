@@ -1,0 +1,510 @@
+{
+  "options": {
+    "Preset": [
+      "Classic fan",
+      "Tight stack",
+      "Wide arc",
+      "Flat row",
+      "Square prints",
+      "Springy"
+    ],
+    "Card count": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "Entrance": [
+      "Stack spread",
+      "Deal",
+      "Rise",
+      "Flip",
+      "Circular sweep",
+      "Deck unfold"
+    ],
+    "Front cards": [
+      "Left in front",
+      "Right in front"
+    ],
+    "Playback": [
+      "On mount",
+      "In viewport",
+      "Manual",
+      "Hover / focus"
+    ]
+  },
+  "presets": {
+    "Classic fan": {
+      "ranges": [
+        [
+          "Spring speed (s)",
+          "0.7"
+        ],
+        [
+          "Card stagger (s)",
+          "0.09"
+        ],
+        [
+          "Bounce",
+          "0.35"
+        ],
+        [
+          "Focus response (s)",
+          "0.28"
+        ],
+        [
+          "Card spacing",
+          "0.69"
+        ],
+        [
+          "Curve depth",
+          "0.14"
+        ],
+        [
+          "Edge tilt (deg)",
+          "14.5"
+        ],
+        [
+          "Hover lift (px)",
+          "42"
+        ],
+        [
+          "Hover gap",
+          "0.2"
+        ],
+        [
+          "Viewport start (%)",
+          "75"
+        ],
+        [
+          "Card width (px)",
+          "162"
+        ],
+        [
+          "Image aspect ratio",
+          "0.8"
+        ],
+        [
+          "Image border radius (px)",
+          "18"
+        ]
+      ],
+      "count": "5",
+      "entrance": "Stack spread",
+      "front": "Left in front"
+    },
+    "Tight stack": {
+      "ranges": [
+        [
+          "Spring speed (s)",
+          "0.7"
+        ],
+        [
+          "Card stagger (s)",
+          "0.09"
+        ],
+        [
+          "Bounce",
+          "0.35"
+        ],
+        [
+          "Focus response (s)",
+          "0.28"
+        ],
+        [
+          "Card spacing",
+          "0.36"
+        ],
+        [
+          "Curve depth",
+          "0.1"
+        ],
+        [
+          "Edge tilt (deg)",
+          "12"
+        ],
+        [
+          "Hover lift (px)",
+          "48"
+        ],
+        [
+          "Hover gap",
+          "0.08"
+        ],
+        [
+          "Viewport start (%)",
+          "75"
+        ],
+        [
+          "Card width (px)",
+          "162"
+        ],
+        [
+          "Image aspect ratio",
+          "0.8"
+        ],
+        [
+          "Image border radius (px)",
+          "18"
+        ]
+      ],
+      "count": "5",
+      "entrance": "Stack spread",
+      "front": "Left in front"
+    },
+    "Wide arc": {
+      "ranges": [
+        [
+          "Spring speed (s)",
+          "0.7"
+        ],
+        [
+          "Card stagger (s)",
+          "0.09"
+        ],
+        [
+          "Bounce",
+          "0.35"
+        ],
+        [
+          "Focus response (s)",
+          "0.28"
+        ],
+        [
+          "Card spacing",
+          "1.8"
+        ],
+        [
+          "Curve depth",
+          "0.3"
+        ],
+        [
+          "Edge tilt (deg)",
+          "26"
+        ],
+        [
+          "Hover lift (px)",
+          "30"
+        ],
+        [
+          "Hover gap",
+          "0.12"
+        ],
+        [
+          "Viewport start (%)",
+          "75"
+        ],
+        [
+          "Card width (px)",
+          "162"
+        ],
+        [
+          "Image aspect ratio",
+          "0.8"
+        ],
+        [
+          "Image border radius (px)",
+          "18"
+        ]
+      ],
+      "count": "5",
+      "entrance": "Stack spread",
+      "front": "Left in front"
+    },
+    "Flat row": {
+      "ranges": [
+        [
+          "Spring speed (s)",
+          "0.7"
+        ],
+        [
+          "Card stagger (s)",
+          "0.09"
+        ],
+        [
+          "Bounce",
+          "0.35"
+        ],
+        [
+          "Focus response (s)",
+          "0.28"
+        ],
+        [
+          "Card spacing",
+          "0.72"
+        ],
+        [
+          "Curve depth",
+          "0"
+        ],
+        [
+          "Edge tilt (deg)",
+          "0"
+        ],
+        [
+          "Hover lift (px)",
+          "36"
+        ],
+        [
+          "Hover gap",
+          "0.05"
+        ],
+        [
+          "Viewport start (%)",
+          "75"
+        ],
+        [
+          "Card width (px)",
+          "162"
+        ],
+        [
+          "Image aspect ratio",
+          "0.8"
+        ],
+        [
+          "Image border radius (px)",
+          "18"
+        ]
+      ],
+      "count": "5",
+      "entrance": "Stack spread",
+      "front": "Left in front"
+    },
+    "Square prints": {
+      "ranges": [
+        [
+          "Spring speed (s)",
+          "0.7"
+        ],
+        [
+          "Card stagger (s)",
+          "0.09"
+        ],
+        [
+          "Bounce",
+          "0.35"
+        ],
+        [
+          "Focus response (s)",
+          "0.28"
+        ],
+        [
+          "Card spacing",
+          "0.69"
+        ],
+        [
+          "Curve depth",
+          "0.14"
+        ],
+        [
+          "Edge tilt (deg)",
+          "14.5"
+        ],
+        [
+          "Hover lift (px)",
+          "42"
+        ],
+        [
+          "Hover gap",
+          "0.2"
+        ],
+        [
+          "Viewport start (%)",
+          "75"
+        ],
+        [
+          "Card width (px)",
+          "162"
+        ],
+        [
+          "Image aspect ratio",
+          "1"
+        ],
+        [
+          "Image border radius (px)",
+          "10"
+        ]
+      ],
+      "count": "5",
+      "entrance": "Stack spread",
+      "front": "Left in front"
+    },
+    "Springy": {
+      "ranges": [
+        [
+          "Spring speed (s)",
+          "0.9"
+        ],
+        [
+          "Card stagger (s)",
+          "0.07"
+        ],
+        [
+          "Bounce",
+          "0.75"
+        ],
+        [
+          "Focus response (s)",
+          "0.28"
+        ],
+        [
+          "Card spacing",
+          "0.69"
+        ],
+        [
+          "Curve depth",
+          "0.14"
+        ],
+        [
+          "Edge tilt (deg)",
+          "14.5"
+        ],
+        [
+          "Hover lift (px)",
+          "52"
+        ],
+        [
+          "Hover gap",
+          "0.2"
+        ],
+        [
+          "Viewport start (%)",
+          "75"
+        ],
+        [
+          "Card width (px)",
+          "162"
+        ],
+        [
+          "Image aspect ratio",
+          "0.8"
+        ],
+        [
+          "Image border radius (px)",
+          "18"
+        ]
+      ],
+      "count": "5",
+      "entrance": "Stack spread",
+      "front": "Left in front"
+    }
+  },
+  "separate": {
+    "sliders": [
+      {
+        "parent": "Spring speed (s)",
+        "value": "0.9",
+        "min": "0.2",
+        "max": "2",
+        "step": "0.05"
+      },
+      {
+        "parent": "Card stagger (s)",
+        "value": "0.07",
+        "min": "0",
+        "max": "0.3",
+        "step": "0.005"
+      },
+      {
+        "parent": "Bounce",
+        "value": "0.75",
+        "min": "0",
+        "max": "1",
+        "step": "0.05"
+      },
+      {
+        "parent": "Focus response (s)",
+        "value": "0.28",
+        "min": "0.05",
+        "max": "1",
+        "step": "0.01"
+      },
+      {
+        "parent": "Card spacing",
+        "value": "0.69",
+        "min": "0.15",
+        "max": "3",
+        "step": "0.01"
+      },
+      {
+        "parent": "Curve depth",
+        "value": "0.14",
+        "min": "0",
+        "max": "1",
+        "step": "0.01"
+      },
+      {
+        "parent": "Edge tilt (deg)",
+        "value": "14.5",
+        "min": "0",
+        "max": "60",
+        "step": "0.5"
+      },
+      {
+        "parent": "Hover lift (px)",
+        "value": "52",
+        "min": "0",
+        "max": "120",
+        "step": "1"
+      },
+      {
+        "parent": "Hover gap",
+        "value": "0.2",
+        "min": "0",
+        "max": "0.5",
+        "step": "0.01"
+      },
+      {
+        "parent": "Scrolling down (%)",
+        "value": "75",
+        "min": "1",
+        "max": "100",
+        "step": "0.01"
+      },
+      {
+        "parent": "Scrolling up (%)",
+        "value": "25",
+        "min": "0",
+        "max": "100",
+        "step": "0.01"
+      },
+      {
+        "parent": "Card width (px)",
+        "value": "162",
+        "min": "120",
+        "max": "420",
+        "step": "2"
+      },
+      {
+        "parent": "Image aspect ratio",
+        "value": "0.8",
+        "min": "0.3",
+        "max": "3",
+        "step": "0.01"
+      },
+      {
+        "parent": "Image border radius (px)",
+        "value": "18",
+        "min": "0",
+        "max": "100",
+        "step": "1"
+      }
+    ],
+    "switches": [
+      "<button type=\"button\" class=\"reveal-switch-field\" role=\"switch\" aria-label=\"Separate scroll directions\" aria-checked=\"true\"><span class=\"reveal-switch-track\" aria-hidden=\"true\"><span style=\"transform: translateX(calc(var(--switch-travel) * 0)) scale(1, 1); will-change: transform;\"></span></span></button>",
+      "<button type=\"button\" class=\"reveal-switch-field\" role=\"switch\" aria-label=\"Play once on scroll\" aria-checked=\"true\"><span class=\"reveal-switch-track\" aria-hidden=\"true\"><span style=\"transform: translateX(calc(var(--switch-travel) * 1)) scale(1, 1);\"></span></span></button>"
+    ]
+  },
+  "markup": "<div class=\"reveal-field is-number\" data-control-label=\"Spring speed (s)\" data-control-help=\"How quickly cards travel. It sets the spring's pace, not a fixed duration: with more Bounce, cards keep wobbling a little longer before they rest.\"><span>Spring speed (s)</span><div class=\"reveal-number\" data-at-edge=\"false\" style=\"--reveal-progress: 34.512177%;\"><input class=\"reveal-number-slider\" type=\"range\" aria-label=\"Adjust Spring speed (s)\" min=\"0.2\" max=\"2\" step=\"0.05\" value=\"0.9\"><input aria-label=\"Spring speed (s)\" role=\"spinbutton\" aria-valuenow=\"0.9\" aria-valuemin=\"0.2\" aria-valuemax=\"2\" inputmode=\"decimal\" type=\"text\" style=\"--reveal-number-chars:3\" autocomplete=\"off\" value=\"0.9\"></div></div>"
+}

@@ -21,7 +21,7 @@
 
 ## 使用位置
 
-- `single-web/components/gallery/fan-gallery-studio/`（Fan Gallery · 扇形画廊）：五张卡片依次使用 apple-gradient-blur、red-flower-motion-blur、yellow-lily-sky、peach-gradient-blur、doves-orange-silhouette 五张 JPEG；封面与预览共用，复制代码与下载示例以 data URI 内嵌。
+- `single-web/components/gallery/fan-gallery-studio/`（Fan Gallery · 扇形画廊）：默认五张卡片依次使用 apple-gradient-blur、red-flower-motion-blur、yellow-lily-sky、peach-gradient-blur、doves-orange-silhouette 五张 JPEG；数量可调 1–15，图片编辑可选上表全部 12 张资源。封面与默认预览共用，复制代码与下载示例以 data URI 内嵌当前已应用图片。
 
 - `single-web/components/gallery/elliptical-gallery-studio/`（Elliptical Gallery · 椭圆环绕画廊）：17 张卡片按上表顺序循环使用，复制代码与下载示例以 data URI 内嵌。
 - `single-web/components/gallery/orbit-gallery-studio/`（Orbit Gallery · 环绕画廊）：18 张卡片按上表顺序循环使用 12 张图片，封面与预览共用；复制代码与下载示例以 data URI 内嵌。

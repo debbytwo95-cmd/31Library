@@ -2,6 +2,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { buildSync } = require('../single-web/components/gallery/fan-gallery-studio/node_modules/esbuild');
 const vm = require('node:vm');
+const fs = require('node:fs');
+const readTestPage = require('./read-test-page.cjs');
 function load(entry) {
     const code = buildSync({ entryPoints: ['single-web/components/gallery/fan-gallery-studio/components/' + entry], bundle: true, platform: 'node', format: 'cjs', write: false }).outputFiles[0].text;
     const module = { exports: {} }; vm.runInNewContext(code, { module, exports: module.exports, require }); return module.exports;
@@ -40,4 +42,42 @@ test('narrow fitting preserves card proportions and resting bounds', () => {
 });
 test('time-based entrance springs settle for soft and bouncy configurations', () => {
     for(const speed of [0.1,0.7,2])for(const bounce of [0,0.35,1]){assert.equal(fanSpring(0,speed,bounce),0);const t=fanSettleTime(speed,bounce);for(let s=t;s<t+2;s+=0.05)assert.ok(Math.abs(fanSpring(s,speed,bounce)-1)<=0.00101);}
+});
+
+test('real Vue controls keep the reference ranges, direct numeric inputs and full card-count choices', async () => {
+    const { numericControls } = await import('../single-web/components/gallery/fan-gallery-studio/controls.js');
+    const page = readTestPage('single-web/components/gallery/fan-gallery-studio/index.html');
+    const recorded = JSON.parse(fs.readFileSync('single-web/components/gallery/fan-gallery-studio/verification/reference-parameters.json', 'utf8'));
+    assert.equal(numericControls.length, recorded.separate.sliders.length);
+    numericControls.forEach((control, index) => {
+        const observed = recorded.separate.sliders[index];
+        for (const key of ['min','max','step']) assert.equal(control[key], Number(observed[key]), control.key + ' ' + key);
+        const range = page.match(new RegExp('<input[^>]+id="' + control.key + '"[^>]*>'))?.[0];
+        const number = page.match(new RegExp('<input[^>]+id="' + control.key + '-number"[^>]*>'))?.[0];
+        assert.ok(range && number, control.key + ': both controls rendered by Vue SSR');
+        assert.ok(range.includes('type="range"') && number.includes('type="number"'));
+        for (const key of ['min','max','step']) assert.ok(range.includes(key + '="' + control[key] + '"'));
+    });
+    const count = page.match(/<select id="count">([\s\S]*?)<\/select>/)[1];
+    assert.equal((count.match(/<option /g) || []).length, 15);
+    for (const section of ['Motion','Playback','Appearance','Content']) assert.ok(page.includes(section));
+    assert.ok(page.includes('id="separateScroll"') && page.includes('id="apply-images"') && page.includes('id="fan-viewport-guides"'));
+});
+
+test('count changes retain the centered image and all six presets match the observed reference', async () => {
+    const { resizeItems, defaultItems, presets, currentPreset } = await import('../single-web/components/gallery/fan-gallery-studio/controls.js');
+    for (let count = 1; count <= 15; count++) {
+        const items = resizeItems(defaultItems, count);
+        assert.equal(items.length, count); assert.equal(items[Math.floor(count / 2)].src, defaultItems[2].src);
+        assert.ok(items.every(item => item.src && item.alt)); assert.notEqual(items[0], defaultItems[0]);
+    }
+    const recorded = JSON.parse(fs.readFileSync('single-web/components/gallery/fan-gallery-studio/verification/reference-parameters.json', 'utf8'));
+    const names = ['speed','stagger','bounce','hoverSpeed','spacing','curve','tilt','lift','spread','viewportStart','cardWidth','aspectRatio','radius'];
+    assert.equal(presets.length, 6);
+    for (const preset of presets) {
+        const name = preset.label.split(' · ')[1], observed = recorded.presets[name]; assert.ok(observed);
+        for (const key of Object.keys(preset.values).filter(key => key !== 'stackFrom')) assert.equal(preset.values[key], Number(observed.ranges[names.indexOf(key)][1]), name + ' ' + key);
+        assert.equal(currentPreset({ ...preset.values, cardWidth: 300 }), preset.value);
+    }
+    assert.equal(currentPreset({ ...presets[0].values, tilt: 38 }), 'custom');
 });

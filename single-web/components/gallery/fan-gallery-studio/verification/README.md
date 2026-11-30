@@ -1,44 +1,37 @@
-# Fan Gallery 验证记录
+# Fan Gallery 参数与效果验证
 
-验证日期：2026-11-30。浏览器：本机 Edge Chromium，Playwright 真实浏览器输入；宽屏 1440 × 1050，小屏 390 × 844（触屏），减少动态效果 1200 × 900。人工检查 desktop.png、hover.png、mobile.png 的排版。
+日期：2026-11-30。参考页：https://reactdrops.dev/components/gallery/fan-gallery 。通过 Edge Chromium 实际打开下拉菜单、逐一选择预设并读取原生输入范围与步长。实测记录为 reference-parameters.json，参考动效参数截图为 reference-controls.png。
 
-预览服务复用仓库现有 live-server，不停止或替换已有服务：
+本次对齐动效、播放、外观、图片四组控制，包含六种预设、1–15 张数量、14 对滑块和数值输入、独立上下滚动线、按住滑块的视口辅助线、图片应用与重置。参数来自真实 Vue SSR 模板，与 DOM 控制器共用 controls.js。工作台沿用公共控件样式，图片限定为公共 assets/images 的现有资源。
 
-- `http://127.0.0.1:8181/31Library/index.html`
-- `http://127.0.0.1:8181/31Library/single-web/components/index.html`
-- `http://127.0.0.1:8181/31Library/single-web/components/gallery/fan-gallery-studio/index.html`
+网站通过根目录 npm run build 构建，复用已有 Vite preview，未启动或替换其他服务：
 
-## 通过
+- http://127.0.0.1:8181/31Library/index.html
+- http://127.0.0.1:8181/31Library/single-web/components/index.html
+- http://127.0.0.1:8181/31Library/single-web/components/gallery/fan-gallery-studio/index.html
 
-- `node scripts/sync-catalog.mjs --check`：6 个分类、19 个组件目录。
-- `node scripts/catalog-structure.test.mjs`：3 项。
-- `node scripts/check.mjs`：23 个项目、164 个页面及资源。
-- `node scripts/runtime.test.cjs`：6 项。
-- `node scripts/check.mjs http://127.0.0.1:8181/31Library/`：23 个项目、164 个页面及资源，HTTP 子路径通过。
-- `npm --prefix single-web/components/gallery/fan-gallery-studio run check`：TypeScript（包括 Example.tsx）与 JS 语法通过。
-- `npm --prefix single-web/components/gallery/fan-gallery-studio run build`：React、ReactDOM 本地打包，JS/CSS 携带原许可。
-- `node scripts/fan-gallery.test.cjs`：4 项，验证对称几何、两侧整体移动、全部旋转卡片避让及留白、窄屏拟合和弹簧收敛。
-- `node scripts/prompt-copy.test.cjs`：5 项。
-- `node scripts/design.test.cjs`：6 项。
-- `node scripts/fan-gallery.browser.cjs`：14 个验证阶段全部通过，详细结果见 browser-report.json。
+## 检查结果
 
-浏览器验证包含双入口搜索、画廊分类、hover 筛选、静止封面、真实悬停与离开、进入详情与返回后状态恢复、刷新和资源加载。详情验证五张图片、无标题、六种入场、固定槽位选择、键盘方向键及 Home/End/Escape、窗口失焦与 pointercancel、代码页签、深色主题、重置。
+- 项目 npm run check 与 npm run build：TypeScript / JS 检查和独立 React 引擎构建通过。
+- 根目录 npm run check：24 个项目、204 个页面及本地资源通过。
+- 根目录 npm test：115 项通过，包括真实 Vue 模板的参数范围、数值输入、数量选项、参考预设及居中保留图片测试；原几何避让、拟合与弹簧测试通过。
+- 根目录 npm run build：Vite 编译通过，6 个分类、19 个组件目录同步检查通过。
+- 根目录 npm run test:browser：双索引搜索 / 分类 / 筛选 / 封面 / 详情返回，全部 24 个工作台调参、主题 / 重置、代码 / 真实复制 / 提示词 / 下载、刷新，以及替换仓库子路径和桌面 / 小屏布局均通过。
+- node scripts/fan-gallery-controls.browser.cjs：9 个阶段通过，见 parameters-browser-report.json。无浏览器脚本错误或 HTTP 4xx/5xx。
 
-将参数调整为 cardWidth=210、spacing=0.95、tilt=28、lift=70、stackFrom=right、trigger=manual，验证屏幕代码、真实系统剪贴板、提示词与 ZIP 内 Example.tsx 同步。ZIP 内 index.html 在网络请求全部阻断时可播放，图片与 React 内嵌，手动触发配置带最小播放按钮。
+参数专项验证包含：六个预设实际值与参考记录一致，预设保持卡宽、数量、入场与播放设置；数值输入和滑块同步，原生方向键步进，空值恢复、越界值提交限幅。修改后显示 Custom，渲染卡片的实际尺寸同步。重置后保留布局回调，隐藏代码页签期间不报告零宽度拟合。
 
-将真实复制代码贴入带已有样式的页面，重复执行代码、挂载两个实例，分别更新、聚焦与销毁。销毁后 RAF、ResizeObserver、IntersectionObserver 及组件登记的 window/document 事件监听器全部清空；测试工具自身的命中监听器不计入组件资源。
+逐个切换所有 1–15 张数量，核对渲染数量与图片编辑槽位。替换为 orange-petals-macro.jpg，确认应用前预览不变、应用后 src 与 alt 一起更新；非法和外部路径被拒绝，预览及交付保留已应用图片。重置图片仅恢复默认五张，全局重置恢复全部参数与图片并保留主题 / 页签。
 
-通过真实滚轮验证 once=false 的出视口重置及重新入场、once=true 的保持终态；hover 触发仍可用。小屏无页面横向溢出，真实轻触前景卡片后保持选中、轻触外部清除。减少动态效果时入场直接终态，重播静止且聚焦即时响应。
+独立设置 viewportStartUp=18.75，验证上行值不随下行变化；关闭独立方向后恢复镜像规则，重开时取 100 - viewportStart。按住滑块显示两条实际视口百分比辅助线，释放后消失；离开滚动模式时隐藏相关控件。检查 parameters-guides.png。
 
-主验证页面未产生组件脚本错误或 HTTP 4xx/5xx。记录到三次公共页面原生 ViewTransition 的 opt-in disabled 取消通知，现有公共淡入回退仍正常；这些通知在报告中单独记录。验证使用模拟触屏，未在实体手机上测试。截图写入仓库时关闭验证上下文的 live-server WebSocket，防止保存截图触发页面重载。
+将数量调整到 6、stagger=0.125、独立上行线 18.75%、once=false、深色主题，并应用新图片；实际系统剪贴板、提示词、下载 ZIP 的 Example.tsx / component.html / prompt.txt 全部同步。未应用草稿不进入代码。检查 parameters-desktop.png 和 parameters-mobile.png，1440px / 390px 布局均无页面横向溢出，直接输入数值清晰可用。
 
-## 已有失败
+原有完整效果验证脚本 node scripts/fan-gallery.browser.cjs 继续覆盖六种入场、固定槽位悬停、键盘 / 触屏、失焦 / 取消、滚动 once 规则、离线示例、实际复制、双实例独立运行和销毁、减少动态效果，结果见 browser-report.json。触屏使用浏览器模拟，未在实体手机测试。
 
-`node scripts/delivery.test.cjs` 的地球源码包用例在第 19 行失败：其固定 HTML 截取标记匹配不到现有 earth-replica/dist/index.html。地球入口、其实现和此测试均未被本次修改；未扩大任务范围修复。
+## 手动复核
 
-## 复核步骤
-
-1. 从上述两个索引入口选择“画廊”，搜索 Fan Gallery，筛选 hover，经过封面后移出，点击标题进入详情，再通过面包屑返回。
-2. 滚动使画廊进入视口；悬停卡片，Tab 聚焦后使用方向键、Home/End 和 Escape。切换各入场方式，点击参数区“重新入场”。
-3. 按上面的参数组调整并切换深色主题，复制组件代码和提示词、下载源码包，检查参数与图片；重置后确认主题及页签保留、扇形静止。
-4. 打开下载示例，点击手动播放按钮；将复制代码放入已有页面，创建两个实例，分别操作并调用 destroy。
+1. 从任一索引搜索 Fan Gallery 并进入，调整卡宽后依次选择预设，检查卡宽和数量保持、形状及弹簧变化；组合不同入场并点击重新入场。
+2. 拖动滑块或直接输入数值，使用方向键、Enter、Escape；切换独立方向，按住入场线滑块，确认上下辅助线及释放清理。
+3. 改数量、编辑公共图片路径，应用前后对照预览，再复制代码、提示词并下载源码包；验证未应用草稿不进入交付。
+4. 切换深色和代码页签后重置，确认主题与页签保留，参数 / 图片 / 数量恢复默认；在 390px 视口重复输入和图片应用。

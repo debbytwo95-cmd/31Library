@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "four real Vue groups, 14 slider/number pairs with matching initial values and readable numeric fields",
+    "all six observed presets match the source, preserve card width/count/entrance/playback and apply to real cards",
+    "direct numeric editing, native keyboard steps, range synchronization, custom preset state, empty input and bounded values update the actual geometry",
+    "independent up/down percentages, mirrored fallback, held viewport guides, pointer release and trigger-dependent fields",
+    "every count from 1 to 15, explicit image application, updated alt text and honest rejection of invalid/external paths",
+    "applied images, six-card count, independent entry line, edited timing and dark theme synchronize to real clipboard/prompt/download",
+    "unapplied drafts stay out of code; full reset and image reset restore all relevant controls and retain theme/tab",
+    "desktop and 390px layouts, readable direct inputs, responsive fit notice and no horizontal page overflow",
+    "no browser errors or HTTP 4xx/5xx"
+  ],
+  "errors": [],
+  "badResponses": []
+}
