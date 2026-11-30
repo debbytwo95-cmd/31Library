@@ -5,7 +5,7 @@
   const effect = mountBrandSignals(root);
   const sliders = { duration: v => v.toFixed(2) + ' s', intensity: v => Math.round(v * 100) + '%', zoom: v => v.toFixed(2) + '×', boxes: v => v + ' 个' };
   const names = [...root.querySelectorAll('.brand-signal')].map(card => [card.dataset.brand, card.querySelector('.brand-signal-caption strong')?.textContent || card.dataset.brand, card.dataset.scheme || 'light']);
-  const schemes = { light: '浅灰底、深灰竖线、蓝色检测框', blue: '靛蓝至亮蓝底、浅蓝竖线、黄色检测框', dark: '近黑底、红色竖线、白色检测框' };
+  const schemes = { light: '浅灰底、深灰竖线、蓝色检测框', blue: '深靛蓝至蓝紫渐变底、浅蓝竖线、洋红检测框', dark: '#171717 近黑底、红色竖线、白色检测框' };
   const escape = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let delivery;
   function status() {
@@ -71,9 +71,8 @@
       return [
         '实现 Brand Signals · 品牌信号（原生 Canvas 2D，无第三方依赖）。',
         '结构：三张 3:4 直角竖版卡片横向居中，间距 12px，容器窄于 560px 时改为单列。卡片依次为 ' + names.map(([, name, scheme]) => name + '（' + schemes[scheme] + '）').join('、') + '；品牌名用 HTML 排在卡片底部。',
-        '竖线：品牌图形（SVG/PNG 文件）载入时栅格化一次为 56 × 112 亮度表，放在卡片中上部。每格一段短竖线，线宽为列间距的 0.055 / 0.13 / 0.25 / 0.43 倍；细线平头、连成骨架，粗线圆头、形成节点；按线宽和亮度分组批量描边。',
-        '交互：每次指针进入（触屏为按下）播放一次 ' + c.duration + ' 秒向下流动的噪声，只改变线宽、亮度和透明度。同时显示最多 ' + c.boxes + ' 个互不重叠的检测框：按量化后的指针位置在原始亮度表中选取高亮区域，0.22 秒展开，框内放大当前帧 ' + c.zoom + ' 倍并严格裁切，带等宽坐标标签' + (c.links ? '与连线' : '') + '。移出后淡出，回到静止。',
-        '约束：默认静止，不加自动演示；静止时不运行动画循环；支持高 DPI、尺寸变化与 prefers-reduced-motion；缺少图形文件时留空并标注“图形待补充”；多实例独立，提供 update / reset / destroy。',
+        '竖线：品牌图形（SVG/PNG 文件）载入时栅格化一次为 56 × 112 亮度表，约占卡片中上部 86% 宽、48% 高，向下渐暗。每格一段半透明竖线，线宽为列间距的 0.055 / 0.13 / 0.25 / 0.43 倍：每列一条连续细底线，两档粗线叠加为圆头竖条，少量亮点与稀疏淡线作背景；按线宽和亮度分组批量描边。',
+        '交互：每次指针进入（触屏为按下）播放一次 ' + c.duration + ' 秒扫描：扫描线约 0.45 秒自上而下点亮整张卡片的全部列，随后淡出；连续噪声同时向下流动，只改变线宽、亮度和透明度。指针靠近图形时显示最多 ' + c.boxes + ' 个基本不重叠的检测框，候选区域取自原始亮度表的固定网格，指针量化后才更新；框从左上角 0.22 秒展开，左上角内贴“x, y”坐标标签，四角小方点，' + (c.links ? '前一框中心连线至下一框左上角，' : '') + '框内在同一列网格上以 ' + c.zoom + ' 倍重采样当前帧并加粗提亮，严格裁切。移出后框收回左上角并淡出。',
         '当前参数：' + JSON.stringify(c) + '（duration 秒，intensity 噪声强度倍率，zoom 放大倍率）。精确效果以代码为准。'
       ].join('\n');
     }
