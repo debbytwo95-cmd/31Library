@@ -64,7 +64,7 @@ function environment(reduce = false) {
     function root() {
         const node = new NodeStub('library-brand-signals'), row = new NodeStub('brand-signals-row');
         node.append(row);
-        for (const brand of ['apple', 'google', 'tesla']) { const card = new NodeStub('brand-signal'); card.dataset.brand = brand; card.append(canvasStub('brand-signal-canvas')); row.append(card); }
+        for (const [brand, scheme] of [['formance', 'light'], ['xata', 'blue'], ['postqued', 'dark']]) { const card = new NodeStub('brand-signal'); card.dataset.brand = brand; card.dataset.scheme = scheme; card.append(canvasStub('brand-signal-canvas')); row.append(card); }
         return node;
     }
     return { window, document, media, frames, tick, root, mount: context.mountBrandSignals };
@@ -72,15 +72,16 @@ function environment(reduce = false) {
 const settle = () => new Promise(resolve => setImmediate(resolve));
 // Values created inside the VM have their own prototypes; compare plain data.
 const plain = value => JSON.parse(JSON.stringify(value));
-const logos = { apple: 'data:image/svg+xml;base64,AA', google: 'data:image/svg+xml;base64,AB', tesla: 'broken.svg' };
+const logos = { formance: 'data:image/svg+xml;base64,AA', xata: 'data:image/svg+xml;base64,AB', postqued: 'broken.svg' };
 const point = (card, u, v, type = 'mouse') => ({ pointerType: type, pointerId: 7, clientX: card.rect.width * u, clientY: card.rect.height * v });
 
-test('the Vue template keeps three cards and never references missing brand graphics', () => {
+test('the Vue template references only brand graphics that exist', () => {
     const html = readTestPage(directory + 'index.html');
-    for (const brand of ['apple', 'google', 'tesla']) {
-        assert.match(html, new RegExp('class="brand-signal" data-brand="' + brand + '"'));
+    for (const [brand, scheme] of [['formance', 'light'], ['xata', 'blue'], ['postqued', 'dark']]) {
+        assert.match(html, new RegExp('class="brand-signal" data-brand="' + brand + '" data-scheme="' + scheme + '"'));
         const file = 'assets/icons/brand-' + brand + '.svg';
-        if (!fs.existsSync(file) && !fs.existsSync(file.replace('.svg', '.png'))) assert.doesNotMatch(html, new RegExp('(?:data-logo|src|href)="[^"]*brand-' + brand + '\\.'), 'missing graphic is not referenced');
+        if (fs.existsSync(file)) assert.match(html, new RegExp('data-logo="[^"]*/31Library/assets/icons/brand-' + brand + '\\.svg"'), 'existing graphic resolves under the repository subpath');
+        else assert.doesNotMatch(html, new RegExp('(?:data-logo|src|href)="[^"]*brand-' + brand + '\\.'), 'missing graphic is not referenced');
     }
     for (const id of ['duration', 'intensity', 'zoom', 'boxes', 'links', 'logo-status', 'reset', 'copy-code', 'download']) assert.match(html, new RegExp('id="' + id + '"'), id);
     assert.equal((html.match(/class="brand-signal-canvas"/g) || []).length, 3);

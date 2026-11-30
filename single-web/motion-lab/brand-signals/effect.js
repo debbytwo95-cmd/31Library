@@ -10,16 +10,17 @@ function mountBrandSignals(root, initial = {}) {
   const SIGMA = [9, 16, 20];
   const REGION = { x: 0.5, y: 0.4, width: 0.62, height: 0.42 };
   const GROW = 0.22, FADE_IN = 0.16, FADE_OUT = 0.2, GLIDE = 0.075, CROSSFADE = 0.18;
+  // Card schemes: data-scheme picks the palette, data-brand only names the graphic.
   const PALETTES = {
-    apple: {
+    light: {
       background: ['#f6f6f8', '#d6d6db'], text: '#1d1d1f', muted: 'rgba(29,29,31,.52)', detect: '#1f6fff', tag: '#ffffff',
       levels: ['rgba(29,29,31,.3)', 'rgba(29,29,31,.5)', 'rgba(29,29,31,.72)', 'rgba(22,22,24,.94)', 'rgba(0,0,0,1)']
     },
-    google: {
+    blue: {
       background: ['#141964', '#3b7dff'], text: '#ffffff', muted: 'rgba(255,255,255,.62)', detect: '#ffcd2e', tag: '#15183a',
       levels: ['rgba(140,182,255,.46)', 'rgba(166,201,255,.66)', 'rgba(194,220,255,.86)', 'rgba(228,240,255,1)', 'rgba(255,255,255,1)']
     },
-    tesla: {
+    dark: {
       background: ['#0a0a0b', '#1a1a1c'], text: '#f1f1f2', muted: 'rgba(241,241,242,.5)', detect: '#ffffff', tag: '#0a0a0b',
       levels: ['rgba(186,20,32,.44)', 'rgba(212,26,38,.66)', 'rgba(232,34,44,.88)', 'rgba(255,70,64,1)', 'rgba(255,118,104,1)']
     },
@@ -152,7 +153,7 @@ function mountBrandSignals(root, initial = {}) {
 
   const cards = [...root.querySelectorAll('.brand-signal')].map(createCard);
   function createCard(element, index) {
-    const brand = element.dataset.brand || 'neutral', palette = PALETTES[brand] || PALETTES.neutral;
+    const brand = element.dataset.brand || 'brand', palette = PALETTES[element.dataset.scheme] || PALETTES.neutral;
     let canvas = element.querySelector('.brand-signal-canvas'), created = false;
     if (!canvas) { canvas = document.createElement('canvas'); canvas.className = 'brand-signal-canvas'; canvas.setAttribute('aria-hidden', 'true'); element.prepend(canvas); created = true; }
     const layer = document.createElement('div');

@@ -4,7 +4,8 @@
   const root = $('brand-signals');
   const effect = mountBrandSignals(root);
   const sliders = { duration: v => v.toFixed(2) + ' s', intensity: v => Math.round(v * 100) + '%', zoom: v => v.toFixed(2) + '×', boxes: v => v + ' 个' };
-  const names = [...root.querySelectorAll('.brand-signal')].map(card => [card.dataset.brand, card.querySelector('.brand-signal-caption strong')?.textContent || card.dataset.brand]);
+  const names = [...root.querySelectorAll('.brand-signal')].map(card => [card.dataset.brand, card.querySelector('.brand-signal-caption strong')?.textContent || card.dataset.brand, card.dataset.scheme || 'light']);
+  const schemes = { light: '#f6f6f8→#d6d6db 浅灰渐变、深灰竖线、蓝色 #1f6fff 检测框', blue: '#141964 深靛蓝→#3b7dff 亮蓝渐变、浅蓝竖线、黄色 #ffcd2e 检测框', dark: '#0a0a0b→#1a1a1c 近黑渐变、红色竖线、白色检测框' };
   const escape = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let delivery;
   function status() {
@@ -57,7 +58,7 @@
     async bundle() {
       const snapshot = effect.getConfig();
       const [css, font, logos] = await Promise.all([LibraryDelivery.read(new URL('effect.css', location.href).href), LibraryDelivery.fontCSS(), embeddedLogos()]);
-      const cards = names.map(([brand, name], i) => '    <figure class="brand-signal" data-brand="' + escape(brand) + '"><canvas class="brand-signal-canvas" aria-hidden="true"></canvas><p class="brand-signal-note">图形待补充</p><figcaption class="brand-signal-caption"><strong>' + escape(name) + '</strong><span>' + String(i + 1).padStart(2, '0') + '</span></figcaption></figure>').join('\n');
+      const cards = names.map(([brand, name, scheme], i) => '    <figure class="brand-signal" data-brand="' + escape(brand) + '" data-scheme="' + escape(scheme) + '"><canvas class="brand-signal-canvas" aria-hidden="true"></canvas><p class="brand-signal-note">图形待补充</p><figcaption class="brand-signal-caption"><strong>' + escape(name) + '</strong><span>' + String(i + 1).padStart(2, '0') + '</span></figcaption></figure>').join('\n');
       return {
         background: '#ffffff',
         html: '<div class="library-brand-signals" role="group" aria-label="品牌信号：竖线品牌图形，指针进入触发信号流与局部检测">\n  <div class="brand-signals-row">\n' + cards + '\n  </div>\n</div>',
@@ -68,7 +69,7 @@
     prompt() {
       const c = effect.getConfig(), states = effect.inspect();
       const missing = states.filter(item => item.state !== 'ready').map(item => item.brand);
-      return '实现 Brand Signals · 品牌信号：白色留白页面中，三张 3:4 直角竖版卡片横向居中排列，间距 12px；组件宽度不足 560px 时改为单列（单卡最宽 420px）。卡片依次为 Apple（#f6f6f8→#d6d6db 浅灰渐变、深灰竖线、蓝色 #1f6fff 检测框）、Google（#141964 深靛蓝→#3b7dff 亮蓝渐变、浅蓝竖线、黄色 #ffcd2e 检测框）、Tesla（#0a0a0b→#1a1a1c 近黑、红色竖线、白色检测框）。品牌名与编号用 HTML 排版在卡片底部。' +
+      return '实现 Brand Signals · 品牌信号：白色留白页面中，三张 3:4 直角竖版卡片横向居中排列，间距 12px；组件宽度不足 560px 时改为单列（单卡最宽 420px）。卡片依次为 ' + names.map(([, name, scheme]) => name + '（' + schemes[scheme] + '）').join('、') + '；data-scheme 选择 light / blue / dark 配色，data-brand 对应图形文件 brand-<id>.svg。品牌名与编号用 HTML 排版在卡片底部。' +
         '品牌图形只使用现有资源文件（SVG/PNG），载入时栅格化一次：按墨迹裁去留白，保持原比例放入卡片中上部（中心在 50% / 40%，最大 62% 宽、42% 高），以 9×6 子采样测出 56 列 × 112 行网格每个单元的覆盖率与纵向覆盖范围，保存为亮度表；缺少资源时保留空白图形区并显示“图形待补充”，不绘制替代图形。' +
         '每个单元画一段短竖线，x 固定在列中心；线宽严格四档，为列间距的 0.055、0.13、0.25、0.43 倍；前两档平头，同列相邻时连成连续细线骨架；后两档圆头，在单元内上下各留 10% 行高间隙，形成局部节点。静态档位由覆盖率乘以固定种子的平滑噪声决定，按分位数约 65% / 18% / 11% / 6% 分配；亮度分 4 级，边缘覆盖低则更暗更透明。按“线宽档 × 亮度级”合并 Path2D 批量描边，静止时不运行动画循环。' +
         '每次真实指针进入卡片（触屏为按下）时随机新的噪声种子，播放一次 ' + c.duration + ' 秒信号流：带状包络从图形上方移到下方（前沿陡、尾部长），连续二维 Perlin 噪声同时向下漂移，强度 ' + c.intensity + '，只提升线宽档位、亮度与透明度，网格坐标不动；重复进入时旧流程 0.18 秒交叉淡出。' +

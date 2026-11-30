@@ -1,22 +1,22 @@
 # Brand Signals · 品牌信号
 
-实验室 / Canvas 2D。三张 3:4 直角竖版卡片（Apple、Google、Tesla）横向居中排列，品牌图形由 56 列 × 112 行规则短竖线组成。真实指针进入卡片时，一道噪声信号自上而下流过；检测框框住附近的高亮区域，并放大当前帧。
+实验室 / Canvas 2D。三张 3:4 直角竖版卡片横向居中排列，品牌图形由 56 列 × 112 行规则短竖线组成。真实指针进入卡片时，一道噪声信号自上而下流过；检测框框住附近的高亮区域，并放大当前帧。
 
 本项目根据用户提供的需求说明实现，对话与仓库中均未附参考源码；线段渲染与检测框逻辑按说明重新设计，不代表原作的技术实现。
 
-## 品牌图形（待补充）
+## 品牌图形
 
-图形只读取仓库根目录 `assets/icons/` 中实际存在的文件，不自行绘制，也不使用其他图标库：
+需求原定 Apple、Google、Tesla，仓库中没有这三个文件，改用用户提供的三个图形。文件按原样复制到 `assets/icons/`，未修改轮廓：
 
-| 卡片 | 文件 | 提交时状态 |
-| --- | --- | --- |
-| Apple | `assets/icons/brand-apple.svg`（或 `.png`） | 缺少 |
-| Google | `assets/icons/brand-google.svg`（或 `.png`） | 缺少 |
-| Tesla | `assets/icons/brand-tesla.svg`（或 `.png`） | 缺少 |
+| 卡片 | 配色 `data-scheme` | 文件 | 来源 |
+| --- | --- | --- | --- |
+| Formance | `light`：浅灰渐变、深灰竖线、蓝色检测框 | `assets/icons/brand-formance.svg` | 用户上传 formance-light.svg |
+| Xata | `blue`：深靛蓝至亮蓝渐变、浅蓝竖线、黄色检测框 | `assets/icons/brand-xata.svg` | 用户上传 xata.svg |
+| Postqued | `dark`：近黑渐变、红色竖线、白色检测框 | `assets/icons/brand-postqued.svg` | 用户上传 postqued-dark.svg |
 
-`Studio.vue` 在构建时用 `import.meta.glob` 检查上述文件，只给实际存在的文件生成相对 URL，因此缺少的文件不会产生任何资源引用。缺少图形时，卡片保留图形区域，并显示“图形待补充”；参数面板会列出缺少的文件名。补充文件后刷新开发页面，或重新构建，即可自动采样，无需修改代码。
+`Studio.vue` 在构建时用 `import.meta.glob` 查找 `assets/icons/brand-*.svg|png`，只给实际存在的文件生成相对 URL。文件缺失时不产生任何资源引用，卡片保留图形区域并显示“图形待补充”，参数面板列出缺少的文件名。更换品牌时，修改 `Studio.vue` 中的品牌列表（标识、名称、配色），并放入对应的 `brand-<标识>.svg` 即可。
 
-建议使用透明背景的单色或彩色 SVG。采样以透明度作为墨迹；不透明背景的图片会改为按与四角背景色的差异判断墨迹。图形会按墨迹裁去外围留白，保持原始比例。
+采样以透明度作为墨迹，因此单色、彩色、白色图形都可使用；不透明背景的图片会按与四角背景色的差异判断墨迹。图形会按墨迹裁去外围留白，保持原始比例。
 
 ## 运行
 
@@ -45,7 +45,7 @@
 
 ## 交付
 
-工作台提供“复制组件代码”“下载示例”“复制提示词”，均使用当前参数。交付内容包含组件结构、`effect.css` 和原生 JavaScript，内嵌 Inter Semibold 及 SIL OFL 许可；坐标标签使用系统等宽字体，工作台预览使用仓库内的 Cousine。已补充的品牌图形以 data URI 内嵌；缺少的图形不会产生引用，可通过 `update({ logos: { apple: url } })` 或卡片的 `data-logo` 属性另行指定。
+工作台提供“复制组件代码”“下载示例”“复制提示词”，均使用当前参数。交付内容包含组件结构、`effect.css` 和原生 JavaScript，内嵌 Inter Semibold 及 SIL OFL 许可；坐标标签使用系统等宽字体，工作台预览使用仓库内的 Cousine。已补充的品牌图形以 data URI 内嵌；缺少的图形不会产生引用，可通过 `update({ logos: { formance: url } })` 或卡片的 `data-logo` 属性另行指定。
 
 实例挂载在 `root.libraryComponent` 上，提供 `getConfig()`、`update(config)`、`clear()`、`reset()`、`inspect()` 和 `destroy()`。移除容器前调用 `destroy()`，清理事件、观察器、动画帧以及动态创建的标签层。
 
