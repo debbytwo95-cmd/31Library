@@ -1,0 +1,81 @@
+/* One renderer powers the preview, the index cover and every exported instance. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const root = $('brand-signals');
+  const effect = mountBrandSignals(root);
+  const sliders = { duration: v => v.toFixed(2) + ' s', intensity: v => Math.round(v * 100) + '%', zoom: v => v.toFixed(2) + '×', boxes: v => v + ' 个' };
+  const names = [...root.querySelectorAll('.brand-signal')].map(card => [card.dataset.brand, card.querySelector('.brand-signal-caption strong')?.textContent || card.dataset.brand]);
+  const escape = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  let delivery;
+  function status() {
+    const states = effect.inspect(), file = brand => 'brand-' + brand + '.svg';
+    const missing = states.filter(item => item.state === 'missing').map(item => file(item.brand));
+    const failed = states.filter(item => item.state === 'error').map(item => file(item.brand));
+    const node = $('logo-status');
+    if (!node) return;
+    let text, state = 'ready';
+    if (states.some(item => item.state === 'loading')) { text = '正在采样品牌图形…'; state = 'loading'; }
+    else if (missing.length || failed.length) {
+      state = failed.length ? 'error' : 'missing';
+      text = [missing.length ? '缺少品牌图形：' + missing.join('、') + '。请放入 assets/icons/ 后刷新，对应卡片保留空白图形区域。' : '', failed.length ? '读取失败：' + failed.join('、') + '，请检查文件内容。' : ''].join(' ').trim();
+    } else text = '已采样 ' + states.length + ' 个品牌图形 · 56 × 112 竖线网格 · 指针进入卡片触发信号流';
+    node.textContent = text; node.dataset.state = state;
+  }
+  function sync() {
+    const config = effect.getConfig();
+    for (const [key, format] of Object.entries(sliders)) {
+      const input = $(key);
+      input.value = config[key];
+      input.style.setProperty('--progress', (config[key] - Number(input.min)) / (Number(input.max) - Number(input.min)) * 100 + '%');
+      $(key + '-value').value = format(config[key]);
+    }
+    $('links').checked = config.links;
+    status();
+    delivery?.refresh();
+  }
+  root.addEventListener('brandsignalsstate', sync);
+  for (const key of Object.keys(sliders)) $(key).addEventListener('input', event => { effect.update({ [key]: Number(event.target.value) }); sync(); });
+  $('links').addEventListener('change', event => { effect.update({ links: event.target.checked }); sync(); });
+  document.querySelectorAll('[data-stage-theme]').forEach(button => button.addEventListener('click', () => {
+    const theme = button.dataset.stageTheme;
+    $('preview-panel').dataset.theme = theme;
+    document.querySelectorAll('[data-stage-theme]').forEach(item => { const selected = item === button; item.classList.toggle('selected', selected); item.setAttribute('aria-pressed', String(selected)); });
+  }));
+  $('reset').addEventListener('click', () => { effect.reset(); sync(); });
+  // Embed only graphics that exist, so exported code never points at a missing file.
+  async function embeddedLogos() {
+    const logos = {};
+    await Promise.all([...root.querySelectorAll('.brand-signal[data-logo]')].map(async card => {
+      const url = card.dataset.logo, bytes = new Uint8Array(await LibraryDelivery.read(url, true));
+      let binary = ''; bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+      logos[card.dataset.brand] = 'data:' + (/\.png(?:$|\?)/i.test(url) ? 'image/png' : 'image/svg+xml') + ';base64,' + btoa(binary);
+    }));
+    return logos;
+  }
+  delivery = mountLabWorkbench({
+    id: 'brand-signals', title: 'Brand Signals · 品牌信号', clear: () => effect.clear(),
+    async bundle() {
+      const snapshot = effect.getConfig();
+      const [css, font, logos] = await Promise.all([LibraryDelivery.read(new URL('effect.css', location.href).href), LibraryDelivery.fontCSS(), embeddedLogos()]);
+      const cards = names.map(([brand, name], i) => '    <figure class="brand-signal" data-brand="' + escape(brand) + '"><canvas class="brand-signal-canvas" aria-hidden="true"></canvas><p class="brand-signal-note">图形待补充</p><figcaption class="brand-signal-caption"><strong>' + escape(name) + '</strong><span>' + String(i + 1).padStart(2, '0') + '</span></figcaption></figure>').join('\n');
+      return {
+        background: '#ffffff',
+        html: '<div class="library-brand-signals" role="group" aria-label="品牌信号：竖线品牌图形，指针进入触发信号流与局部检测">\n  <div class="brand-signals-row">\n' + cards + '\n  </div>\n</div>',
+        css: font.replaceAll('LibraryButtonInter', 'LibraryBrandSignalsInter') + '\n' + css,
+        js: '(() => {\nconst mount = ' + mountBrandSignals.toString() + ';\n// Brand graphics present when exported are embedded below; supply others with logos: { brand: url }.\nconst config = ' + JSON.stringify({ ...snapshot, logos }) + ';\ndocument.querySelectorAll(".library-brand-signals").forEach(root => { root.libraryComponent?.destroy(); mount(root, config); });\n})();'
+      };
+    },
+    prompt() {
+      const c = effect.getConfig(), states = effect.inspect();
+      const missing = states.filter(item => item.state !== 'ready').map(item => item.brand);
+      return '实现 Brand Signals · 品牌信号：白色留白页面中，三张 3:4 直角竖版卡片横向居中排列，间距 12px；组件宽度不足 560px 时改为单列（单卡最宽 420px）。卡片依次为 Apple（#f6f6f8→#d6d6db 浅灰渐变、深灰竖线、蓝色 #1f6fff 检测框）、Google（#141964 深靛蓝→#3b7dff 亮蓝渐变、浅蓝竖线、黄色 #ffcd2e 检测框）、Tesla（#0a0a0b→#1a1a1c 近黑、红色竖线、白色检测框）。品牌名与编号用 HTML 排版在卡片底部。' +
+        '品牌图形只使用现有资源文件（SVG/PNG），载入时栅格化一次：按墨迹裁去留白，保持原比例放入卡片中上部（中心在 50% / 40%，最大 62% 宽、42% 高），以 9×6 子采样测出 56 列 × 112 行网格每个单元的覆盖率与纵向覆盖范围，保存为亮度表；缺少资源时保留空白图形区并显示“图形待补充”，不绘制替代图形。' +
+        '每个单元画一段短竖线，x 固定在列中心；线宽严格四档，为列间距的 0.055、0.13、0.25、0.43 倍；前两档平头，同列相邻时连成连续细线骨架；后两档圆头，在单元内上下各留 10% 行高间隙，形成局部节点。静态档位由覆盖率乘以固定种子的平滑噪声决定，按分位数约 65% / 18% / 11% / 6% 分配；亮度分 4 级，边缘覆盖低则更暗更透明。按“线宽档 × 亮度级”合并 Path2D 批量描边，静止时不运行动画循环。' +
+        '每次真实指针进入卡片（触屏为按下）时随机新的噪声种子，播放一次 ' + c.duration + ' 秒信号流：带状包络从图形上方移到下方（前沿陡、尾部长），连续二维 Perlin 噪声同时向下漂移，强度 ' + c.intensity + '，只提升线宽档位、亮度与透明度，网格坐标不动；重复进入时旧流程 0.18 秒交叉淡出。' +
+        '进入后在图形有效区域显示最多 ' + c.boxes + ' 个检测框（12×17、10×14、8×11 单元，接近正方形）：指针先量化到 2×3 单元区块，区块变化才按原始亮度表的积分图评分（平均覆盖率² × 与指针距离的高斯权重），要求平均覆盖率 ≥ 0.28 且框之间至少隔 1 个单元；已有框按最短路径复用并平滑滑动，新框 0.22 秒从 30% 展开到目标尺寸。框为 1px 细边框加四角 4px 方点，等宽坐标标签（如 X23 Y041）贴在框外上方' + (c.links ? '，相邻框中心连线在框外部分用细线连接' : '，不画连线') + '。框内先用卡片渐变覆盖，再以框中心放大 ' + c.zoom + ' 倍重绘当前帧竖线，线宽额外 ×1.15、亮度提高一级，严格裁切在框内。' +
+        '移出、松手或取消后框、标签、连线与放大内容 0.2 秒淡出，信号流自然结束后静止；窗口失焦、页面隐藏时立即复位。三张卡片状态独立。支持 devicePixelRatio（上限 3）、ResizeObserver、触屏 touch-action: pan-y 与 prefers-reduced-motion（不播放信号流，检测框直接出现）。当前参数：' + JSON.stringify(c) + '。' +
+        (missing.length ? '当前缺少 ' + missing.map(brand => 'brand-' + brand + '.svg').join('、') + '，这些卡片应保持空白图形区。' : '') + '提供 update、reset、clear、destroy 与多实例隔离，不含网站导航、参数面板、自动演示或虚拟光标。精确效果以代码为准。';
+    }
+  });
+  sync();
+})();

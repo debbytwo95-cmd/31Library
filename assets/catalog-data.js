@@ -1,6 +1,24 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "brand-signals",
+    "section": "lab",
+    "category": "all",
+    "href": "./single-web/motion-lab/brand-signals/index.html",
+    "title": "Brand Signals · 品牌信号",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Canvas 2D"
+    ],
+    "description": "品牌图形栅格化为 56 × 112 规则短竖线，指针进入触发一次向下的噪声信号流，检测框同步放大当前画面。",
+    "source": "用户提供的需求说明（未附参考源码）；品牌图形取自 assets/icons/ 中由用户补充的文件",
+    "keywords": "品牌 标志 logo 竖线 扫描 信号 噪声 检测框 放大 栅格 Apple Google Tesla brand signals scan lines detection lens canvas",
+    "previewHeight": 166
+  },
+  {
     "id": "fan-gallery-studio",
     "section": "components",
     "category": "gallery",

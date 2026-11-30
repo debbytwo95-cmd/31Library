@@ -1,0 +1,13 @@
+/* Workbench layout only; the component styles in effect.css are exported unchanged. */
+.brand-signals-stage{position:relative}
+.brand-signals-stage .stage-top{z-index:3}
+.brand-signals-stage>.field{padding:56px 0}
+.library-brand-signals{--brand-signals-mono:Cousine,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.brand-signals-status{margin:12px 0 4px;font-size:var(--library-text-xs);line-height:1.7;color:var(--library-text-tertiary)}
+.brand-signals-status[data-state=missing],.brand-signals-status[data-state=error]{color:var(--library-status-warning)}
+.integration-notes code{font-size:.92em}
+html[data-cover] .brand-signals-stage>.field{padding:14px}
+html[data-cover] .library-brand-signals{--brand-signals-gap:6px;width:100%}
+html[data-cover] .library-brand-signals .brand-signals-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-cover] .library-brand-signals .brand-signal-note{display:none}
+@media(max-width:600px){.brand-signals-stage>.field{padding:40px 0 8px}}
