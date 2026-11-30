@@ -1,3 +1,4 @@
+const readTestPage = require('./read-test-page.cjs');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -111,7 +112,7 @@ test('perspective stays finite at parameter limits and narrow dimensions', () =>
 
 test('delivery captures edited parameters before I/O and embeds every local resource', async () => {
     const env = environment(), nodes = new Map();
-    const html = fs.readFileSync(directory + 'index.html','utf8');
+    const html = readTestPage(directory + 'index.html');
     for (const match of html.matchAll(/id="([^"]+)"/g)) nodes.set(match[1],env.root());
     nodes.get('orbit-gallery').dataset.appearance = 'light'; nodes.get('preview-panel').dataset.theme = 'light';
     for (const key of Object.keys(env.api.defaults)) { nodes.get(key).min = 0; nodes.get(key).max = 1200; }

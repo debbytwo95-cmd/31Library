@@ -2,6 +2,6 @@
   "name": "orbit-gallery-studio",
   "private": true,
   "scripts": {
-    "check": "node --check effect.js && node --check app.js && node --check ../../../../assets/site-shell.js && node --check ../../../../assets/delivery.js && node --check ../../../../assets/cover.js"
+    "check": "node --check effect.js && node --check app.js && node --check ../../../../src/composables/useStudioRuntime.js && node --check ../../../../assets/delivery.js && node --check ../../../../assets/cover.js"
   }
 }

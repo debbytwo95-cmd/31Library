@@ -5,7 +5,7 @@
 
 ## 预览与构建
 
-从仓库根目录运行 live-server，打开 `single-web/components/gallery/depth-field-studio/index.html`。dist 已生成就绪，静态部署无需构建。修改 TypeScript 后，在本目录运行 `npm install`、`npm run build`、`npm run check`。
+先在仓库根目录运行 `npm ci`、`npm run dev`，打开 `http://127.0.0.1:8080/single-web/components/gallery/depth-field-studio/index.html`。`Studio.vue` 是 Vue 工作台，`dist/` 保留已构建的 React 效果引擎。修改该效果的 TypeScript 后，在本目录运行 `npm install`、`npm run build`、`npm run check`；网站发布仍需在仓库根目录执行 `npm run build`。
 
 默认使用用户给定配置（speed 5、entryBurst 70、entryDuration 2.8、scrollBoost 50、rotationSpeed 11、spread 12、depth 96、count 36、imageSize 3.8），连续自动穿行与逆时针旋转。默认 showText=false，隐藏中央标题、副标题与两个按钮；图片解码后从空场入场。封面仅真实悬停播放，移出回静态。重置恢复默认参数并暂停，保留主题与页签。
 

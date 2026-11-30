@@ -46,7 +46,7 @@
         setTab(code); $(code ? 'code-tab' : 'preview-tab').focus();
     });
     if (cover) {
-        // Cover clicks navigate via site-shell; hovering never writes to the clipboard.
+        // Cover clicks navigate via the Vue cover bridge; hovering never writes to the clipboard.
         document.addEventListener('pointerleave', () => runtime.reset());
     } else {
         delivery = LibraryDelivery.register({

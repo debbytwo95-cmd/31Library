@@ -6,7 +6,7 @@
 
 按用户要求默认自动轮换，与原站一致：打开后先停在首个词，每个词停留 1300ms，再用 650ms 切换到下一个词。鼠标或触控笔悬停标题、点击、轻触或 Enter／空格立即换到下一个词，切换中连续操作最多排队一次，之后重新计算停留。参数面板的“自动轮换”开关（默认打开）关闭后，组件保持静止，只在悬停期间循环，移出后完成当前切换再停住。索引封面同样自动轮换，鼠标移入封面时立即换词。
 
-在仓库根目录运行 `live-server`，访问 `http://127.0.0.1:8080/single-web/components/text/pixel-word-swap-studio/index.html`。无需安装依赖；`npm run check` 检查脚本语法。
+在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/components/text/pixel-word-swap-studio/index.html`。先在仓库根目录执行 `npm ci`；`npm run check` 检查脚本语法。
 
 ## 参数
 

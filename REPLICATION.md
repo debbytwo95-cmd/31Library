@@ -51,7 +51,8 @@ node scripts/sync-catalog.mjs
 5. 防止链接错误
 同时核对根目录 index.html 和 single-web/components/index.html。
 沿用共用目录数据，不分别手写两套项目卡片。
-保留现有 base 与相对 URL 解析方式。
+入口 index.html 保留公开 URL、元信息和样式，页面模板维护在 Studio.vue，使用公共 Vue 组件；特殊操作使用插槽，不丢失功能控件。
+按相邻项目设置 data-page、data-root 及 src/main.js 模块入口，保留相对 URL 解析方式，不添加多余 base。
 网页资源不得使用本机绝对路径，不使用依赖域名根目录的 /assets/ 或 /single-web/ 引用。
 核对封面 iframe、卡片标题、封面跳转、详情页返回导航，以及 CSS、JS、字体、图片和图标的实际路径。
 如发生目录迁移，同步所有引用并处理旧入口。
@@ -72,7 +73,7 @@ node scripts/runtime.test.cjs
 检查失败时定位原因；本次引入的问题修复后重新检查，已有问题单独说明。
 
 8. HTTP 与浏览器验证
-启动或复用 live-server（仓库根目录运行 live-server --port=8181 --no-browser --mount=/31Library:.）提供的本地服务。
+日常制作使用 npm run dev。子路径验证先在仓库根目录运行 npm run build，再启动或复用 npm run preview 提供的构建产物服务；不要用静态服务直接托管 Vue 源码。
 默认端口下运行：
 node scripts/check.mjs http://127.0.0.1:8181/31Library/
 端口变化时使用实际地址。
@@ -82,6 +83,7 @@ http://127.0.0.1:8181/31Library/index.html
 http://127.0.0.1:8181/31Library/single-web/components/index.html
 
 实际验证分类、搜索、封面交互和跳转、详情返回、刷新及资源加载，确认目标正确、没有 404。
+运行 npm test 验证真实 Vue 模板与独立运行时；构建后可运行 npm run test:browser 自动检查双入口、全部工作台及两个仓库子路径。
 同时检查真实交互、参数、重置、复制、下载及小屏布局。
 不能只凭文件存在或脚本通过就认定浏览器验证完成。
 

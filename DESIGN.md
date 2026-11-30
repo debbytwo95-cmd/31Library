@@ -16,7 +16,7 @@
 
 ### 导航与页脚共用规则
 
-索引、组件详情和实验室详情使用 `assets/site-shell.js` 生成同一套导航与页脚，入口 HTML 仅保留 `.library-header`、`.library-footer` 占位。样式只在 `assets/site.css` 定义，项目样式不得单独改写公共导航或页脚的间距、字号与高度。
+索引、组件详情和实验室详情由 `src/SiteApp.vue` 组合共用的 `SiteHeader.vue`、`SiteFooter.vue`，工作台模板放在项目内的 `Studio.vue`，不重复创建导航或页脚。样式只在 `assets/site.css` 定义，项目样式不得单独改写公共导航或页脚的间距、字号与高度。面包屑、工具栏、主题按钮、代码面板、参数标题及下载说明复用 `src/components/`，特有操作与参数在页面内保留。
 
 | 范围 | 共用规则 |
 | --- | --- |

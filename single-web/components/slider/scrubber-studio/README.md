@@ -9,7 +9,8 @@
 在仓库根目录运行：
 
 ```powershell
-live-server
+npm ci
+npm run dev
 npm --prefix single-web/components/slider/scrubber-studio run check
 ```
 

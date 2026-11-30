@@ -1,3 +1,4 @@
+const readTestPage = require('./read-test-page.cjs');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -162,7 +163,7 @@ test('instances, parameter changes, remount and destroy clean up independent res
 });
 test('workbench images exist, delivery embeds them with the edited parameters, reset retains theme and tab',async()=>{
     for(const file of images)assert.ok(fs.statSync('assets/images/'+file).size>0,file);
-    const env=environment(),ids=new Map(),html=fs.readFileSync(directory+'index.html','utf8'),app=fs.readFileSync(directory+'app.js','utf8');
+    const env=environment(),ids=new Map(),html=readTestPage(directory+'index.html'),app=fs.readFileSync(directory+'app.js','utf8');
     for(const file of images)assert.match(app,new RegExp("'"+file.replace('.','\\.')+"'"));
     assert.doesNotMatch(html,/id="palette"/);
     for(const tag of html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)){

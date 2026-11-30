@@ -38,7 +38,7 @@
 
 ## 预览、交付与接入
 
-在仓库根目录运行 `live-server`，访问 `http://127.0.0.1:8080/single-web/components/gallery/elliptical-gallery-studio/index.html`。无需安装依赖，`npm run check` 检查语法。
+在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/components/gallery/elliptical-gallery-studio/index.html`。先在仓库根目录执行 `npm ci`，`npm run check` 检查语法。
 
 封面、工作台、复制代码及下载示例共用 `effect.js` 和 `gallery.css`。复制提示词、代码和下载都截取当前参数与主题；暂停属于临时播放状态，不改变导出参数中默认的自动播放。下载为可直接打开的独立 HTML，图片以 data URI 内嵌；复制代码只包含组件，不含公共导航、工作台或封面跳转。示例图片仅作界面演示，版权归原作者，正式使用前请替换或确认授权。原站媒体未下载或分发。
 

@@ -1,3 +1,4 @@
+const readTestPage = require('./read-test-page.cjs');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -14,8 +15,8 @@ test('earth archive includes current code, local dependencies, fonts, licenses a
     }});
     vm.runInContext(fs.readFileSync('assets/delivery.js','utf8'),context);
     context.LibraryDelivery=window.LibraryDelivery;
-    const html=fs.readFileSync(directory+'index.html','utf8');
-    const begin=html.indexOf('<div class="library-earth">'), end=html.indexOf('</div></div>\n          <div class="code-panel"',begin);
+    const html=readTestPage(directory+'index.html');
+    const begin=html.indexOf('<div class="library-earth">'), end=html.indexOf('<div id="code-panel"',begin);
     assert.ok(begin>0&&end>begin);
     const markup=html.slice(begin,end);
     const root={cloneNode:()=>({outerHTML:markup})}; document.querySelector=()=>root;

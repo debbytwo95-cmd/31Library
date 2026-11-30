@@ -2,7 +2,7 @@
 
 基于用户提供的 [DesignBookmark Tab Pill](https://designbookmark.com/motion#db-tab-pill) 源码复刻。前缘弹簧为 620 / 40，后缘为 170 / 19，单位质量为 1；根据移动方向交换两侧参数。保留弹性拉伸与滑动，去掉原参考的自动演示及常驻动画循环。
 
-在仓库根目录运行 `live-server`，访问：
+在仓库根目录运行 `npm run dev`，访问：
 
 `http://127.0.0.1:8080/single-web/components/tabs/tab-pill-studio/index.html`
 

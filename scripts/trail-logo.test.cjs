@@ -1,3 +1,4 @@
+const readTestPage = require('./read-test-page.cjs');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -94,7 +95,7 @@ test('pointer drag settles back, touch never imitates hover, and destroy removes
 });
 
 test('workbench delivery carries the edited parameters and excludes the site shell', async () => {
-    const env = environment(), html = fs.readFileSync(directory + 'index.html', 'utf8'), ids = new Map();
+    const env = environment(), html = readTestPage(directory + 'index.html'), ids = new Map();
     for (const tag of html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)) {
         const node = tag[1] === 'trail-logo' ? env.root() : new NodeStub();
         node.id = tag[1];

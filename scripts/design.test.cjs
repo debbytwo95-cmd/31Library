@@ -90,16 +90,21 @@ test('reusable icon effect has its own variable namespace and no website token d
     for(const match of css.matchAll(/(--[a-z][\w-]*)/g)) assert.ok(match[1].startsWith('--icon-button-'),match[1]);
 });
 
-test('all live pages use shared header and footer placeholders without project overrides', () => {
+test('all live pages mount the shared Vue shell without project overrides', () => {
     const window = {};
     vm.runInNewContext(fs.readFileSync('assets/catalog-data.js', 'utf8'), { window });
     const pages = ['index.html', 'single-web/components/index.html', ...window.LibraryCatalog.map(item => item.href)];
     for (const page of pages) {
         const html = fs.readFileSync(page, 'utf8');
-        assert.equal((html.match(/<header class="library-header"><\/header>/g) || []).length, 1, page);
-        assert.equal((html.match(/<footer class="library-footer"><\/footer>/g) || []).length, 1, page);
-        assert.doesNotMatch(html, /class="(?:site-header|site-footer|header)"/, page);
-        assert.match(html, /src="[^"\n]*assets\/site-shell\.js"/, page);
+        assert.match(html, /<body data-page="[^\"]+" data-root="[^\"]+">/, page);
+        assert.match(html, /type="module" src="[^"\n]*src\/main\.js"/, page);
+        assert.doesNotMatch(html, /assets\/(?:site-shell|catalog)\.js/, page);
+        if (!page.endsWith('components/index.html') && page !== 'index.html') {
+            const studio = fs.readFileSync(page.replace('index.html', 'Studio.vue'), 'utf8');
+            assert.match(studio, /<StudioToolbar(?:\s|\/?>)/, page);
+            assert.match(studio, /<DownloadGuide\b/, page);
+            assert.doesNotMatch(studio, /class="library-(?:header|footer)"/, page);
+        }
     }
     const ownStyles = ['assets/catalog.css', 'assets/ui.css', 'assets/lab-workbench.css',
         'single-web/components/button/magnetic-button-studio/styles.css', 'single-web/components/button/icon-button-studio/styles.css'];

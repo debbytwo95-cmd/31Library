@@ -125,7 +125,7 @@ header.library-header {
 .library-search:focus-within { outline: 2px solid var(--library-focus-ring); outline-offset: 3px; }
 .library-header a:focus-visible { outline: 2px solid var(--library-focus-ring); outline-offset: -4px; }
 
-/* Both list and detail pages render this footer through site-shell.js. */
+/* Both list and detail pages render this footer through SiteApp.vue. */
 .library-footer, .library-footer * { box-sizing: border-box; }
 footer.library-footer {
     display: flex;

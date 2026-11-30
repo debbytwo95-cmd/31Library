@@ -2,25 +2,32 @@
 
 ## 项目结构与模块组织
 
-31Library 是一个静态 UI 组件与动效实验资源库。
+31Library 是使用 Vue 3 + Vite 制作、构建后静态托管的 UI 组件与动效实验资源库。
 
-- `index.html` 和 `single-web/components/index.html` 是索引入口；`assets/catalog.js` 和 `assets/catalog.css` 提供共用交互与样式。
-- `single-web/components/<category>/<project>/` 按分类目录存放独立组件工作台（新分类建立新目录），包含项目专用脚本、样式等资源；图标统一从仓库根目录的 `assets/icons/` 调用。
+- `index.html` 和 `single-web/components/index.html` 是索引入口，共用 `src/pages/CatalogPage.vue` 和 `assets/catalog.css`。`src/SiteApp.vue`、`src/components/` 与 `src/composables/` 提供公共页面结构和 Vue 接入逻辑。
+- `single-web/components/<category>/<project>/` 按分类目录存放工作台（新分类建立新目录），`Studio.vue` 维护模板，`index.html` 保留原 URL、元信息及样式入口，效果和交付共用独立运行时；图标统一从仓库根目录的 `assets/icons/` 调用。
 - `assets/images/` 存放可跨项目复用的示例图片，清单与使用位置见该目录的 `README.md`。
 - `single-web/motion-lab/` 存放动效实验。地球实验的可部署文件位于 `earth-replica/dist/`；流体光效项目包含分析资料和历史参考。
 - `NAMING.md` 定义命名与组织规范。
 
 ## 构建、测试与开发命令
 
-静态托管无需构建。在仓库根目录按需运行：
+需要 Node.js 22.12+，在仓库根目录运行：
 
 ```powershell
-live-server
+npm ci
+npm run dev
+npm run check
+npm test
+npm run build
+npm run preview
 npm --prefix single-web/components/button/magnetic-button-studio run check
 npm --prefix single-web/components/button/icon-button-studio run check
 ```
 
-本地预览统一在仓库根目录运行 `live-server`（需全局安装：`npm install -g live-server`），默认地址为 `http://127.0.0.1:8080/`，各项目在该地址下按仓库路径访问，例如 `http://127.0.0.1:8080/single-web/components/button/magnetic-button-studio/index.html`。包含 ES 模块或需要读取交付资源的页面必须通过 HTTP 打开，不能直接双击。组件的 `check` 命令只做语法检查，需要 Node.js，无需安装项目依赖。
+本地制作使用 `npm run dev`，默认地址为 `http://127.0.0.1:8080/`，详情按原路径访问。源码需要 Vite 编译，不使用 live-server 或文件直开。构建后用 `npm run preview` 访问 `http://127.0.0.1:8181/31Library/`。根目录 `dist/` 为构建产物，不与地球效果源目录中的 `dist/` 混淆。GitHub Actions 在推送 master 时构建发布，Pages Source 应为 GitHub Actions；不能直接托管 Vue 源码。部分项目的独立源码检查需要其自有开发依赖，具体见项目 package.json。
+
+公共 Vue 组件只抽离语义和结构相同的部分，保留各效果的专有参数与行为；预览和导出共用效果实现，不为迁移重写效果引擎。参数控制器直接管理 DOM，模板或效果 JS 变化时整页刷新释放旧实例，CSS 保留热更新。
 
 ## 代码风格与命名规范
 
@@ -30,7 +37,7 @@ npm --prefix single-web/components/button/icon-button-studio run check
 
 ## 测试与验证要求
 
-目前未配置外部测试框架或覆盖率门槛。运行相关语法检查、`node scripts/check.mjs` 和 `node scripts/runtime.test.cjs`，并手动验证索引导航、搜索、筛选、响应式布局、指针与键盘交互、参数控制，以及代码、提示词和下载示例。检查流程见 `MAINTENANCE.md`；脚本不能替代浏览器排版或 WebGL 验证。修复问题时附上复现与验证步骤。
+运行相关语法检查、`npm run check`、`npm test` 和 `npm run build`；测试从真实 Vue SSR 模板读取控件，不维护第二份 HTML。构建后运行 `npm run test:browser` 验证双索引、全部工作台、复制下载、刷新和子路径，并手动检查排版、真实输入和 WebGL 画面。检查流程见 `MAINTENANCE.md`。修复问题时附上复现与验证步骤。
 
 ## 交互、动效与封面规则
 

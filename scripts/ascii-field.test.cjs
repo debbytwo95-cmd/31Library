@@ -1,3 +1,4 @@
+const readTestPage = require('./read-test-page.cjs');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -83,7 +84,7 @@ test('ASCII touch capture, cancellation, keyboard, visibility and reduced motion
 });
 
 test('ASCII workbench delivers the edited parameters and executable isolated code', async () => {
-    const env = environment(), ids = new Map(), html = fs.readFileSync('single-web/components/background/ascii-field/index.html', 'utf8');
+    const env = environment(), ids = new Map(), html = readTestPage('single-web/components/background/ascii-field/index.html');
     for (const tag of html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)) {
         const node = tag[1] === 'ascii' ? env.root() : new NodeStub();
         for (const key of ['min', 'max', 'value']) node[key] = tag[0].match(new RegExp('\\b' + key + '="([^"]*)"'))?.[1];

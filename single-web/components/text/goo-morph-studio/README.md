@@ -6,7 +6,7 @@
 
 ## 预览与交互
 
-在仓库根目录运行 `live-server`，访问：
+在仓库根目录运行 `npm run dev`，访问：
 
 <http://127.0.0.1:8080/single-web/components/text/goo-morph-studio/index.html>
 

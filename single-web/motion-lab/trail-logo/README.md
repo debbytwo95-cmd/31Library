@@ -4,7 +4,7 @@
 
 ## 运行
 
-在仓库根目录运行 `live-server`，访问 `http://127.0.0.1:8080/single-web/motion-lab/trail-logo/index.html`。页面需要通过 HTTP 打开，以便读取公共字体与交付资源。无 npm 依赖。
+在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/motion-lab/trail-logo/index.html`。页面需要通过 HTTP 打开，以便读取公共字体与交付资源。工作台依赖仓库根目录的 Vue + Vite；独立效果无第三方依赖。
 
 ## 交互
 

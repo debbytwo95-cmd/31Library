@@ -59,7 +59,7 @@
 
 ## 5. 文件、资源与代码命名
 
-- 沿用现有文件职责：`index.html` 为入口，`app.js` 为组件交互，公共导航与页脚统一由 `assets/site-shell.js` 提供，`styles.css` 为页面样式，`button.css` 为独立按钮样式。按实际需要拆分，不要求创建全部文件。
+- 沿用现有文件职责：`index.html` 保留公开 URL、元信息和样式入口，`Studio.vue` 为 Vue 工作台模板，`app.js` 为效果控制器，公共导航与页脚由 `src/SiteApp.vue` 组合，`styles.css` 为页面样式，`button.css` 为独立按钮样式。预览和导出共用独立效果运行时，不将站点 Vue 外框带入下载示例。按实际需要拆分，不要求创建全部文件。
 - 新增资源使用用途明确的 kebab-case 名称，如 `arrow-right.svg`、`earth-texture.jpg`、`cover.webp`。交互封面无需额外生成静态图。
 - 保留工具固定名称，如 `README.md`、`AGENTS.md`、`NAMING.md`；第三方文件、许可证和已有哈希资源保持原名。
 - JavaScript 变量与函数沿用 camelCase，如 `cornerRadius`、`wireButton`。新增 CSS 类和自定义属性使用小写短横线，如 `.preview-panel`、`--arrow-delay`，状态类可沿用 `.is-active`。

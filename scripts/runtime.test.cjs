@@ -1,3 +1,4 @@
+const readTestPage = require('./read-test-page.cjs');
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -91,26 +92,33 @@ test('ZIP keeps binary resources and UTF-8 names; snippet omits document shell',
 });
 test('fluid renderer preserves parameters and random widths without starting playback', () => {
     const env = environment();
+    let resizeCallback;
+    env.context.ResizeObserver = class { constructor(callback) { resizeCallback = callback; } observe() {} disconnect() {} };
     function canvas() {
         const node = new NodeStub();
         const context = new Proxy({}, { get(target,key) { return target[key] || (() => ({ addColorStop() {} })); }, set(target,key,value) { target[key]=value;return true; } });
+        context.drawImage = source => assert.ok(source.width > 0 && source.height > 0, 'never composite a hidden zero-size canvas');
         node.getContext = () => context; return node;
     }
     env.document.createElement = canvas;
     env.context.devicePixelRatio = 1;
     vm.runInContext(fs.readFileSync('single-web/motion-lab/fluid-glow/effect.js','utf8'),env.context);
-    const first = env.window.mountFluidGlow(canvas()), second = env.window.mountFluidGlow(canvas());
+    const first = env.window.mountFluidGlow(canvas()), secondCanvas = canvas(), second = env.window.mountFluidGlow(secondCanvas);
     assert.equal(env.frames.size,0);
     first.update({params:{spacing:7.25,'offset-x':42},color:'#388cff',widthMode:'random',widthWeights:Array(18).fill(1.25)});
     const saved=first.getConfig(); assert.equal(saved.params.spacing,7.25); assert.equal(saved.params['offset-x'],42); assert.equal(saved.color,'#388cff'); assert.equal(saved.widthWeights[0],1.25);
     assert.equal(second.getConfig().params.spacing,3.35); assert.equal(env.frames.size,0);
     saved.params.spacing=99; assert.equal(first.getConfig().params.spacing,7.25);
     first.play(true); assert.equal(env.frames.size,1); env.tick(3); first.reset(); assert.equal(env.frames.size,0);
+    secondCanvas.clientWidth = secondCanvas.clientHeight = 0; resizeCallback();
+    second.play(true); second.update({ params: { speed: 1.5 } }); assert.equal(env.frames.size, 0);
+    secondCanvas.clientWidth = 400; secondCanvas.clientHeight = 300; resizeCallback();
+    assert.equal(env.frames.size, 1, 'returning to the preview resumes explicitly requested playback');
     first.destroy(); second.destroy(); assert.equal(env.frames.size,0);
 });
 test('workbench exports and prompts include edited parameters; reset preserves theme and tab', async () => {
     for (const name of ['magnetic-button','icon-button']) {
-        const env=environment(), directory='single-web/components/button/'+name+'-studio/', html=fs.readFileSync(directory+'index.html','utf8');
+        const env=environment(), directory='single-web/components/button/'+name+'-studio/', html=readTestPage(directory+'index.html');
         const ids=new Map();
         for(const tag of html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)) {
             const node=new NodeStub(); node.dataset={}; node.id=tag[1];

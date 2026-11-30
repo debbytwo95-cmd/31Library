@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check app.js && node --check effect.js && node --check ../../../../assets/delivery.js && node --check ../../../../assets/site-shell.js"
+    "check": "node --check app.js && node --check effect.js && node --check ../../../../assets/delivery.js && node --check ../../../../src/composables/useStudioRuntime.js"
   }
 }

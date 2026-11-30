@@ -7,12 +7,12 @@
 ## 新增项目
 
 1. 判断属于组件、区块或实验室，确定稳定英文标识；同结构的参数变化保留在项目内部。
-2. 组件放在 `single-web/components/<分类>/<项目>/`；新分类先建立分类目录。当前分类为 `button`、`background`、`slider`、`tabs`、`text`，空分类保留 `.gitkeep`。在项目内建立入口 `index.html`、独立交互实现和必要资源；预览与导出调用同一实现。
+2. 组件放在 `single-web/components/<分类>/<项目>/`；新分类先建立分类目录，空分类保留 `.gitkeep`。在项目内建立轻量入口 `index.html`、Vue 工作台 `Studio.vue`、独立效果实现和必要资源；参考相邻项目的 `data-page`、`data-root` 与模块入口。预览与导出调用同一效果实现。
 3. 在 `assets/catalog-data.js` 登记项目名称、实际交互和技术标签、简介、来源及初始封面高度，再运行 `node scripts/sync-catalog.mjs`，按文件夹同步路径、分类及 `assets/catalog-categories.js`；新分类可在生成清单中补充中文展示名，下一次同步会保留。项目自带预览服务启动时自动同步。无法确认的来源如实标记。
-4. 通过 `assets/cover.js`、`assets/cover.css` 与 `assets/site-shell.js` 接入封面、公共导航和页脚。页面仅保留 `.library-header`、`.library-footer` 占位，公共外框样式统一引用 `assets/site.css`，不在项目内另写导航或页脚间距。封面只保留主体，真实操作触发，移出后静止。
+4. `src/SiteApp.vue` 自动组合公共导航及页脚，`Studio.vue` 不重复创建外框。复用 `src/components/` 的工作台组件，特有操作通过插槽提供；通过 `useStudioRuntime` 按顺序接入效果和交付脚本。HTML head 同步加载 `assets/cover.js`、`assets/site-motion.js`（标记 `vite-ignore`），封面样式引用 `assets/cover.css`，公共外框引用 `assets/site.css`。封面只保留主体，真实操作触发，移出后静止。
 5. 通过 `assets/delivery.js` 登记交付：`bundle()` 在异步读取资源前取得当前参数，返回组件结构、隔离样式和初始化逻辑；`prompt()` 描述同一组参数、单位、依赖和操作约束。下载为源码包时，`bundle(true)` 同时返回必要文件及许可。
 6. 详情页说明输入能力、依赖、最少接入步骤，以及 `reset()`、`destroy()` 等实际提供的操作；没有可调参数时不增加空面板。
-7. 参数区使用 `.settings` 与关联原生输入的 `label`；通过公共外框自动加载 `assets/property-controls.css`、`assets/property-controls.js`，统一滑块、开关、下拉、文本和颜色属性样式，不在项目内另写参数控件外观。程序修改滑块值时同步原有 `--progress`，或提供 `input` / `change` 及预设、重置入口，使公共进度同步。
+7. 参数区使用 `.settings` 与关联原生输入的 `label`；`useStudioRuntime` 在页面挂载后自动接入 `assets/property-controls.js`，样式由公共外框导入，统一滑块、开关、下拉、文本和颜色属性外观。使用 `SettingsHeading` 时，动态状态放入默认插槽，特殊工具栏操作放入 `StudioToolbar` 插槽，不丢失控件 ID 或事件。程序修改滑块值时同步原有 `--progress`，或提供 `input` / `change` 及预设、重置入口，使公共进度同步。
 8. 背景分类使用 `data-category="background"`；公共外框会按 URL 中的分类目录同步标记。背景铺满圆角预览面板，外层浅灰模块仍保留 20px 留白。
 9. 公用工作台基础样式放在 `assets/workbench-base.css`，字体、图标与共用示例图片放在 `assets/fonts/`、`assets/icons/`、`assets/images/`。项目只维护自身效果和必要的布局差异，不从其他项目目录借用公共样式或字体。
 
@@ -28,6 +28,10 @@
 ## 发布前检查
 
 ```powershell
+npm run check
+npm test
+npm run build
+npm run test:browser
 npm --prefix single-web/components/button/magnetic-button-studio run check
 npm --prefix single-web/components/button/icon-button-studio run check
 npm --prefix single-web/components/button/curve-fill-button-studio run check
@@ -48,7 +52,11 @@ node scripts/ascii-field.test.cjs
 node scripts/design.test.cjs
 ```
 
-检查仓库子路径时，另开终端在仓库根目录运行 `live-server --port=8181 --no-browser --mount=/31Library:.`，再运行 `node scripts/check.mjs http://127.0.0.1:8181/31Library/`。核对真实地址及资源状态，避免依赖域名根路径。
+日常制作在仓库根目录运行 `npm run dev`，默认地址为 `http://127.0.0.1:8080/`。检查仓库子路径时，先 `npm run build`，另开终端执行 `npm run preview`，再运行 `node scripts/check.mjs http://127.0.0.1:8181/31Library/`。不要用静态服务直接托管 Vue 源码。构建后 `npm run test:browser` 自行启动仅提供真实文件的临时 HTTP 服务，在 `/31Library/` 与另一仓库子路径检查全部工作台，结果和截图写入 `output/vue-migration/`；Windows 使用 Edge，其他系统需先安装 Playwright Chromium。
+
+`npm test` 会先渲染真实 Vue 工作台，为现有运行时测试提供控件；单独执行 `node scripts/runtime.test.cjs` 等入口也会自动渲染。缓存位于 `.cache/`，不入库。子项目的独立 React 源码检查仍需安装对应项目开发依赖，顶层构建直接使用已入库的效果引擎。
+
+GitHub Pages 由 `.github/workflows/pages.yml` 在 master 推送时构建发布根目录 `dist/`。首次迁移发布需配合将 Pages Source 切换为 GitHub Actions；具体步骤见 README。工作流不把构建产物提交回 master，PR 只检查，不部署。
 
 浏览器手动检查：
 

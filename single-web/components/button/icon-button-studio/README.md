@@ -2,11 +2,11 @@
 
 圆形底色扩散、文字反色和箭头穿梭的原生按钮，支持时长、箭头延迟、圆盘大小、箭头位移、圆角与缓动调节。
 
-在仓库根目录运行 `live-server`，访问 `http://127.0.0.1:8080/single-web/components/button/icon-button-studio/index.html`。无需安装项目依赖，共用字体、导航和交付脚本按仓库路径加载。
+在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/components/button/icon-button-studio/index.html`。先在仓库根目录运行 `npm ci`，共用字体、导航和交付脚本按仓库路径加载。
 
 - `index.html`、`styles.css` 与 `studio.css`：工作台页面。
 - `button.css`：隔离样式；`../../../../assets/button-runtime.js`：预览与交付共用的交互。
-- `app.js`：当前参数、主题、预设、重置和交付登记；公共导航来自 `../../../../assets/site-shell.js`。
+- `Studio.vue`：Vue 工作台模板，复用公共工具栏、主题按钮及参数标题；公共导航由 `src/SiteApp.vue` 组合。`app.js` 继续维护当前参数、主题、预设、重置和交付登记。
 
 “复制组件代码”提供可嵌入的 HTML / CSS / JavaScript；“下载示例”提供可直接打开的单文件 HTML；“复制提示词”提供当前参数与接入约束。当前演示主题同步交付。Inter Semibold 字体、SVG 与字体许可已内嵌。
 

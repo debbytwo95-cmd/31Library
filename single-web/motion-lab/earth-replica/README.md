@@ -2,9 +2,9 @@
 
 以 https://www.connected.earth/ 的地球视觉为参考，使用本地 Three.js、OrbitControls 与地图采样构建点阵大陆、地点标记、关联弧线和环绕卡片。地点为本地演示数据，不连接原网站的录音数据库。
 
-在仓库根目录运行 `live-server`，访问 `http://127.0.0.1:8080/single-web/motion-lab/earth-replica/dist/index.html`。公共导航与字体按仓库路径加载；ES 模块需要 HTTP，不能直接双击页面。
+在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/motion-lab/earth-replica/dist/index.html`。公共导航与字体按仓库路径加载；ES 模块需要 HTTP，不能直接双击页面。
 
-- `dist/index.html`：实验室详情，包含公共介绍、预览／代码页签、交付和使用说明；没有参数时不显示下方空面板。
+- `dist/index.html`：保留实验室详情网址、元信息和样式入口；`dist/Studio.vue` 维护 Vue 模板，公共外框由仓库 `src/SiteApp.vue` 组合，没有参数时不显示下方空面板。
 - `dist/effect.js`、`dist/effect.css`：容器隔离的地球实现，预览与交付共用。
 - `dist/globe.js`：工作台初始化与交付登记；旧 `dist/style.css` 保留为构图参考，不再加载。
 - `dist/assets/`：Three.js、OrbitControls、MIT 许可及 Three.js 示例地图资源。

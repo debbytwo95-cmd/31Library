@@ -205,6 +205,9 @@ window.mountFluidGlow = function mountFluidGlow(canvas, initial = {}) {
   }
   const tint = document.createElement('canvas'), tintCtx = tint.getContext('2d');
   function frame(now) {
+    // Hidden preview panels have no drawable bitmap. ResizeObserver resumes
+    // rendering when the user returns to the preview tab.
+    if (destroyed || !canvas.width || !canvas.height) { last = 0; frameId = 0; return; }
     if (tint.width !== core.width || tint.height !== core.height) { tint.width = core.width; tint.height = core.height; }
     if (last && playing && !document.hidden) time += Math.min((now - last) / 1000, .05) * params.speed * (reduced.matches ? .15 : 1);
     last = now;
