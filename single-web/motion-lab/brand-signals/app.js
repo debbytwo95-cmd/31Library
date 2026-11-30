@@ -5,7 +5,7 @@
   const effect = mountBrandSignals(root);
   const sliders = { duration: v => v.toFixed(2) + ' s', intensity: v => Math.round(v * 100) + '%', zoom: v => v.toFixed(2) + '×', boxes: v => v + ' 个' };
   const names = [...root.querySelectorAll('.brand-signal')].map(card => [card.dataset.brand, card.querySelector('.brand-signal-caption strong')?.textContent || card.dataset.brand, card.dataset.scheme || 'light']);
-  const schemes = { light: '#f6f6f8→#d6d6db 浅灰渐变、深灰竖线、蓝色 #1f6fff 检测框', blue: '#141964 深靛蓝→#3b7dff 亮蓝渐变、浅蓝竖线、黄色 #ffcd2e 检测框', dark: '#0a0a0b→#1a1a1c 近黑渐变、红色竖线、白色检测框' };
+  const schemes = { light: '浅灰底、深灰竖线、蓝色检测框', blue: '靛蓝至亮蓝底、浅蓝竖线、黄色检测框', dark: '近黑底、红色竖线、白色检测框' };
   const escape = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let delivery;
   function status() {
@@ -67,15 +67,15 @@
       };
     },
     prompt() {
-      const c = effect.getConfig(), states = effect.inspect();
-      const missing = states.filter(item => item.state !== 'ready').map(item => item.brand);
-      return '实现 Brand Signals · 品牌信号：白色留白页面中，三张 3:4 直角竖版卡片横向居中排列，间距 12px；组件宽度不足 560px 时改为单列（单卡最宽 420px）。卡片依次为 ' + names.map(([, name, scheme]) => name + '（' + schemes[scheme] + '）').join('、') + '；data-scheme 选择 light / blue / dark 配色，data-brand 对应图形文件 brand-<id>.svg。品牌名与编号用 HTML 排版在卡片底部。' +
-        '品牌图形只使用现有资源文件（SVG/PNG），载入时栅格化一次：按墨迹裁去留白，保持原比例放入卡片中上部（中心在 50% / 40%，最大 62% 宽、42% 高），以 9×6 子采样测出 56 列 × 112 行网格每个单元的覆盖率与纵向覆盖范围，保存为亮度表；缺少资源时保留空白图形区并显示“图形待补充”，不绘制替代图形。' +
-        '每个单元画一段短竖线，x 固定在列中心；线宽严格四档，为列间距的 0.055、0.13、0.25、0.43 倍；前两档平头，同列相邻时连成连续细线骨架；后两档圆头，在单元内上下各留 10% 行高间隙，形成局部节点。静态档位由覆盖率乘以固定种子的平滑噪声决定，按分位数约 65% / 18% / 11% / 6% 分配；亮度分 4 级，边缘覆盖低则更暗更透明。按“线宽档 × 亮度级”合并 Path2D 批量描边，静止时不运行动画循环。' +
-        '每次真实指针进入卡片（触屏为按下）时随机新的噪声种子，播放一次 ' + c.duration + ' 秒信号流：带状包络从图形上方移到下方（前沿陡、尾部长），连续二维 Perlin 噪声同时向下漂移，强度 ' + c.intensity + '，只提升线宽档位、亮度与透明度，网格坐标不动；重复进入时旧流程 0.18 秒交叉淡出。' +
-        '进入后在图形有效区域显示最多 ' + c.boxes + ' 个检测框（12×17、10×14、8×11 单元，接近正方形）：指针先量化到 2×3 单元区块，区块变化才按原始亮度表的积分图评分（平均覆盖率² × 与指针距离的高斯权重），要求平均覆盖率 ≥ 0.28 且框之间至少隔 1 个单元；已有框按最短路径复用并平滑滑动，新框 0.22 秒从 30% 展开到目标尺寸。框为 1px 细边框加四角 4px 方点，等宽坐标标签（如 X23 Y041）贴在框外上方' + (c.links ? '，相邻框中心连线在框外部分用细线连接' : '，不画连线') + '。框内先用卡片渐变覆盖，再以框中心放大 ' + c.zoom + ' 倍重绘当前帧竖线，线宽额外 ×1.15、亮度提高一级，严格裁切在框内。' +
-        '移出、松手或取消后框、标签、连线与放大内容 0.2 秒淡出，信号流自然结束后静止；窗口失焦、页面隐藏时立即复位。三张卡片状态独立。支持 devicePixelRatio（上限 3）、ResizeObserver、触屏 touch-action: pan-y 与 prefers-reduced-motion（不播放信号流，检测框直接出现）。当前参数：' + JSON.stringify(c) + '。' +
-        (missing.length ? '当前缺少 ' + missing.map(brand => 'brand-' + brand + '.svg').join('、') + '，这些卡片应保持空白图形区。' : '') + '提供 update、reset、clear、destroy 与多实例隔离，不含网站导航、参数面板、自动演示或虚拟光标。精确效果以代码为准。';
+      const c = effect.getConfig();
+      return [
+        '实现 Brand Signals · 品牌信号（原生 Canvas 2D，无第三方依赖）。',
+        '结构：三张 3:4 直角竖版卡片横向居中，间距 12px，容器窄于 560px 时改为单列。卡片依次为 ' + names.map(([, name, scheme]) => name + '（' + schemes[scheme] + '）').join('、') + '；品牌名用 HTML 排在卡片底部。',
+        '竖线：品牌图形（SVG/PNG 文件）载入时栅格化一次为 56 × 112 亮度表，放在卡片中上部。每格一段短竖线，线宽为列间距的 0.055 / 0.13 / 0.25 / 0.43 倍；细线平头、连成骨架，粗线圆头、形成节点；按线宽和亮度分组批量描边。',
+        '交互：每次指针进入（触屏为按下）播放一次 ' + c.duration + ' 秒向下流动的噪声，只改变线宽、亮度和透明度。同时显示最多 ' + c.boxes + ' 个互不重叠的检测框：按量化后的指针位置在原始亮度表中选取高亮区域，0.22 秒展开，框内放大当前帧 ' + c.zoom + ' 倍并严格裁切，带等宽坐标标签' + (c.links ? '与连线' : '') + '。移出后淡出，回到静止。',
+        '约束：默认静止，不加自动演示；静止时不运行动画循环；支持高 DPI、尺寸变化与 prefers-reduced-motion；缺少图形文件时留空并标注“图形待补充”；多实例独立，提供 update / reset / destroy。',
+        '当前参数：' + JSON.stringify(c) + '（duration 秒，intensity 噪声强度倍率，zoom 放大倍率）。精确效果以代码为准。'
+      ].join('\n');
     }
   });
   sync();
