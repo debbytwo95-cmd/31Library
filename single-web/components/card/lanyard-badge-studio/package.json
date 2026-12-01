@@ -1,0 +1,15 @@
+{
+  "name": "lanyard-badge-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node --check effect.js && node --check physics.js && node --check app.js && node --check build.mjs && node --test ../../../../scripts/lanyard-badge.test.cjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.0"
+  }
+}

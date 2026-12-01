@@ -25,6 +25,7 @@
 
 - `single-web/components/gallery/elliptical-gallery-studio/`（Elliptical Gallery · 椭圆环绕画廊）：17 张卡片按上表顺序循环使用，复制代码与下载示例以 data URI 内嵌。
 - `single-web/components/gallery/orbit-gallery-studio/`（Orbit Gallery · 环绕画廊）：18 张卡片按上表顺序循环使用 12 张图片，封面与预览共用；复制代码与下载示例以 data URI 内嵌。
+- `single-web/components/card/lanyard-badge-studio/`（Lanyard Badge · 挂绳工牌）：卡面默认使用 doves-orange-silhouette，可切换为上表全部 12 张或无图片渐变；封面与预览共用，复制代码与下载示例以 data URI 内嵌当前图片。
 
 - `single-web/components/gallery/depth-field-studio/`（Depth Field · 纵深图场）：36 张图片面片独立分配 apple-gradient-blur、orange-petals-macro、face-orange-petals-blur、white-flower-motion-blur、coral-bloom-grain、doves-orange-silhouette 六张 JPEG，封面与预览共用；复制代码与下载示例以 data URI 内嵌。
 

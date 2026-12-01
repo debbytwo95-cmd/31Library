@@ -1,6 +1,26 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "lanyard-badge-studio",
+    "section": "components",
+    "category": "card",
+    "title": "Lanyard Badge · 挂绳工牌",
+    "interactions": [
+      "hover",
+      "drag"
+    ],
+    "technologies": [
+      "three.js",
+      "WebGL",
+      "JavaScript"
+    ],
+    "description": "立体挂绳悬挂工牌，拖拽卡片拉动挂绳，松手后摆荡回弹；文字分层浮在卡面并随视线视差。",
+    "source": "https://alert-business-169150.framer.app/",
+    "keywords": "挂绳 工牌 胸牌 证件 卡片 物理 摆动 拖拽 3D lanyard badge card three.js webgl framer",
+    "previewHeight": 240,
+    "href": "./single-web/components/card/lanyard-badge-studio/index.html"
+  },
+  {
     "id": "brand-signals",
     "section": "lab",
     "category": "all",

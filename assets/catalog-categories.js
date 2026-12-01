@@ -9,6 +9,10 @@ window.LibraryCategories = [
     "label": "背景"
   },
   {
+    "id": "card",
+    "label": "卡片"
+  },
+  {
     "id": "gallery",
     "label": "画廊"
   },

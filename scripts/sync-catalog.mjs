@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repository = fileURLToPath(new URL('../', import.meta.url));
-const names = { button: '按钮', background: '背景', label: '标签', text: '文字' };
+const names = { button: '按钮', background: '背景', card: '卡片', label: '标签', text: '文字' };
 export function componentStructure(root = repository) {
     const directory = path.join(root, 'single-web/components');
     const categories = [], projects = new Map();
