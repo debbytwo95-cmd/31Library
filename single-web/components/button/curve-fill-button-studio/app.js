@@ -56,13 +56,13 @@
                 LibraryDelivery.read(new URL('assets/GSAP-LICENSE.txt', location.href).href)
             ]);
             return {
-                html: clone.outerHTML, css: font + '\n' + css.replace('Inter,Arial', 'LibraryButtonInter,Arial'),
+                html: clone.outerHTML, css: font + '\n' + css.replace(/\bInter\b/g, 'LibraryButtonInter'),
                 js: '/* ' + license.replace(/\*\//g, '* /') + ' */\n' + gsapCode.replace(/\/\/# sourceMappingURL=.*$/gm, '') + '\n(() => {\nconst mount = ' + LibraryCurve.mount.toString() + ';\ndocument.querySelectorAll(".library-curve-button").forEach(root => { root.libraryComponent?.destroy(); root.libraryComponent = mount(root, ' + JSON.stringify(snapshot) + '); });\n})();',
                 background: theme === 'dark' ? '#171717' : '#f7f7f8'
             };
         },
         prompt() {
-            return '实现 Curve Fill Button · 曲线填充按钮，参考 Annnimate Curve Fill Button。按钮为胶囊形，高 48 px，水平内边距 22 px，Inter Semibold 15 px，文案 Book a guide；当前底色 ' + (stage.dataset.theme === 'dark' ? '#ffffff' : '#141314') + '，默认文字 ' + (stage.dataset.theme === 'dark' ? '#18181c' : '#f2f2ef') + '，悬停文字 #ffffff；浅色模式深底浅字，暗色模式白底黑字，两种模式默认悬停填充均为 #525252。组件通过 data-appearance 保存当前主题，导出后独立生效。使用 SVG viewBox="0 0 100 100" preserveAspectRatio="none"，二次贝塞尔路径由 GSAP 3.15.0 的 attr.d 插值。进入和离开分别比较指针到四条边的实际像素距离，选择最近边缘，从对应方向填入或退出；上下曲率与左右曲率沿用参考路径，不使用圆形缩放代替。当前参数：时长 ' + config.duration + ' ms，圆角 ' + config.cornerRadius + ' px，填充 ' + config.fillColor + '，方向模式 ' + config.direction + '，缓动 ' + config.easing + '，演示主题 ' + stage.dataset.theme + '。键盘 Tab 可见聚焦展开，Enter / 空格激活；触屏真实按住展开、松手收回，不模拟 hover。减少动态效果时直接切换状态。取消、失焦、离页清理动画与临时状态；多个实例独立，支持 reset() 与 destroy()。初始静止，不添加自动演示、闲置循环、虚拟光标或模拟输入。样式只作用组件专属类，GSAP 与 Inter 字体随独立示例内嵌，保留许可。';
+            return '实现 Curve Fill Button · 曲线填充按钮，参考 Annnimate Curve Fill Button。按钮为胶囊形，高 48 px，水平内边距 22 px，Inter Semibold 15 px，行高 1、字距 -0.02em，文案 Book a guide；当前底色 ' + (stage.dataset.theme === 'dark' ? '#ffffff' : '#141314') + '，默认文字 ' + (stage.dataset.theme === 'dark' ? '#18181c' : '#f2f2ef') + '，悬停文字 #ffffff；浅色模式深底浅字，暗色模式白底黑字，两种模式默认悬停填充均为 #525252。组件通过 data-appearance 保存当前主题，导出后独立生效。使用 SVG viewBox="0 0 100 100" preserveAspectRatio="none"，二次贝塞尔路径由 GSAP 3.15.0 的 attr.d 插值。进入和离开分别比较指针到四条边的实际像素距离，选择最近边缘，从对应方向填入或退出；上下曲率与左右曲率沿用参考路径，不使用圆形缩放代替。当前参数：时长 ' + config.duration + ' ms，圆角 ' + config.cornerRadius + ' px，填充 ' + config.fillColor + '，方向模式 ' + config.direction + '，缓动 ' + config.easing + '，演示主题 ' + stage.dataset.theme + '。键盘 Tab 可见聚焦展开，Enter / 空格激活；触屏真实按住展开、松手收回，不模拟 hover。减少动态效果时直接切换状态。取消、失焦、离页清理动画与临时状态；多个实例独立，支持 reset() 与 destroy()。初始静止，不添加自动演示、闲置循环、虚拟光标或模拟输入。样式只作用组件专属类，GSAP 与 Inter 字体随独立示例内嵌，保留许可。';
         }
     });
     apply();

@@ -22,7 +22,7 @@
     isolation: isolate;
     background: var(--dot-base);
     color: var(--dot-ink);
-    font: 600 16px/19px Inter, "Noto Sans SC", Arial, sans-serif;
+    font: 600 15px/1 Inter, "Noto Sans SC", Arial, sans-serif;
     letter-spacing: -.02em;
     text-decoration: none;
     vertical-align: middle;

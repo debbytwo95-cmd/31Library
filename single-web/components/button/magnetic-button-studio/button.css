@@ -17,7 +17,8 @@
     border-radius: 28px;
     background: #18181c;
     color: #fff;
-    font: 600 15px/1.2 Inter, Arial, sans-serif;
+    font: 600 15px/1 Inter, Arial, sans-serif;
+    letter-spacing: -.02em;
     z-index: 2;
     cursor: pointer;
     touch-action: manipulation;

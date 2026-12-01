@@ -3,7 +3,7 @@
 参考：[DesignBookmark Motion – Hold Button](https://designbookmark.com/motion#db-hold-button)。根据用户提供的单页 HTML 参考实现，在 31Library 公共规范下重新组织为可复用组件。
 
 - 分类：Components → Buttons；交互标签：press；实现：原生 HTML、CSS、JavaScript。
-- 默认外观：220 × 56 px 胶囊，Inter Semibold 14px，浅色与深色演示主题均可切换。
+- 默认外观：220 × 56 px 胶囊，Inter Semibold 15px、行高 1、字距 -0.02em，浅色与深色演示主题均可切换。
 - 交互：默认长按 1200ms，进度从左向右增长，松手提前取消并弹性回弹；成功后变为 56px 绿色圆形与 SVG 勾选，1700ms 后复位。
 - 详情可调：长按时长、成功态停留、回弹阻尼。
 - 操作：鼠标、触屏、键盘 Enter/空格；取消、离页、窗口失焦清理按压状态；尊重减少动态效果。

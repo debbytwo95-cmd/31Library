@@ -33,7 +33,8 @@
     border-radius: 12px;
     background: var(--copy-fill);
     color: var(--copy-text);
-    font: 600 13px/18px Inter,"Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+    font: 600 15px/1 Inter,"Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+    letter-spacing: -.02em;
     cursor: pointer;
     overflow: hidden;
     -webkit-tap-highlight-color: transparent;
@@ -56,7 +57,7 @@
 }
 .library-copy-command .library-copy-roll { display: block;position: relative;height: 18px;overflow: hidden; }
 .library-copy-command .library-copy-words { display: flex;flex-direction: column;align-items: flex-start; }
-.library-copy-command .library-copy-word { display: block;flex: none;height: 18px;line-height: 18px;white-space: nowrap;font-weight: 600; }
+.library-copy-command .library-copy-word { display: flex;align-items: center;flex: none;height: 18px;line-height: 1;white-space: nowrap;font-weight: 600; }
 .library-copy-command .library-copy-word + .library-copy-word { color: var(--copy-green); }
 .library-copy-command .library-copy-status { position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap; }
 .library-copy-command[data-state=error] .library-copy-status { top:calc(100% + 12px);left:50%;width:240px;max-width:calc(100vw - 48px);height:auto;margin:0;transform:translateX(-50%);clip-path:none;white-space:normal;text-align:center;font:400 12px/18px Inter,"Noto Sans SC",Arial,sans-serif;color:var(--copy-text); }

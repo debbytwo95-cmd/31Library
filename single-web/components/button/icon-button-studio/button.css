@@ -23,8 +23,8 @@
     border-radius: var(--icon-button-corner);
     background: var(--icon-button-base);
     color: var(--icon-button-ink);
-    font: 600 15px/1.2 Inter, Arial, sans-serif;
-    letter-spacing: 0;
+    font: 600 15px/1 Inter, Arial, sans-serif;
+    letter-spacing: -.02em;
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;

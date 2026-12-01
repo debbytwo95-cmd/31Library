@@ -81,21 +81,22 @@
                 clone.querySelector('.library-hold-label-fill').removeAttribute('style');
                 clone.querySelector('.library-hold-announcement').textContent = '';
                 clone.setAttribute('aria-label', '按住发布');
-                const [css, effect] = await Promise.all([
+                const [css, effect, font] = await Promise.all([
                     LibraryDelivery.read(new URL('button.css', location.href).href),
-                    LibraryDelivery.read(new URL('effect.js', location.href).href)
+                    LibraryDelivery.read(new URL('effect.js', location.href).href),
+                    LibraryDelivery.fontCSS()
                 ]);
                 clone.dataset.appearance = appearance;
                 const js = effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-hold-button").forEach(button => {\n   button.libraryComponent?.destroy();\n   button.libraryComponent = LibraryHoldButton.mount(button, config);\n });\n})();';
                 return {
                     html: clone.outerHTML,
-                    css,
+                    css: font + '\n' + css.replace(/\bInter\b/g, 'LibraryButtonInter'),
                     js,
                     background: appearance === 'dark' ? '#171717' : '#f7f7f8'
                 };
             },
             prompt() {
-                return '制作 Hold Button · 长按确认按钮。实现为可重复使用的独立按钮组件，深浅主题由 data-appearance 控制。外形是宽 ' + config.width + ' px、高 ' + config.height + ' px 的圆角胶囊；中心包含上传图标及 Hold to publish 文案，按住后底层填充条从左至右线性增长，填充经过文字时文字颜色精准反转；提前松开时以弹簧动画回退并轻微摇晃，完成后胶囊收缩为直径 ' + config.height + ' px 的成功绿色圆形，SVG 勾选线条绘制出现。当前参数：确认时间 ' + config.holdMs + ' ms、完成态持续 ' + config.doneMs + ' ms、回弹阻尼 ' + config.rebound + '；当前主题 ' + stage.dataset.theme + '。使用原生 CSS 和 JavaScript，不依赖第三方动画库。必须支持鼠标、触屏、键盘 Enter/空格按住，防误触，pointercancel、失焦、离页复位，prefers-reduced-motion，以及多实例独立运行。提供 update()、reset()、destroy() 和 onComplete 回调。初始静止，不自动演示。';
+                return '制作 Hold Button · 长按确认按钮。实现为可重复使用的独立按钮组件，深浅主题由 data-appearance 控制。外形是宽 ' + config.width + ' px、高 ' + config.height + ' px 的圆角胶囊，文字为 Inter Semibold 15px、行高 1、字距 -0.02em；中心包含上传图标及 Hold to publish 文案，按住后底层填充条从左至右线性增长，填充经过文字时文字颜色精准反转；提前松开时以弹簧动画回退并轻微摇晃，完成后胶囊收缩为直径 ' + config.height + ' px 的成功绿色圆形，SVG 勾选线条绘制出现。当前参数：确认时间 ' + config.holdMs + ' ms、完成态持续 ' + config.doneMs + ' ms、回弹阻尼 ' + config.rebound + '；当前主题 ' + stage.dataset.theme + '。使用原生 CSS 和 JavaScript，不依赖第三方动画库。必须支持鼠标、触屏、键盘 Enter/空格按住，防误触，pointercancel、失焦、离页复位，prefers-reduced-motion，以及多实例独立运行。提供 update()、reset()、destroy() 和 onComplete 回调。初始静止，不自动演示。';
             }
         });
     }

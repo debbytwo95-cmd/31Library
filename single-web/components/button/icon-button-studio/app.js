@@ -42,12 +42,12 @@
    const clone=button.cloneNode(true);clone.removeAttribute('id');clone.className='library-icon-button';clone.classList.remove('is-active','is-pressed');
    clone.style.setProperty('--icon-button-duration',snapshot.duration+'ms');clone.style.setProperty('--icon-button-arrow-delay',snapshot.arrowDelay+'ms');
    const [css,font]=await Promise.all([LibraryDelivery.read(new URL('button.css',location.href).href),LibraryDelivery.fontCSS()]);
-   return {html:clone.outerHTML,css:font+'\n'+css.replace(/Inter,Arial/g,'LibraryButtonInter,Arial'),
+   return {html:clone.outerHTML,css:font+'\n'+css.replace(/\bInter\b/g,'LibraryButtonInter'),
     js:'(() => {\nconst mount = '+LibraryButtons.mountIcon.toString()+';\ndocument.querySelectorAll(".library-icon-button").forEach(root=>{root.libraryComponent?.destroy();root.libraryComponent=mount(root);});\n})();',
     background:theme==='dark'?'#171717':'#f7f7f8'};
   },
   prompt(){
-   return '实现 Icon Button · 扩散箭头按钮。原生 HTML / CSS / JavaScript；按钮高 64 px，文字 Inter Semibold 16 px，内联 SVG 箭头；白色圆盘从右侧扩散覆盖按钮，文字反色；第一支箭头右移，第二支从左侧进入。当前参数：时长 '+config.duration+' ms，箭头延迟 '+config.arrowDelay+' ms，圆盘直径 '+config.iconSize+' px，箭头位移 '+config.arrowTravel+' px，圆角 '+config.cornerRadius+' px，缓动 '+curves[config.easing]+'；演示主题 '+stage.dataset.theme+'。鼠标悬停、键盘可见聚焦展开，离开后收回；触屏真实按压展开、松手复位。Tab 聚焦，Enter/空格激活。取消、失焦、离页清除临时状态；prefers-reduced-motion 禁用位移过渡，保留状态切换。初始静止，只响应真实操作，不使用自动演示或虚拟光标。样式限定组件容器，多个实例独立，移除前调用 root.libraryComponent.destroy()；无第三方运行依赖，Inter 字体内嵌，图标内联。按目标技术栈接入，精确效果以组件代码为准。';
+   return '实现 Icon Button · 扩散箭头按钮。原生 HTML / CSS / JavaScript；按钮高 64 px，文字 Inter Semibold 15 px，行高 1、字距 -0.02em，内联 SVG 箭头；白色圆盘从右侧扩散覆盖按钮，文字反色；第一支箭头右移，第二支从左侧进入。当前参数：时长 '+config.duration+' ms，箭头延迟 '+config.arrowDelay+' ms，圆盘直径 '+config.iconSize+' px，箭头位移 '+config.arrowTravel+' px，圆角 '+config.cornerRadius+' px，缓动 '+curves[config.easing]+'；演示主题 '+stage.dataset.theme+'。鼠标悬停、键盘可见聚焦展开，离开后收回；触屏真实按压展开、松手复位。Tab 聚焦，Enter/空格激活。取消、失焦、离页清除临时状态；prefers-reduced-motion 禁用位移过渡，保留状态切换。初始静止，只响应真实操作，不使用自动演示或虚拟光标。样式限定组件容器，多个实例独立，移除前调用 root.libraryComponent.destroy()；无第三方运行依赖，Inter 字体内嵌，图标内联。按目标技术栈接入，精确效果以组件代码为准。';
   }
  });
  apply();

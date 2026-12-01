@@ -61,13 +61,13 @@
       const [css, font] = await Promise.all([LibraryDelivery.read(new URL('button.css', location.href).href), LibraryDelivery.fontCSS()]);
       return {
         html: clone.outerHTML,
-        css: font + '\n' + css.replace(/Inter,Arial/g, 'LibraryButtonInter,Arial'),
+        css: font + '\n' + css.replace(/\bInter\b/g, 'LibraryButtonInter'),
         js: '(() => {\nconst mount = ' + LibraryButtons.mountMagnetic.toString() + ';\ndocument.querySelectorAll(".library-magnetic-field").forEach(root => { root.libraryComponent?.destroy(); root.libraryComponent = mount(root, ' + JSON.stringify(snapshot) + '); });\n})();',
         background: theme === 'dark' ? '#171717' : '#f7f7f8'
       };
     },
     prompt() {
-      return '实现 Magnetic Button · 磁吸按钮。原生 HTML / CSS / JavaScript，无第三方运行依赖。按钮 168×56 px，Inter Semibold 16 px（代码内嵌字体），文字 Get started 与内联 SVG 斜箭头。演示主题：' + stage.dataset.theme + '。\n当前参数：吸附半径 ' + config.radius + ' px；强度 ' + config.strength + '%；弹簧刚度 ' + config.stiffness + '；阻尼 ' + config.damping + '；圆角 ' + config.cornerRadius + ' px。鼠标在容器内靠近中心时按距离产生吸引，按钮与文字不同幅度跟随，移出自然弹回；按压缩小，释放回弹并产生轮廓涟漪。键盘 Tab 聚焦、Enter/空格激活；触屏仅按压和点击，不模拟悬停磁吸。尊重 prefers-reduced-motion，减小位移并抑制震荡；取消、失焦和离页清理临时状态。初始静止，只响应真实操作，禁止自动演示与虚拟光标。样式限定组件容器，多个实例独立；初始化返回 update/reset/destroy，移除前调用 root.libraryComponent.destroy()。不包含网站导航或调参面板；按目标项目技术栈接入，精确效果以所附组件代码为准。';
+      return '实现 Magnetic Button · 磁吸按钮。原生 HTML / CSS / JavaScript，无第三方运行依赖。按钮 168×56 px，Inter Semibold 15 px，行高 1、字距 -0.02em（代码内嵌字体），文字 Get started 与内联 SVG 斜箭头。演示主题：' + stage.dataset.theme + '。\n当前参数：吸附半径 ' + config.radius + ' px；强度 ' + config.strength + '%；弹簧刚度 ' + config.stiffness + '；阻尼 ' + config.damping + '；圆角 ' + config.cornerRadius + ' px。鼠标在容器内靠近中心时按距离产生吸引，按钮与文字不同幅度跟随，移出自然弹回；按压缩小，释放回弹并产生轮廓涟漪。键盘 Tab 聚焦、Enter/空格激活；触屏仅按压和点击，不模拟悬停磁吸。尊重 prefers-reduced-motion，减小位移并抑制震荡；取消、失焦和离页清理临时状态。初始静止，只响应真实操作，禁止自动演示与虚拟光标。样式限定组件容器，多个实例独立；初始化返回 update/reset/destroy，移除前调用 root.libraryComponent.destroy()。不包含网站导航或调参面板；按目标项目技术栈接入，精确效果以所附组件代码为准。';
     }
   });
   updateControls();

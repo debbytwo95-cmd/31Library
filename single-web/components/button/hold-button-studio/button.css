@@ -24,8 +24,8 @@
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
-    font: 600 14px/1 Inter, Arial, sans-serif;
-    letter-spacing: -.01em;
+    font: 600 15px/1 Inter, Arial, sans-serif;
+    letter-spacing: -.02em;
     -webkit-font-smoothing: antialiased;
 }
 .library-hold-button[data-appearance="dark"] {

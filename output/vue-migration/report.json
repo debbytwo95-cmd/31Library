@@ -37,12 +37,12 @@
     {
       "id": "lanyard-badge-studio",
       "filename": "lanyard-badge.html",
-      "bytes": 718547
+      "bytes": 718546
     },
     {
       "id": "dot-button-studio",
       "filename": "dot-button.html",
-      "bytes": 56577
+      "bytes": 56574
     },
     {
       "id": "brand-signals",
@@ -112,7 +112,7 @@
     {
       "id": "copy-button-studio",
       "filename": "copy-button.html",
-      "bytes": 62458
+      "bytes": 62499
     },
     {
       "id": "scrubber-studio",
@@ -127,7 +127,7 @@
     {
       "id": "hold-button-studio",
       "filename": "hold-button.html",
-      "bytes": 12530
+      "bytes": 61824
     },
     {
       "id": "halftone-horizon-studio",
@@ -137,17 +137,17 @@
     {
       "id": "curve-fill-button-studio",
       "filename": "curve-fill-button.html",
-      "bytes": 129956
+      "bytes": 129969
     },
     {
       "id": "icon-button-studio",
       "filename": "icon-button.html",
-      "bytes": 56588
+      "bytes": 56604
     },
     {
       "id": "magnetic-button-studio",
       "filename": "magnetic-button.html",
-      "bytes": 57691
+      "bytes": 57731
     },
     {
       "id": "earth-replica",
@@ -162,7 +162,7 @@
     {
       "id": "fluid-glow",
       "filename": "fluid-glow.html",
-      "bytes": 12707
+      "bytes": 12710
     }
   ]
 }
