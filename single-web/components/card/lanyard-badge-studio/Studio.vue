@@ -88,7 +88,7 @@ useStudioRuntime([
       <DownloadGuide title="把挂绳工牌，带进你的项目" description="组件代码与 HTML 示例包含当前参数、卡面图片和 three.js 运行时。" />
       <section class="integration-notes"><h2>交互与接入</h2>
         <p>鼠标或触屏按住卡面拖拽，松手后自然摆动回到静止；从卡面以外开始的触屏手势保持页面滚动。鼠标扫过卡面会按移动方向轻推工牌，指针位置让卡片和浮字轻微转向，移出后回正。容器取得焦点后，左右方向键轻推一次。失焦、取消或离开窗口时释放拖拽。系统减少动态效果时加大阻尼并关闭悬停推动，拖拽仍可使用。没有自动演示、闲置摆动或模拟输入，运动收敛后停止渲染循环。</p>
-        <p>依据 <a href="https://alert-business-169150.framer.app/" target="_blank" rel="noreferrer">Framer 公开预览</a>（挂绳工牌代码组件）的外观与交互独立复刻；参考中的持续“微风”摆动按仓库规则未保留，卡面徽记与二维码图形未绘制。照片取自仓库示例图片，也可选择无图片的渐变光环卡面。</p>
+        <p>照片取自仓库示例图片，也可选择无图片的渐变光环卡面。</p>
         <p>放入 <code>.library-lanyard</code> 容器，引入一次 CSS 与脚本，调用 <code>LibraryLanyardBadge.mount(root, config)</code>；返回 <code>update(config)</code>、<code>getConfig()</code>、<code>reset()</code>、<code>release()</code> 和 <code>destroy()</code>。同页多个实例互相独立，移除前调用 destroy 释放事件、观察器、动画帧与 WebGL 资源。需要 WebGL；脚本内含 three.js 0.187.0（MIT 许可），无需联网。</p>
       </section>
     </main>
