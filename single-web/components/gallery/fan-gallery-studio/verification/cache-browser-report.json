@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "initial navigation: exactly 14 range controls, unique IDs, no fallback labels and synchronized script revision",
+    "ordinary reload: exactly 14 range controls, unique IDs, no fallback labels and synchronized script revision",
+    "copied component reads scripts, styles, images and licenses from the same build revision",
+    "desktop/mobile layouts stay readable and stale unversioned cache is never requested"
+  ],
+  "errors": [],
+  "legacyCacheHits": []
+}

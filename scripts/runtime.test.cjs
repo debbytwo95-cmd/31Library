@@ -90,6 +90,22 @@ test('ZIP keeps binary resources and UTF-8 names; snippet omits document shell',
     const crcBytes = new Uint8Array(await delivery.zip({'test.txt':'123456789'}).arrayBuffer());
     assert.equal(new DataView(crcBytes.buffer).getUint32(14,true),0xcbf43926);
 });
+
+test('delivery resources share the page build revision and retain repository paths and existing queries', async () => {
+    const requests = [], window = {};
+    const document = { currentScript: { src: 'http://localhost/31Library/assets/delivery.js', dataset: { libraryBuild: 'fresh-build' } } };
+    vm.runInNewContext(fs.readFileSync('assets/delivery.js','utf8'), {
+        document, window, URL, Blob, TextEncoder,
+        fetch: async url => { requests.push(String(url)); return { ok: true, text: async () => 'current', arrayBuffer: async () => new Uint8Array([1,2,3]).buffer }; },
+    });
+    assert.equal(await window.LibraryDelivery.read('http://localhost/31Library/assets/example.css?theme=dark'), 'current');
+    await window.LibraryDelivery.read('http://localhost/31Library/assets/example.css?theme=dark');
+    await window.LibraryDelivery.read('http://localhost/31Library/assets/example.jpg', true);
+    assert.equal(requests.length, 2, 'the same revision is cached once per resource and encoding');
+    const css = new URL(requests[0]), image = new URL(requests[1]);
+    assert.equal(css.pathname, '/31Library/assets/example.css'); assert.equal(css.searchParams.get('theme'), 'dark');
+    assert.equal(css.searchParams.get('library-build'), 'fresh-build'); assert.equal(image.searchParams.get('library-build'), 'fresh-build');
+});
 test('fluid renderer preserves parameters and random widths without starting playback', () => {
     const env = environment();
     let resizeCallback;

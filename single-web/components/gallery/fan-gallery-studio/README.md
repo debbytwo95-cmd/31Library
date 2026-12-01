@@ -22,4 +22,6 @@ React：导入 components/fan-gallery，传入 items 和参数。静态：引入
 
 在异步读取交付资源前截取参数、主题与已应用图片；未应用草稿和工作台控件不进入组件交付。网站构建后运行 `npm run test:browser`，本项目补充验证运行 `node scripts/fan-gallery-controls.browser.cjs` 和 `node scripts/fan-gallery.browser.cjs`（默认访问 8181 的 Vite 构建预览）。单元测试从真实 Vue SSR 模板读取控件，不维护第二份 HTML。
 
+Vue 页面、外部控制器及交付资源使用同一构建版本缓存键；controls.js 从 app.js 的模块 URL 继承该版本。避免新版模板混用旧缓存控制器，重复生成参数和破坏 label / ID 关联。缓存回归使用 `node scripts/fan-gallery-cache.browser.cjs`。
+
 保留 LICENSE.reactdrops.txt、React 和 ReactDOM MIT 许可。ReactDrops Component License 1.0 对组件库、可复用源码包等再分发有限制；本地安装不会提交、推送或发布。图片仅供界面演示。

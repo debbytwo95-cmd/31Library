@@ -48,6 +48,8 @@ function deliveryResources() {
 
 export default defineConfig({
   base: './',
+  // The Vue shell and unbundled controllers must change cache keys together.
+  define: { __LIBRARY_BUILD_VERSION__: JSON.stringify(Date.now().toString(36)) },
   plugins: [vue({ template: { transformAssetUrls: false } }), deliveryResources()],
   publicDir: false,
   server: { host: '127.0.0.1', port: 8080, strictPort: true },

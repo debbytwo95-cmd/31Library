@@ -1,4 +1,6 @@
-import { numericControls, presets, imageLibrary, defaultItems, resizeItems, currentPreset } from './controls.js';
+const controlsURL = new URL('./controls.js', import.meta.url);
+controlsURL.search = new URL(import.meta.url).search;
+const { numericControls, presets, imageLibrary, defaultItems, resizeItems, currentPreset } = await import(/* @vite-ignore */ controlsURL.href);
 
 (() => {
     'use strict';

@@ -1,8 +1,14 @@
 /* Delivery actions contain the current component, never the site workbench. */
 (() => {
     const root = new URL('../', document.currentScript.src);
+    const buildVersion = document.currentScript?.dataset?.libraryBuild || document.documentElement?.dataset?.libraryBuild;
     const cache = new Map();
     async function read(url, binary = false) {
+        if (buildVersion) {
+            const resource = new URL(url, root);
+            if (resource.origin === root.origin) resource.searchParams.set('library-build', buildVersion);
+            url = resource.href;
+        }
         const key = url + ':' + binary;
         if (!cache.has(key)) cache.set(key, fetch(url).then(response => {
             if (!response.ok) throw new Error('Resource unavailable: ' + url);

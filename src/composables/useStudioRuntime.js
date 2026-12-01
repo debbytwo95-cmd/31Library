@@ -1,11 +1,16 @@
 import { onMounted, onBeforeUnmount } from 'vue';
 import { useSite } from '../site-context.js';
 
+const buildVersion = __LIBRARY_BUILD_VERSION__;
+
 // Preserve standalone runtimes: delivery fetches these exact, unbundled sources.
 function loadScript(descriptor) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = new URL(descriptor.src, location.href).href;
+    const url = new URL(descriptor.src, location.href);
+    if (url.origin === location.origin) url.searchParams.set('library-build', buildVersion);
+    script.src = url.href;
+    script.dataset.libraryBuild = buildVersion;
     if (descriptor.type) script.type = descriptor.type;
     script.onload = resolve;
     script.onerror = () => reject(new Error('Failed to load studio runtime: ' + script.src));
@@ -28,6 +33,7 @@ export function useStudioRuntime(scripts) {
   }
   function blur() { button?.blur(); }
   onMounted(async () => {
+    document.documentElement.dataset.libraryBuild = buildVersion;
     if (site.category) document.querySelector('.workspace')?.setAttribute('data-category', site.category);
     for (const script of scripts) {
       if (disposed) return;

@@ -14,7 +14,7 @@
 
 - 项目 npm run check 与 npm run build：TypeScript / JS 检查和独立 React 引擎构建通过。
 - 根目录 npm run check：24 个项目、204 个页面及本地资源通过。
-- 根目录 npm test：115 项通过，包括真实 Vue 模板的参数范围、数值输入、数量选项、参考预设及居中保留图片测试；原几何避让、拟合与弹簧测试通过。
+- 根目录 npm test：116 项通过，包括真实 Vue 模板的参数范围、数值输入、数量选项、参考预设及居中保留图片测试；原几何避让、拟合与弹簧测试通过，新增交付资源构建版本一致性测试。
 - 根目录 npm run build：Vite 编译通过，6 个分类、19 个组件目录同步检查通过。
 - 根目录 npm run test:browser：双索引搜索 / 分类 / 筛选 / 封面 / 详情返回，全部 24 个工作台调参、主题 / 重置、代码 / 真实复制 / 提示词 / 下载、刷新，以及替换仓库子路径和桌面 / 小屏布局均通过。
 - node scripts/fan-gallery-controls.browser.cjs：9 个阶段通过，见 parameters-browser-report.json。无浏览器脚本错误或 HTTP 4xx/5xx。
@@ -35,3 +35,11 @@
 2. 拖动滑块或直接输入数值，使用方向键、Enter、Escape；切换独立方向，按住入场线滑块，确认上下辅助线及释放清理。
 3. 改数量、编辑公共图片路径，应用前后对照预览，再复制代码、提示词并下载源码包；验证未应用草稿不进入交付。
 4. 切换深色和代码页签后重置，确认主题与页签保留，参数 / 图片 / 数量恢复默认；在 390px 视口重复输入和图片应用。
+
+## 旧缓存混用回归
+
+使用历史提交 9f3377d 的控制器模拟浏览器旧缓存，搭配当前 Vue 模板，可精确复现用户截图：27 个滑块、重复的 cardWidth 等 ID，以及 17 个“参数”占位标签。旧控制器会在新版图片编辑组中再次插入原参数列表。
+
+修复由 Vite 为每次构建提供统一版本，useStudioRuntime 加载的脚本和 LibraryDelivery 异步读取的资源都带 library-build 查询参数。Fan Gallery 的 controls.js 继承 app.js 的版本，避免依赖模块独自命中旧缓存；相对目录和仓库子路径保持有效。
+
+运行 node scripts/fan-gallery-cache.browser.cjs，模拟任何未带版本的旧资源 URL 都仍命中错误缓存，验证首次导航和普通刷新都不请求旧 URL。两次均只有 14 个滑块，全部 ID 唯一，无“参数”占位标签；实际复制的脚本、样式、图片、许可使用同一构建版本。桌面与 390px 控件清晰、无横向溢出。见 cache-browser-report.json、cache-fix-desktop.png、cache-fix-mobile.png。全站浏览器回归和参数专项回归均通过。
