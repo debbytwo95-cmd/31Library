@@ -1,0 +1,13 @@
+{
+  "base": "http://127.0.0.1:8181/31Library/",
+  "checks": [
+    "index.html: search/category/filter, cover hover/leave, click through and restored return",
+    "single-web/components/index.html: search/category/filter, cover hover/leave, click through and restored return",
+    "mouse tween geometry/timing, keyboard, pointer cancellation and window blur",
+    "edited parameters in actual clipboard code/prompt and download; reset preserves tab/theme; refresh",
+    "copied snippet in existing page, two independent instances, style isolation, destroy and offline HTML",
+    "reduced motion, 390px layout and browser touch press/release/cancel"
+  ],
+  "errors": [],
+  "badResponses": []
+}

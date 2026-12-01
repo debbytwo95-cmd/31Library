@@ -1,0 +1,58 @@
+.library-dot-button {
+    --dot-size: 7px;
+    --dot-enter: 400ms;
+    --dot-leave: 300ms;
+    --dot-light: #f2f2f2;
+    --dot-dark: #333333;
+    --dot-base: var(--dot-light);
+    --dot-ink: var(--dot-dark);
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: max-content;
+    max-width: 100%;
+    min-height: 43px;
+    padding: 12px 31px 12px 21px;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--dot-base);
+    color: var(--dot-ink);
+    font: 600 16px/19px Inter, "Noto Sans SC", Arial, sans-serif;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    --dot-duration: var(--dot-leave);
+    --dot-ease: cubic-bezier(0,.62,.56,1);
+}
+.library-dot-button[data-appearance=dark] { --dot-base:var(--dot-dark);--dot-ink:var(--dot-light); }
+.library-dot-label { position:relative;z-index:2;min-width:0;overflow-wrap:anywhere;transition:color var(--dot-duration) var(--dot-ease),transform var(--dot-duration) var(--dot-ease); }
+.library-dot-fill {
+    position:absolute;
+    z-index:1;
+    pointer-events:none;
+    left:calc(100% - 19.5px - var(--dot-size) / 2);
+    top:calc(50% - var(--dot-size) / 2);
+    width:var(--dot-size);
+    height:var(--dot-size);
+    border-radius:999px;
+    background:var(--dot-ink);
+    transition:left var(--dot-duration) var(--dot-ease),top var(--dot-duration) var(--dot-ease),width var(--dot-duration) var(--dot-ease),height var(--dot-duration) var(--dot-ease);
+}
+.library-dot-button[data-active] { --dot-duration:var(--dot-enter);--dot-ease:cubic-bezier(.09,.74,.56,1); }
+.library-dot-button[data-active] .library-dot-fill { left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px); }
+.library-dot-button[data-active] .library-dot-label { color:var(--dot-base);transform:translateX(5px); }
+.library-dot-button:focus-visible { outline:2px solid var(--dot-ink);outline-offset:5px; }
+.library-dot-button:disabled { cursor:default;opacity:.5; }
+.library-dot-button[data-instant] .library-dot-fill,.library-dot-button[data-instant] .library-dot-label { transition:none; }
+@media(prefers-reduced-motion:reduce) {
+    .library-dot-button .library-dot-fill,.library-dot-button .library-dot-label { transition:none; }
+    .library-dot-button[data-active] .library-dot-label { transform:none; }
+}

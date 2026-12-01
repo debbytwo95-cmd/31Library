@@ -2,6 +2,9 @@
   "checks": [
     "index.html: categories, search, filters, cover, detail/return, keyboard and sections",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
+    "lanyard-badge-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "dot-button-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "brand-signals: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "fan-gallery-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "depth-field-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "elliptical-gallery-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
@@ -32,9 +35,24 @@
   "badResponses": [],
   "downloads": [
     {
+      "id": "lanyard-badge-studio",
+      "filename": "lanyard-badge.html",
+      "bytes": 718547
+    },
+    {
+      "id": "dot-button-studio",
+      "filename": "dot-button.html",
+      "bytes": 56577
+    },
+    {
+      "id": "brand-signals",
+      "filename": "brand-signals.html",
+      "bytes": 100852
+    },
+    {
       "id": "fan-gallery-studio",
       "filename": "fan-gallery.zip",
-      "bytes": 1679919
+      "bytes": 1680559
     },
     {
       "id": "depth-field-studio",
@@ -144,7 +162,7 @@
     {
       "id": "fluid-glow",
       "filename": "fluid-glow.html",
-      "bytes": 12706
+      "bytes": 12707
     }
   ]
 }

@@ -21,6 +21,25 @@ window.LibraryCatalog = [
     "href": "./single-web/components/card/lanyard-badge-studio/index.html"
   },
   {
+    "id": "dot-button-studio",
+    "section": "components",
+    "category": "button",
+    "title": "Dot Button · 圆点扩展按钮",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "右侧圆点扩展为胶囊底色，文字反色并轻移；真实悬停展开、移出收回，支持键盘与触屏。",
+    "source": "https://framer.com/m/Dot-Button-MC30l2.js@tYg8ONT5dYenbwZvkeZJ",
+    "keywords": "圆点 扩展 胶囊 反色 按钮 dot button Zelo Studio Framer hover pill",
+    "previewHeight": 203,
+    "href": "./single-web/components/button/dot-button-studio/index.html"
+  },
+  {
     "id": "brand-signals",
     "section": "lab",
     "category": "all",
