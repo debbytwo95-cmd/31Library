@@ -1,0 +1,11 @@
+@import './component.css';
+.pixel-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 20px;margin-top:16px}
+.pixel-controls .pixel-control{min-width:0}
+.pixel-controls .pixel-control label{margin:0 0 8px}
+.pixel-controls .pixel-control input[type=color]{width:100%;height:32px}
+.settings-heading h2{display:flex;align-items:baseline;gap:12px}
+.settings-state{font-size:12px;font-weight:400;color:var(--library-text-tertiary)}
+.workspace .field{display:flex;justify-content:center}
+html[data-cover] .library-data-pixel-arc{min-height:0;aspect-ratio:3/2}
+@media(max-width:959px){.pixel-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pixel-controls{grid-template-columns:minmax(0,1fr)}.library-data-pixel-arc{min-height:320px;aspect-ratio:1/1}.settings-heading h2{flex-wrap:wrap;gap:8px}}

@@ -1,6 +1,45 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "data-pixel-arc-studio",
+    "section": "components",
+    "category": "background",
+    "title": "Data Pixel Arc · 数据像素弧",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "WebGL",
+      "GLSL",
+      "JavaScript"
+    ],
+    "description": "固定方形像素组成光带与弧线，真实指针探针局部提亮，交互时波动、移出后复位停帧。",
+    "source": "用户提供的 Originkit Data Pixel Arc React / TypeScript 源码（未附公开来源链接），保留片元着色器并适配 Vue 工作台与原生交付。",
+    "keywords": "数据 像素 方格 弧线 光带 探针 绿色 荧光 data pixel arc originkit shader mosaic probe",
+    "previewHeight": 280,
+    "href": "./single-web/components/background/data-pixel-arc-studio/index.html"
+  },
+  {
+    "id": "smoky-text-studio",
+    "section": "components",
+    "category": "text",
+    "title": "Smoky Text · 烟雾文字",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "每个字母化作模糊烟团斜向飘入并收束成清晰字形，可调浓度、错峰、起烟方向与聚拢模式。",
+    "source": "用户提供的 Originkit Smoky Text React 源码（未附公开来源链接），保留关键帧与浓度算法并适配 Vue 工作台与原生交付。",
+    "keywords": "文字 烟雾 烟团 聚拢 模糊 阴影 散开 各处 标题 smoky text originkit text shadow smoke",
+    "previewHeight": 292,
+    "href": "./single-web/components/text/smoky-text-studio/index.html"
+  },
+  {
     "id": "line-rise-studio",
     "section": "components",
     "category": "text",

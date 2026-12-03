@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "index.html: search/category/filter, live cover hover/leave, title/cover navigation, return and refresh",
+    "single-web/components/index.html: search/category/filter, live cover hover/leave, title/cover navigation, return and refresh",
+    "normal motion: real WebGL initial/moving/restored frames and no idle draw loop",
+    "arc preset, dark appearance, held keyboard probe/release, focus and reduced motion",
+    "edited configuration and dark background match code, actual clipboard/prompt and downloaded HTML; reset preserves code tab and restores dark background",
+    "downloaded example runs offline with the edited parameters and real WebGL interaction",
+    "actual copied component integrates twice in an existing page; independent operation and destroy remove drawing and listeners",
+    "390px layout has no horizontal overflow; native touch contact/release/cancel reset",
+    "window blur clears active interaction"
+  ],
+  "errors": [],
+  "badResponses": []
+}

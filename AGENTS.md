@@ -29,7 +29,7 @@ npm --prefix single-web/components/button/icon-button-studio run check
 
 公共 Vue 组件只抽离语义和结构相同的部分，保留各效果的专有参数与行为；预览和导出共用效果实现，不为迁移重写效果引擎。参数控制器直接管理 DOM，模板或效果 JS 变化时整页刷新释放旧实例，CSS 保留热更新。
 
-本机 PowerShell 7 的 `live-server` 已配置为项目快捷入口，在本仓库及子目录调用 `scripts/live-server.ps1`，实际启动或复用 Vite；不要将它改回原版静态服务器。通用开发入口仍为 `npm run dev`。
+本机 `live-server` 命令入口在本仓库及子目录调用 `scripts/live-server.cjs`，实际启动或复用 Vite，支持 CMD 及不加载配置的 PowerShell；`scripts/live-server.ps1` 兼容之前的 PowerShell 快捷入口。不要改回原版静态服务器。快捷入口由 `node scripts/install-live-server.cjs` 安装，通用开发入口仍为 `npm run dev`。
 
 ## 参考技术栈与完成标准
 

@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "index.html: category/search/filter, light interactive cover, leave reset, detail and return",
+    "single-web/components/index.html: category/search/filter, light interactive cover, leave reset, detail and return",
+    "default autoplay once, no replay toolbar, hover/Enter/Space, visible smoke motion, final crisp state, no loop and still reset",
+    "edited single-line text/direction/timing/color reflected in actual clipboard, prompt and offline download; snippet in existing page, two independent instances and destruction",
+    "reset preserves theme/tab, mobile layout, long text fits one line, reduced motion, touch tap and deep-link refresh"
+  ],
+  "errors": [],
+  "badResponses": []
+}
