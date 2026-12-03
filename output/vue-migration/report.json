@@ -1,7 +1,13 @@
 {
   "checks": [
+    "index.html: independently adjustable index/display top and bottom spacing",
     "index.html: categories, search, filters, cover, detail/return, keyboard and sections",
+    "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
+    "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
+    "line-rise-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "fade-left-to-right-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "download-button-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "lanyard-badge-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "dot-button-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "brand-signals: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
@@ -28,12 +34,28 @@
     "earth-replica: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "ascii-field: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "fluid-glow: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "mobile catalog: independently adjustable index/display top and bottom spacing",
     "desktop/mobile layouts and shared alignment",
     "portable repository subpath without root-relative assets or SPA fallback"
   ],
   "errors": [],
   "badResponses": [],
   "downloads": [
+    {
+      "id": "line-rise-studio",
+      "filename": "line-rise.html",
+      "bytes": 57664
+    },
+    {
+      "id": "fade-left-to-right-studio",
+      "filename": "fade-left-to-right.html",
+      "bytes": 55749
+    },
+    {
+      "id": "download-button-studio",
+      "filename": "download-button.html",
+      "bytes": 67957
+    },
     {
       "id": "lanyard-badge-studio",
       "filename": "lanyard-badge.html",

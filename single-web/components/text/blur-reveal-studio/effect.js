@@ -1,7 +1,7 @@
 /* Independent character reveal with idle autoplay and explicit replay. */
 (() => {
     'use strict';
-    const defaults = Object.freeze({ text:'Coming into focus', fontSize:48, duration:400, stagger:30, blur:8, autoPlay:true });
+    const defaults = Object.freeze({ text:'Coming into focus', fontSize:32, duration:400, stagger:30, blur:8, autoPlay:true });
     function mount(root, options = {}) {
         root.libraryComponent?.destroy();
         const button = root.querySelector('.library-blur-reveal-trigger');

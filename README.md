@@ -13,6 +13,8 @@ npm run dev
 
 开发地址为 `http://127.0.0.1:8080/`，详情仍按原仓库路径访问。工作台需要 Vite 编译 Vue，不能通过直接双击或普通静态服务预览源码。
 
+本机 PowerShell 7 已配置 `live-server` 快捷命令：新开终端，在 `G:\31Library` 或其子目录输入 `live-server` 即可，通过 `scripts/live-server.ps1` 启动 Vite 并打开页面；服务已运行时直接打开页面。`live-server --no-browser` 只启动或检查服务。此快捷入口保存在本机 PowerShell 配置中；其他电脑仍可使用上面的 `npm run dev`。
+
 生产预览先运行 `npm run build`，再运行 `npm run preview`，访问 `http://127.0.0.1:8181/31Library/`。构建目录为根目录 `dist/`；地球原有的 `single-web/motion-lab/earth-replica/dist/` 是效果源资源，二者不同。
 
 ## Vue 制作结构

@@ -2,7 +2,7 @@
 (() => {
     'use strict';
     const projectIcon = '../../../../assets/icons/site-logo.png';
-    const defaults = Object.freeze({ text:"Hi, I'm Evelyn Gao. I build 31Library for developers and designers.",name:'Evelyn Gao',project:'31Library',hint:'hover here',fontSize:30,color:'#3074fe',duration:320,bounce:.15,padding:10,showSize:true });
+    const defaults = Object.freeze({ text:"Hi, I'm Evelyn Gao. I build 31Library for developers and designers.",name:'Evelyn Gao',project:'31Library',hint:'hover here',fontSize:32,color:'#3074fe',duration:320,bounce:.15,padding:10,showSize:true });
     const instances = new WeakMap();
     function entryEdge(rect, x, y) {
         const distances = [Math.abs(y-rect.top),Math.abs(x-rect.right),Math.abs(y-rect.bottom),Math.abs(x-rect.left)];

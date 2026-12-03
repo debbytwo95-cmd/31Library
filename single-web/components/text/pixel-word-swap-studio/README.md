@@ -10,7 +10,7 @@
 
 ## 参数
 
-默认值：`prefix: 'Create any'`，`words: ['image', 'audio', 'video', 'campaign', 'movie']`，`suffix: 'you imagine'`，`fontSize: 56` px（24–96），`hold: 1300` ms（400–4000），`duration: 650` ms（200–1600），`pixel: 12.5`（最大像素块占字号的百分比，4–25），`autoplay: true`。最多 12 个词，每个 40 个字符；前缀、后缀各 60 个字符，可留空。单个词宽于容器时自动缩小字号。
+默认值：`prefix: 'Create any'`，`words: ['image', 'audio', 'video', 'campaign', 'movie']`，`suffix: 'you imagine'`，`fontSize: 32` px（24–96），`hold: 1300` ms（400–4000），`duration: 650` ms（200–1600），`pixel: 12.5`（最大像素块占字号的百分比，4–25），`autoplay: true`。最多 12 个词，每个 40 个字符；前缀、后缀各 60 个字符，可留空。单个词宽于容器时自动缩小字号。
 
 ## 复用
 

@@ -47,7 +47,7 @@ useStudioRuntime([
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">闲置时自动左右扫动，鼠标经过时跟随指针，移开后继续播放。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" value="Feel the weight" maxlength="80"></div>
-          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">54<span>px</span></output></label><input id="fontSize" type="range" min="24" max="96" step="1" value="54"></div>
+          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">32<span>px</span></output></label><input id="fontSize" type="range" min="24" max="96" step="1" value="32"></div>
           <div class="range-control"><label for="light">基础字重<output id="light-output" for="light">300</output></label><input id="light" type="range" min="100" max="900" step="10" value="300"></div>
           <div class="range-control"><label for="bold">峰值字重<output id="bold-output" for="bold">820</output></label><input id="bold" type="range" min="100" max="900" step="10" value="820"></div>
           <div class="range-control"><label for="spread">波峰宽度<output id="spread-output" for="spread">13<span>%</span></output></label><input id="spread" type="range" min="5" max="40" step="1" value="13"></div>

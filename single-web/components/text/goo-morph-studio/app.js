@@ -1,7 +1,7 @@
 (() => {
     'use strict';
     const $ = id => document.getElementById(id);
-    const defaults = { words:['Ideas','Sketches','Designs','Products'], fontSize:64, duration:1050, hold:1600, blur:8, threshold:140 };
+    const defaults = { words:['Ideas','Sketches','Designs','Products'], fontSize:32, duration:1050, hold:1600, blur:8, threshold:140 };
     const config = { ...defaults, words:[...defaults.words] }, root = $('goo-morph'), stage = $('preview-panel');
     const cover = document.documentElement.hasAttribute('data-cover');
     const runtime = root.libraryComponent = LibraryGooMorph.mount(root, config);

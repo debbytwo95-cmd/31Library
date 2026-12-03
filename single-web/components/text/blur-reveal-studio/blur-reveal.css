@@ -1,4 +1,4 @@
-.library-blur-reveal { width:100%;min-width:0;--blur-reveal-size:48px;--blur-reveal-color:#3f3f46; }
+.library-blur-reveal { width:100%;min-width:0;--blur-reveal-size:32px;--blur-reveal-color:#3f3f46; }
 .library-blur-reveal[data-appearance=dark] { --blur-reveal-color:#e4e4e7; }
 .library-blur-reveal .library-blur-reveal-trigger {
     display:block;box-sizing:border-box;max-width:100%;margin:0 auto;padding:12px;

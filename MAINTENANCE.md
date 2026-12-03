@@ -56,6 +56,8 @@ node scripts/design.test.cjs
 
 `npm test` 会先渲染真实 Vue 工作台，为现有运行时测试提供控件；单独执行 `node scripts/runtime.test.cjs` 等入口也会自动渲染。缓存位于 `.cache/`，不入库。子项目的独立 React 源码检查仍需安装对应项目开发依赖，顶层构建直接使用已入库的效果引擎。
 
+参考包含 React、Tailwind 或 TypeScript 环境时，按 [参考技术栈与运行验收](./STANDARDS.md#参考技术栈与运行验收) 检查实际接入。独立子项目从干净安装到编译、挂载及导出均需可重复，CI 需包含对应步骤；浏览器还要在正常动态效果设置下真实触发新组件，观察运动与复位，再验证减少动态效果，不能只测静态或降动效结果。
+
 GitHub Pages 由 `.github/workflows/pages.yml` 在 master 推送时构建发布根目录 `dist/`。首次迁移发布需配合将 Pages Source 切换为 GitHub Actions；具体步骤见 README。工作流不把构建产物提交回 master，PR 只检查，不部署。
 
 浏览器手动检查：

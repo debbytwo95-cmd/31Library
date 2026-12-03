@@ -1,0 +1,14 @@
+.library-fade-left-to-right { max-width:100%;min-width:0;--fade-left-to-right-size:32px;--fade-left-to-right-color:#3f3f46; }
+.library-fade-left-to-right[data-appearance=dark] { --fade-left-to-right-color:#e4e4e7; }
+.library-fade-left-to-right .library-fade-left-to-right-trigger {
+    display:block;box-sizing:border-box;max-width:100%;margin:0 auto;padding:12px;
+    appearance:none;border:0;border-radius:6px;background:transparent;color:var(--fade-left-to-right-color);
+    font-family:Inter,"Noto Sans SC",system-ui,sans-serif;font-size:var(--fade-left-to-right-size);font-weight:600;
+    line-height:1.4;text-align:center;cursor:pointer;overflow-wrap:anywhere;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.library-fade-left-to-right .library-fade-left-to-right-trigger:focus-visible { outline:2px solid currentColor;outline-offset:6px; }
+.library-fade-left-to-right .library-fade-left-to-right-text { display:block;white-space:pre-wrap; }
+@media(prefers-reduced-motion:reduce) {
+    .library-fade-left-to-right .library-fade-left-to-right-text { mask-image:none!important;-webkit-mask-image:none!important; }
+}

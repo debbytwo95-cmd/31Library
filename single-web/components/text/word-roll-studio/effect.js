@@ -9,7 +9,7 @@
         slot.replaceChildren();
         const media = matchMedia('(prefers-reduced-motion: reduce)');
         const events = new AbortController();
-        const config = { prefix:'Built for', words:['designers','founders','makers','teams'], interval:2400, fontSize:44, stagger:28, stiffness:420, damping:26 };
+        const config = { prefix:'Built for', words:['designers','founders','makers','teams'], interval:2400, fontSize:32, stagger:28, stiffness:420, damping:26 };
         const spring = (x, k, c) => ({ x, v:0, t:x, k, c });
         const width = spring(0, 320, 30);
         const clamp = (value, min, max) => Math.max(min, Math.min(max, value));

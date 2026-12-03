@@ -4,7 +4,7 @@
 
 在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/components/text/blur-reveal-studio/index.html`。独立效果无第三方运行依赖；Vue 工作台依赖在仓库根目录通过 `npm ci` 安装。
 
-默认参数：文字 `Coming into focus`、字号 48px、单字时长 400ms、逐字间隔 30ms、起始模糊 8px，autoPlay 为 true。预览和封面使用 `effect.js`、`blur-reveal.css` 与同一组默认值。
+默认参数：文字 `Coming into focus`、字号 32px、单字时长 400ms、逐字间隔 30ms、起始模糊 8px，autoPlay 为 true。预览和封面使用 `effect.js`、`blur-reveal.css` 与同一组默认值。
 
 工作台提供复制组件代码、下载单文件 HTML 和复制提示词，均使用当前参数与主题。交付仅包含组件结构、隔离 CSS 和原生 JavaScript，内嵌 Inter 字体及 SIL OFL 许可；中文使用系统字体。下载文件可直接打开。
 

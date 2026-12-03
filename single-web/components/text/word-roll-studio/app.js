@@ -1,7 +1,7 @@
 (() => {
     'use strict';
     const $ = id => document.getElementById(id);
-    const defaults = { prefix:'Built for', words:['designers','founders','makers','teams'], interval:2400, fontSize:44, stagger:28, stiffness:420, damping:26 };
+    const defaults = { prefix:'Built for', words:['designers','founders','makers','teams'], interval:2400, fontSize:32, stagger:28, stiffness:420, damping:26 };
     const config = { ...defaults, words:[...defaults.words] }, root = $('word-roll'), stage = $('preview-panel');
     const cover = document.documentElement.hasAttribute('data-cover');
     const runtime = root.libraryComponent = LibraryWordRoll.mount(root, { ...config, autoplay:!cover });

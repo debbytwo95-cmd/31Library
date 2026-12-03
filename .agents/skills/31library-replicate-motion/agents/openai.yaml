@@ -1,4 +1,4 @@
 interface:
   display_name: "31Library 动效复刻"
-  short_description: "根据链接、代码、截图或视频复刻动效，完成 31Library 入库与验证"
-  default_prompt: "使用 $31library-replicate-motion，根据我提供的参考复刻动效，并按仓库规范完成入库和验证。"
+  short_description: "复刻不同技术栈的参考动效，完成实际挂载、浏览器验证与 31Library 入库"
+  default_prompt: "使用 $31library-replicate-motion，根据参考复刻动效，适配当前项目技术栈，完成实际挂载、浏览器动效验证与入库，不止于配置环境。"

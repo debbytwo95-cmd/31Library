@@ -57,7 +57,7 @@ useStudioRuntime([
           <p class="settings-intro">词组自动循环变形，无需点击；可调节停留时间与变形节奏。</p>
           <div class="range-control"><label for="words">轮换词组（逗号分隔）</label><input id="words" type="text" value="Ideas, Sketches, Designs, Products" maxlength="500" aria-describedby="words-help"></div>
           <p id="words-help">最多 12 个词组，每组 40 个字符；留空时保留上次内容。</p>
-          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">64<span>px</span></output></label><input id="fontSize" type="range" min="24" max="96" step="1" value="64"></div>
+          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">32<span>px</span></output></label><input id="fontSize" type="range" min="24" max="96" step="1" value="32"></div>
           <div class="range-control"><label for="duration">变形时长<output id="duration-output" for="duration">1050<span>ms</span></output></label><input id="duration" type="range" min="300" max="2400" step="50" value="1050"></div>
           <div class="range-control"><label for="hold">停留时长<output id="hold-output" for="hold">1600<span>ms</span></output></label><input id="hold" type="range" min="400" max="5000" step="100" value="1600"></div>
           <div class="range-control"><label for="blur">模糊强度<output id="blur-output" for="blur">8<span>px</span></output></label><input id="blur" type="range" min="2" max="16" step="1" value="8"></div>

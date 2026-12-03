@@ -18,7 +18,7 @@
 | 参数 | 默认值 | 范围 |
 | --- | --- | --- |
 | words | Ideas, Sketches, Designs, Products | 最多 12 组，每组 40 字符 |
-| fontSize | 64 px | 24–96 px |
+| fontSize | 32 px | 24–96 px |
 | duration | 1050 ms | 300–2400 ms |
 | hold | 1600 ms | 400–5000 ms |
 | blur | 8 px | 2–16 px |

@@ -1,7 +1,7 @@
 /* Weight Wave, adapted from the user-supplied DesignBookmark reference. */
 (() => {
     'use strict';
-    const defaults = Object.freeze({ text:'Feel the weight', fontSize:54, light:300, bold:820, spread:.13, stiffness:260, damping:22, opacity:.42, autoplay:true });
+    const defaults = Object.freeze({ text:'Feel the weight', fontSize:32, light:300, bold:820, spread:.13, stiffness:260, damping:22, opacity:.42, autoplay:true });
     const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
     const numeric = (value, fallback, min, max) => Number.isFinite(Number(value)) ? clamp(Number(value), min, max) : fallback;
     function normalize(options) {

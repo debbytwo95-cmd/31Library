@@ -60,7 +60,7 @@ useStudioRuntime([
           <div class="range-control"><label for="words">轮换词组（逗号分隔）</label><input id="words" type="text" value="image, audio, video, campaign, movie" maxlength="500" aria-describedby="words-help"></div>
           <div class="range-control"><label for="suffix">后缀</label><input id="suffix" type="text" value="you imagine" maxlength="60"></div>
           <p id="words-help">最多 12 个词，每个 40 个字符；留空时保留上次内容。</p>
-          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">56<span>px</span></output></label><input id="fontSize" type="range" min="24" max="96" step="1" value="56"></div>
+          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">32<span>px</span></output></label><input id="fontSize" type="range" min="24" max="96" step="1" value="32"></div>
           <div class="range-control"><label for="hold">停留时长<output id="hold-output" for="hold">1300<span>ms</span></output></label><input id="hold" type="range" min="400" max="4000" step="50" value="1300"></div>
           <div class="range-control"><label for="duration">切换时长<output id="duration-output" for="duration">650<span>ms</span></output></label><input id="duration" type="range" min="200" max="1600" step="10" value="650"></div>
           <div class="range-control"><label for="pixel">最大像素块（占字号）<output id="pixel-output" for="pixel">12.5<span>%</span></output></label><input id="pixel" type="range" min="4" max="25" step="0.5" value="12.5"></div>

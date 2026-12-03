@@ -1,7 +1,7 @@
 (() => {
     'use strict';
     const $ = id => document.getElementById(id);
-    const defaults = { prefix:'Create any', words:['image','audio','video','campaign','movie'], suffix:'you imagine', fontSize:56, hold:1300, duration:650, pixel:12.5, autoplay:true };
+    const defaults = { prefix:'Create any', words:['image','audio','video','campaign','movie'], suffix:'you imagine', fontSize:32, hold:1300, duration:650, pixel:12.5, autoplay:true };
     const config = { ...defaults, words:[...defaults.words] }, root = $('pixel-word-swap'), stage = $('preview-panel');
     const cover = document.documentElement.hasAttribute('data-cover');
     const runtime = root.libraryComponent = LibraryPixelWordSwap.mount(root, config);

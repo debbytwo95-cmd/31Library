@@ -13,7 +13,6 @@ body { font-family: var(--library-font); }
 html:not([data-cover]) { scrollbar-gutter: stable; scroll-padding-top: calc(var(--library-header-height) + var(--library-space-6)); }
 html:not([data-cover]) > body { display: flex; flex-direction: column; min-height: 100svh; }
 html:not([data-cover]) .main-shell { flex: 1 0 auto; padding-bottom: var(--library-page-bottom-space); }
-body > main.main { padding-bottom: var(--library-page-bottom-space); }
 body > main.main,
 .main-shell > main,
 .main-shell > .topbar { padding-inline: var(--library-page-gutter); }

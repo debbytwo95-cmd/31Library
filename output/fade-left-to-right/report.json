@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "index.html: category/search/filter, real cover hover/leave, cover/title navigation, return and refresh",
+    "single-web/components/index.html: category/search/filter, real cover hover/leave, cover/title navigation, return and refresh",
+    "idle on load and after completion; moving mask, hover/leave, click, keyboard replay, cancel and blur",
+    "edited text/font/duration/softness/theme match code, clipboard, prompt and download; reset preserves theme/tab",
+    "1440px / 390px layouts, long literal text, large font, natural wrapping and deep-link refresh",
+    "clipboard component embedded twice: independent input, safe literal text, style isolation and destroy cleanup",
+    "downloaded single-file HTML operates offline with embedded font and license",
+    "touch tap plays; changing to reduced motion cancels and keeps text complete"
+  ],
+  "errors": [],
+  "badResponses": []
+}

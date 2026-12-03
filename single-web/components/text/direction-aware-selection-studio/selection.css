@@ -1,6 +1,6 @@
 @font-face { font-family:LibrarySelectionHand;src:url("../../../../assets/fonts/caveat-variable.ttf") format("truetype");font-weight:400 700;font-display:swap; }
 .library-direction-selection {
-    --das-color:#3074fe;--das-size:30px;--das-ink:#171717;--das-paper:#fff;
+    --das-color:#3074fe;--das-size:32px;--das-ink:#171717;--das-paper:#fff;
     position:relative;display:block;width:100%;max-width:680px;min-width:0;font:400 var(--das-size)/1.7 Inter,Arial,sans-serif;
     color:#737373;text-align:center;letter-spacing:-.045em;isolation:isolate;user-select:none;overflow-wrap:anywhere;
 }

@@ -1,7 +1,7 @@
 /* Goo Morph: based on the supplied DesignBookmark reference. */
 (() => {
     'use strict';
-    const defaults = { words:['Ideas','Sketches','Designs','Products'], fontSize:64, duration:1050, hold:1600, blur:8, threshold:140, autoplay:true };
+    const defaults = { words:['Ideas','Sketches','Designs','Products'], fontSize:32, duration:1050, hold:1600, blur:8, threshold:140, autoplay:true };
     function normalize(options, previous = defaults) {
         const config = { ...previous };
         if (Array.isArray(options.words)) {

@@ -1,0 +1,78 @@
+/* Shared icon source contours are unchanged. All rules are instance-scoped. */
+.library-download {
+    --download-idle:#171717;
+    --download-on-idle:#fff;
+    --download-hover:#262626;
+    --download-track:#f5f5f5;
+    --download-fill:#e5e5e5;
+    --download-text:#171717;
+    --download-success:#16a34a;
+    --download-height:40px;
+    --download-pad:15px;
+    --download-icon:17px;
+    position:relative;
+    display:inline-flex;
+    max-width:100%;
+    color-scheme:light;
+}
+.library-download[data-appearance=dark] {
+    --download-idle:#fff;
+    --download-on-idle:#171717;
+    --download-hover:#e5e5e5;
+    --download-track:#171717;
+    --download-fill:#262626;
+    --download-text:#f5f5f5;
+    color-scheme:dark;
+}
+.library-download .library-download-button {
+    box-sizing:border-box;
+    position:relative;
+    display:block;
+    flex:none;
+    height:var(--download-height);
+    max-width:100%;
+    padding:0;
+    margin:0;
+    overflow:hidden;
+    border:0;
+    border-radius:999px;
+    background:var(--download-idle);
+    color:var(--download-on-idle);
+    font:600 15px/1 Inter,"Noto Sans SC",Arial,sans-serif;
+    letter-spacing:-.02em;
+    text-align:left;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    transition:width .3s cubic-bezier(.23,1,.32,1),background-color .2s,color .2s,transform .15s;
+}
+.library-download .library-download-button:hover { background:var(--download-hover); }
+.library-download .library-download-button:active { transform:scale(.96); }
+.library-download .library-download-button:focus-visible { outline:2px solid var(--download-text);outline-offset:4px; }
+.library-download[data-state=loading] .library-download-button { background:var(--download-track);color:var(--download-text); }
+.library-download[data-state=done] .library-download-button { background:color-mix(in srgb,var(--download-success) 12%,transparent);color:var(--download-success); }
+.library-download .library-download-fill { position:absolute;inset:0;background:var(--download-fill);transform:scaleX(0);transform-origin:left;opacity:0;transition:opacity .35s;pointer-events:none; }
+.library-download[data-state=loading] .library-download-fill { opacity:1;transition:none; }
+.library-download .library-download-content { position:relative;display:flex;align-items:center;width:max-content;height:100%;gap:6px;padding:0 var(--download-pad) 0 calc(var(--download-pad) - 2px);box-sizing:border-box; }
+.library-download .library-download-icons { display:block;position:relative;width:var(--download-icon);height:var(--download-icon);flex:none;overflow:hidden; }
+.library-download .library-download-icon { position:absolute;inset:0;background:currentColor;mask:url("../../../../assets/icons/download.svg") center / contain no-repeat; }
+.library-download .library-download-check { mask-image:url("../../../../assets/icons/check.svg");opacity:0;clip-path:inset(0 100% 0 0);color:var(--download-success); }
+.library-download[data-state=loading] .library-download-arrow { animation:library-download-drop .9s ease-in infinite; }
+.library-download[data-state=done] .library-download-arrow { opacity:0; }
+.library-download[data-state=done] .library-download-check { opacity:1;clip-path:inset(0);transition:clip-path .3s cubic-bezier(.23,1,.32,1) .08s; }
+.library-download .library-download-label { display:block;position:relative;height:20px;overflow:hidden;white-space:nowrap; }
+.library-download .library-download-word { display:flex;align-items:center;height:20px;white-space:pre; }
+.library-download .library-download-number { display:flex;align-items:center;min-width:3.2ch;height:20px;font-variant-numeric:tabular-nums; }
+.library-download .library-download-digit { position:relative;display:inline-block;width:1ch;height:20px;overflow:hidden; }
+.library-download .library-download-digit > span { position:absolute;inset:0;display:flex;align-items:center; }
+.library-download .library-download-status { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+@keyframes library-download-drop {
+    0% { transform:translateY(-5px);opacity:0; }
+    25%,70% { opacity:1; }
+    100% { transform:translateY(3px);opacity:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .library-download .library-download-button,.library-download .library-download-fill,.library-download .library-download-check { transition:none!important; }
+    .library-download .library-download-button:active { transform:none; }
+    .library-download[data-state=loading] .library-download-arrow { animation:none; }
+}

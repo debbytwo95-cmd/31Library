@@ -1,6 +1,64 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "line-rise-studio",
+    "section": "components",
+    "category": "text",
+    "title": "Line-by-line Rise · 逐行上升",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "CSS",
+      "JavaScript",
+      "Web Animations API"
+    ],
+    "description": "自然换行的文字从各自行裁切窗口依次升起，真实悬停或点击触发，可调宽度、时长与行间延迟。",
+    "source": "https://uibrik.com/components/line-rise（用户提供的源码参考，按仓库 Vue 与原生交付规范重写）",
+    "keywords": "文字 逐行 上升 裁切 换行 错峰 line by line rise text stagger uibrik",
+    "previewHeight": 295,
+    "href": "./single-web/components/text/line-rise-studio/index.html"
+  },
+  {
+    "id": "fade-left-to-right-studio",
+    "section": "components",
+    "category": "text",
+    "title": "Fade In Left to Right · 从左向右渐显",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "柔边渐变遮罩从左向右揭示文字，真实悬停或点击触发，可调时长与柔边宽度。",
+    "source": "https://uibrik.com/components/fade-left-to-right（基于用户提供的源码，按仓库规范适配）",
+    "keywords": "文字 柔边 遮罩 渐显 揭示 从左到右 fade in left to right text mask uibrik",
+    "previewHeight": 212,
+    "href": "./single-web/components/text/fade-left-to-right-studio/index.html"
+  },
+  {
+    "id": "download-button-studio",
+    "section": "components",
+    "category": "button",
+    "title": "Download Button · 下载按钮",
+    "interactions": [
+      "press"
+    ],
+    "technologies": [
+      "CSS",
+      "JavaScript",
+      "Web Animations API"
+    ],
+    "description": "点击开始，进度填充与百分比逐位滚动，完成后勾选揭示并切换为 Open；支持取消、受控进度与完成态复位。",
+    "source": "https://uibrik.com/components/download-button（用户提供的源码参考，按仓库规范适配）",
+    "keywords": "下载 按钮 进度 百分比 数字 滚动 取消 完成 打开 胶囊 download button uibrik progress open",
+    "previewHeight": 180,
+    "href": "./single-web/components/button/download-button-studio/index.html"
+  },
+  {
     "id": "lanyard-badge-studio",
     "section": "components",
     "category": "card",

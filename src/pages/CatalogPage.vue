@@ -1,8 +1,8 @@
 <script setup>
 import { computed, nextTick, onMounted, onBeforeUnmount, ref, watch } from 'vue';
 import { useSite } from '../site-context.js';
-import LibraryIcon from '../components/LibraryIcon.vue';
-import CatalogCard from '../components/CatalogCard.vue';
+import CatalogSidebar from '../components/CatalogSidebar.vue';
+import CatalogContent from '../components/CatalogContent.vue';
 
 const site = useSite();
 const entries = window.LibraryCatalog;
@@ -13,6 +13,7 @@ const interactions = { hover: '悬停 hover', press: '按压 press', drag: '拖�
 const params = new URLSearchParams(location.search);
 const category = ref(normalize(params.get('category')) || (site.section.value === 'components' ? defaultCategory : 'all'));
 const filter = ref(params.get('filter') || 'all');
+const main = ref();
 const storageKey = '31library:catalog:' + site.root.pathname;
 let saved;
 try { saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch { /* Optional storage. */ }
@@ -27,6 +28,15 @@ const items = computed(() => {
     && (filter.value === 'all' || (lab.value ? item.technologies : item.interactions).includes(filter.value))
     && (!q || [item.title, item.keywords, ...item.interactions, ...item.technologies, ...item.interactions.map(id => interactions[id])].join(' ').toLowerCase().includes(q)));
 });
+function regionScroll(selector) { return main.value?.querySelector(selector)?.scrollTop || 0; }
+function restoreScroll(position) {
+  if (!position) return;
+  const sidebar = main.value?.querySelector('.catalog-sidebar');
+  const content = main.value?.querySelector('.catalog-content');
+  if (sidebar) sidebar.scrollTop = position.sidebarScroll || 0;
+  if (content) content.scrollTop = position.contentScroll || 0;
+  scrollTo(0, position.scroll || 0);
+}
 function save() {
   const url = new URL(location.href);
   url.search = '';
@@ -35,12 +45,15 @@ function save() {
   if (filter.value !== 'all') url.searchParams.set('filter', filter.value);
   if (site.query.value.trim()) url.searchParams.set('q', site.query.value.trim());
   history.replaceState(null, '', url);
-  try { sessionStorage.setItem(storageKey, JSON.stringify({ section: site.section.value, url: url.href, scroll: scrollY })); } catch { /* Optional storage. */ }
+  try { sessionStorage.setItem(storageKey, JSON.stringify({ section: site.section.value, url: url.href, scroll: scrollY, sidebarScroll: regionScroll('.catalog-sidebar'), contentScroll: regionScroll('.catalog-content') })); } catch { /* Optional storage. */ }
 }
 function selectCategory(id) { category.value = id; filter.value = 'all'; }
 function restore(event) {
   if (!event.persisted) return;
-  try { scrollTo(0, JSON.parse(sessionStorage.getItem(storageKey))?.scroll || 0); } catch { /* Optional storage. */ }
+  try {
+    const position = JSON.parse(sessionStorage.getItem(storageKey));
+    requestAnimationFrame(() => restoreScroll(position));
+  } catch { /* Optional storage. */ }
 }
 watch(site.section, () => { category.value = site.section.value === 'components' ? defaultCategory : 'all'; filter.value = 'all'; });
 watch([site.section, category, filter, site.query], async (values, previous) => {
@@ -54,22 +67,17 @@ onMounted(() => {
   save();
   window.addEventListener('pagehide', save);
   window.addEventListener('pageshow', restore);
-  if (params.get('restore') === '1' && saved?.section === site.section.value) requestAnimationFrame(() => scrollTo(0, saved.scroll || 0));
+  if (saved?.section === site.section.value && (params.get('restore') === '1' || ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type))) {
+    requestAnimationFrame(() => restoreScroll(saved));
+  }
   document.body.dataset.libraryReady = 'true';
 });
 onBeforeUnmount(() => { window.removeEventListener('pagehide', save); window.removeEventListener('pageshow', restore); });
 </script>
 
 <template>
-  <main class="main">
-    <aside aria-label="资源分类">
-      <div class="category-heading"><LibraryIcon name="chevron-down" /><span class="category-heading-label">{{ lab ? '全部实验' : site.section.value === 'blocks' ? '全部区块' : '全部组件' }}</span></div>
-      <div id="categories"><button v-for="item in categories" :key="item.id" class="category" :class="{ active: category === item.id }" :data-category="item.id" :aria-pressed="category === item.id" @click="selectCategory(item.id)"><span>{{ item.label }}</span><span class="count">{{ sectionItems.filter(entry => item.id === 'all' || entry.category === item.id).length }}</span></button></div>
-    </aside>
-    <section class="content" aria-label="资源列表">
-      <div class="title"><h1>{{ heading }}</h1><p id="description">{{ items.length }} 个条目</p></div>
-      <div id="chips" class="chips" :aria-label="lab ? '技术筛选' : '交互筛选'"><button v-for="[id, label] in [['all', '全部'], ...filters]" :key="id" class="chip" :class="{ active: filter === id }" :data-filter="id" :aria-pressed="filter === id" @click="filter = id">{{ label }}</button></div>
-      <div id="grid" class="grid"><CatalogCard v-for="item in items" :key="item.id" :item="item" :lab="lab" @navigate="save" /><div v-if="!items.length" class="empty">{{ site.query.value.trim() || filter !== 'all' ? '没有找到匹配的条目，试试其他关键词或筛选。' : '这里的内容正在整理中。' }}</div></div>
-    </section>
+  <main ref="main" class="main">
+    <CatalogSidebar :heading="lab ? '全部实验' : site.section.value === 'blocks' ? '全部区块' : '全部组件'" :categories="categories" :category="category" :entries="sectionItems" @select="selectCategory" />
+    <CatalogContent :heading="heading" :items="items" :filters="filters" :filter="filter" :lab="lab" :filtered="Boolean(site.query.value.trim()) || filter !== 'all'" @filter="filter = $event" @navigate="save" />
   </main>
 </template>

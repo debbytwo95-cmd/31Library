@@ -67,7 +67,7 @@ function environment({ reduce = false } = {}) {
 }
 
 test('rests on the first word without frames or timers, and draws crisp canvas text', () => {
-    const env = environment(), a = env.create();
+    const env = environment(), a = env.create({ fontSize:56 });
     assert.equal(a.root.dataset.word, 'image');assert.equal(env.frames.size, 0);assert.equal(env.timers.size, 0);
     assert.equal(a.title.getAttribute('aria-label'), 'Create any image you imagine，切换下一个词');
     assert.equal(a.sizer.textContent, 'Create any campaign you imagine', 'sizer reserves the widest word');
@@ -78,7 +78,7 @@ test('rests on the first word without frames or timers, and draws crisp canvas t
 });
 
 test('a swap pixelates at the midpoint, changes word there and stops its frames', () => {
-    const env = environment(), a = env.create();
+    const env = environment(), a = env.create({ fontSize:56 });
     a.runtime.next();assert.equal(env.frames.size, 1);
     env.tick(20);
     assert.equal(a.root.dataset.word, 'image');

@@ -10,7 +10,7 @@
 
 复用：放置 `.library-word-roll` 结构，引入 `word-roll.css` 与 `effect.js`，调用 `LibraryWordRoll.mount(root, config)`。返回 `next()`、`update(config)`、`reset()`、`play()`、`pause()`、`destroy()`；重置恢复当前配置首词，重置后继续按间隔轮换，暂停和销毁清理计时器，销毁还释放事件、观察器与动画帧。多实例独立，系统减少动态效果时直接切换。
 
-默认参数：`prefix: 'Built for'`，`words: ['designers', 'founders', 'makers', 'teams']`，`interval: 2400` ms，`fontSize: 44` px，`stagger: 28` ms，`stiffness: 420` s⁻²，`damping: 26` s⁻¹。宽度弹簧固定为 320 / 30。每个词组最多 40 个字符、最多 12 组，支持中文与可用时的 Unicode 字素分段。
+默认参数：`prefix: 'Built for'`，`words: ['designers', 'founders', 'makers', 'teams']`，`interval: 2400` ms，`fontSize: 32` px，`stagger: 28` ms，`stiffness: 420` s⁻²，`damping: 26` s⁻¹。宽度弹簧固定为 320 / 30。每个词组最多 40 个字符、最多 12 组，支持中文与可用时的 Unicode 字素分段。
 
 来源：https://designbookmark.com/motion#db-word-roll
 

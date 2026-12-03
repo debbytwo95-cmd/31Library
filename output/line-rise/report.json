@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "index.html: category/search/filter, real cover hover/leave, cover/title links, return and refresh",
+    "single-web/components/index.html: category/search/filter, real cover hover/leave, cover/title links, return and refresh",
+    "resting initial state, real rising transforms, clipping/stagger, keyboard replay, cancel, blur and settled cleanup",
+    "literal mixed-language text, edited font/width/duration/stagger/theme in code, clipboard, prompt and download; reset retains theme/tab",
+    "1440px / 390px layout, reflow, large font and long mixed-language text without clipping or horizontal overflow",
+    "delivered component embedded twice: independent input, style isolation, remount, explicit blank lines, graphemes and destroy cleanup",
+    "downloaded single-file HTML operates offline with embedded font and license",
+    "touch tap plays; reduced motion cancels and keeps text complete"
+  ],
+  "errors": [],
+  "badResponses": []
+}

@@ -2,7 +2,7 @@
 
 分类：Components / text。默认文字：`Hi, I'm Evelyn Gao. I build 31Library for developers and designers.`。
 
-整段正文在演示区内居中，各行文字居中对齐，在 `for` 后固定换行；窄屏同时允许自然换行。31Library 前使用与地址栏相同的黑底白字 31 图标，`assets/icons/site-logo.png` 为 `assets/favicon.png` 的原样副本。图标与项目名作为同一选区，复制代码与下载示例内嵌该 PNG。
+正文默认字号 32px，可在参数面板调整。整段正文在演示区内居中，各行文字居中对齐，在 `for` 后固定换行；窄屏同时允许自然换行。31Library 前使用与地址栏相同的黑底白字 31 图标，`assets/icons/site-logo.png` 为 `assets/favicon.png` 的原样副本。图标与项目名作为同一选区，复制代码与下载示例内嵌该 PNG。
 
 参考：[Aceternity UI](https://ui.aceternity.com/interactions/direction-aware-selection)。依据公开可操作预览独立实现；未读取付费源码。姓名 Evelyn Gao 与项目 31Library 共享透明弹簧选框，保留四角手柄和实时尺寸标签；按本项目要求不填背景色、不反白。姓名上方以 Caveat Semibold 手写 `hover here` 与弯曲手绘箭头作文字标注。箭头是内容插图，不是公共操作图标；未加入人物和品牌图标。
 

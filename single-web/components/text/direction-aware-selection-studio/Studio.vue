@@ -48,7 +48,7 @@ useStudioRuntime([
           <div class="range-control"><label for="name">姓名选区</label><input id="name" type="text" value="Evelyn Gao" maxlength="60"></div>
           <div class="range-control"><label for="project">项目选区</label><input id="project" type="text" value="31Library" maxlength="60"></div>
           <div class="range-control"><label for="hint">手写提示</label><input id="hint" type="text" value="hover here" maxlength="60"></div>
-          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">30<span>px</span></output></label><input id="fontSize" type="range" min="16" max="72" step="1" value="30"></div>
+          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">32<span>px</span></output></label><input id="fontSize" type="range" min="16" max="72" step="1" value="32"></div>
           <div class="range-control"><label for="color">选框颜色</label><input id="color" type="color" value="#3074fe"></div>
           <div class="range-control"><label for="duration">响应时长<output id="duration-output" for="duration">320<span>ms</span></output></label><input id="duration" type="range" min="100" max="1000" step="10" value="320"></div>
           <div class="range-control"><label for="bounce">选框回弹<output id="bounce-output" for="bounce">0.15</output></label><input id="bounce" type="range" min="0" max="0.4" step="0.01" value="0.15"></div>

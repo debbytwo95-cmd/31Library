@@ -60,7 +60,7 @@ useStudioRuntime([
           <div class="range-control"><label for="words">轮换词组（逗号分隔）</label><input id="words" type="text" value="designers, founders, makers, teams" maxlength="500" aria-describedby="words-help"></div>
           <p id="words-help">最多 12 个词组，每组 40 个字符；留空时保留上次内容。</p>
           <div class="range-control"><label for="interval">轮换间隔<output id="interval-output" for="interval">2400<span>ms</span></output></label><input id="interval" type="range" min="1200" max="6000" step="100" value="2400"></div>
-          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">44<span>px</span></output></label><input id="fontSize" type="range" min="24" max="72" step="1" value="44"></div>
+          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">32<span>px</span></output></label><input id="fontSize" type="range" min="24" max="72" step="1" value="32"></div>
           <div class="range-control"><label for="stagger">逐字错峰<output id="stagger-output" for="stagger">28<span>ms</span></output></label><input id="stagger" type="range" min="0" max="70" step="1" value="28"></div>
           <div class="range-control"><label for="stiffness">文字弹簧刚度<output id="stiffness-output" for="stiffness">420</output></label><input id="stiffness" type="range" min="160" max="700" step="10" value="420"></div>
           <div class="range-control"><label for="damping">文字弹簧阻尼<output id="damping-output" for="damping">26</output></label><input id="damping" type="range" min="16" max="40" step="1" value="26"></div>

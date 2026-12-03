@@ -1,6 +1,6 @@
 ---
 name: 31library-replicate-motion
-description: "根据参考链接、代码、截图或视频，在 31Library 中复刻 UI 组件或动效，完成工作台、分类入库、资源交付及双索引与仓库子路径验证。适用于“复刻这个效果并入库”“按 REPLICATION.md 复刻”等请求；仅编写提示词或与 31Library 无关的动效开发不使用此技能。"
+description: "根据参考链接、代码、截图、视频或实现 prompt，在 31Library 中复刻 UI 组件或动效，适配参考技术栈，完成实际挂载、动效验证、入库及交付。适用于“复刻这个效果并入库”“按 REPLICATION.md 复刻”等请求；仅编写提示词或与 31Library 无关的动效开发不使用此技能。"
 ---
 
 # 31Library 动效复刻与入库
@@ -16,8 +16,10 @@ description: "根据参考链接、代码、截图或视频，在 31Library 中�
 
 ## 建立效果与工作台
 
+- 参考中的 React 19、Tailwind v4、TypeScript 等环境说明不自动成为项目要求。先检查当前 Vue 3 + Vite 及用户指定的技术；适配参考，或必要时隔离保留原运行时，不迁移整站或为消除依赖简化动效。详细要求见仓库 `STANDARDS.md` 的“参考技术栈与运行验收”。
+- 补齐实际依赖、兼容版本、锁文件、JSX／TSX／TypeScript 编译、Tailwind 样式生成和隔离、路径别名与资源加载；完成挂载、重挂载和卸载清理。独立子项目安装与构建步骤纳入检查和 CI，不依赖本机已有 `node_modules`。实现任务应继续到可运行并验证实际动效，不能停留在环境配置；仅要求分析、提示词或配置环境时保持其任务范围。
 - 确定“英文名称 · 中文名称”、唯一 kebab-case 标识、所属版块及分类。组件放在 `single-web/components/<category>/<project>/`，没有对应分类时先建目录；工作台项目以 `-studio` 结尾，入口为 `index.html`。实验室沿用 `single-web/motion-lab/`，区块按仓库当前约定处理。普通变体在项目内管理，不新建 `v2`、`final` 目录。
-- 接入 `assets/site-shell.js`、`assets/site.css`、`assets/workbench-base.css`、`assets/property-controls.js` 和对应公共样式；导航与页脚使用公共占位，不复制一套外框。按实际需求提供参数，无可调参数不建立空面板。
+- `index.html` 保留公开 URL、元信息、样式及 `data-page`、`data-root` 和 `src/main.js` 入口；模板维护在 `Studio.vue`，由 `src/SiteApp.vue` 组合公共导航及页脚，复用 `src/components/` 和 `useStudioRuntime` 接入效果、属性控件与交付。沿用相邻项目，不复制旧版 `site-shell.js` 外框。按实际需求提供参数，无可调参数不建立空面板。
 - 索引默认浅色；封面只展示浅色演示区的主体，移入唤起真实交互，移出回到静止，不新增悬停投影。详情主体居中、主题切换在右上角；不显示 LIVE PLAYGROUND、底部操作提示、播放速度按钮、面板外技术说明或英文标语，必要说明放到下方原理与使用区。
 - 默认不添加自动演示、虚拟光标、闲置循环或模拟输入，也不继承参考中的这些行为；用户明确要求时按其要求实现。保留真实操作触发的磁吸、弹簧、回弹与点击反馈；预览、复制代码和下载示例遵循同一触发约束。
 - 支持实际可用的鼠标、键盘及触屏操作，处理取消、失焦和减少动态效果，不宣称未实现的输入能力。重置恢复默认参数并清除临时交互，保留主题与预览／代码页签；清理删除元素对应的事件绑定。
@@ -44,16 +46,23 @@ description: "根据参考链接、代码、截图或视频，在 31Library 中�
 ```powershell
 node scripts/sync-catalog.mjs --check
 node scripts/catalog-structure.test.mjs
-node scripts/check.mjs
-node scripts/runtime.test.cjs
+npm run check
+npm test
+npm run build
+npm run test:browser
 ```
 
 再运行受影响项目的语法检查和相关现有测试，具体清单查阅当前 `MAINTENANCE.md`。修复本次引入的问题后复查，已有问题单独说明。
 
-本地预览统一从仓库根目录运行或复用 `live-server`；通常为 `http://127.0.0.1:8080/`。子路径验证启动或复用对应服务：
+本地预览从仓库根目录运行或复用 `npm run dev`，通常为 `http://127.0.0.1:8080/`；确认实际服务是 Vite，不使用 `live-server` 或文件直开托管 Vue 源码。构建成功后启动或复用子路径预览服务：
 
 ```powershell
-live-server --port=8181 --no-browser --mount=/31Library:.
+npm run preview
+```
+
+服务启动后，在另一终端运行：
+
+```powershell
 node scripts/check.mjs http://127.0.0.1:8181/31Library/
 ```
 
@@ -64,6 +73,7 @@ node scripts/check.mjs http://127.0.0.1:8181/31Library/
 - 分别从 `/31Library/index.html` 和 `/31Library/single-web/components/index.html` 查找并点击新增组件；实验室或区块按两入口实际支持的版块导航验证，不能把组件列表中不存在的内容说成已验证。
 - 搜索、分类、筛选、封面真实交互及跳转、详情返回、刷新和资源加载；确认目标正确，无 404。
 - 详情的真实交互、参数调节、主题、重置、代码、实际复制与下载，以及宽屏和小屏布局。调整一组明显不同的参数，确认交付内容同步。
+- 新组件必须在正常动态效果设置下真实触发，验证触发前、运动中、结束／复位的画面或可观察状态；另测减少动态效果。确认控制台和资源请求无本次引入的错误，并实际运行导出示例。静态截图、构建通过或仅减少动态效果测试不能证明实际动效已验证。
 - 将组件接入已有页面并放置两个实例，核对样式隔离、独立操作及销毁清理；需要 WebGL 时检查真实画面。不能用文件存在、脚本通过或静态检查代替浏览器验证。
 
-完成后用中文简要给出最终名称、分类、项目路径和可点击的实际 HTTP 预览链接，列明检查结果。明确双索引入口、仓库子路径及浏览器验证的完成情况；未执行或受阻的项目如实说明，不宣称通过。任务结束不自动提交、推送或发布。
+完成后用中文简要给出最终名称、分类、项目路径和可点击的实际 HTTP 预览链接，列明技术栈接入、实际挂载、动效验证及交付结果。明确双索引入口、仓库子路径及浏览器验证的完成情况；可解决的问题继续处理，真实外部阻塞写明具体原因和未完成项，不把仅完成环境配置说成复刻完成。任务结束不自动提交、推送或发布。

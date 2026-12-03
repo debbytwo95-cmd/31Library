@@ -51,7 +51,7 @@ useStudioRuntime([
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">无需点击，文字自动循环显现；悬停、点击或键盘可立即重播。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" value="Coming into focus" maxlength="160"></div>
-          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">48<span>px</span></output></label><input id="fontSize" type="range" min="16" max="96" step="1" value="48"></div>
+          <div class="range-control"><label for="fontSize">文字字号<output id="fontSize-output" for="fontSize">32<span>px</span></output></label><input id="fontSize" type="range" min="16" max="96" step="1" value="32"></div>
           <div class="range-control"><label for="duration">单字时长<output id="duration-output" for="duration">400<span>ms</span></output></label><input id="duration" type="range" min="100" max="2000" step="50" value="400"></div>
           <div class="range-control"><label for="stagger">逐字间隔<output id="stagger-output" for="stagger">30<span>ms</span></output></label><input id="stagger" type="range" min="0" max="150" step="5" value="30"></div>
           <div class="range-control"><label for="blur">起始模糊<output id="blur-output" for="blur">8<span>px</span></output></label><input id="blur" type="range" min="0" max="24" step="1" value="8"></div>

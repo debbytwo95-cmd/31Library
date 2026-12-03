@@ -4,7 +4,7 @@
 
 在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/components/text/weight-wave-studio/index.html`；先在仓库根目录执行 `npm ci`；网站发布前需构建。项目语法检查：`npm --prefix single-web/components/text/weight-wave-studio run check`。
 
-`effect.js` 与 `weight-wave.css` 为封面、预览和导出共用实现。默认文字 Feel the weight，字号 54px，基础字重 300，峰值 820，波峰宽度 13%，静止不透明度 42%，字重弹簧刚度 260、阻尼 22；波峰跟随弹簧 150 / 22。鼠标经过、触屏按住移动、聚焦后的方向键触发；Home/End 定位，Escape 或离开后恢复自动扫动。自动扫动以 4600ms 为周期，从行宽 -6% 往返至 106%。失焦、隐藏或代码页签暂停，返回继续。减少动态效果时关闭自动扫动，只保留操作反馈。传入 `autoplay:false` 可禁用闲置扫动。
+`effect.js` 与 `weight-wave.css` 为封面、预览和导出共用实现。默认文字 Feel the weight，字号 32px，基础字重 300，峰值 820，波峰宽度 13%，静止不透明度 42%，字重弹簧刚度 260、阻尼 22；波峰跟随弹簧 150 / 22。鼠标经过、触屏按住移动、聚焦后的方向键触发；Home/End 定位，Escape 或离开后恢复自动扫动。自动扫动以 4600ms 为周期，从行宽 -6% 往返至 106%。失焦、隐藏或代码页签暂停，返回继续。减少动态效果时关闭自动扫动，只保留操作反馈。传入 `autoplay:false` 可禁用闲置扫动。
 
 效果依赖完整字重轴的 Inter Variable，使用公共资源 `assets/fonts/inter-variable.woff2`，来源为 [Inter 官方仓库](https://github.com/rsms/inter/blob/master/docs/font-files/InterVariable.woff2)。许可见 `assets/fonts/INTER-OFL.txt`。公共 UI 仍沿用原静态字体。中文回退到系统字体，连续字重取决于字体支持。
 

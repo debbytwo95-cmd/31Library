@@ -49,8 +49,101 @@ async function main() {
     assert.equal(await page.locator('.library-header').count(), 1, url);
     assert.equal(await page.locator('.library-footer').count(), 1, url);
   }
+  async function checkCatalogSpacing(entry) {
+    const result = await page.evaluate(() => {
+      const sidebar = document.querySelector('.catalog-sidebar');
+      const content = document.querySelector('.catalog-content');
+      const read = node => {
+        const style = getComputedStyle(node);
+        return [parseFloat(style.paddingTop), parseFloat(style.paddingBottom)];
+      };
+      const before = { sidebar: read(sidebar), content: read(content), outer: read(document.querySelector('main.main')) };
+      const sidebarStyle = sidebar.style.cssText, contentStyle = content.style.cssText;
+      sidebar.style.setProperty('--catalog-sidebar-space-top', before.sidebar[0] + 16 + 'px');
+      sidebar.style.setProperty('--catalog-sidebar-space-bottom', before.sidebar[1] + 8 + 'px');
+      const sidebarChanged = { sidebar: read(sidebar), content: read(content) };
+      sidebar.style.cssText = sidebarStyle;
+      content.style.setProperty('--catalog-content-space-top', before.content[0] + 24 + 'px');
+      content.style.setProperty('--catalog-content-space-bottom', before.content[1] + 12 + 'px');
+      const contentChanged = { sidebar: read(sidebar), content: read(content) };
+      content.style.cssText = contentStyle;
+      return { before, sidebarChanged, contentChanged };
+    });
+    assert.deepEqual(result.before.outer, [0, 0], entry + ': outer frame has no vertical padding');
+    assert.deepEqual(result.sidebarChanged.sidebar, result.before.sidebar.map((value, i) => value + [16, 8][i]));
+    assert.deepEqual(result.sidebarChanged.content, result.before.content, entry + ': index spacing leaves display spacing unchanged');
+    assert.deepEqual(result.contentChanged.content, result.before.content.map((value, i) => value + [24, 12][i]));
+    assert.deepEqual(result.contentChanged.sidebar, result.before.sidebar, entry + ': display spacing leaves index spacing unchanged');
+    pass(entry + ': independently adjustable index/display top and bottom spacing');
+  }
+  async function checkCatalogScrolling() {
+    await page.setViewportSize({ width: 1440, height: 420 });
+    await ready(base);
+    await page.evaluate(() => document.fonts.ready);
+    const position = () => page.evaluate(() => ({
+      sidebar: document.querySelector('.catalog-sidebar').scrollTop,
+      content: document.querySelector('.catalog-content').scrollTop,
+      page: scrollY
+    }));
+    const sidebar = await page.locator('.catalog-sidebar').boundingBox();
+    await page.mouse.move(sidebar.x + sidebar.width / 2, sidebar.y + 40);
+    await page.mouse.wheel(0, 180);
+    await page.waitForFunction(() => document.querySelector('.catalog-sidebar').scrollTop > 0);
+    const left = await position();
+    assert.equal(left.content, 0); assert.equal(left.page, 0);
+    const cover = page.locator('.card iframe').first();
+    await page.frameLocator('.card iframe').first().locator('body[data-library-ready="true"]').waitFor();
+    const frame = await cover.boundingBox(), content = await page.locator('.catalog-content').boundingBox();
+    await page.mouse.move(frame.x + frame.width / 2, Math.min(frame.y + frame.height / 2, content.y + content.height - 16));
+    await page.mouse.wheel(0, 240);
+    await page.waitForFunction(() => document.querySelector('.catalog-content').scrollTop > 0);
+    const right = await position();
+    assert.equal(right.sidebar, left.sidebar); assert.equal(right.page, 0);
+    await page.locator('.catalog-content').evaluate(node => { node.scrollTop = node.scrollHeight; });
+    const bottom = await position();
+    await page.mouse.move(content.x + content.width - 30, content.y + content.height - 16);
+    await page.mouse.wheel(0, 700);
+    await page.waitForTimeout(120);
+    assert.deepEqual(await position(), bottom, 'a wheel at the display boundary does not scroll the index or page');
+    await page.locator('.catalog-sidebar').evaluate(node => { node.scrollTop = node.scrollHeight; });
+    const leftBottom = await position();
+    await page.mouse.move(sidebar.x + sidebar.width / 2, sidebar.y + sidebar.height - 20);
+    await page.mouse.wheel(0, 700);
+    await page.waitForTimeout(120);
+    assert.deepEqual(await position(), leftBottom, 'a wheel at the index boundary does not scroll the display or page');
+    const link = page.locator('.card-info').first();
+    await link.scrollIntoViewIfNeeded();
+    const savedPosition = await position();
+    await link.click();
+    await page.locator('body[data-library-ready="true"]').waitFor();
+    await page.locator('.breadcrumbs a').first().click();
+    await page.locator('body[data-library-ready="true"]').waitFor();
+    const restored = expected => page.waitForFunction(value =>
+      Math.abs(document.querySelector('.catalog-sidebar').scrollTop - value.sidebar) < 2 &&
+      Math.abs(document.querySelector('.catalog-content').scrollTop - value.content) < 2,
+    expected, { timeout: 5000 });
+    await restored(savedPosition);
+    await page.reload();
+    await page.locator('body[data-library-ready="true"]').waitFor();
+    await restored(savedPosition);
+    await page.locator('.card-info').first().scrollIntoViewIfNeeded();
+    const backPosition = await position();
+    await page.locator('.card-info').first().click();
+    await page.locator('body[data-library-ready="true"]').waitFor();
+    await page.goBack();
+    await page.locator('body[data-library-ready="true"]').waitFor();
+    try { await restored(backPosition); } catch (error) {
+      error.message += '\nExpected: ' + JSON.stringify(backPosition) + '\nActual: ' + JSON.stringify(await position()) + '\nNavigation: ' + await page.evaluate(() => performance.getEntriesByType('navigation')[0]?.type);
+      throw error;
+    }
+    assert.equal((await position()).page, 0);
+    pass('native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions');
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await ready(base);
+  }
   for (const entry of ['index.html', 'single-web/components/index.html']) {
     await ready(base + entry);
+    await checkCatalogSpacing(entry);
     await page.locator('[data-category="gallery"]').click();
     await page.locator('#search').fill('Fan Gallery');
     await page.locator('[data-filter="hover"]').click();
@@ -79,6 +172,7 @@ async function main() {
     assert.equal(await page.locator('h1').textContent(), '按钮');
     pass(entry + ': categories, search, filters, cover, detail/return, keyboard and sections');
   }
+  await checkCatalogScrolling();
   await ready(base);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(output, 'catalog-desktop.png'), fullPage: true });
@@ -140,6 +234,7 @@ async function main() {
   await page.screenshot({ path: path.join(output, 'studio-mobile.png'), fullPage: true });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'mobile studio has no horizontal overflow');
   await ready(base);
+  await checkCatalogSpacing('mobile catalog');
   await page.screenshot({ path: path.join(output, 'catalog-mobile.png'), fullPage: true });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'mobile catalog has no horizontal overflow');
   pass('desktop/mobile layouts and shared alignment');
