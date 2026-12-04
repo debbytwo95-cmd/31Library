@@ -1,0 +1,123 @@
+{
+  "checks": [
+    "index.html: category/search/filter, actual cover hover/reset, cover/title navigation, return and refresh",
+    "single-web/components/index.html: category/search/filter, actual cover hover/reset, cover/title navigation, return and refresh",
+    "no idle or synthetic input, actual spring transforms/stagger, dimming, settled face, reverse and rapid switching",
+    "real keyboard Tab/Enter/Space, visible focus, blur and cancellation reset",
+    "all edited parameters and theme in actual clipboard, prompt and downloaded HTML; literal text and graphemes; reset retains tab/theme",
+    "1440px and 390px layout, 12 long rows and maximum size/gap fit and expand without clipping, refresh",
+    "component embedded twice in existing page: independent input/style, remount and destroy cleanup",
+    "downloaded HTML runs offline with edited configuration, embedded Inter and license",
+    "actual touch tap/return and touchcancel; reduced motion for touch and pointer"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": [
+    {
+      "phase": "rolling",
+      "active": 3,
+      "moving": true,
+      "config": {
+        "words": [
+          "Work",
+          "Studio",
+          "Journal",
+          "Contact"
+        ],
+        "fontSize": 32,
+        "stagger": 65,
+        "stiffness": 260,
+        "damping": 18,
+        "gap": 2,
+        "dim": 0.48
+      },
+      "positions": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0.5340965439697404,
+          0.1339686314027375,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "phase": "settled",
+      "active": 3,
+      "moving": false,
+      "config": {
+        "words": [
+          "Work",
+          "Studio",
+          "Journal",
+          "Contact"
+        ],
+        "fontSize": 32,
+        "stagger": 65,
+        "stiffness": 260,
+        "damping": 18,
+        "gap": 2,
+        "dim": 0.48
+      },
+      "positions": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -17,6 +17,10 @@ window.LibraryCategories = [
     "label": "画廊"
   },
   {
+    "id": "input",
+    "label": "输入"
+  },
+  {
     "id": "slider",
     "label": "滑块"
   },

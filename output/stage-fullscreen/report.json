@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "sequin-orrery-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
+    "light-bloom-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
+    "data-pixel-arc-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
+    "halftone-horizon-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
+    "ascii-field: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
+    "mobile fallback fills viewport; Tab stays inside, Esc and unmount restore scrolling",
+    "other categories unchanged; no page errors or missing resources"
+  ],
+  "errors": [],
+  "badResponses": []
+}

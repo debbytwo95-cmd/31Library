@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "index.html: category/search/filter, real cover hover/leave, title and cover navigation, return state and refresh",
+    "single-web/components/index.html: category/search/filter, real cover hover/leave, title and cover navigation, return state and refresh",
+    "normal motion: real WebGL autoplay before input, moving orbit/lens, real press pulse, rotation continues after leaving",
+    "focus does not activate lens; held keyboard activation/release and reduced motion stop continuous rendering",
+    "edited parameters/theme match code, actual clipboard, prompt and download; reset preserves tab/theme",
+    "downloaded offline HTML runs original WebGL2 effect with edited configuration",
+    "clipboard component integrates twice in an existing page; independent operation, remount and destroy",
+    "390px layout without overflow; real CDP touch contact/release/cancel resets",
+    "window blur clears pointer feedback while rotation continues",
+    "reset/pause stop rotation, preview/play resume; reduced motion freezes and preference restoration resumes autoplay"
+  ],
+  "errors": [],
+  "badResponses": []
+}

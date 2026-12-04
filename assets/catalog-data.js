@@ -1,6 +1,108 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "roll-links-studio",
+    "section": "components",
+    "category": "text",
+    "title": "Roll Links · 滚动链接",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "菜单文字逐字弹簧上滚，当前行高亮、其余行变淡，移出逐字回滚；支持键盘聚焦和轻触播放。",
+    "source": "用户提供的 DesignBookmark Roll Links 单文件源码：https://designbookmark.com/motion/roll-links；保留逐字弹簧并按仓库规范移除闲置自动轮播。",
+    "keywords": "文字 菜单 链接 滚动 逐字 弹簧 错峰 roll links designbookmark",
+    "previewHeight": 307,
+    "href": "./single-web/components/text/roll-links-studio/index.html"
+  },
+  {
+    "id": "odometer-studio",
+    "section": "components",
+    "category": "text",
+    "title": "Odometer · 里程表数字",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "description": "逐位弹簧驱动的浅鼓面数字，进位向左错峰传递，速度模糊与位宽伸缩随真实点击变化。",
+    "source": "用户提供的 DesignBookmark Odometer 完整 HTML 源码：https://designbookmark.com/motion/odometer；保留数字弹簧与鼓面算法，按仓库规范改为真实操作触发。",
+    "keywords": "数字 里程表 计数器 滚动 进位 弹簧 鼓面 odometer rolling counter DesignBookmark",
+    "previewHeight": 240,
+    "href": "./single-web/components/text/odometer-studio/index.html"
+  },
+  {
+    "id": "color-picker-studio",
+    "section": "components",
+    "category": "input",
+    "title": "Color Picker · 颜色选择器",
+    "interactions": [
+      "hover",
+      "press",
+      "drag",
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "色块弹簧展开为颜色面板，支持四种格式变形、透明度、屏幕取色、色板排序与实时对比度。",
+    "source": "Arc UI Color picker：https://uiarc.dev/components/color-picker；根据公开 registry 源码适配 Vue 工作台与独立 DOM 弹簧运行时。",
+    "keywords": "颜色 色彩 取色器 色板 对比度 hex rgb hsl oklch eyedropper color picker",
+    "previewHeight": 560,
+    "href": "./single-web/components/input/color-picker-studio/index.html"
+  },
+  {
+    "id": "sequin-orrery-studio",
+    "section": "components",
+    "category": "background",
+    "title": "Sequin Orrery · 光珠星环",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "WebGL",
+      "GLSL",
+      "JavaScript"
+    ],
+    "description": "透视光珠环带与柔焦散景，指针透镜放大扭转，横扫带动轨道、点击扩散冲击波；默认自动旋转。",
+    "source": "用户提供的 Originkit Sequin Orrery React / TypeScript 源码（未附公开来源链接）；保留 WebGL2 着色器、色带 LUT 与环表算法。",
+    "keywords": "背景 星环 光珠 星轨 轨道 透镜 冲击波 散景 sequin orrery originkit webgl2",
+    "previewHeight": 260,
+    "href": "./single-web/components/background/sequin-orrery-studio/index.html"
+  },
+  {
+    "id": "light-bloom-studio",
+    "section": "components",
+    "category": "background",
+    "title": "Light Bloom · 边缘光晕",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "WebGL",
+      "GLSL",
+      "JavaScript"
+    ],
+    "description": "紫色边缘光晕与光束默认自动呼吸、漂移，光源沿出光边缘跟随指针；移出后居中并继续流动。",
+    "source": "用户提供的 Originkit Light Bloom React / TypeScript 源码（未附公开来源链接），保留片元着色器并适配 Vue 工作台与原生交付。",
+    "keywords": "背景 紫色 边缘 光晕 光束 呼吸 漂移 light bloom shafts originkit shader",
+    "previewHeight": 280,
+    "href": "./single-web/components/background/light-bloom-studio/index.html"
+  },
+  {
     "id": "data-pixel-arc-studio",
     "section": "components",
     "category": "background",

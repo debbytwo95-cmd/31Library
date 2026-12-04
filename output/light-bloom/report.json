@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "index.html: search/category/filter, live cover hover/leave, title/cover navigation, return and refresh",
+    "single-web/components/index.html: search/category/filter, live cover hover/leave, title/cover navigation, return and refresh",
+    "normal motion: autoplay changes real WebGL pixels before input and keeps playing after pointer release",
+    "both variants, all four directions, dark theme, held keyboard activation/release, focus and reduced motion",
+    "edited configuration and dark background match code, actual clipboard/prompt and downloaded HTML; reset preserves code tab and theme while restoring parameters",
+    "downloaded example runs offline with the edited parameters and real WebGL interaction",
+    "actual copied component integrates twice in an existing page; independent operation and destroy remove drawing and listeners",
+    "390px layout has no horizontal overflow; native touch contact/release/cancel reset",
+    "window blur clears active interaction while autoplay continues",
+    "reset pauses, preview resumes, reduced motion stops autoplay and preference restoration resumes"
+  ],
+  "errors": [],
+  "badResponses": []
+}

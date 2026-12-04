@@ -376,7 +376,7 @@
 }
 
 .main-shell .stage-themes button:focus-visible {
-    outline: 2px solid var(--stage-inverse, var(--library-focus-ring));
+      outline: 2px solid var(--library-focus-ring);
     outline-offset: var(--library-space-1);
 }
 

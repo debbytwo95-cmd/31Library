@@ -255,12 +255,59 @@
 }
 
 .library-property-color-value {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
     margin-left: auto;
     min-width: 0;
 }
+
+.main-shell .settings .library-property .library-property-native-color {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.main-shell .settings .library-property-color-trigger {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.main-shell .settings .library-property-color-trigger:focus-visible {
+    outline: 1.5px solid var(--library-focus-ring);
+    outline-offset: 2px;
+}
+.main-shell .settings .library-property-color-trigger:disabled { cursor: not-allowed; }
+
+/* The shared Color Picker panel lives in the top layer, outside parameter row styles. */
+.library-color-picker.library-property-picker {
+    --picker-width: min(304px, calc(100vw - 32px));
+    position: fixed;
+    inset: auto;
+    display: block;
+    width: var(--picker-width);
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: transparent;
+    pointer-events: none;
+    z-index: var(--library-z-dialog);
+    color-scheme: light;
+}
+.library-property-picker:not(:popover-open)[popover] { display: none; }
+.library-property-picker > .cp-trigger { visibility: hidden; pointer-events: none; }
+.library-property-picker > .cp-float { inset: 0 auto auto 0; }
+.library-color-picker.library-property-picker .cp-panel { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.library-property-picker[hidden] { display: none !important; }
 
 .main-shell .settings .library-property input[type=color] {
     appearance: none;

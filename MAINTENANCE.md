@@ -1,10 +1,16 @@
 # 新增与维护清单
 
+里程表数字专项：构建并复用或启动 `npm run preview` 后，运行 `node scripts/odometer-browser.cjs`。覆盖双索引、普通动效的滚动与模糊、进位与收拢、参数交付、离线 HTML、多实例与销毁、减少动态效果及手机触屏；结果见 `output/odometer/report.json`。
+
+颜色选择器专项：构建并复用或启动 `npm run preview` 后，运行 `node scripts/color-picker-browser.cjs`；颜色转换与透明度对比度测试为 `node --test scripts/color-picker.test.cjs`（也纳入 `npm test`）。双索引、正常动效、触屏取消、交付及多实例验证结果见 `output/color-picker/report.json`。
+
 执行依据为 [STANDARDS.md](./STANDARDS.md)、[DESIGN.md](./DESIGN.md) 与 [NAMING.md](./NAMING.md)。状态反馈及完整响应式规则仍待后续补充。
 
 每次让 AI 复刻效果时，可复制[效果复刻指令模板](./REPLICATION.md)，其中包含登记、同步索引、双入口跳转及仓库子路径验证要求。
 
 ## 新增项目
+
+滚动链接专项：构建并启动或复用 `npm run preview` 后，运行 `node scripts/roll-links.browser.cjs`。覆盖双索引的分类、搜索、封面真实交互和跳转；正常弹簧的逐字错峰、结束与回滚；键盘、触屏取消、减少动态效果、参数与三种交付、离线示例、窄屏长菜单及双实例销毁。报告与截图位于 `output/roll-links/`。
 
 1. 判断属于组件、区块或实验室，确定稳定英文标识；同结构的参数变化保留在项目内部。
 2. 组件放在 `single-web/components/<分类>/<项目>/`；新分类先建立分类目录，空分类保留 `.gitkeep`。在项目内建立轻量入口 `index.html`、Vue 工作台 `Studio.vue`、独立效果实现和必要资源；参考相邻项目的 `data-page`、`data-root` 与模块入口。预览与导出调用同一效果实现。
@@ -73,3 +79,7 @@ GitHub Pages 由 `.github/workflows/pages.yml` 在 master 推送时构建发布�
 - 列表和各详情页的导航、页脚左右对齐，字体和内边距一致；短页与长页切换不因滚动条出现而横向跳动。
 
 脚本检查覆盖登记、链接、部分交互状态及交付逻辑；不覆盖浏览器排版、真实设备输入或 WebGL 画面。
+
+背景详情的全屏功能在构建后运行 `node scripts/stage-fullscreen.browser.cjs`。脚本自行提供仓库子路径服务，在正常动态效果下从真实索引进入各背景效果，检查按钮对齐、原生全屏与 Esc、画布铺满与真实输入、参数和焦点保留、封面及导出隔离，以及手机视口的替代全屏、焦点约束和卸载清理。截图与报告位于 `output/stage-fullscreen/`。
+
+共用参数颜色面板在构建后运行 `node scripts/property-color-pickers.browser.cjs`。检查所有含颜色参数的工作台、面板真实展开与拖动、格式和 Hex 双向同步、无效草稿、六位色值、重置与焦点恢复、手机视口定位、禁用与卸载，以及独立 Color Picker 的透明度和面板 ID。截图与报告位于 `output/property-color-pickers/`。

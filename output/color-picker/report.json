@@ -1,0 +1,30 @@
+{
+  "checks": [
+    "index.html: search, input category, hover/reset cover, detail link and return state",
+    "single-web/components/index.html: search, input category, hover/reset cover, detail link and return state",
+    "normal motion: intermediate clip, settled panel, 2D/hue/alpha drag and keyboard sliders",
+    "four color formats, invalid draft/shake, two-stage Escape, format morph, composited contrast",
+    "save/cap/apply, keyboard remove/reorder/roving focus and actual pointer reorder",
+    "edited color/format/swatches/theme snapshot in code, real clipboard, prompt, download; reset preserves tab/theme",
+    "offline exported HTML runs; copied isolated CSS in existing page, two instances, remount and destroy",
+    "reduced motion retains full input and skips morph; refresh mounts default closed state",
+    "390px layout, true touchscreen picking/drag/cancel without stuck active state",
+    "no page errors or failed HTTP resources"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": {
+    "intermediate": {
+      "clip": "inset(0px 148.165px 373.3px 0px round 22.1516px)",
+      "opacity": "0"
+    },
+    "open": "clip-path: inset(0px round 26px); opacity: 1;"
+  },
+  "manualChecks": [
+    {
+      "name": "系统 EyeDropper 实际选色",
+      "status": "未验证",
+      "reason": "桌面浏览器控制服务未返回可用窗口；自动化检查不替代系统取色界面实际拾取。"
+    }
+  ]
+}

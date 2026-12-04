@@ -48,12 +48,7 @@ html:not([data-cover]) .main-shell .workspace .stage-top .stage-themes {
     --library-theme-icon-color: var(--library-text-tertiary);
     --library-theme-selected-icon-color: var(--library-text-primary);
     background: var(--library-theme-switch-bg);
-}
-html:not([data-cover]) .main-shell .workspace .stage[data-theme=dark] .stage-themes {
-    --library-theme-switch-bg: rgba(255, 255, 255, .06);
-    --library-theme-selected-bg: rgba(255, 255, 255, .12);
-    --library-theme-icon-color: var(--library-text-quaternary);
-    --library-theme-selected-icon-color: var(--library-text-on-inverse);
+    color: var(--library-text-tertiary);
 }
 html:not([data-cover]) .main-shell .workspace .stage-top .stage-themes button.selected { background: var(--library-theme-selected-bg); }
 html:not([data-cover]) .main-shell .workspace.lab-workspace .stage { min-height: 0; }
@@ -65,6 +60,62 @@ html:not([data-cover]) .main-shell .workspace:is([data-category=background], [da
     background: transparent;
 }
 html:not([data-cover]) .main-shell .workspace:is([data-category=background], [data-category=backgrounds]) .stage > .field { min-height: 0; }
+/* Background previews share a fullscreen control aligned with the theme switch. */
+html:not([data-cover]):has(.stage:is(:fullscreen, [data-stage-fullscreen])) { scrollbar-gutter: auto; }
+html:not([data-cover]) .main-shell .workspace[data-category=background] .stage > .stage-top {
+    height: var(--library-control-md);
+}
+.main-shell .stage-fullscreen {
+    position: absolute;
+    inset: var(--library-space-5) auto auto var(--library-space-5);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: var(--library-control-md);
+    height: var(--library-control-md);
+    padding: 0;
+    border: 0;
+    border-radius: var(--library-radius-sm);
+    background: var(--library-bg-subtle);
+    color: var(--library-text-tertiary);
+    cursor: pointer;
+}
+.main-shell .stage-fullscreen::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: url("icons/arrow-expand-04.svg") center / contain no-repeat;
+}
+.main-shell .stage-fullscreen:hover { background: var(--library-bg-page); color: var(--library-text-primary); }
+.main-shell .stage-fullscreen:focus-visible { outline: 2px solid var(--library-focus-ring); outline-offset: var(--library-space-1); }
+.main-shell .stage-fullscreen[aria-busy=true] { cursor: wait; }
+html:not([data-cover]) .main-shell .workspace[data-category=background] .stage:is(:fullscreen, [data-stage-fullscreen]) {
+    width: 100vw;
+    height: 100dvh;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+html:not([data-cover]) .main-shell .workspace[data-category=background] .stage[data-stage-fullscreen=fallback] {
+    position: fixed;
+    inset: 0;
+    z-index: var(--library-z-dialog);
+}
+html:not([data-cover]) .main-shell .workspace[data-category=background] .stage:is(:fullscreen, [data-stage-fullscreen]) > .field {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+}
+html:not([data-cover]) .main-shell .workspace[data-category=background] .stage:is(:fullscreen, [data-stage-fullscreen]) > .field > * {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+}
 html:not([data-cover]) .main-shell .workspace .settings {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

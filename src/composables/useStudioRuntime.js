@@ -24,6 +24,7 @@ export function useStudioRuntime(scripts) {
   let observer;
   let stage;
   let button;
+  let destroyColorPickers;
   function report() {
     if (button) stage.style.setProperty('--cover-component-height', button.offsetHeight + 'px');
     parent.postMessage({ type: 'library:cover-size', height: stage.offsetHeight }, location.origin);
@@ -51,11 +52,16 @@ export function useStudioRuntime(scripts) {
       document.addEventListener('pointerleave', blur);
     } else if (document.querySelector('.main-shell .settings')) {
       await loadScript({ src: site.href('assets/property-controls.js') });
+      if (!disposed && document.querySelector('.main-shell .settings input[type=color]')) {
+        const { mountPropertyColorPickers } = await import('./property-color-pickers.js');
+        if (!disposed) destroyColorPickers = mountPropertyColorPickers(site);
+      }
     }
     if (!disposed) document.body.dataset.libraryReady = 'true';
   });
   onBeforeUnmount(() => {
     disposed = true;
+    destroyColorPickers?.();
     observer?.disconnect();
     stage?.removeEventListener('click', open);
     document.removeEventListener('pointerleave', blur);

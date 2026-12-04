@@ -1,0 +1,8 @@
+@import './component.css';
+.orrery-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 20px;margin-top:16px}
+.orrery-control{min-width:0}
+.orrery-control label{margin:0 0 8px}
+.settings-state{margin-inline-start:8px;font-size:12px;font-weight:400;color:var(--library-text-tertiary)}
+.workspace .field{display:flex;justify-content:center}
+@media(max-width:959px){.orrery-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.orrery-controls{grid-template-columns:minmax(0,1fr)}.settings-heading h2{flex-wrap:wrap;gap:8px}}

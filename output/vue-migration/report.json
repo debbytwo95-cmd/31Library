@@ -5,6 +5,13 @@
     "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
     "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
+    "roll-links-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "odometer-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "color-picker-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "sequin-orrery-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "light-bloom-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "data-pixel-arc-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "smoky-text-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "line-rise-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "fade-left-to-right-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "download-button-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
@@ -41,6 +48,41 @@
   "errors": [],
   "badResponses": [],
   "downloads": [
+    {
+      "id": "roll-links-studio",
+      "filename": "roll-links.html",
+      "bytes": 61241
+    },
+    {
+      "id": "odometer-studio",
+      "filename": "odometer.html",
+      "bytes": 61635
+    },
+    {
+      "id": "color-picker-studio",
+      "filename": "color-picker.html",
+      "bytes": 141043
+    },
+    {
+      "id": "sequin-orrery-studio",
+      "filename": "sequin-orrery.html",
+      "bytes": 64851
+    },
+    {
+      "id": "light-bloom-studio",
+      "filename": "light-bloom.html",
+      "bytes": 15371
+    },
+    {
+      "id": "data-pixel-arc-studio",
+      "filename": "data-pixel-arc.html",
+      "bytes": 12407
+    },
+    {
+      "id": "smoky-text-studio",
+      "filename": "smoky-text.html",
+      "bytes": 64200
+    },
     {
       "id": "line-rise-studio",
       "filename": "line-rise.html",
@@ -184,7 +226,7 @@
     {
       "id": "fluid-glow",
       "filename": "fluid-glow.html",
-      "bytes": 12710
+      "bytes": 12709
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "base": "http://127.0.0.1:8181/31Library/",
+  "checks": [
+    "index.html: search, text category, press filter, live hover/reset, detail, refresh and return",
+    "single-web/components/index.html: search, text category, press filter, live hover/reset, detail, refresh and return",
+    "normal motion: idle, click, moving drum/blur, settled, Enter and Space",
+    "carry 999→1,000, shrinking high columns and rapid retargeting",
+    "different parameter snapshot, code tab, actual clipboard code/prompt, HTML download and reset preserves theme/tab",
+    "offline exported HTML runs, copied code in existing page, two isolated instances and destroy removes filters/events",
+    "reduced motion and loss-of-focus settlement",
+    "390px touch viewport, real tap, cancellation and no horizontal overflow",
+    "no page errors or failed resources"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": {
+    "state": "moving",
+    "blur": [
+      "0 0",
+      "0 0",
+      "0 0",
+      "0 0",
+      "0 5",
+      "0 5"
+    ],
+    "transforms": [
+      "translate3d(-50%, -25.81px, 0px) scaleY(0.444)",
+      "translate3d(-50%, 0px, 0px) scaleY(1)",
+      "translate3d(-50%, 25.81px, 0px) scaleY(0.444)",
+      "translate3d(-50%, 28.73px, 0px) scaleY(0.071)",
+      "translate3d(-50%, -25.81px, 0px) scaleY(0.444)",
+      "translate3d(-50%, 0px, 0px) scaleY(1)",
+      "translate3d(-50%, 25.81px, 0px) scaleY(0.444)",
+      "translate3d(-50%, 28.73px, 0px) scaleY(0.071)",
+      "translate3d(-50%, -25.81px, 0px) scaleY(0.444)",
+      "translate3d(-50%, 0px, 0px) scaleY(1)",
+      "translate3d(-50%, 25.81px, 0px) scaleY(0.444)",
+      "translate3d(-50%, 28.73px, 0px) scaleY(0.071)",
+      "translate3d(-50%, -25.81px, 0px) scaleY(0.444)",
+      "translate3d(-50%, 0px, 0px) scaleY(1)",
+      "translate3d(-50%, 25.81px, 0px) scaleY(0.444)",
+      "translate3d(-50%, 28.73px, 0px) scaleY(0.071)",
+      "translate3d(-50%, -28.73px, 0px) scaleY(0.071)",
+      "translate3d(-50%, -19.2px, 0px) scaleY(0.745)",
+      "translate3d(-50%, 10.72px, 0px) scaleY(0.928)",
+      "translate3d(-50%, 28.71px, 0px) scaleY(0.078)",
+      "translate3d(-50%, -26.88px, 0px) scaleY(0.359)",
+      "translate3d(-50%, -2.67px, 0px) scaleY(0.996)",
+      "translate3d(-50%, 24.52px, 0px) scaleY(0.525)",
+      "translate3d(-50%, 28.73px, 0px) scaleY(0.071)"
+    ]
+  }
+}

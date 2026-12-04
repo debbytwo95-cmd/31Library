@@ -1,0 +1,4 @@
+.library-sequin-orrery{position:relative;isolation:isolate;overflow:hidden;width:100%;min-width:0;aspect-ratio:3/2;touch-action:pan-y;cursor:crosshair}
+.library-sequin-orrery>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.library-sequin-orrery:focus-visible{outline:2px solid #687a70;outline-offset:-4px}
+.library-sequin-orrery>.orrery-fallback{position:relative;display:block;padding:24px;color:#888;font:14px/1.6 system-ui}

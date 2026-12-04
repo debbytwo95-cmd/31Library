@@ -1,0 +1,172 @@
+/* Build + npm run preview first. Real browser input, normal motion and offline delivery. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const base = process.argv[2] || 'http://127.0.0.1:8181/31Library/';
+const detail = new URL('single-web/components/text/roll-links-studio/index.html',base).href;
+const output = path.resolve(__dirname,'../output/roll-links');
+const report = { checks:[],errors:[],badResponses:[],motion:[] };
+const pass = name => { report.checks.push(name);console.log('PASS:',name); };
+let browser;
+async function main() {
+    await fs.mkdir(output,{ recursive:true });
+    browser=await chromium.launch({ headless:true,...(process.platform==='win32' ? { channel:'msedge' } : {}) });
+    const context=await browser.newContext({ viewport:{ width:1440,height:1000 },reducedMotion:'no-preference',permissions:['clipboard-read','clipboard-write'],acceptDownloads:true });
+    const page=await context.newPage();
+    const observe=page => {
+        page.on('pageerror',error => report.errors.push(error.message));
+        page.on('response',response => { if(response.status()>=400) report.badResponses.push(response.url()); });
+    };
+    observe(page);
+    const ready=() => page.locator('body[data-library-ready="true"]').waitFor();
+    const root=page.locator('#roll-links'), buttons=root.locator('button');
+    const state=() => root.evaluate(node => node.libraryComponent.inspect());
+    const settled=() => page.waitForFunction(() => document.getElementById('roll-links').dataset.moving==='false');
+    const range=async (id,value) => page.locator('#'+id).evaluate((node,value) => { node.value=String(value);node.dispatchEvent(new Event('input',{ bubbles:true })); },value);
+    for(const entry of ['index.html','single-web/components/index.html']) {
+        await page.goto(new URL(entry,base).href);await ready();
+        await page.locator('[data-category="text"]').click();await page.locator('#search').fill('Roll Links');
+        await page.locator('[data-filter="hover"]').click();assert.equal(await page.locator('.card').count(),1);
+        const card=page.locator('[data-project="roll-links-studio"]'), cover=page.frameLocator('[data-project="roll-links-studio"] iframe');
+        await cover.locator('body[data-library-ready="true"]').waitFor();
+        const coverRoot=cover.locator('#roll-links');assert.equal(await coverRoot.getAttribute('data-active'),'-1');
+        await coverRoot.locator('button').nth(1).hover();
+        await coverRoot.locator('.is-active').waitFor();assert.equal(await coverRoot.getAttribute('data-active'),'1');
+        assert.equal(await cover.locator('.stage-top').isVisible(),false);
+        assert.equal(await card.evaluate(node => getComputedStyle(node).boxShadow),'none');
+        await page.locator('#search').hover();
+        await cover.locator('#roll-links[data-active="-1"][data-moving="false"]').waitFor();
+        if(entry==='index.html') await coverRoot.locator('button').first().click();else await card.locator('.card-info').click();
+        await page.waitForURL(detail);await ready();
+        await page.locator('.breadcrumbs a').first().click();await ready();
+        assert.equal(await page.locator('#search').inputValue(),'Roll Links');assert.equal(await page.locator('.card').count(),1);
+        await page.reload();await ready();assert.equal(await page.locator('.card').count(),1);
+        pass(entry+': category/search/filter, actual cover hover/reset, cover/title navigation, return and refresh');
+    }
+    await page.goto(detail);await ready();await page.evaluate(() => document.fonts.ready);await page.waitForTimeout(900);
+    assert.equal((await state()).active,-1);assert.equal((await state()).moving,false);
+    await page.waitForTimeout(1300);assert.equal((await state()).moving,false);
+    assert.deepEqual(await buttons.evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),['Work','Studio','Journal','Contact']);
+    // All three phases: rest, physically moving, settled on the second face, then rolled back.
+    await range('stagger',65);await range('stiffness',260);await range('damping',18);
+    await buttons.nth(3).hover();await page.waitForTimeout(90);
+    const during=await state();report.motion.push({ phase:'rolling',...during });
+    assert.equal(during.active,3);assert.equal(during.moving,true);
+    assert.ok(during.positions[3][0]>during.positions[3].at(-1)+0.05,'left-to-right stagger is visible');
+    await page.locator('#preview-panel').screenshot({ path:path.join(output,'motion.png') });
+    await settled();const after=await state();report.motion.push({ phase:'settled',...after });
+    assert.ok(after.positions[3].every(value => value===1));
+    assert.equal(await buttons.nth(0).evaluate(node => getComputedStyle(node).opacity),'0.48');
+    assert.equal(await buttons.nth(3).evaluate(node => getComputedStyle(node).opacity),'1');
+    await page.locator('#preview-tab').hover();await settled();
+    assert.ok((await state()).positions.flat().every(value => value===0));assert.equal((await state()).active,-1);
+    await range('stagger',80);
+    for(let i=0;i<12;i++) { await buttons.nth(i%4).hover();await page.waitForTimeout(16); }
+    await page.locator('#preview-tab').hover();await settled();
+    assert.ok((await state()).positions.flat().every(value => value===0),'rapid reversals leave no stale stagger timers');
+    await root.evaluate(node => { node.dispatchEvent(new PointerEvent('pointerover',{ bubbles:true,pointerType:'mouse' }));node.querySelector('button').click(); });
+    assert.equal((await state()).active,-1);
+    pass('no idle or synthetic input, actual spring transforms/stagger, dimming, settled face, reverse and rapid switching');
+
+    await page.locator('[data-stage-theme="dark"]').focus();await page.keyboard.press('Tab');
+    assert.equal((await state()).active,0);assert.equal(await buttons.first().evaluate(node => node.matches(':focus-visible')),true);
+    await page.keyboard.press('Enter');await page.waitForTimeout(80);assert.equal((await state()).moving,true);
+    await page.keyboard.press('Tab');assert.equal((await state()).active,1);
+    await page.keyboard.press('Space');await page.waitForTimeout(80);assert.equal((await state()).moving,true);
+    await page.locator('#preview-tab').focus();await settled();assert.equal((await state()).active,-1);
+    await buttons.first().hover();await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    assert.equal((await state()).moving,false);assert.equal((await state()).active,-1);
+    await buttons.nth(2).hover();await root.dispatchEvent('pointercancel');assert.equal((await state()).moving,false);
+    await page.locator('#preview-tab').hover();
+    pass('real keyboard Tab/Enter/Space, visible focus, blur and cancellation reset');
+
+    const editedWords=['Portfolio','关于我们','Journal <tag> & "text"','e\u0301 👩🏽‍💻'];
+    await page.locator('#words').fill(editedWords.join(', '));
+    for(const [id,value] of [['fontSize',45],['stagger',55],['stiffness',510],['damping',21],['gap',12],['dim',0.28]]) await range(id,value);
+    assert.equal(await root.locator('tag').count(),0);
+    assert.equal(await buttons.nth(3).locator('.library-roll-links-char').count(),3,'graphemes remain whole');
+    await page.locator('[data-stage-theme="dark"]').click();await page.locator('#code-tab').click();
+    await page.waitForFunction(() => document.getElementById('source-code').textContent.includes('"stagger":55'));
+    await page.locator('#copy-code').click();await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state==='success');
+    const snippet=await page.evaluate(() => navigator.clipboard.readText());
+    for(const value of ['"fontSize":45','"stagger":55','"stiffness":510','"damping":21','"gap":12','"dim":0.28','data-appearance="dark"','data:font/ttf;base64,','Inter font license']) assert.ok(snippet.includes(value),value);
+    assert.ok(!snippet.includes('class="main-shell"'));
+    await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState==='copied');
+    const prompt=await page.evaluate(() => navigator.clipboard.readText());
+    for(const value of ['45 px','55 ms','510 s⁻²','21 s⁻¹','12 px','0.28','dark','无自动演示']) assert.ok(prompt.includes(value),value);
+    const downloading=page.waitForEvent('download');await page.locator('#download').click();const download=await downloading;
+    assert.equal(await download.failure(),null);const offlinePath=path.join(output,download.suggestedFilename());await download.saveAs(offlinePath);
+    await fs.writeFile(path.join(output,'component.html'),snippet);await fs.writeFile(path.join(output,'prompt.txt'),prompt);
+    await page.locator('#reset').click();assert.equal(await page.locator('#code-panel').isVisible(),true);
+    assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');
+    for(const [id,value] of [['fontSize','32'],['stagger','30'],['stiffness','380'],['damping','24'],['gap','2'],['dim','0.48']]) assert.equal(await page.locator('#'+id).inputValue(),value);
+    await page.locator('#preview-tab').click();await settled();assert.equal((await state()).active,-1);
+    pass('all edited parameters and theme in actual clipboard, prompt and downloaded HTML; literal text and graphemes; reset retains tab/theme');
+
+    await page.locator('[data-stage-theme="light"]').click();await page.locator('#preview-tab').focus();
+    await page.evaluate(() => scrollTo({ top:0,behavior:'instant' }));await page.screenshot({ path:path.join(output,'desktop.png'),fullPage:true });
+    await page.setViewportSize({ width:390,height:844 });await page.waitForTimeout(200);
+    await page.screenshot({ path:path.join(output,'mobile.png'),fullPage:true });
+    await page.locator('#words').fill(Array.from({ length:12 },(_,i) => 'Extra long navigation label '+i).join(', '));
+    await range('fontSize',72);await range('gap',20);await page.waitForTimeout(100);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth+1));
+    const bounds=await root.boundingBox(), stage=await page.locator('#preview-panel').boundingBox();
+    assert.ok(bounds.x>=stage.x && bounds.x+bounds.width<=stage.x+stage.width+1);
+    assert.ok(bounds.y>=stage.y+55 && bounds.y+bounds.height<=stage.y+stage.height-20,'many rows expand stage');
+    await page.locator('#words').fill('W'.repeat(40));await page.waitForTimeout(100);
+    assert.ok(await root.locator('button').evaluate(node => node.scrollWidth<=node.getBoundingClientRect().width+1),'maximum-width 40-character label fits the narrow container');
+    await page.locator('#reset').click();await page.reload();await ready();
+    pass('1440px and 390px layout, 12 long rows and maximum size/gap fit and expand without clipping, refresh');
+
+    const embedded=await context.newPage();observe(embedded);
+    const duplicate=snippet.replace(/(<nav class="library-roll-links"[^>]*><\/nav>)/,'$1$1');
+    await embedded.setContent('<!doctype html><html><body><h1>Existing page</h1><button id="existing">Existing control</button><main>'+duplicate+'</main></body></html>');
+    await embedded.evaluate(() => document.fonts.ready);
+    const instances=embedded.locator('.library-roll-links');assert.equal(await instances.count(),2);
+    await instances.nth(0).locator('button').first().hover();
+    assert.equal(await instances.nth(0).getAttribute('data-active'),'0');assert.equal(await instances.nth(1).getAttribute('data-active'),'-1');
+    await embedded.locator('#existing').hover();await instances.nth(1).locator('button').nth(1).click();
+    assert.equal(await instances.nth(1).getAttribute('data-active'),'1');
+    assert.notEqual(await embedded.locator('#existing').evaluate(node => getComputedStyle(node).fontSize),'45px');
+    await embedded.evaluate(() => {
+        const first=document.querySelector('.library-roll-links');window.old=first.libraryComponent;
+        LibraryRollLinks.mount(first,{ words:['One','Two'] });window.old.update({ words:['Stale'] });
+    });
+    assert.deepEqual(await instances.nth(0).locator('button').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),['One','Two']);
+    await instances.nth(0).evaluate(node => node.libraryComponent.destroy());
+    await instances.nth(0).locator('button').first().click();
+    assert.equal(await instances.nth(0).getAttribute('data-active'),'-1');assert.equal(await instances.nth(0).getAttribute('data-moving'),'false');
+    await instances.nth(1).evaluate(node => node.libraryComponent.destroy());await embedded.close();
+    pass('component embedded twice in existing page: independent input/style, remount and destroy cleanup');
+
+    const offline=await context.newPage();observe(offline);await offline.route('http**/*',route => route.abort());
+    await offline.goto(pathToFileURL(offlinePath).href);await offline.evaluate(() => document.fonts.ready);
+    assert.equal(await offline.locator('.library-roll-links').getAttribute('data-active'),'-1');
+    await offline.locator('.library-roll-links button').first().hover();
+    await offline.locator('.library-roll-links[data-moving="false"][data-active="0"]').waitFor();
+    assert.equal(await offline.locator('.library-roll-links').evaluate(node => node.libraryComponent.inspect().config.fontSize),45);
+    await offline.close();pass('downloaded HTML runs offline with edited configuration, embedded Inter and license');
+
+    const touchContext=await browser.newContext({ viewport:{ width:390,height:844 },hasTouch:true,isMobile:true,reducedMotion:'no-preference' });
+    const touch=await touchContext.newPage();observe(touch);await touch.goto(detail);await touch.locator('body[data-library-ready="true"]').waitFor();
+    await touch.locator('#roll-links button').first().tap();
+    await touch.locator('#roll-links[data-active="0"]').waitFor();
+    await touch.locator('#roll-links[data-active="-1"][data-moving="false"]').waitFor();
+    const cdp=await touchContext.newCDPSession(touch), box=await touch.locator('#roll-links button').nth(1).boundingBox();
+    await cdp.send('Input.dispatchTouchEvent',{ type:'touchStart',touchPoints:[{ x:box.x+box.width/2,y:box.y+box.height/2 }] });
+    await cdp.send('Input.dispatchTouchEvent',{ type:'touchCancel',touchPoints:[] });
+    assert.equal(await touch.locator('#roll-links').getAttribute('data-active'),'-1');
+    await touch.emulateMedia({ reducedMotion:'reduce' });
+    await touch.locator('#roll-links button').nth(2).tap();assert.equal(await touch.locator('#roll-links').getAttribute('data-moving'),'false');
+    await touchContext.close();
+    await page.setViewportSize({ width:1440,height:1000 });await page.emulateMedia({ reducedMotion:'reduce' });
+    await buttons.nth(2).hover();assert.equal((await state()).moving,false);assert.ok((await state()).positions[2].every(value => value===1));
+    await page.locator('#preview-tab').hover();assert.ok((await state()).positions.flat().every(value => value===0));
+    await context.close();pass('actual touch tap/return and touchcancel; reduced motion for touch and pointer');
+    assert.deepEqual(report.errors,[]);assert.deepEqual(report.badResponses,[]);
+}
+main().catch(error => { report.failure=error.stack;console.error(error);process.exitCode=1; }).finally(async () => {
+    await fs.mkdir(output,{ recursive:true });await fs.writeFile(path.join(output,'report.json'),JSON.stringify(report,null,2));await browser?.close();
+});

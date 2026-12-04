@@ -1,0 +1,12 @@
+.library-odometer { display:inline-flex;position:relative;max-width:100%;--odo-text:#17181a;--odo-muted:#6f6e68; }
+.library-odometer[data-appearance=dark] { --odo-text:#fff;--odo-muted:#9a9a9a; }
+.library-odometer .library-odometer-value { appearance:none;display:inline-flex;align-items:center;border:0;padding:8px 4px;background:transparent;color:var(--odo-text);font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:var(--odo-font-size,32px);font-weight:600;letter-spacing:-.03em;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent; }
+.library-odometer .library-odometer-value:focus-visible { outline:2px solid currentColor;outline-offset:6px;border-radius:12px; }
+.library-odometer .library-odometer-track { position:relative;display:inline-flex;align-items:center;height:1.32em;overflow:hidden;font-variant-numeric:tabular-nums;line-height:1;vertical-align:middle;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent); }
+.library-odometer .library-odometer-column { position:relative;display:block;height:1em;flex:none;will-change:transform,width; }
+.library-odometer .library-odometer-digit { position:absolute;left:50%;top:0;height:1em;line-height:1;will-change:transform,opacity; }
+.library-odometer .library-odometer-separator,.library-odometer .library-odometer-prefix { display:block;flex:none;line-height:1;text-align:center;overflow:hidden; }
+.library-odometer .library-odometer-prefix { color:var(--odo-muted);margin-right:.04em; }
+.library-odometer .library-odometer-probe { position:absolute;left:0;top:0;visibility:hidden;line-height:1; }
+.library-odometer .library-odometer-filters { position:absolute;width:0;height:0;pointer-events:none; }
+.library-odometer .library-odometer-status { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }

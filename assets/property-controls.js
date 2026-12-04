@@ -67,7 +67,10 @@
                 syncers.push(() => row.classList.toggle('is-disabled', control.disabled));
             }
         }
-        const sync = () => syncers.forEach(update => update());
+        const sync = () => {
+            syncers.forEach(update => update());
+            panel.dispatchEvent(new Event('library:properties-sync'));
+        };
         panel.addEventListener('input', sync);
         panel.addEventListener('change', sync);
         panel.addEventListener('click', () => queueMicrotask(sync));
