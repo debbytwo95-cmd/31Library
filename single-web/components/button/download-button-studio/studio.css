@@ -6,6 +6,7 @@
 .stage[data-theme=dark] { --stage-bg:#171717;--stage-muted:#9a9a9a;--stage-inverse:#fff; }
 .settings { height:auto;min-height:0; }
 .settings-intro { margin:0 0 18px; }
+.settings-foot { margin-top:0;padding-top:0; }
 .principles { height:auto;min-height:230px; }
 html[data-cover] .library-download { margin:auto; }
 html[data-cover] .stage { --cover-component-height:40px; }

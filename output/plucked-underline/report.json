@@ -1,0 +1,168 @@
+{
+  "checks": [
+    "index.html: category/search/filter, live cover pluck/reset, cover/title click, return and refresh",
+    "single-web/components/index.html: category/search/filter, live cover pluck/reset, cover/title click, return and refresh",
+    "real scroll under stationary pointer stays idle; subsequent actual movement plucks",
+    "no idle/synthetic plucks; width timing, real negative scale overshoot, fixed path, stable text, ring during closing and reset",
+    "real Tab/Enter, immediate flat focus and blur, native anchor semantics and window cancellation",
+    "all edited parameters/theme/hrefs in actual clipboard, prompt and download; reset preserves tab/theme; wide and narrow layout and long links",
+    "two instances embedded in existing page: independent input/style, remount, stale API and destroy",
+    "downloaded HTML runs offline with edited font/config and actual native link navigation",
+    "real touch tap, ring/hold/close and CDP touch cancellation",
+    "reduced motion displays/hides flat underline immediately"
+  ],
+  "motion": [
+    {
+      "time": 0,
+      "scale": 1,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 9,
+      "scale": 0.921558,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 26,
+      "scale": 0.84329,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 42,
+      "scale": 0.70975,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 59,
+      "scale": 0.57606,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 76,
+      "scale": 0.417402,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 92,
+      "scale": 0.259695,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 109,
+      "scale": 0.10454,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 126,
+      "scale": -0.0504924,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 142,
+      "scale": -0.17636,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 159,
+      "scale": -0.303388,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 176,
+      "scale": -0.386972,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 192,
+      "scale": -0.469928,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 209,
+      "scale": -0.502266,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 226,
+      "scale": -0.53431,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 243,
+      "scale": -0.519385,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 259,
+      "scale": -0.503744,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 276,
+      "scale": -0.451506,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 292,
+      "scale": -0.398653,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 309,
+      "scale": -0.321576,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 326,
+      "scale": -0.244377,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 343,
+      "scale": -0.159793,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 359,
+      "scale": -0.0753503,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 376,
+      "scale": 0.00129795,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 393,
+      "scale": 0.0790108,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 410,
+      "scale": 0.13857,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 426,
+      "scale": 0.197584,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 443,
+      "scale": 0.232619,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 459,
+      "scale": 0.266896,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    },
+    {
+      "time": 476,
+      "scale": 0.274856,
+      "path": "M0 6 Q15.0 16.0 100 6"
+    }
+  ],
+  "errors": [],
+  "badResponses": []
+}

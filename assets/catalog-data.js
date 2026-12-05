@@ -1,6 +1,27 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "plucked-underline-studio",
+    "section": "components",
+    "category": "text",
+    "title": "Plucked Underline · 拨弦下划线",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "description": "指针经过时从入弦点展开下划线，链接越长余振越慢；CSS 衰减振荡拨弦，键盘即时聚焦、触屏轻触收起。",
+    "source": "用户提供的 Microinteractions Plucked underline HTML 与实现链接：https://microinteractions.dev/plucked-underline/#implementation；保留宽度调音与 CSS linear() 振荡，适配 Vue 工作台及独立交付。",
+    "keywords": "文字 链接 导航 下划线 拨弦 琴弦 振荡 plucked underline string microinteractions",
+    "previewHeight": 316,
+    "href": "./single-web/components/text/plucked-underline-studio/index.html"
+  },
+  {
     "id": "roll-links-studio",
     "section": "components",
     "category": "text",
@@ -396,6 +417,27 @@ window.LibraryCatalog = [
     "description": "31Library 镂空字标、蓝色体积光拖影与细线追踪框，真实悬停流动，点击锁定播放。",
     "source": "用户提供的 secondeight 视频（10.1 秒）视觉研究",
     "keywords": "31Library logo 光谱 字标 蓝色 体积光 轮廓 拖影 波动 追踪 spectral logo typography glow trail",
+    "previewHeight": 240
+  },
+  {
+    "id": "sand-gather",
+    "section": "lab",
+    "category": "all",
+    "href": "./single-web/motion-lab/sand-gather/index.html",
+    "title": "Sand Gather · 聚沙成像",
+    "interactions": [
+      "hover",
+      "press",
+      "drag",
+      "input"
+    ],
+    "technologies": [
+      "WebGL",
+      "Canvas 2D"
+    ],
+    "description": "标志与图形化作数万颗沙点，点击爆散后聚成下一幅，悬停时指针右侧沙粒随风吹散，支持上传标志、更换图形与追踪读数。",
+    "source": "Gather 聚 Lite（https://gather.be-of-dao.com/）点云成像与沙粒吹散视觉研究",
+    "keywords": "沙点 点云 粒子 聚合 爆散 吹散 标志 logo 上传 图形 追踪 坐标 纵深 sand gather particles point cloud swarm webgl",
     "previewHeight": 240
   },
   {

@@ -179,6 +179,25 @@ async function main() {
   for (const item of entries) {
     await ready(new URL(item.href, base).href);
     await page.locator('#preview-panel').waitFor({ state: 'visible' });
+    if (await page.locator('.workspace > .settings').count()) {
+      const layout = await page.evaluate(() => {
+        const demo = document.querySelector('.workspace > .demo-column');
+        const settings = document.querySelector('.workspace > .settings');
+        const d = demo.getBoundingClientRect(), s = settings.getBoundingClientRect();
+        const heading = settings.querySelector('.settings-heading').getBoundingClientRect();
+        const firstControl = [...settings.querySelectorAll('.library-property')].find(control => control.getClientRects().length)?.getBoundingClientRect();
+        return { sideBySide: d.right <= s.left, aligned: Math.abs(d.top - s.top) < 1,
+          equalHeight: Math.abs(d.height - s.height) < 1, height: s.height,
+          viewport: innerHeight, width: s.width, overflow: settings.scrollWidth - settings.clientWidth,
+          firstControlClear: !firstControl || firstControl.top >= heading.bottom,
+          scrollbar: getComputedStyle(settings).scrollbarWidth };
+      });
+      assert.ok(layout.sideBySide && layout.aligned && layout.equalHeight, item.id + ': aligned desktop columns');
+      assert.ok(layout.height < layout.viewport - 58 && layout.width >= 300 && layout.width <= 361, item.id + ': viewport-sized parameter rail');
+      assert.ok(layout.overflow <= 1, item.id + ': no clipped parameter columns');
+      assert.ok(layout.firstControlClear, item.id + ': first parameter clears the heading');
+      assert.equal(layout.scrollbar, 'none', item.id + ': parameter scrollbar is visually hidden');
+    }
     const dark = page.locator('[data-stage-theme="dark"]');
     if (await dark.count()) await dark.click();
     const range = page.locator('.settings input[type="range"]').first();
@@ -227,10 +246,47 @@ async function main() {
     pass(item.id + ': direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh');
   }
   const magnetic = entries.find(item => item.id === 'magnetic-button-studio');
+  const fan = entries.find(item => item.id === 'fan-gallery-studio');
+  await ready(new URL(fan.href, base).href);
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => {
+    const workspace = document.querySelector('.workspace');
+    const header = document.querySelector('.library-header').getBoundingClientRect().height;
+    window.scrollTo({ top: workspace.getBoundingClientRect().top + scrollY - header - 20, behavior: 'instant' });
+  });
+  const rail = page.locator('.workspace > .settings');
+  await rail.hover();
+  const beforeScroll = await page.evaluate(() => ({ y: scrollY, demoTop: document.querySelector('.demo-column').getBoundingClientRect().top }));
+  await page.mouse.wheel(0, 4000);
+  await page.waitForFunction(() => document.querySelector('.workspace > .settings').scrollTop > 100);
+  const afterScroll = await page.evaluate(() => {
+    const settings = document.querySelector('.workspace > .settings');
+    const panel = settings.getBoundingClientRect(), heading = settings.querySelector('.settings-heading').getBoundingClientRect();
+    return { y: scrollY, demoTop: document.querySelector('.demo-column').getBoundingClientRect().top,
+      headingTop: heading.top, panelTop: panel.top, panelBottom: panel.bottom, viewport: innerHeight };
+  });
+  assert.equal(afterScroll.y, beforeScroll.y, 'parameter scrolling does not move the document');
+  assert.ok(Math.abs(afterScroll.demoTop - beforeScroll.demoTop) < 1, 'parameter scrolling keeps the preview visible');
+  assert.ok(Math.abs(afterScroll.headingTop - afterScroll.panelTop) < 1, 'parameter heading stays at the top');
+  assert.ok(afterScroll.panelTop >= 58 && afterScroll.panelBottom <= afterScroll.viewport, 'both columns fit below navigation');
+  await page.screenshot({ path: path.join(output, 'workbench-sidebar-desktop.png'), fullPage: false });
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await ready(new URL(fan.href, base).href);
+  const compactLayout = await page.evaluate(() => {
+    const panel = document.querySelector('.workspace > .settings'), demo = document.querySelector('.demo-column');
+    return { height: panel.clientHeight, sideBySide: demo.getBoundingClientRect().right <= panel.getBoundingClientRect().left };
+  });
+  assert.ok(compactLayout.sideBySide && compactLayout.height <= 768 - 58 - 40, 'laptop height keeps a usable parameter rail');
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  pass('desktop workbenches: shared height, independent parameter scrolling, sticky heading and laptop viewport');
   await ready(new URL(magnetic.href, base).href);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(output, 'studio-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await page.evaluate(() => {
+    const panel = document.querySelector('.workspace > .settings'), demo = document.querySelector('.demo-column');
+    return panel.getBoundingClientRect().top >= demo.getBoundingClientRect().bottom && getComputedStyle(panel).overflowY === 'visible';
+  }), 'mobile workbench stacks without trapping parameter scrolling');
   await page.screenshot({ path: path.join(output, 'studio-mobile.png'), fullPage: true });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'mobile studio has no horizontal overflow');
   await ready(base);

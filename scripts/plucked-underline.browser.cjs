@@ -1,0 +1,182 @@
+/* Run npm run build and npm run preview first. Uses real browser input and normal motion. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const base = process.argv[2] || 'http://127.0.0.1:8181/31Library/';
+const detail = new URL('single-web/components/text/plucked-underline-studio/index.html',base).href;
+const output = path.resolve(__dirname,'../output/plucked-underline');
+const report = { checks:[],motion:[],errors:[],badResponses:[] };
+const pass = name => { report.checks.push(name);console.log('PASS:',name); };
+let browser;
+async function main() {
+    await fs.mkdir(output,{ recursive:true });
+    browser = await chromium.launch({ headless:true,...(process.platform==='win32' ? { channel:'msedge' } : {}) });
+    const context = await browser.newContext({ viewport:{ width:1440,height:1000 },reducedMotion:'no-preference',permissions:['clipboard-read','clipboard-write'],acceptDownloads:true });
+    const observe = page => {
+        page.on('pageerror',error => report.errors.push(error.message));
+        page.on('response',response => { if (response.status()>=400) report.badResponses.push(response.url()); });
+    };
+    const page = await context.newPage();observe(page);
+    const ready = () => page.locator('body[data-library-ready="true"]').waitFor();
+    const root = page.locator('#plucked-underline'), links = root.locator('a');
+    const state = () => root.evaluate(node => node.libraryComponent.inspect());
+    const range = async (id,value) => page.locator('#'+id).evaluate((node,value) => { node.value = value;node.dispatchEvent(new Event('input',{ bubbles:true })); },String(value));
+    for (const entry of ['index.html','single-web/components/index.html']) {
+        await page.goto(new URL(entry,base).href);await ready();
+        await page.locator('[data-category="text"]').click();await page.locator('#search').fill('Plucked Underline');
+        await page.locator('[data-filter="hover"]').click();assert.equal(await page.locator('.card').count(),1);
+        const card = page.locator('[data-project="plucked-underline-studio"]');
+        const cover = page.frameLocator('[data-project="plucked-underline-studio"] iframe');
+        await cover.locator('body[data-library-ready="true"]').waitFor();
+        assert.equal(await cover.locator('[data-plucked]').count(),0);
+        await cover.locator('#plucked-underline a').first().hover();
+        await cover.locator('[data-plucked]').waitFor();
+        assert.equal(await card.evaluate(node => getComputedStyle(node).boxShadow),'none');
+        assert.equal(await cover.locator('.stage-top').isVisible(),false);
+        await page.locator('#search').hover();assert.equal(await cover.locator('[data-plucked]').count(),0);
+        if (entry==='index.html') await cover.locator('#plucked-underline a').first().click();
+        else await card.locator('.card-info').click();
+        await page.waitForURL(detail);await ready();
+        await page.locator('.breadcrumbs a').first().click();await ready();
+        assert.equal(await page.locator('#search').inputValue(),'Plucked Underline');
+        assert.equal(await page.locator('.card').count(),1);
+        await page.reload();await ready();assert.equal(await page.locator('.card').count(),1);
+        pass(entry+': category/search/filter, live cover pluck/reset, cover/title click, return and refresh');
+    }
+    await page.goto(detail);await ready();await page.evaluate(() => document.fonts.ready);await page.waitForTimeout(900);
+    assert.equal(await links.count(),6);assert.equal(await root.locator('[data-plucked],[data-ringing]').count(),0);
+    await page.waitForTimeout(1250);assert.equal(await root.locator('[data-plucked],[data-ringing]').count(),0);
+    const initial = await state();
+    assert.ok(initial.links[0].duration<initial.links[5].duration);
+    for (const link of initial.links) assert.equal(link.duration,Math.round(Math.max(400,Math.min(1200,link.width*13))));
+    const stationary = await links.first().boundingBox();
+    const cursor = { x:stationary.x+15,y:stationary.y+stationary.height/2-80 };
+    await page.mouse.move(cursor.x,cursor.y);await page.mouse.wheel(0,80);await page.waitForTimeout(250);
+    const scrolled = await links.first().boundingBox();
+    assert.ok(cursor.y>=scrolled.y && cursor.y<=scrolled.y+scrolled.height,'real scroll places link under stationary pointer');
+    assert.equal(await root.locator('[data-plucked]').count(),0,'scroll under still cursor does not pluck');
+    await page.mouse.move(cursor.x+3,cursor.y);await root.locator('a[data-plucked]').waitFor();
+    await page.locator('#preview-tab').hover();await page.waitForTimeout(180);
+    pass('real scroll under stationary pointer stays idle; subsequent actual movement plucks');
+    await links.nth(5).hover({ position:{ x:12,y:15 } });
+    const shape = await links.nth(5).locator('path').getAttribute('d');
+    const samples = await links.nth(5).locator('path').evaluate(async node => {
+        const values = [], start = performance.now();
+        while (performance.now()-start<480) {
+            values.push({ time:Math.round(performance.now()-start),scale:new DOMMatrix(getComputedStyle(node).transform).m22,path:node.getAttribute('d') });
+            await new Promise(requestAnimationFrame);
+        }
+        return values;
+    });
+    report.motion = samples;
+    assert.ok(samples.some(sample => sample.scale>0.05));assert.ok(samples.some(sample => sample.scale<-.1),'actual CSS overshoot flips the bend');
+    assert.ok(samples.every(sample => sample.path===shape),'path data stays fixed throughout ringing');
+    assert.ok(shape.startsWith('M0 6 Q15.0 '),'bend starts near the actual entry point');
+    await page.waitForTimeout(900);
+    assert.ok(Math.abs(new DOMMatrixShim((await state()).links[5].scale).m22-.001)<.0001);
+    const textBefore = await links.nth(5).locator('.pluck-text').boundingBox();
+    await page.locator('#preview-tab').hover();
+    assert.equal(await root.locator('[data-plucked]').count(),0);
+    await page.waitForTimeout(180);assert.equal(await root.locator('[data-ringing]').count(),0);
+    await links.first().hover();await page.waitForTimeout(50);await page.locator('#preview-tab').hover();
+    const closing = await state();assert.ok(closing.links[0].animations>0,'ring continues during the close');
+    await page.waitForTimeout(180);assert.equal(await root.locator('[data-ringing]').count(),0);
+    await links.nth(5).hover();assert.deepEqual(await links.nth(5).locator('.pluck-text').boundingBox(),textBefore);
+    await page.waitForTimeout(100);await page.locator('#preview-panel').screenshot({ path:path.join(output,'motion.png') });
+    await page.waitForTimeout(45);await root.evaluate(node => node.libraryComponent.reset());
+    assert.equal(await root.locator('[data-plucked],[data-ringing]').count(),0);
+    await root.evaluate(node => node.querySelector('a').dispatchEvent(new PointerEvent('pointermove',{ bubbles:true,pointerType:'mouse',clientX:50,movementX:3 })));
+    assert.equal(await root.locator('[data-plucked]').count(),0);
+    pass('no idle/synthetic plucks; width timing, real negative scale overshoot, fixed path, stable text, ring during closing and reset');
+
+    await page.locator('[data-stage-theme="dark"]').focus();await page.keyboard.press('Tab');
+    assert.equal(await links.first().evaluate(node => node.matches(':focus-visible')),true);
+    assert.equal((await state()).links[0].animations,0);
+    assert.equal(await links.first().locator('svg').evaluate(node => getComputedStyle(node).clipPath),'inset(-8px -1px)');
+    await page.keyboard.press('Enter');assert.match(await page.locator('#selection-status').innerText(),/Bio/);
+    await page.keyboard.press('Tab');assert.equal(await links.nth(1).evaluate(node => node.matches(':focus-visible')),true);
+    assert.equal(await links.first().locator('svg').evaluate(node => node.getAnimations().length),0);
+    await page.locator('#preview-tab').focus();await links.nth(2).hover();
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    assert.equal(await root.locator('[data-plucked],[data-ringing]').count(),0);
+    pass('real Tab/Enter, immediate flat focus and blur, native anchor semantics and window cancellation');
+
+    const words = ['Portfolio','关于我们','Notes <tag> & "text"'];
+    await page.locator('#words').fill(words.join(', '));await page.locator('#hrefs').fill('#portfolio, #about, https://example.com/notes');
+    for (const [id,value] of [['fontSize',45],['msPerPixel',19],['depthLimit',7],['strokeWidth',2.5],['gap',20]]) await range(id,value);
+    assert.equal(await root.locator('tag').count(),0);
+    await page.locator('[data-stage-theme="dark"]').click();await page.locator('#code-tab').click();
+    await page.waitForFunction(() => document.getElementById('source-code').textContent.includes('"msPerPixel":19'));
+    await page.locator('#copy-code').click();await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state==='success');
+    const snippet = await page.evaluate(() => navigator.clipboard.readText());
+    for (const value of ['"fontSize":45','"msPerPixel":19','"depthLimit":7','"strokeWidth":2.5','"gap":20','data-appearance="dark"','data:font/ttf;base64,','Inter font license','#portfolio']) assert.ok(snippet.includes(value),value);
+    assert.ok(!snippet.includes('class="main-shell"'));
+    await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState==='copied');
+    const prompt = await page.evaluate(() => navigator.clipboard.readText());
+    for (const value of ['45 px','19 ms/px','2.5 px','20 px','dark','无自动演示','#portfolio']) assert.ok(prompt.includes(value),value);
+    const downloading = page.waitForEvent('download');await page.locator('#download').click();const download = await downloading;
+    assert.equal(await download.failure(),null);const offlinePath = path.join(output,download.suggestedFilename());await download.saveAs(offlinePath);
+    await fs.writeFile(path.join(output,'component.html'),snippet);await fs.writeFile(path.join(output,'prompt.txt'),prompt);
+    await page.locator('#reset').click();assert.equal(await page.locator('#code-panel').isVisible(),true);
+    assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');
+    assert.equal(await page.locator('#fontSize').inputValue(),'32');assert.equal(await page.locator('#msPerPixel').inputValue(),'13');
+    await page.locator('#preview-tab').click();await page.locator('[data-stage-theme="light"]').click();
+    await page.waitForTimeout(300);await page.screenshot({ path:path.join(output,'desktop.png'),fullPage:true });
+    await page.setViewportSize({ width:390,height:844 });await page.waitForTimeout(150);
+    await page.screenshot({ path:path.join(output,'mobile.png'),fullPage:true });
+    await page.locator('#words').fill(Array.from({ length:12 },(_,i) => 'W'.repeat(36)+i).join(', '));await range('fontSize',72);await range('gap',32);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth+1));
+    assert.ok(await links.evaluateAll(nodes => nodes.every(node => node.getBoundingClientRect().height>=44)));
+    await page.reload();await ready();
+    pass('all edited parameters/theme/hrefs in actual clipboard, prompt and download; reset preserves tab/theme; wide and narrow layout and long links');
+
+    const embedded = await context.newPage();observe(embedded);
+    const duplicate = snippet.replace(/(<nav class="library-plucked-underline"[^>]*><\/nav>)/,'$1$1');
+    await embedded.setContent('<!doctype html><html><body><h1>Existing page</h1><button id="existing">Existing control</button><main>'+duplicate+'</main></body></html>');
+    const instances = embedded.locator('.library-plucked-underline');assert.equal(await instances.count(),2);
+    await embedded.evaluate(() => document.fonts.ready);
+    await instances.nth(0).locator('a').first().hover();assert.equal(await instances.nth(0).locator('[data-plucked]').count(),1);assert.equal(await instances.nth(1).locator('[data-plucked]').count(),0);
+    await instances.nth(1).locator('a').nth(1).hover();assert.equal(await instances.nth(0).locator('[data-plucked]').count(),0);
+    assert.notEqual(await embedded.locator('#existing').evaluate(node => getComputedStyle(node).fontSize),'45px');
+    await instances.nth(0).evaluate(node => { window.old = node.libraryComponent;LibraryPluckedUnderline.mount(node,{ words:['One','Two'] });window.old.update({ words:['Stale'] }); });
+    assert.equal(await instances.nth(0).locator('a').first().innerText(),'One');
+    await instances.nth(0).evaluate(node => node.libraryComponent.destroy());await instances.nth(0).locator('a').first().hover();
+    assert.equal(await instances.nth(0).locator('[data-plucked],[data-ringing]').count(),0);
+    assert.equal(await instances.nth(0).evaluate(node => node.libraryComponent===undefined),true);
+    await instances.nth(1).evaluate(node => node.libraryComponent.destroy());await embedded.close();
+    pass('two instances embedded in existing page: independent input/style, remount, stale API and destroy');
+
+    const offline = await context.newPage();observe(offline);await offline.route('http**/*',route => route.abort());
+    await offline.goto(pathToFileURL(offlinePath).href);await offline.evaluate(() => document.fonts.ready);
+    const offlineRoot = offline.locator('.library-plucked-underline');
+    assert.equal(await offlineRoot.evaluate(node => node.libraryComponent.inspect().config.fontSize),45);
+    assert.equal(await offlineRoot.locator('a').first().getAttribute('href'),'#portfolio');
+    await offlineRoot.locator('a').first().hover();await offline.locator('[data-plucked]').waitFor();
+    await offlineRoot.locator('a').first().click();assert.equal(new URL(offline.url()).hash,'#portfolio');
+    await offline.close();pass('downloaded HTML runs offline with edited font/config and actual native link navigation');
+
+    const touchContext = await browser.newContext({ viewport:{ width:390,height:844 },hasTouch:true,isMobile:true,reducedMotion:'no-preference' });
+    const touch = await touchContext.newPage();observe(touch);await touch.goto(detail);await touch.locator('body[data-library-ready="true"]').waitFor();
+    await touch.locator('#plucked-underline a').first().tap();await touch.locator('[data-plucked]').waitFor();
+    await touch.waitForFunction(() => !document.querySelector('#plucked-underline [data-plucked],[data-ringing]'));
+    const cdp = await touchContext.newCDPSession(touch), box = await touch.locator('#plucked-underline a').nth(1).boundingBox();
+    await cdp.send('Input.dispatchTouchEvent',{ type:'touchStart',touchPoints:[{ x:box.x+box.width/2,y:box.y+box.height/2 }] });
+    await touch.locator('[data-plucked]').waitFor();
+    await cdp.send('Input.dispatchTouchEvent',{ type:'touchCancel',touchPoints:[] });
+    assert.equal(await touch.locator('#plucked-underline [data-plucked],[data-ringing]').count(),0);
+    await touchContext.close();pass('real touch tap, ring/hold/close and CDP touch cancellation');
+
+    await page.emulateMedia({ reducedMotion:'reduce' });await links.first().hover();
+    assert.equal((await state()).links[0].animations,0);
+    assert.equal(await links.first().locator('svg').evaluate(node => getComputedStyle(node).clipPath),'inset(-8px -1px)');
+    await page.locator('#preview-tab').hover();assert.equal(await root.locator('[data-ringing]').count(),0);
+    pass('reduced motion displays/hides flat underline immediately');
+    assert.deepEqual(report.errors,[]);assert.deepEqual(report.badResponses,[]);
+    await context.close();await browser.close();browser = null;
+}
+function DOMMatrixShim(value) { this.m22 = Number(value.match(/matrix\(([^)]+)\)/)?.[1].split(',')[3]); }
+main().catch(error => { report.failure = error.stack;console.error(error);process.exitCode = 1; }).finally(async () => {
+    await browser?.close();await fs.mkdir(output,{ recursive:true });await fs.writeFile(path.join(output,'report.json'),JSON.stringify(report,null,2));
+});

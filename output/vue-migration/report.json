@@ -5,6 +5,7 @@
     "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
     "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
+    "plucked-underline-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "roll-links-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "odometer-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "color-picker-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
@@ -25,6 +26,7 @@
     "orbit-gallery-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "trail-logo: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "spectral-logo: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "sand-gather: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "direction-aware-selection-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "blur-reveal-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "goo-morph-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
@@ -41,6 +43,7 @@
     "earth-replica: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "ascii-field: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "fluid-glow: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "desktop workbenches: shared height, independent parameter scrolling, sticky heading and laptop viewport",
     "mobile catalog: independently adjustable index/display top and bottom spacing",
     "desktop/mobile layouts and shared alignment",
     "portable repository subpath without root-relative assets or SPA fallback"
@@ -48,6 +51,11 @@
   "errors": [],
   "badResponses": [],
   "downloads": [
+    {
+      "id": "plucked-underline-studio",
+      "filename": "plucked-underline.html",
+      "bytes": 62676
+    },
     {
       "id": "roll-links-studio",
       "filename": "roll-links.html",
@@ -149,6 +157,11 @@
       "bytes": 63037
     },
     {
+      "id": "sand-gather",
+      "filename": "sand-gather.html",
+      "bytes": 30808
+    },
+    {
       "id": "direction-aware-selection-studio",
       "filename": "direction-aware-selection.html",
       "bytes": 652880
@@ -226,7 +239,7 @@
     {
       "id": "fluid-glow",
       "filename": "fluid-glow.html",
-      "bytes": 12709
+      "bytes": 12712
     }
   ]
 }

@@ -1,0 +1,15 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("plucked-underline.css");
+.title-row { height:auto;padding:18px 0 0; }
+.field { display:grid;place-items:center;padding:64px 24px;width:100%; }
+.stage[data-theme=dark] { --stage-bg:#18181c; }
+.settings { height:auto;min-height:0; }
+.settings-help { margin:0;color:var(--library-text-tertiary);font-size:12px;line-height:1.6; }
+.principles { height:auto;min-height:230px; }
+html[data-cover] .stage { --cover-component-height:156px; }
+@media(max-width:759px) {
+    .title-row { height:auto;padding:19px 0 16px; }
+    .intro h1 { white-space:normal;font-size:clamp(32px,7vw,64px); }
+    .field { padding:60px 8px 32px; }
+}
+@media(max-width:600px) { .principle-grid { display:grid;grid-template-columns:1fr;gap:20px; } }

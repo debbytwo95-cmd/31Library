@@ -1,5 +1,7 @@
 # 新增与维护清单
 
+拨弦下划线专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/plucked-underline.browser.cjs`。覆盖双索引、真实指针拨弦与宽度调音、固定路径的负向振荡及收起、键盘与触屏取消、降动效、当前参数三种交付、离线 HTML、双实例和销毁；报告与截图位于 `output/plucked-underline/`。
+
 里程表数字专项：构建并复用或启动 `npm run preview` 后，运行 `node scripts/odometer-browser.cjs`。覆盖双索引、普通动效的滚动与模糊、进位与收拢、参数交付、离线 HTML、多实例与销毁、减少动态效果及手机触屏；结果见 `output/odometer/report.json`。
 
 颜色选择器专项：构建并复用或启动 `npm run preview` 后，运行 `node scripts/color-picker-browser.cjs`；颜色转换与透明度对比度测试为 `node --test scripts/color-picker.test.cjs`（也纳入 `npm test`）。双索引、正常动效、触屏取消、交付及多实例验证结果见 `output/color-picker/report.json`。

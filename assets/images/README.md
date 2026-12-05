@@ -28,5 +28,6 @@
 - `single-web/components/card/lanyard-badge-studio/`（Lanyard Badge · 挂绳工牌）：卡面默认使用 doves-orange-silhouette，可切换为上表全部 12 张或无图片渐变；封面与预览共用，复制代码与下载示例以 data URI 内嵌当前图片。
 
 - `single-web/components/gallery/depth-field-studio/`（Depth Field · 纵深图场）：36 张图片面片独立分配 apple-gradient-blur、orange-petals-macro、face-orange-petals-blur、white-flower-motion-blur、coral-bloom-grain、doves-orange-silhouette 六张 JPEG，封面与预览共用；复制代码与下载示例以 data URI 内嵌。
+- `single-web/motion-lab/sand-gather/`（Sand Gather · 聚沙成像）：画面槽可选 white-flower-motion-blur 作为“花影照片”，按亮度采样为沙点；默认序列不含照片。复制代码与下载示例仅在选中时以 data URI 内嵌。
 
 新增使用位置时，在上方列表中补充。新增图片时，使用描述画面内容的 kebab-case 文件名，并在表格中登记尺寸与宽高比；删除图片前，先确认没有页面仍在引用。
