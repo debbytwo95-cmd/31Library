@@ -4,5 +4,7 @@
 .sand-upload{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sand-logo-name{display:block;margin-top:4px;font-size:12px;color:var(--library-text-tertiary);overflow-wrap:anywhere}
 html[data-cover] .sand-stage .stage-themes{display:none}
+.sand-stage[data-theme=light]{background:#fff}
+html[data-cover] .sand-stage{background:#050506}
 html[data-cover] .library-sand-gather{border-radius:0}
 @media(min-width:1024px){html:not([data-cover]) .sand-stage:not([data-stage-fullscreen]):not(:fullscreen) > .field > .library-sand-gather{height:100%;max-height:none;aspect-ratio:auto}}

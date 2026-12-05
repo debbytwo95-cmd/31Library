@@ -12,7 +12,7 @@
 - 板块入口为组件、区块、实验室；当前板块使用深色文字与底部细线。
 - 返回所属板块时恢复搜索、筛选和浏览位置。
 - 索引主体宽度为 `--library-content-width: 100%`，随可用页面宽度展开，保留页面左右留白。索引侧栏宽 210px，与内容间隔 28px。
-- 所有组件与实验室详情的内容区统一为 `--library-detail-content-width: 1200px`，居中排列；此宽度不包含外围留白。窄屏按可用宽度收缩，面包屑与主体内容对齐。
+- 所有组件与实验室详情的内容区统一为 `--library-detail-content-width: 1440px`，居中排列；此宽度不包含外围留白。窄屏按可用宽度收缩，面包屑与主体内容对齐。
 
 ### 导航与页脚共用规则
 
@@ -21,7 +21,7 @@
 | 范围 | 共用规则 |
 | --- | --- |
 | 左右留白 | 默认 60px；视口不超过 1100px 时为 28px，不超过 700px 时为 20px。导航、页脚、列表主体和详情主体使用同一个 `--library-page-gutter` |
-| 宽屏对齐 | 导航与页脚使用相同的页面左右留白，各页面保持一致；索引主体占满可用宽度，详情内容区单独居中、最大宽 1200px。滚动条占用的宽度从可用页面宽度扣除 |
+| 宽屏对齐 | 导航与页脚使用相同的页面左右留白，各页面保持一致；索引主体占满可用宽度，详情内容区单独居中、最大宽 1440px。滚动条占用的宽度从可用页面宽度扣除 |
 | 滚动条占位 | 公共页面统一预留纵向滚动条空间，避免短列表与长详情切换时左右跳动；封面 iframe 不预留 |
 | 内容底部 | 至页脚边界的基础留白为 72px；上述两档窄屏分别为 60px、48px，由 `--library-page-bottom-space` 统一控制 |
 | 页脚 | 上下内边距 24px，13px 字号、20px 行高、Regular 字重，顶部 1px 分隔线。桌面左右两端排列，700px 及以下改为纵向排列、间隔 8px |
@@ -141,7 +141,7 @@
 
 控件高度：`--library-control-sm` 32px，`--library-control-md` 40px（搜索框），`--library-control-lg` 48px（主按钮）；导航高度保持 58px。细边框以 1px 为主。
 
-2px 半档命名为 `half`，避免未转义的小数点导致 CSS 自定义属性名无效。布局尺寸使用 `--library-header-height: 58px`、`--library-page-width: 100%`、`--library-content-width: 100%`、`--library-detail-content-width: 1200px` 与 `--library-sidebar-width: 210px`。详情容器的最大外宽为内容宽加两侧页面留白，保证实际内容区达到 1200px。
+2px 半档命名为 `half`，避免未转义的小数点导致 CSS 自定义属性名无效。布局尺寸使用 `--library-header-height: 58px`、`--library-page-width: 100%`、`--library-content-width: 100%`、`--library-detail-content-width: 1440px` 与 `--library-sidebar-width: 210px`。详情容器的最大外宽为内容宽加两侧页面留白，保证实际内容区达到 1440px。
 
 ### 圆角
 

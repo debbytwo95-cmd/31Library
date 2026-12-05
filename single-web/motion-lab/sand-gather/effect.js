@@ -1,14 +1,14 @@
-/* Pictures sampled into a depth point cloud. WebGL points kick out, regather and blow off like sand. */
+/* Pictures sampled into a depth point cloud. WebGL points breathe, kick out, regather and blow off like sand. */
 function mountSandGather(root, initial = {}) {
   const KEYS = ['logo', 'wordmark', 'trio', 'orb', 'rings', 'photo', 'none'];
-  const defaults = { pictures: ['logo', 'trio', 'orb', 'rings'], logo: '', photo: '', text: '31Library', invert: false, count: 90000, blow: 1, kick: 1, gather: 1, depth: 1, size: 1, color: '#f2f0ea', travel: 'swarm', tracking: true, links: true, theme: 'dark' };
-  const S = 256, TRACKERS = 8, FIT = .64;
+  const defaults = { pictures: ['logo', 'trio', 'orb', 'rings'], logo: '', photo: '', text: '31Library', invert: false, count: 90000, blow: 1, float: 1, line: 0, angle: 8, kick: 1, gather: 1, depth: 1, size: 1, color: '#f2f0ea', travel: 'swarm', tracking: true, links: true, scan: false, trails: false, marks: true, density: 'sparse', theme: 'dark' };
+  const S = 256, FIT = .64, FRAME = 1.1, SCAN = 8, TAIL = .26;
   const canvas = root.querySelector('.gather-points'), overlay = root.querySelector('.gather-marks'), ink = overlay.getContext('2d');
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
   const media = matchMedia('(prefers-reduced-motion: reduce)'), events = new AbortController();
   let config = normalize({ ...defaults, ...initial }), destroyed = false, lost = false, available = Boolean(gl);
-  let frame = 0, previous = 0, time = 0, hover = 0, hoverTarget = 0, line = 0, lineTarget = 0, yaw = 0, pitch = 0, drag = null;
-  let index = 0, transition = null, morph = 0, ratio = 1, trackers = [], seeds, from, to, program, buffers = {}, uniforms = {}, attributes = {};
+  let frame = 0, previous = 0, time = 0, life = 0, hovering = false, paused = false, visible = true, wake = [], pointer = null, yaw = 0, pitch = 0, zoom = 1, zoomTarget = 1, drag = null;
+  let index = 0, transition = null, morph = 0, ratio = 1, trackers = [], step = 1, seeds, from, to, program, buffers = {}, uniforms = {}, attributes = {};
   const rasters = new Map(), images = {};
 
   function normalize(value) {
@@ -18,11 +18,12 @@ function mountSandGather(root, initial = {}) {
     for (const key of ['logo', 'photo']) next[key] = typeof next[key] === 'string' && !/^\s*javascript:/i.test(next[key]) ? next[key] : '';
     next.text = String(next.text ?? '').slice(0, 24) || defaults.text;
     next.count = Number.isFinite(Number(next.count)) ? Math.round(Math.max(10000, Math.min(160000, Number(next.count))) / 1000) * 1000 : defaults.count;
-    for (const [key, min, max] of [['blow', 0, 2], ['kick', .2, 2], ['gather', .2, 2], ['depth', 0, 2], ['size', .5, 2.5]]) next[key] = Number.isFinite(Number(next[key])) ? Math.max(min, Math.min(max, Number(next[key]))) : defaults[key];
+    for (const [key, min, max] of [['blow', 0, 2], ['float', 0, 2], ['line', -1, 1], ['angle', -45, 45], ['kick', .2, 2], ['gather', .2, 2], ['depth', 0, 2], ['size', .5, 2.5]]) next[key] = Number.isFinite(Number(next[key])) ? Math.max(min, Math.min(max, Number(next[key]))) : defaults[key];
     next.color = /^#[a-f\d]{6}$/i.test(next.color || '') ? next.color.toLowerCase() : defaults.color;
     next.travel = next.travel === 'melt' ? 'melt' : 'swarm';
     next.theme = next.theme === 'light' ? 'light' : 'dark';
-    for (const key of ['invert', 'tracking', 'links']) next[key] = Boolean(next[key]);
+    for (const key of ['invert', 'tracking', 'links', 'scan', 'trails', 'marks']) next[key] = Boolean(next[key]);
+    next.density = next.density === 'dense' ? 'dense' : 'sparse';
     return next;
   }
   const active = () => config.pictures.filter(key => key !== 'none');
@@ -123,17 +124,24 @@ function mountSandGather(root, initial = {}) {
     }
     return out;
   }
-  // Trackers lock onto grains spread across the picture, picked by farthest-point sampling.
-  function lockTrackers(data) {
-    trackers = []; if (!data) return;
-    const n = data.length / 4, step = Math.max(1, Math.floor(n / 360)), candidates = [];
-    for (let i = 0; i < n; i += step) candidates.push(i);
+  /* Trackers: fixed ones lock onto grains spread across the picture (farthest-point sampling); riders follow a grain
+     that is blowing away and pick a new one each time it re-forms. After a new picture each tracker seeks for a moment,
+     hopping, then locks with a short flash. */
+  function lockTrackers(data, delay = 0) {
+    const old = trackers; trackers = []; if (!data) return;
+    const fixed = config.density === 'dense' ? 24 : 8, riders = config.density === 'dense' ? 6 : 3;
+    const n = data.length / 4, stride = Math.max(1, Math.floor(n / 420)), candidates = [], chosen = [];
+    for (let i = 0; i < n; i += stride) candidates.push(i);
     let best = candidates.reduce((a, b) => data[b * 4] - data[b * 4 + 1] < data[a * 4] - data[a * 4 + 1] ? b : a, candidates[0]);
     const gap = new Float32Array(candidates.length).fill(Infinity);
-    while (trackers.length < TRACKERS && best !== undefined) {
-      trackers.push(best); let far = -1, pick;
+    while (chosen.length < fixed && best !== undefined) {
+      chosen.push(best); let far = -1, pick;
       candidates.forEach((i, k) => { gap[k] = Math.min(gap[k], Math.hypot(data[i * 4] - data[best * 4], (data[i * 4 + 1] - data[best * 4 + 1]) * 1.6)); if (gap[k] > far) { far = gap[k]; pick = i; } });
       best = far > 0 ? pick : undefined;
+    }
+    for (let k = 0; k < fixed + riders; k++) {
+      const previous = old[k] || {};
+      trackers.push({ id: k + 1, ride: k >= chosen.length, i: k < chosen.length ? chosen[k] : -1, cycle: null, sx: previous.sx, sy: previous.sy, hx: previous.sx, hy: previous.sy, hopAt: 0, lockAt: time + delay * (.5 + .45 * Math.random()), rand: Math.random() });
     }
   }
   // Nearby travel keeps both clouds in the same spatial order, so each grain moves to the matching part.
@@ -147,30 +155,52 @@ function mountSandGather(root, initial = {}) {
     return sorted;
   }
 
-  const vertex = `attribute vec4 aFrom;attribute vec4 aTo;attribute vec4 aSeed;
-uniform float uMorph,uSpread,uDepth,uTime,uBlow,uLine,uSize,uScaleX,uScaleY;uniform mat3 uRot;
+  /* Motion follows the reference's behaviour, re-implemented: the picture breathes on a slow asymmetric cycle,
+     the camera sways, resting grains stir, and past a tilted drift line each grain lingers, lets go, thins out on the wind
+     and forms at home again. The pointer leaves a short wake that pushes grains aside. */
+  const NAMES = { logo: '标志', wordmark: '字标', trio: '三形', orb: '球体', rings: '环纹', photo: '花影' };
+  const vertex = `attribute vec4 aFrom;attribute vec4 aTo;attribute vec4 aSeed;attribute float aTail;
+uniform float uTail,uPass;uniform vec2 uScan;uniform float uMorph,uSpread,uDepth,uTime,uBlow,uBreath,uStir,uSize,uScaleX,uScaleY,uAspect;uniform vec4 uLine;uniform vec4 uBrush[6];uniform mat3 uRot;
 varying float vAlpha;varying float vShade;
 vec3 lift(vec4 p){return vec3(p.xy,(p.z-.45)*uDepth*.9+(aSeed.w-.5)*.035*uDepth);}
+vec3 field(vec3 q,float t){return .5*vec3(sin(q.y*2.2+t)+sin(q.z*3.+q.x-t*.7),sin(q.x*2.6-t*.8)+sin(q.z*2.8+q.y+t*.6),sin(q.x*3.2+t*.5)+sin(q.y*3.6-t));}
 void main(){
   vec3 a=lift(aFrom),b=lift(aTo);
   float t=clamp(uMorph*1.3-aSeed.x*.3,0.,1.),u=1.-t;
   vec3 dir=normalize(vec3(aSeed.y-.5,aSeed.z-.5,aSeed.w-.5)+.0001),mid=(a+b)*.5;
   vec3 c=mid+(dir*(.35+aSeed.x*.9)+vec3(mid.xy*.4,0.))*uSpread;
   vec3 p=u*u*a+2.*u*t*c+t*t*b;
-  float zone=smoothstep(-.04,.3,p.x-uLine),amt=zone*step(aSeed.y,.1+.5*zone)*uBlow;
-  float life=fract(uTime*(.16+.3*aSeed.z)+aSeed.w*5.3),l=life*sqrt(life);
-  vec3 wind=vec3(.75+aSeed.x*.9,(aSeed.z-.4)*.45,(aSeed.x-.5)*.9);
-  vec3 swirl=vec3(sin(uTime*1.6+aSeed.x*40.),cos(uTime*1.2+aSeed.y*40.),sin(uTime+aSeed.z*30.))*.045;
-  p+=amt*(wind*l*1.25+swirl*l);
+  p.xy*=1.+.011*uBreath;p.z=p.z*(1.+.1*uBreath)+.014*uBreath;
+  p+=field(p*2.+aSeed.y*3.,uTime*.2)*.004*uStir;
+  float along=dot(p.xy-uLine.xy,vec2(-uLine.w,uLine.z));
+  float ragged=.1*sin(along*3.1+uTime*.13)+.055*sin(along*7.6-uTime*.09+1.7)+(aSeed.y-.5)*.32;
+  float away=smoothstep(0.,1.15,dot(p.xy-uLine.xy,uLine.zw)+ragged)*step(.004,uBlow);
+  float alive=1.,home=1.,leaving=0.,clock=uTime-aTail*uTail;
+  if(away>0.){
+    float period=3.5+5.5*aSeed.x,phase=fract(clock/period+aSeed.z*7.13);
+    float stay=mix(.82,.06,away),gone=max(0.,(phase-stay)/(1.-stay)),g=gone*sqrt(gone);leaving=gone;
+    float reach=uBlow*1.5*away*(.55+.9*aSeed.w);
+    p.xy+=uLine.zw*reach*g;
+    p+=field(p*1.7+vec3(aSeed.w*7.,aSeed.x*5.,aSeed.z*3.),clock*.3+phase*2.5)*g*reach*.3;
+    p.z+=(aSeed.y-.5)*g*reach*.6;
+    float shown=smoothstep(0.,.3,away)*step(.01,uBlow);
+    alive=mix(1.,smoothstep(0.,.07,phase)*(1.-smoothstep(.3,1.,gone)),shown);
+    home=mix(1.,(1.+.6*away*(1.-away)*(1.-min(1.,gone*6.)))*(1.-.6*away*away),shown);
+  }
+  float band=uScan.y*exp(-pow((p.z-uScan.x)/.02,2.));
   vec3 q=uRot*p;float persp=3./(3.-q.z);
-  gl_Position=vec4(q.x*uScaleX*persp,q.y*uScaleY*persp,0.,1.);
-  gl_PointSize=uSize*persp;
-  vAlpha=(1.-amt*smoothstep(.45,1.,life))*(1.-.3*sin(3.14159*t)*step(.01,uSpread));
-  vShade=(.42+.58*mix(aFrom.w,aTo.w,t))*clamp(.82+.45*q.z,.45,1.25)*(.5+.7*aSeed.z);
+  vec2 clip=vec2(q.x*uScaleX,q.y*uScaleY)*persp,push=vec2(0.);
+  for(int k=0;k<6;k++){vec2 d=(clip-uBrush[k].xy)*vec2(uAspect,1.);vec2 w=uBrush[k].zw;push+=(w+vec2(-w.y,w.x)*(aSeed.z-.5)*1.3)*exp(-dot(d,d)*22.)*(.45+1.1*aSeed.x);}
+  gl_Position=vec4(clip+push/vec2(uAspect,1.),0.,1.);
+  gl_PointSize=uSize*persp*(1.+.7*band);
+  vAlpha=alive*(1.-.3*sin(3.14159*t)*step(.01,uSpread));
+  vShade=home*(.42+.58*mix(aFrom.w,aTo.w,t))*clamp(.82+.45*q.z,.45,1.25)*(.5+.7*aSeed.z)+band*2.4;
+  if(uPass>.5){vAlpha*=.5*min(1.,leaving*5.)*(1.-smoothstep(.5,1.,leaving));vShade=max(vShade,.6);}
 }`;
   const fragment = `precision mediump float;uniform vec3 uColor;uniform float uLight;varying float vAlpha;varying float vShade;
 void main(){vec2 d=gl_PointCoord-.5;float edge=1.-smoothstep(.2,.25,dot(d,d));
-if(uLight>.5)gl_FragColor=vec4(uColor,vAlpha*vShade*.62*edge);else gl_FragColor=vec4(uColor*vShade,vAlpha*.5*edge);}`;
+if(uLight>.5)gl_FragColor=vec4(uColor,vAlpha*min(vShade,1.2)*.62*edge);else gl_FragColor=vec4(uColor*vShade,vAlpha*.5*edge);}`;
+  const UNIFORMS = ['uTail', 'uPass', 'uScan', 'uMorph', 'uSpread', 'uDepth', 'uTime', 'uBlow', 'uBreath', 'uStir', 'uSize', 'uScaleX', 'uScaleY', 'uAspect', 'uLine', 'uBrush', 'uRot', 'uColor', 'uLight'];
   function compile(type, source) {
     const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { const message = gl.getShaderInfoLog(shader); gl.deleteShader(shader); throw new Error(message); }
@@ -182,13 +212,24 @@ if(uLight>.5)gl_FragColor=vec4(uColor,vAlpha*vShade*.62*edge);else gl_FragColor=
       program = gl.createProgram(); shaders.push(compile(gl.VERTEX_SHADER, vertex), compile(gl.FRAGMENT_SHADER, fragment));
       shaders.forEach(shader => gl.attachShader(program, shader)); gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-      for (const name of ['aFrom', 'aTo', 'aSeed']) { buffers[name] = gl.createBuffer(); attributes[name] = gl.getAttribLocation(program, name); }
-      for (const name of ['uMorph', 'uSpread', 'uDepth', 'uTime', 'uBlow', 'uLine', 'uSize', 'uScaleX', 'uScaleY', 'uRot', 'uColor', 'uLight']) uniforms[name] = gl.getUniformLocation(program, name);
+      for (const name of ['aFrom', 'aTo', 'aSeed', 'aTail']) { buffers[name] = gl.createBuffer(); buffers['trail' + name] = gl.createBuffer(); attributes[name] = gl.getAttribLocation(program, name); }
+      for (const name of UNIFORMS) uniforms[name] = gl.getUniformLocation(program, name === 'uBrush' ? 'uBrush[0]' : name);
       available = true;
     } catch (error) { available = false; console.warn('Sand Gather: static canvas fallback.', error); }
     finally { shaders.forEach(shader => gl.deleteShader(shader)); }
   }
-  function upload(name, data) { if (available && !lost && data) { gl.bindBuffer(gl.ARRAY_BUFFER, buffers[name]); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); } }
+  function upload(name, data) {
+    if (!available || lost || !data) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffers[name]); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    // Trails draw every third grain as a short line: where it is, and where it was a moment ago.
+    const pairs = Math.ceil(data.length / 12), trail = new Float32Array(pairs * 8);
+    for (let k = 0; k < pairs; k++) { const piece = data.subarray(k * 12, k * 12 + 4); trail.set(piece, k * 8); trail.set(piece, k * 8 + 4); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffers['trail' + name]); gl.bufferData(gl.ARRAY_BUFFER, trail, gl.STATIC_DRAW);
+    if (name === 'aSeed') {
+      const ends = new Float32Array(pairs * 2); for (let k = 0; k < pairs; k++) ends[k * 2 + 1] = 1;
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers.trailaTail); gl.bufferData(gl.ARRAY_BUFFER, ends, gl.STATIC_DRAW);
+    }
+  }
   function rebuild() {
     finish(false);
     const rand = random(97 + config.count); seeds = new Float32Array(config.count * 4).map(() => rand());
@@ -209,110 +250,223 @@ if(uLight>.5)gl_FragColor=vec4(uColor,vAlpha*vShade*.62*edge);else gl_FragColor=
     let data = sample(list[target], target + 1 + Math.floor(time * 1000) % 97);
     if (!data) return;
     if (config.travel === 'melt') { data = spatial(data); if (from) from = spatial(from); }
-    lockTrackers(data);
+    const flight = media.matches || !from ? 0 : .55 / config.kick + 1.7 / config.gather;
+    lockTrackers(data, flight * .85);
     if (!from || media.matches) { from = to = data; index = target; upload('aFrom', from); upload('aTo', to); morph = 0; draw(); emit(); return; }
     to = data; upload('aFrom', from); upload('aTo', to);
     transition = { target, elapsed: 0, kick: .55 / config.kick, gather: 1.7 / config.gather };
     emit(); schedule();
   }
+  // One slow breath every 5.6 s: a longer inhale (42 %) and an easier exhale, scaled by the float amount.
+  function breath() {
+    const phase = time / 5.6 % 1, wave = phase < .42 ? -Math.cos(Math.PI * phase / .42) : Math.cos(Math.PI * (phase - .42) / .58);
+    return wave * .5 * config.float * life;
+  }
   function rotation() {
-    const y = yaw + (media.matches ? 0 : Math.sin(time * .45) * .1 * hover), x = pitch, cy = Math.cos(y), sy = Math.sin(y), cx = Math.cos(x), sx = Math.sin(x);
+    const sway = media.matches ? 0 : config.float * life;
+    const y = yaw + .16 * sway * Math.sin(.23 * time), x = pitch + .05 * sway * Math.sin(.17 * time + 1), cy = Math.cos(y), sy = Math.sin(y), cx = Math.cos(x), sx = Math.sin(x);
     return [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
   }
-  function project(i, m) {
-    const s = i * 4, w = overlay.width / ratio, h = overlay.height / ratio, depth = config.depth;
-    const lift = (d, j) => [d[j], d[j + 1], (d[j + 2] - .45) * depth * .9 + (seeds[s + 3] - .5) * .035 * depth];
-    const a = lift(from, s), b = lift(to, s), t = Math.max(0, Math.min(1, morph * 1.3 - seeds[s] * .3)), u = 1 - t;
-    const dir = [seeds[s + 1] - .5, seeds[s + 2] - .5, seeds[s + 3] - .5], length = Math.hypot(...dir) || 1, spread = transition ? (config.travel === 'melt' ? .08 : 1) : 0;
-    const p = a.map((value, k) => { const mid = (value + b[k]) / 2, c = mid + (dir[k] / length * (.35 + seeds[s] * .9) + (k < 2 ? mid * .4 : 0)) * spread; return u * u * value + 2 * u * t * c + t * t * b[k]; });
+  function screen(p, m) {
+    const w = overlay.width / ratio, h = overlay.height / ratio, scale = FIT * zoom;
     const q = [0, 1, 2].map(k => m[k] * p[0] + m[k + 3] * p[1] + m[k + 6] * p[2]), persp = 3 / (3 - q[2]);
-    return { x: (q[0] * FIT * h / w * persp * .5 + .5) * w, y: (.5 - q[1] * FIT * persp * .5) * h, p };
+    return { x: (q[0] * scale * h / w * persp * .5 + .5) * w, y: (.5 - q[1] * scale * persp * .5) * h };
   }
-  function drawMarks(m) {
-    const w = overlay.width / ratio, h = overlay.height / ratio, light = config.theme === 'light';
+  function place(i, b) {
+    const s = i * 4, depth = config.depth;
+    const lift = (d, j) => [d[j], d[j + 1], (d[j + 2] - .45) * depth * .9 + (seeds[s + 3] - .5) * .035 * depth];
+    const a = lift(from, s), e = lift(to, s), t = Math.max(0, Math.min(1, morph * 1.3 - seeds[s] * .3)), u = 1 - t;
+    const dir = [seeds[s + 1] - .5, seeds[s + 2] - .5, seeds[s + 3] - .5], length = Math.hypot(...dir) || 1, spread = transition ? (config.travel === 'melt' ? .08 : 1) : 0;
+    const p = a.map((value, k) => { const mid = (value + e[k]) / 2, c = mid + (dir[k] / length * (.35 + seeds[s] * .9) + (k < 2 ? mid * .4 : 0)) * spread; return u * u * value + 2 * u * t * c + t * t * e[k]; });
+    p[0] *= 1 + .011 * b; p[1] *= 1 + .011 * b; p[2] = p[2] * (1 + .1 * b) + .014 * b;
+    return p;
+  }
+  const angleNormal = () => { const angle = config.angle * Math.PI / 180; return [Math.cos(angle), Math.sin(angle)]; };
+  const awayFrom = (p, i) => {
+    const [nx, ny] = angleNormal(), dx = p[0] - config.line, along = -ny * dx + nx * p[1];
+    const ragged = .1 * Math.sin(along * 3.1 + time * .13) + .055 * Math.sin(along * 7.6 - time * .09 + 1.7) + (seeds[i * 4 + 1] - .5) * .32, v = Math.max(0, Math.min(1, (dx * nx + p[1] * ny + ragged) / 1.15));
+    return v * v * (3 - 2 * v);
+  };
+  // The same life the shader gives a leaving grain, without its turbulence, so a rider stays on its grain.
+  function blown(i, p) {
+    const strength = media.matches ? 0 : life * config.blow, away = strength > .004 ? awayFrom(p, i) : 0;
+    if (away <= 0) return { p, alpha: 1 };
+    const s = i * 4, period = 3.5 + 5.5 * seeds[s], phase = ((time / period + seeds[s + 2] * 7.13) % 1 + 1) % 1, stay = .82 + (.06 - .82) * away;
+    const gone = Math.max(0, (phase - stay) / (1 - stay)), g = gone * Math.sqrt(gone), reach = strength * 1.5 * away * (.55 + .9 * seeds[s + 3]), [nx, ny] = angleNormal();
+    const smooth = (a, b, x) => { const v = Math.max(0, Math.min(1, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
+    return { p: [p[0] + nx * reach * g, p[1] + ny * reach * g, p[2] + (seeds[s + 1] - .5) * g * reach * .6], alpha: smooth(0, .07, phase) * (1 - smooth(.3, 1, gone)) };
+  }
+  function scanPlane() {
+    if (!config.scan || media.matches || life <= 0) return null;
+    const phase = time % SCAN / SCAN; if (phase >= .7) return null;
+    const reach = .5 * config.depth + .06;
+    return { z: reach - 2 * reach * phase / .7, strength: Math.pow(Math.sin(Math.PI * phase / .7), .6) * life };
+  }
+  function ride(tracker) {
+    const s = tracker.i * 4, cycle = tracker.i < 0 ? null : Math.floor(time / (3.5 + 5.5 * seeds[s]) + seeds[s + 2] * 7.13);
+    if (tracker.i >= 0 && cycle === tracker.cycle) return;
+    const rand = random(Math.floor(time * 997) + tracker.id * 131), n = config.count;
+    let pick = Math.floor(rand() * n);
+    for (let tries = 0; tries < 240; tries++) { const j = Math.floor(rand() * n); if (awayFrom([to[j * 4], to[j * 4 + 1]], j) > .35) { pick = j; break; } }
+    tracker.i = pick; tracker.cycle = Math.floor(time / (3.5 + 5.5 * seeds[pick * 4]) + seeds[pick * 4 + 2] * 7.13);
+  }
+  function drawMarks(m, b) {
+    const w = overlay.width / ratio, h = overlay.height / ratio, light = config.theme === 'light', cover = root.dataset.cover === 'true';
     ink.setTransform(ratio, 0, 0, ratio, 0, 0); ink.clearRect(0, 0, w, h);
     if (!from) return;
     if (!available) {
       ink.fillStyle = light ? '#1b1d22' : config.color;
-      for (let i = 0; i < config.count; i += 3) { const p = project(i, m); ink.fillRect(p.x, p.y, 1, 1); }
+      for (let i = 0; i < config.count; i += 3) { const p = screen(place(i, b), m); ink.fillRect(p.x, p.y, 1, 1); }
     }
-    if (!config.tracking && !config.links) return;
-    const marks = trackers.map(i => project(i, m));
-    const stroke = light ? 'rgba(27,29,34,' : 'rgba(236,236,230,', compact = root.dataset.cover === 'true' || w < 520;
-    ink.lineWidth = 1;
+    const tone = light ? '16,16,18,' : '255,255,255,', weight = light ? .75 : 1, sign = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
+    const stroke = (alpha, path) => { ink.strokeStyle = 'rgba(' + tone + alpha.toFixed(3) + ')'; ink.lineWidth = 1; ink.beginPath(); path(); ink.stroke(); };
+    const text = (alpha, label, x, y) => { ink.fillStyle = 'rgba(' + tone + alpha.toFixed(3) + ')'; ink.fillText(label, x, y); };
+    ink.font = '500 9px Cousine, ui-monospace, Menlo, monospace';
+    const marks = [];
+    if (config.tracking || config.links) for (const tracker of trackers) {
+      if (tracker.ride) ride(tracker);
+      if (tracker.i < 0 || tracker.i >= config.count) continue;
+      const moved = tracker.ride ? blown(tracker.i, place(tracker.i, b)) : { p: place(tracker.i, b), alpha: 1 }, target = screen(moved.p, m);
+      if (tracker.sx == null) { tracker.sx = tracker.hx = target.x; tracker.sy = tracker.hy = target.y; }
+      const locked = time >= tracker.lockAt || media.matches;
+      if (locked) { const k = Math.min(1, 16 * step); tracker.sx += (target.x - tracker.sx) * k; tracker.sy += (target.y - tracker.sy) * k; }
+      else {
+        if (time >= tracker.hopAt) { tracker.hopAt = time + .06 + .13 * Math.random(); tracker.hx = tracker.sx + 110 * (Math.random() - .5); tracker.hy = tracker.sy + 110 * (Math.random() - .5); }
+        const k = Math.min(1, 11 * step); tracker.sx += (tracker.hx - tracker.sx) * k; tracker.sy += (tracker.hy - tracker.sy) * k;
+      }
+      marks.push({ tracker, x: tracker.sx, y: tracker.sy, p: moved.p, alpha: moved.alpha, locked, since: time - tracker.lockAt });
+    }
     if (config.links) {
-      ink.strokeStyle = stroke + '.28)'; ink.beginPath();
-      // Each tracker reaches only its two nearest neighbours, keeping the web readable.
-      marks.forEach(a => marks.filter(b => b !== a).sort((b, c) => Math.hypot(a.x - b.x, a.y - b.y) - Math.hypot(a.x - c.x, a.y - c.y)).slice(0, 2).forEach(b => { ink.moveTo(a.x, a.y); ink.lineTo(b.x, b.y); }));
-      ink.stroke();
+      const reach = config.density === 'dense' ? .46 : 1.05;
+      marks.forEach((a, k) => marks.slice(k + 1).forEach(c => {
+        if (!a.locked || !c.locked) return;
+        const d = Math.hypot(a.p[0] - c.p[0], a.p[1] - c.p[1], a.p[2] - c.p[2]);
+        if (d <= reach) stroke(.6 * (1 - d / reach) * Math.min(a.alpha, c.alpha) * weight, () => { ink.moveTo(a.x, a.y); ink.lineTo(c.x, c.y); });
+      }));
+      if (!config.tracking) { ink.fillStyle = 'rgba(' + tone + '.7)'; marks.forEach(mark => { if (mark.locked) ink.fillRect(mark.x - 1, mark.y - 1, 2, 2); }); }
     }
-    if (!config.tracking) return;
-    ink.strokeStyle = stroke + '.78)'; ink.fillStyle = stroke + '.82)'; ink.font = '10px Cousine, ui-monospace, Menlo, monospace'; ink.textBaseline = 'middle';
-    const sign = v => (v < 0 ? '-' : '+') + Math.abs(v).toFixed(2), placed = [];
-    marks.forEach((mark, k) => {
-      const r = compact ? 6 : 8, x = Math.round(mark.x) + .5, y = Math.round(mark.y) + .5;
-      ink.beginPath();
-      for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { ink.moveTo(x + dx * r, y + dy * (r - 4)); ink.lineTo(x + dx * r, y + dy * r); ink.lineTo(x + dx * (r - 4), y + dy * r); }
-      ink.stroke(); ink.fillRect(x - .5, y - .5, 1.5, 1.5);
-      if (compact) return;
-      const label = String(k + 1).padStart(2, '0') + ' ' + mark.p.map(sign).join(' '), width = ink.measureText(label).width, left = x + r + 5 + width > w - 6 ? x - r - 5 - width : x + r + 5, top = y - r - 5;
-      if (placed.some(b => left < b.right && left + width > b.left && top < b.top + 12 && top + 12 > b.top)) return;
-      placed.push({ left, right: left + width, top }); ink.fillText(label, left, y - r + 1);
-    });
+    if (config.tracking) for (const mark of marks) {
+      const flash = mark.since >= 0 && mark.since < .25 ? 1 + 1.6 * (1 - mark.since / .25) : 1;
+      const r = Math.max(9, Math.min(21, 10 + 11 * (mark.p[2] / Math.max(.2, config.depth) + .5))) * (config.density === 'dense' ? .72 : 1) * (cover ? .7 : 1) * flash, arm = .42 * r;
+      const alpha = (mark.locked ? .8 * mark.alpha : .3 + .25 * Math.sin(40 * time + mark.tracker.id)) * weight;
+      if (alpha < .02) continue;
+      stroke(alpha, () => {
+        for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = Math.round(mark.x + dx * r) + .5, y = Math.round(mark.y + dy * r) + .5; ink.moveTo(x - dx * arm, y); ink.lineTo(x, y); ink.lineTo(x, y - dy * arm); }
+        ink.moveTo(mark.x - 2.5, mark.y); ink.lineTo(mark.x + 2.5, mark.y); ink.moveTo(mark.x, mark.y - 2.5); ink.lineTo(mark.x, mark.y + 2.5);
+      });
+      if (cover) continue;
+      const id = String(mark.tracker.id).padStart(2, '0'), label = !mark.locked ? id + '  寻找' : config.density === 'dense' ? id + '  ' + sign(mark.p[2]) : id + '  ' + mark.p.map(sign).join(' ');
+      text(alpha, label, mark.x + r + 6, mark.y - r + 7);
+    }
+    // The ruler: a ticked square in the picture plane, turning and zooming with the cloud, with four readouts at its corners.
+    if (config.marks && !cover) {
+      const line = (x1, y1, x2, y2) => { const a = screen([x1, y1, 0], m), c = screen([x2, y2, 0], m); ink.moveTo(a.x, a.y); ink.lineTo(c.x, c.y); };
+      stroke(.11 * weight, () => {
+        for (let k = 0; k <= 40; k++) {
+          const v = k / 20 - 1, tick = k % 10 === 0 ? .07 : k % 5 === 0 ? .045 : .022;
+          line(v, FRAME, v, FRAME + tick); line(v, -FRAME, v, -FRAME - tick); line(-FRAME, v, -FRAME - tick, v); line(FRAME, v, FRAME + tick, v);
+        }
+        for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { line(dx * (FRAME - .06), dy * FRAME, dx * (FRAME + .06), dy * FRAME); line(dx * FRAME, dy * (FRAME - .06), dx * FRAME, dy * (FRAME + .06)); }
+      });
+      const list = active(), shown = transition ? transition.target : index, plane = scanPlane();
+      const corner = (x, y, label, right) => { const at = screen([x, y, 0], m); ink.textAlign = right ? 'right' : 'left'; text(.19 * weight, label, at.x, at.y); };
+      corner(-FRAME, FRAME + .14, String(shown + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0') + '   ' + (NAMES[list[shown]] || ''));
+      corner(FRAME, FRAME + .14, '吹散 ' + Math.round(config.blow * 100), true);
+      corner(-FRAME, -FRAME - .17, config.count.toLocaleString('en-US') + ' 点');
+      corner(FRAME, -FRAME - .17, plane ? '扫描 Z ' + sign(plane.z) : '', true);
+      ink.textAlign = 'left';
+    }
+  }
+  function brushes() {
+    const out = new Float32Array(24);
+    wake.forEach((mark, k) => { const age = time - mark.t, weight = age < 0 ? 0 : (1 - Math.exp(-age / .05)) * Math.exp(-age / .75); out.set([mark.x, mark.y, mark.dx * weight, mark.dy * weight], k * 4); });
+    return out;
   }
   function draw() {
     if (destroyed || lost) return;
     root.dataset.theme = config.theme;
-    const m = rotation(), light = config.theme === 'light';
+    const m = rotation(), b = media.matches ? 0 : breath(), light = config.theme === 'light';
     if (available && program) {
       const w = canvas.width, h = canvas.height;
-      gl.viewport(0, 0, w, h); if (light) gl.clearColor(.965, .965, .955, 1); else gl.clearColor(.02, .02, .022, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.viewport(0, 0, w, h); if (light) gl.clearColor(1, 1, 1, 1); else gl.clearColor(.02, .02, .022, 1); gl.clear(gl.COLOR_BUFFER_BIT);
       if (from) {
         gl.useProgram(program); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
         for (const name of ['aFrom', 'aTo', 'aSeed']) { gl.bindBuffer(gl.ARRAY_BUFFER, buffers[name]); gl.enableVertexAttribArray(attributes[name]); gl.vertexAttribPointer(attributes[name], 4, gl.FLOAT, false, 0, 0); }
-        const rgb = config.color.match(/[a-f\d]{2}/gi).map(value => parseInt(value, 16) / 255), dark = rgb[0] * .3 + rgb[1] * .59 + rgb[2] * .11 > .55;
-        gl.uniform3fv(uniforms.uColor, light && dark ? [.1, .11, .13] : rgb); gl.uniform1f(uniforms.uLight, light ? 1 : 0);
+        const rgb = config.color.match(/[a-f\d]{2}/gi).map(value => parseInt(value, 16) / 255), bright = rgb[0] * .3 + rgb[1] * .59 + rgb[2] * .11 > .55;
+        const angle = config.angle * Math.PI / 180, still = media.matches ? 0 : life;
+        gl.uniform3fv(uniforms.uColor, light && bright ? [.1, .11, .13] : rgb); gl.uniform1f(uniforms.uLight, light ? 1 : 0);
         gl.uniform1f(uniforms.uMorph, morph); gl.uniform1f(uniforms.uSpread, transition ? (config.travel === 'melt' ? .08 : 1) : 0);
-        gl.uniform1f(uniforms.uDepth, config.depth); gl.uniform1f(uniforms.uTime, time); gl.uniform1f(uniforms.uBlow, media.matches ? 0 : hover * config.blow);
-        gl.uniform1f(uniforms.uLine, line); gl.uniform1f(uniforms.uSize, config.size * 1.35 * ratio);
-        gl.uniform1f(uniforms.uScaleX, FIT * h / w); gl.uniform1f(uniforms.uScaleY, FIT); gl.uniformMatrix3fv(uniforms.uRot, false, m);
+        gl.uniform1f(uniforms.uDepth, config.depth); gl.uniform1f(uniforms.uTime, time); gl.uniform1f(uniforms.uBlow, still * config.blow);
+        gl.uniform1f(uniforms.uBreath, b); gl.uniform1f(uniforms.uStir, still * config.float);
+        gl.uniform4f(uniforms.uLine, config.line, 0, Math.cos(angle), Math.sin(angle)); gl.uniform4fv(uniforms.uBrush, brushes());
+        gl.uniform1f(uniforms.uSize, config.size * 1.35 * ratio); gl.uniform1f(uniforms.uAspect, w / h);
+        gl.uniform1f(uniforms.uScaleX, FIT * zoom * h / w); gl.uniform1f(uniforms.uScaleY, FIT * zoom); gl.uniformMatrix3fv(uniforms.uRot, false, m);
+        const plane = scanPlane(); gl.uniform2f(uniforms.uScan, plane ? plane.z : 0, plane ? plane.strength : 0); gl.uniform1f(uniforms.uTail, TAIL);
+        gl.uniform1f(uniforms.uPass, 0); gl.disableVertexAttribArray(attributes.aTail); gl.vertexAttrib1f(attributes.aTail, 0);
         gl.drawArrays(gl.POINTS, 0, config.count);
+        if (config.trails && still * config.blow > .004) {
+          for (const name of ['aFrom', 'aTo', 'aSeed', 'aTail']) { gl.bindBuffer(gl.ARRAY_BUFFER, buffers['trail' + name]); gl.enableVertexAttribArray(attributes[name]); gl.vertexAttribPointer(attributes[name], name === 'aTail' ? 1 : 4, gl.FLOAT, false, 0, 0); }
+          gl.uniform1f(uniforms.uPass, 1); gl.drawArrays(gl.LINES, 0, Math.ceil(config.count / 3) * 2);
+          gl.disableVertexAttribArray(attributes.aTail);
+        }
       }
     }
-    drawMarks(m);
+    drawMarks(m, b);
   }
   const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-  function busy() { return Boolean(transition || drag || (!media.matches && (hoverTarget || hover > .002)) || Math.abs(yaw) + Math.abs(pitch) > .001); }
+  // The detail page floats on its own; a cover rests until a real pointer is over it.
+  const alive = () => !media.matches && (hovering || root.dataset.cover !== 'true');
+  const running = () => !destroyed && !lost && !document.hidden && visible && !paused;
+  function busy() {
+    return Boolean(transition || drag || alive() || (!media.matches && life > .002) || Math.abs(yaw) + Math.abs(pitch) > .001 || Math.abs(zoomTarget - zoom) > .001 || wake.some(mark => time - mark.t < 3));
+  }
   function tick(now) {
     frame = 0;
-    if (destroyed || lost || document.hidden) return;
-    const dt = Math.min((now - previous) / 1000, .05); previous = now;
+    if (!running()) return;
+    const dt = Math.min((now - previous) / 1000, .05); previous = now; step = dt;
     if (!media.matches) {
-      hover += (hoverTarget - hover) * (1 - Math.exp(-dt * 3.2)); line += (lineTarget - line) * (1 - Math.exp(-dt * 6));
-      if (hover > .002 || hoverTarget) time += dt; else { hover = 0; time = 0; }
+      life += ((alive() ? 1 : 0) - life) * (1 - Math.exp(-dt * 2.4));
+      if (life > .002 || alive() || transition || wake.length) time += dt;
+      if (!alive() && life <= .002) life = 0;
+      zoom += (zoomTarget - zoom) * (1 - Math.exp(-dt * 9)); if (Math.abs(zoomTarget - zoom) <= .001) zoom = zoomTarget;
       if (!drag) { const k = Math.exp(-dt * 3.5); yaw *= k; pitch *= k; if (Math.abs(yaw) + Math.abs(pitch) <= .001) yaw = pitch = 0; }
-    } else { hover = 0; if (!drag) yaw = pitch = 0; }
+      wake = wake.filter(mark => time - mark.t < 3);
+    } else { life = 0; zoom = zoomTarget; wake = []; if (!drag) yaw = pitch = 0; }
     if (transition) {
       transition.elapsed += dt; const { elapsed, kick, gather } = transition;
       morph = elapsed < kick ? .42 * (1 - Math.pow(1 - elapsed / kick, 3)) : .42 + .58 * ease(Math.min(1, (elapsed - kick) / gather));
       if (elapsed >= kick + gather) finish(false), emit();
     }
-    draw();
+    draw(); step = 1;
     if (busy()) frame = requestAnimationFrame(tick);
   }
-  function schedule() { if (!frame && !destroyed && !lost && !document.hidden && busy()) { previous = performance.now(); frame = requestAnimationFrame(tick); } }
+  function schedule() { if (!frame && running() && busy()) { previous = performance.now(); frame = requestAnimationFrame(tick); } }
   function stop() { cancelAnimationFrame(frame); frame = 0; }
   function emit() { const list = active(); root.dispatchEvent(new CustomEvent('gatherstate', { detail: { index: transition ? transition.target : index, total: list.length, key: list[transition ? transition.target : index], moving: Boolean(transition) } })); }
-  function clear() { hoverTarget = hover = 0; time = 0; drag = null; yaw = pitch = 0; stop(); finish(false); draw(); emit(); }
+  // Ends what the hand started; the detail page then floats on, a cover settles to its still picture.
+  function clear() {
+    hovering = false; drag = null; yaw = pitch = 0; wake = []; pointer = null; stop(); finish(false);
+    if (root.dataset.cover === 'true' || media.matches) { life = 0; time = 0; }
+    draw(); emit(); schedule();
+  }
   function resize() {
     if (destroyed) return;
     ratio = Math.min(devicePixelRatio || 1, 2);
     const width = Math.max(1, root.clientWidth || 600), height = Math.max(1, root.clientHeight || width * .6);
     canvas.width = overlay.width = Math.round(width * ratio); canvas.height = overlay.height = Math.round(height * ratio); draw();
   }
-  function pointerLine(event) {
+  // A moving mouse drops wake marks: where it passed, in clip space, and which way and how fast.
+  function stir(event) {
+    if (event.pointerType !== 'mouse' || media.matches) return;
     const box = root.getBoundingClientRect?.(); if (!box?.width) return;
-    lineTarget = ((event.clientX - box.left) / box.width * 2 - 1) / (FIT * box.height / box.width);
+    const x = (event.clientX - box.left) / box.width * 2 - 1, y = 1 - (event.clientY - box.top) / box.height * 2, now = performance.now() / 1000, aspect = box.width / box.height;
+    const last = pointer; pointer = { x, y, now };
+    if (!last || now - last.now > .2 || now <= last.now) return;
+    const vx = (x - last.x) * aspect / (now - last.now), vy = (y - last.y) / (now - last.now), speed = Math.hypot(vx, vy), mark = wake[wake.length - 1];
+    if (speed < .12 || (mark && Math.hypot((x - mark.x) * aspect, y - mark.y) < .05)) return;
+    const push = Math.min(.07, speed * .012);
+    wake.push({ x, y, dx: vx / speed * push, dy: vy / speed * push, t: time }); if (wake.length > 6) wake.shift();
+    schedule();
   }
   function load(key) {
     const src = config[key];
@@ -325,9 +479,9 @@ if(uLight>.5)gl_FragColor=vec4(uColor,vAlpha*vShade*.62*edge);else gl_FragColor=
     record.image.src = src;
   }
   const on = (target, name, fn, options = {}) => target.addEventListener(name, fn, { ...options, signal: events.signal });
-  on(root, 'pointerenter', event => { if (event.pointerType === 'touch') return; pointerLine(event); line = lineTarget; hoverTarget = 1; schedule(); });
+  on(root, 'pointerenter', event => { if (event.pointerType === 'touch') return; hovering = true; pointer = null; schedule(); });
   on(root, 'pointermove', event => {
-    if (event.pointerType !== 'touch') pointerLine(event);
+    stir(event);
     if (drag && drag.id === event.pointerId) {
       const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
       if (Math.hypot(dx, dy) > 5) drag.moved = true;
@@ -336,20 +490,33 @@ if(uLight>.5)gl_FragColor=vec4(uColor,vAlpha*vShade*.62*edge);else gl_FragColor=
   });
   on(root, 'pointerdown', event => { if (event.button > 0) return; drag = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw, pitch, moved: false }; root.setPointerCapture?.(event.pointerId); schedule(); });
   on(root, 'pointerup', event => { if (!drag || drag.id !== event.pointerId) return; const moved = drag.moved; drag = null; if (!moved) next(); else schedule(); if (media.matches) { yaw = pitch = 0; draw(); } });
-  on(root, 'pointerleave', () => { hoverTarget = 0; if (root.dataset.cover === 'true') clear(); else schedule(); });
+  // The wheel zooms the cloud between 0.6× and 3×; at either limit it lets the page scroll on.
+  on(root, 'wheel', event => {
+    if (root.dataset.cover === 'true' || event.ctrlKey) return;
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
+    const target = Math.max(.6, Math.min(3, zoomTarget * Math.exp(-Math.max(-240, Math.min(240, delta)) * .0015)));
+    if (Math.abs(target - zoomTarget) < .0005) return;
+    event.preventDefault(); zoomTarget = target;
+    if (media.matches) { zoom = zoomTarget; draw(); } else schedule();
+  }, { passive: false });
+  on(root, 'pointerleave', () => { hovering = false; pointer = null; if (root.dataset.cover === 'true') clear(); else schedule(); });
   on(root, 'pointercancel', clear);
   on(root, 'keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!event.repeat) next(); } });
-  on(window, 'blur', clear); on(window, 'pagehide', clear);
-  on(document, 'visibilitychange', () => { if (document.hidden) clear(); });
-  on(media, 'change', () => { clear(); });
+  on(window, 'blur', () => { paused = true; clear(); }); on(window, 'focus', () => { paused = false; schedule(); });
+  on(window, 'pagehide', () => { paused = true; clear(); }); on(window, 'pageshow', () => { paused = false; schedule(); });
+  on(document, 'visibilitychange', () => { if (document.hidden) clear(); else schedule(); });
+  on(media, 'change', clear);
   on(canvas, 'webglcontextlost', event => { event.preventDefault(); lost = true; stop(); });
   on(canvas, 'webglcontextrestored', () => { if (!destroyed) { lost = false; buffers = {}; initialize(); upload('aSeed', seeds); upload('aFrom', from); upload('aTo', to); draw(); schedule(); } });
   if (gl) initialize();
   load('logo'); load('photo'); resize(); rebuild();
   const observer = new ResizeObserver(resize); observer.observe(root);
+  // Off-screen or hidden (the code tab) stops the frames; the float picks up again when it is seen.
+  const sight = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; if (visible) schedule(); else stop(); }) : null;
+  sight?.observe(root); schedule();
   document.fonts?.ready.then(() => { if (!destroyed) { rasters.delete('wordmark'); rasters.delete('logo'); if (!transition) rebuild(); } });
   const api = {
-    getConfig: () => ({ ...config, pictures: [...config.pictures] }), next: () => next(), clear,
+    getConfig: () => ({ ...config, pictures: [...config.pictures] }), getZoom: () => zoomTarget, next: () => next(), clear,
     // Jumps to a picture in the active sequence without the scatter, for parameter-driven changes.
     show(target) { if (destroyed) return; finish(false); const list = active(); index = Math.max(0, Math.min(list.length - 1, Math.round(Number(target)) || 0)); rebuild(); },
     update(values) {
@@ -359,11 +526,12 @@ if(uLight>.5)gl_FragColor=vec4(uColor,vAlpha*vShade*.62*edge);else gl_FragColor=
       if (changed('text')) rasters.delete('wordmark');
       if (changed('invert')) { rasters.delete('logo'); rasters.delete('photo'); }
       for (const key of ['logo', 'photo']) if (changed(key)) { rasters.delete(key); load(key); }
-      if (['pictures', 'logo', 'photo', 'text', 'invert', 'count', 'travel'].some(changed)) rebuild(); else draw();
+      if (['pictures', 'logo', 'photo', 'text', 'invert', 'count', 'travel'].some(changed)) rebuild(); else { if (changed('density')) lockTrackers(to); draw(); }
+      schedule();
     },
-    reset() { const theme = config.theme; stop(); transition = null; index = 0; api.update({ ...defaults, logo: initial.logo || '', photo: initial.photo || '', theme }); clear(); },
+    reset() { const theme = config.theme; stop(); transition = null; index = 0; zoom = zoomTarget = 1; api.update({ ...defaults, logo: initial.logo || '', photo: initial.photo || '', theme }); clear(); },
     destroy() {
-      if (destroyed) return; destroyed = true; stop(); events.abort(); observer.disconnect();
+      if (destroyed) return; destroyed = true; stop(); events.abort(); observer.disconnect(); sight?.disconnect();
       for (const record of Object.values(images)) record.image.onload = record.image.onerror = null;
       if (gl && !lost && program) { Object.values(buffers).forEach(buffer => gl.deleteBuffer(buffer)); gl.deleteProgram(program); }
       if (root.libraryComponent === api) delete root.libraryComponent;

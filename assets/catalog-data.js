@@ -429,13 +429,14 @@ window.LibraryCatalog = [
       "hover",
       "press",
       "drag",
+      "scroll",
       "input"
     ],
     "technologies": [
       "WebGL",
       "Canvas 2D"
     ],
-    "description": "标志与图形化作数万颗沙点，点击爆散后聚成下一幅，悬停时指针右侧沙粒随风吹散，支持上传标志、更换图形与追踪读数。",
+    "description": "标志与图形化作数万颗沙点，持续呼吸浮动、越过吹散线的沙粒随风飘散，鼠标划过推开沙粒，点击爆散后聚成下一幅，滚轮缩放，支持上传标志、更换图形与追踪读数。",
     "source": "Gather 聚 Lite（https://gather.be-of-dao.com/）点云成像与沙粒吹散视觉研究",
     "keywords": "沙点 点云 粒子 聚合 爆散 吹散 标志 logo 上传 图形 追踪 坐标 纵深 sand gather particles point cloud swarm webgl",
     "previewHeight": 240
