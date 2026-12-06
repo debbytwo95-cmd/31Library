@@ -1,0 +1,8 @@
+@import './component.css';
+.settings-heading h2{display:flex;align-items:baseline;gap:12px}
+.settings-state{font-size:12px;font-weight:400;color:var(--library-text-tertiary)}
+.workspace .field{display:flex;justify-content:center}
+.corona-upload{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.corona-file{margin:0;color:var(--library-text-tertiary);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+html[data-cover] .library-glyph-corona{min-height:0;aspect-ratio:3/2}
+@media(max-width:600px){.library-glyph-corona{min-height:320px;aspect-ratio:1/1}.settings-heading h2{flex-wrap:wrap;gap:8px}}

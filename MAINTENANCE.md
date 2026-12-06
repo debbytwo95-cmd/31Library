@@ -1,5 +1,7 @@
 # 新增与维护清单
 
+字符光冕专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/glyph-corona.browser.cjs`。覆盖双索引、封面悬停流转与移出停帧、指针拖尾、点击与键盘涟漪、详情默认光线流转及开关、按钮触发的开场、关闭流转后空闲不逐帧绘制、标志形状切换、降动效、当前参数三种交付（含内嵌标志）、离线 HTML、双实例与销毁及窄屏触屏；报告与截图位于 `output/glyph-corona/`。
+
 拨弦下划线专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/plucked-underline.browser.cjs`。覆盖双索引、真实指针拨弦与宽度调音、固定路径的负向振荡及收起、键盘与触屏取消、降动效、当前参数三种交付、离线 HTML、双实例和销毁；报告与截图位于 `output/plucked-underline/`。
 
 里程表数字专项：构建并复用或启动 `npm run preview` 后，运行 `node scripts/odometer-browser.cjs`。覆盖双索引、普通动效的滚动与模糊、进位与收拢、参数交付、离线 HTML、多实例与销毁、减少动态效果及手机触屏；结果见 `output/odometer/report.json`。

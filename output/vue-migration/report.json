@@ -42,6 +42,7 @@
     "magnetic-button-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "earth-replica: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "ascii-field: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
+    "glyph-corona-studio: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "fluid-glow: direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh",
     "desktop workbenches: shared height, independent parameter scrolling, sticky heading and laptop viewport",
     "mobile catalog: independently adjustable index/display top and bottom spacing",
@@ -237,9 +238,14 @@
       "bytes": 18415
     },
     {
+      "id": "glyph-corona-studio",
+      "filename": "glyph-corona.html",
+      "bytes": 33627
+    },
+    {
       "id": "fluid-glow",
       "filename": "fluid-glow.html",
-      "bytes": 12713
+      "bytes": 12711
     }
   ]
 }

@@ -8,6 +8,15 @@
         "--no-browser"
       ],
       "port": 8080
+    },
+    {
+      "name": "library-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "preview"
+      ],
+      "port": 8181
     }
   ]
 }

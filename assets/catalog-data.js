@@ -726,6 +726,26 @@ window.LibraryCatalog = [
     "previewHeight": 180
   },
   {
+    "id": "glyph-corona-studio",
+    "section": "components",
+    "category": "background",
+    "href": "./single-web/components/background/glyph-corona-studio/index.html",
+    "title": "Glyph Corona · 字符光冕",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "WebGL",
+      "GLSL",
+      "JavaScript"
+    ],
+    "description": "光从中央标志背后放射，印成等宽字符点阵并拖出光隙阴影；指针划过字符闪烁，点击发出字符涟漪。",
+    "source": "仓库内实现：原生 WebGL 1 两遍着色器，标志使用 assets/icons/site-logo.png",
+    "keywords": "字符 ascii 光束 光冕 日冕 标志 阴影 点阵 涟漪 等宽 glyph corona light rays logo shader",
+    "previewHeight": 180
+  },
+  {
     "id": "fluid-glow",
     "section": "lab",
     "category": "all",

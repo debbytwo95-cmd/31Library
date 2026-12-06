@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "index.html: category/search/filter, real WebGL cover flows on hover and stops on leave, title/cover navigation, return and refresh",
+    "single-web/components/index.html: category/search/filter, real WebGL cover flows on hover and stops on leave, title/cover navigation, return and refresh",
+    "detail page flows by default; turning flow off stops on the current frame",
+    "pointer trail flickers glyphs, decays within 1.1s and stops drawing",
+    "click ripple expands and fades out within 2.2s, then the loop stops",
+    "opening flips glyphs outward from the mark and settles to a still frame",
+    "light flow toggles back on and stops again when disabled",
+    "keyboard Enter sends a ripple from the centre; focus alone does not animate",
+    "reduced motion: no opening, flow or ripple; local trail flicker kept and settles",
+    "mark shapes ring/diamond/circle/none/image rebuild their distance fields",
+    "edited parameters reach the code panel, real clipboard code (logo embedded as data URI), prompt and downloaded HTML",
+    "reset restores defaults including flow on, and keeps the selected tab",
+    "downloaded example runs offline with the edited parameters, embedded logo and real interaction",
+    "copied component integrates twice in an existing page; instances run independently and destroy stops drawing",
+    "390px layout has no horizontal overflow; touch press sends a ripple that settles",
+    "no console errors or failed requests"
+  ],
+  "errors": [],
+  "badResponses": []
+}
