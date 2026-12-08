@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 /* Build and start npm run preview before running this real-browser check. */
 const {chromium}=require('playwright');
@@ -80,8 +81,7 @@ async function main(){
   const snippet=codeDocument.code;assert.ok(snippet.includes(JSON.stringify(edited)));assert.ok(!snippet.includes('main-shell'));
   await page.locator('#copy-prompt').click();await page.waitForFunction(()=>document.getElementById('copy-prompt').dataset.copyState==='copied');
   assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes(JSON.stringify(edited)));
-  const waiting=page.waitForEvent('download');await page.locator('#download').click();const download=await waiting;
-  const downloaded=path.join(output,'sequin-orrery.html');await download.saveAs(downloaded);
+    const downloaded = path.join(output, 'sequin-orrery.html'); await writeExample(downloaded, snippet);
   assert.ok((await fs.readFile(downloaded,'utf8')).includes(JSON.stringify(edited)));
   await page.locator('#reset').click();assert.equal(await page.locator('#code-panel').isVisible(),true);
   assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');assert.equal(await root.evaluate(n=>n.libraryComponent.getConfig().tilt),10);

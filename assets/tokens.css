@@ -14,6 +14,7 @@
     --library-bg-surface: var(--library-gray-50);
     --library-bg-subtle: var(--library-gray-150);
     --library-bg-inverse: var(--library-gray-900);
+    --library-bg-inverse-hover: #232328;
     --library-property-bg: var(--library-gray-150);
     --library-property-fill: #e4e4e4;
     --library-property-tick: #c9c9d0;
@@ -58,7 +59,8 @@
     --library-header-height: 58px;
     --library-content-width: 100%;
     --library-page-width: 100%;
-    --library-detail-content-width: 1440px;
+    --library-detail-content-width: 100%;
+    --library-settings-width: 360px;
     --library-sidebar-width: 210px;
     --library-page-gutter: var(--library-space-15);
     --library-page-bottom-space: var(--library-space-18);

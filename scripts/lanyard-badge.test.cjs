@@ -47,7 +47,7 @@ test('integration is consistent across frame rates', async () => {
 
 test('workbench template, runtime and catalog stay connected', () => {
   const page = readTestPage('single-web/components/card/lanyard-badge-studio/index.html');
-  for (const id of ['lanyard', 'image', 'overlay', 'brand', 'role', 'name', 'job', 'company', 'textFloat', 'textParallax', 'textShadow', 'strapColor', 'metalColor', 'strapDrop', 'gravity', 'damping', 'swivel', 'hoverNudge', 'zoom', 'restingYaw', 'draggable', 'reset', 'copy-code', 'download'])
+  for (const id of ['lanyard', 'image', 'overlay', 'brand', 'role', 'name', 'job', 'company', 'textFloat', 'textParallax', 'textShadow', 'strapColor', 'metalColor', 'strapDrop', 'gravity', 'damping', 'swivel', 'hoverNudge', 'zoom', 'restingYaw', 'draggable', 'reset', 'copy-code', 'copy-prompt'])
     assert.match(page, new RegExp(`id="${id}"`), id);
   assert.doesNotMatch(page, /LIVE PLAYGROUND/i);
   const bundle = fs.readFileSync(path.join(directory, 'dist/lanyard-badge.js'), 'utf8');

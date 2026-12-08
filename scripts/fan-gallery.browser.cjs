@@ -1,3 +1,4 @@
+const { exampleHTML } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 const { chromium } = require('../single-web/components/gallery/fan-gallery-studio/node_modules/playwright');
 const assert = require('node:assert/strict');
@@ -8,14 +9,6 @@ const pass = text => { report.checks.push(text); console.log('PASS:', text); };
 let browser;
 const transforms = page => page.locator('.fan-gallery-card').evaluateAll(ns => ns.map(n => n.style.transform).join('|'));
 const settle = page => page.waitForFunction(() => !document.querySelector('.fan-gallery-stage.is-moving'));
-async function unzip(download) {
-    const bytes = await fs.readFile(await download.path()), files = {}; let offset = 0;
-    while (bytes.readUInt32LE(offset) === 0x04034b50) {
-        const size=bytes.readUInt32LE(offset+18), nl=bytes.readUInt16LE(offset+26), el=bytes.readUInt16LE(offset+28), name=bytes.subarray(offset+30,offset+30+nl).toString(), start=offset+30+nl+el;
-        files[name]=bytes.subarray(start,start+size);offset=start+size;
-    }
-    return files;
-}
 (async () => {
     await fs.mkdir(out, { recursive: true });
     browser = await chromium.launch({ channel: 'msedge', headless: true });
@@ -78,10 +71,8 @@ async function unzip(download) {
     assert.equal((codeDocument.code).replace(/\r\n/g, '\n'), code.replace(/\r\n/g, '\n'));
     await page.locator('#copy-prompt').click(); await page.waitForFunction(() => document.querySelector('#copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(prompt.includes('"cardWidth": 210') && prompt.includes('"lift": 70') && prompt.includes('dark'));
-    const downloadPromise = page.waitForEvent('download'); await page.locator('#download').click(); const files = await unzip(await downloadPromise);
-    for (const file of ['index.html', 'component.html', 'Example.tsx', 'components/fan-layout.ts', 'components/fan-playback.ts', 'components/fan-motion.ts', 'components/viewport-playback.ts', 'LICENSE.reactdrops.txt', 'LICENSE.react.txt', 'LICENSE.react-dom.txt']) assert.ok(files[file], file);
-    assert.ok(files['Example.tsx'].toString().includes('"cardWidth":210')); assert.ok(files['prompt.txt'].toString().includes('"lift": 70'));
-    pass('changed geometry and theme synchronize to displayed code, real clipboard, prompt and downloaded source archive');
+    const exportedHTML = exampleHTML(code);
+    pass('current document code and prompt preserve edited parameters');
     await page.locator('#reset').click(); assert.equal(await page.locator('#cardWidth').inputValue(), '162'); assert.equal(await page.locator('#spacing').inputValue(), '0.69'); assert.equal(await page.locator('#trigger').inputValue(), 'scroll');
     assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'), 'dark'); assert.ok(await page.locator('#code-panel').isVisible());
     await page.locator('#preview-tab').click(); await page.locator('#fan-gallery').scrollIntoViewIfNeeded(); await settle(page);
@@ -117,12 +108,12 @@ async function unzip(download) {
     await fixture.evaluate(() => b.destroy()); await fixture.waitForTimeout(100);
     assert.deepEqual(await fixture.evaluate(() => Object.fromEntries(Object.entries(cleanup).map(([k,v])=>[k,v.size]))), { frames:0, observers:0, listeners:0 }); await fixture.close();
     pass('actual copied code in an existing page: independent instances, isolated host styles, repeated mount and full destroy cleanup');
-    const offline = await context.newPage(); await offline.route('**/*', route => route.abort()); await offline.setContent(files['index.html'].toString());
+    const offline = await context.newPage(); await offline.route('**/*', route => route.abort()); await offline.setContent(exportedHTML);
     await offline.locator('.fan-gallery[data-ready="true"]').waitFor();
     assert.equal(await offline.locator('.fan-gallery').getAttribute('data-state'),'idle'); await offline.locator('[data-fan-play]').click(); await offline.locator('.fan-gallery[data-state="finished"]').waitFor();
     await offline.waitForFunction(() => [...document.querySelectorAll('.fan-gallery-card img')].every(n => n.complete && n.naturalWidth));
-    await offline.close(); pass('downloaded example works offline with embedded images, React and manual playback trigger');
-    const playback = await context.newPage(); await playback.setContent(files['index.html'].toString()); await playback.locator('.fan-gallery[data-ready="true"]').waitFor();
+    await offline.close(); pass('document code example works offline with embedded images, React and manual playback trigger');
+    const playback = await context.newPage(); await playback.setContent(exportedHTML); await playback.locator('.fan-gallery[data-ready="true"]').waitFor();
     await playback.evaluate(() => {
         const element=document.querySelector('[data-library-fan-gallery]'),items=[...element.querySelectorAll('img')].map(n=>({src:n.src,alt:n.alt}));
         element.parentElement.style.marginTop='1400px';window.scrollTo(0,0);window.playItems=items;window.playRoot=element;window.playAPI=LibraryFanGallery.mount(element,{trigger:'scroll',once:false},items);

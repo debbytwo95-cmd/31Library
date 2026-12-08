@@ -1,0 +1,71 @@
+{
+  "checks": [
+    "index.html: category/search/filter, cover real hover/reset, cover/title navigation, return and refresh",
+    "single-web/components/index.html: category/search/filter, cover real hover/reset, cover/title navigation, return and refresh",
+    "screenshot defaults in controls and runtime; default autoplay, adjustable angular speed and pause",
+    "pure images; real hover/drag/inertia, wheel, keyboard/Home/Escape; autoplay pauses during drag/code and resumes after inertia/preview",
+    "actual copied prompt and code document contain edited parameters/theme and embedded images; reset keeps theme/tab",
+    "exported HTML runs offline; two independent instances in existing page; remount and destroy clean DOM/events/frames",
+    "reduced motion stops autoplay/inertia, keeps immediate keyboard operation; normal motion resumes",
+    "390px mobile: stacked layout, actual horizontal touch drag/release/cancel and vertical page scroll",
+    "static repository subpath downloads a complete Markdown component document",
+    "native Windows Ctrl+V receives component Markdown as a file attachment without inline code",
+    "no page errors or failed resources"
+  ],
+  "motion": [
+    {
+      "initial": {
+        "angle": -11.473536615487841,
+        "position": -11.650259994800107,
+        "velocity": 0,
+        "moving": true,
+        "autoplay": true,
+        "dragging": false,
+        "reducedMotion": false,
+        "disposed": false
+      },
+      "during": {
+        "angle": -31.45338485096003,
+        "position": -37.268373644361446,
+        "velocity": -1.8033609467655565,
+        "moving": true,
+        "autoplay": false,
+        "dragging": true,
+        "reducedMotion": false,
+        "disposed": false
+      },
+      "release": {
+        "angle": -31.45338485096003,
+        "position": -37.268373644361446,
+        "velocity": -1.8033609467655565,
+        "moving": true,
+        "autoplay": false,
+        "dragging": false,
+        "reducedMotion": false,
+        "disposed": false
+      },
+      "middle": {
+        "angle": -41.05573988737881,
+        "position": -45.71806108016739,
+        "velocity": -0.958392061792918,
+        "moving": true,
+        "autoplay": false,
+        "dragging": false,
+        "reducedMotion": false,
+        "disposed": false
+      },
+      "end": {
+        "angle": -55.27351328166522,
+        "position": -55.27351328166522,
+        "velocity": 0,
+        "moving": false,
+        "autoplay": false,
+        "dragging": false,
+        "reducedMotion": false,
+        "disposed": false
+      }
+    }
+  ],
+  "errors": [],
+  "badResponses": []
+}

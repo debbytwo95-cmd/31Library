@@ -180,24 +180,46 @@ async function main() {
   for (const item of entries) {
     await ready(new URL(item.href, base).href);
     await page.locator('#preview-panel').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('.guide, #download').count(), 0, item.id + ': download example module removed');
+    assert.equal(await page.locator('#copy-prompt').count(), 1, item.id + ': one prompt copy action');
+    const introSpacing = await page.locator('.studio-viewport > .intro').evaluate(node => {
+      const title = node.querySelector('.title-row > h1').getBoundingClientRect();
+      const eyebrow = node.querySelector('.eyebrow').getBoundingClientRect();
+      const copy = node.querySelector('.intro-copy').getBoundingClientRect();
+      return { titleGap: title.top - eyebrow.bottom, copyGap: copy.top - title.bottom,
+        workspaceGap: document.querySelector('.workspace').getBoundingClientRect().top - node.getBoundingClientRect().bottom };
+    });
+    assert.ok(Math.abs(introSpacing.titleGap - 19) < 1 && Math.abs(introSpacing.copyGap - 16) < 1 && Math.abs(introSpacing.workspaceGap - 32) < 1, item.id + ': introduction spacing follows Glyph Corona');
+    const firstScreenBottom = await page.locator('.studio-viewport > .workspace').evaluate(node => node.getBoundingClientRect().bottom);
+    assert.ok(Math.abs(firstScreenBottom - 980) < 2, item.id + ': title and workspace fill the first viewport with a 20px bottom gutter');
     if (await page.locator('.workspace > .settings').count()) {
       const layout = await page.evaluate(() => {
         const demo = document.querySelector('.workspace > .demo-column');
         const settings = document.querySelector('.workspace > .settings');
         const d = demo.getBoundingClientRect(), s = settings.getBoundingClientRect();
         const heading = settings.querySelector('.settings-heading').getBoundingClientRect();
+        const title = settings.querySelector('.settings-heading h2');
+        const reset = settings.querySelector('#reset').getBoundingClientRect();
         const firstControl = [...settings.querySelectorAll('.library-property')].find(control => control.getClientRects().length)?.getBoundingClientRect();
         return { sideBySide: d.right <= s.left, aligned: Math.abs(d.top - s.top) < 1,
           equalHeight: Math.abs(d.height - s.height) < 1, height: s.height,
+          headingText: title.textContent, headingHeight: heading.height,
+          resetTop: reset.top - heading.top, resetBottom: heading.bottom - reset.bottom,
           viewport: innerHeight, width: s.width, overflow: settings.scrollWidth - settings.clientWidth,
           firstControlClear: !firstControl || firstControl.top >= heading.bottom,
-          scrollbar: getComputedStyle(settings).scrollbarWidth };
+          scrollbar: getComputedStyle(settings.querySelector('.settings-scroll')).scrollbarWidth,
+          promptGap: settings.querySelector('.settings-foot').getBoundingClientRect().top - settings.querySelector('#copy-prompt').getBoundingClientRect().bottom,
+          footerBottom: settings.querySelector('.settings-footer').getBoundingClientRect().bottom,
+          panelBottom: s.bottom };
       });
       assert.ok(layout.sideBySide && layout.aligned && layout.equalHeight, item.id + ': aligned desktop columns');
-      assert.ok(layout.height < layout.viewport - 58 && layout.width >= 300 && layout.width <= 361, item.id + ': viewport-sized parameter rail');
+      assert.ok(layout.height < layout.viewport - 58 && Math.abs(layout.width - 360) < 1, item.id + ': fixed-width parameter rail within viewport height');
       assert.ok(layout.overflow <= 1, item.id + ': no clipped parameter columns');
       assert.ok(layout.firstControlClear, item.id + ': first parameter clears the heading');
+      assert.equal(layout.headingText, '调试你的参数', item.id + ': shared parameter title without inline runtime status');
+      assert.ok(Math.abs(layout.headingHeight - 64) < 1 && Math.abs(layout.resetTop - 20) < 1 && Math.abs(layout.resetBottom - 12) < 1, item.id + ': shared heading spacing contains the reset button');
       assert.equal(layout.scrollbar, 'none', item.id + ': parameter scrollbar is visually hidden');
+      assert.ok(Math.abs(layout.promptGap - 10) < 1 && Math.abs(layout.footerBottom - layout.panelBottom) < 1, item.id + ': fixed bottom prompt action and 10px note');
     }
     const dark = page.locator('[data-stage-theme="dark"]');
     if (await dark.count()) await dark.click();
@@ -236,20 +258,13 @@ async function main() {
     await page.locator('#copy-prompt').click();
     await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState === 'copied');
     assert.ok((await page.evaluate(() => navigator.clipboard.readText())).length > 100, item.id + ': prompt');
-    const downloadEvent = page.waitForEvent('download');
-    await page.locator('#download').click();
-    const download = await downloadEvent;
-    assert.equal(await download.failure(), null, item.id);
-    const file = await fs.readFile(await download.path());
-    assert.ok(file.length > 100, item.id + ': downloaded example');
-    report.downloads.push({ id: item.id, filename: download.suggestedFilename(), bytes: file.length });
     await page.locator('#code-tab').focus();
     await page.keyboard.press('Home');
     assert.equal(await page.locator('#preview-panel').isVisible(), true);
     // Full-page deep links must survive an ordinary refresh.
     await page.reload();
     await page.locator('body[data-library-ready="true"]').waitFor();
-    pass(item.id + ': direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh');
+    pass(item.id + ': first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh');
   }
   const magnetic = entries.find(item => item.id === 'magnetic-button-studio');
   const fan = entries.find(item => item.id === 'fan-gallery-studio');
@@ -260,19 +275,22 @@ async function main() {
     const header = document.querySelector('.library-header').getBoundingClientRect().height;
     window.scrollTo({ top: workspace.getBoundingClientRect().top + scrollY - header - 20, behavior: 'instant' });
   });
-  const rail = page.locator('.workspace > .settings');
+  const rail = page.locator('.workspace > .settings .settings-scroll');
   await rail.hover();
-  const beforeScroll = await page.evaluate(() => ({ y: scrollY, demoTop: document.querySelector('.demo-column').getBoundingClientRect().top }));
+  const beforeScroll = await page.evaluate(() => ({ y: scrollY, demoTop: document.querySelector('.demo-column').getBoundingClientRect().top, footerTop: document.querySelector('.settings-footer').getBoundingClientRect().top }));
   await page.mouse.wheel(0, 4000);
-  await page.waitForFunction(() => document.querySelector('.workspace > .settings').scrollTop > 100);
+  await page.waitForFunction(() => document.querySelector('.settings-scroll').scrollTop > 100);
   const afterScroll = await page.evaluate(() => {
     const settings = document.querySelector('.workspace > .settings');
     const panel = settings.getBoundingClientRect(), heading = settings.querySelector('.settings-heading').getBoundingClientRect();
     return { y: scrollY, demoTop: document.querySelector('.demo-column').getBoundingClientRect().top,
-      headingTop: heading.top, panelTop: panel.top, panelBottom: panel.bottom, viewport: innerHeight };
+      headingTop: heading.top, panelTop: panel.top, panelBottom: panel.bottom, viewport: innerHeight,
+      footerTop: settings.querySelector('.settings-footer').getBoundingClientRect().top,
+      footerOverlap: settings.querySelector('.settings-scroll').getBoundingClientRect().bottom - settings.querySelector('.settings-footer').getBoundingClientRect().top };
   });
   assert.equal(afterScroll.y, beforeScroll.y, 'parameter scrolling does not move the document');
   assert.ok(Math.abs(afterScroll.demoTop - beforeScroll.demoTop) < 1, 'parameter scrolling keeps the preview visible');
+  assert.ok(Math.abs(afterScroll.footerTop - beforeScroll.footerTop) < 1 && afterScroll.footerOverlap <= 1, 'parameter scrolling never moves or overlaps the prompt footer');
   assert.ok(Math.abs(afterScroll.headingTop - afterScroll.panelTop) < 1, 'parameter heading stays at the top');
   assert.ok(afterScroll.panelTop >= 58 && afterScroll.panelBottom <= afterScroll.viewport, 'both columns fit below navigation');
   await page.screenshot({ path: path.join(output, 'workbench-sidebar-desktop.png'), fullPage: false });
@@ -283,6 +301,27 @@ async function main() {
     return { height: panel.clientHeight, sideBySide: demo.getBoundingClientRect().right <= panel.getBoundingClientRect().left };
   });
   assert.ok(compactLayout.sideBySide && compactLayout.height <= 768 - 58 - 40, 'laptop height keeps a usable parameter rail');
+  let previousPreviewWidth = 0;
+  for (const width of [1024, 1366, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const fluid = await page.evaluate(() => {
+      const main = document.querySelector('.main-shell > main'), topbar = document.querySelector('.main-shell > .topbar');
+      const workspace = document.querySelector('.workspace'), settings = workspace.querySelector(':scope > .settings');
+      const body = document.body.getBoundingClientRect(), m = main.getBoundingClientRect(), w = workspace.getBoundingClientRect();
+      const gutter = parseFloat(getComputedStyle(main).paddingLeft);
+      return { bodyWidth: body.width, mainWidth: m.width, breadcrumbWidth: topbar.getBoundingClientRect().width,
+        left: w.left, right: w.right, gutter, settingsWidth: settings.getBoundingClientRect().width,
+        previewWidth: workspace.querySelector('.demo-column').getBoundingClientRect().width,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+    assert.ok(Math.abs(fluid.mainWidth - fluid.bodyWidth) < 1 && Math.abs(fluid.breadcrumbWidth - fluid.bodyWidth) < 1, width + ': detail and breadcrumbs fill available width');
+    assert.ok(Math.abs(fluid.left - fluid.gutter) < 1 && Math.abs(fluid.right - (fluid.bodyWidth - fluid.gutter)) < 1, width + ': shared page gutters retained');
+    assert.ok(Math.abs(fluid.settingsWidth - 360) < 1, width + ': controls keep their fixed width');
+    assert.ok(fluid.previewWidth > previousPreviewWidth, width + ': preview grows with the viewport without the old 1440px content cap');
+    assert.ok(fluid.overflow <= 1, width + ': no horizontal overflow');
+    previousPreviewWidth = fluid.previewWidth;
+  }
+  pass('1024–2560px detail widths: percentage layout, fixed 360px controls and shared gutters');
   await page.setViewportSize({ width: 1440, height: 1000 });
   pass('desktop workbenches: shared height, independent parameter scrolling, sticky heading and laptop viewport');
   await ready(new URL(magnetic.href, base).href);
@@ -291,8 +330,8 @@ async function main() {
   await page.setViewportSize({ width: 390, height: 844 });
   assert.ok(await page.evaluate(() => {
     const panel = document.querySelector('.workspace > .settings'), demo = document.querySelector('.demo-column');
-    return panel.getBoundingClientRect().top >= demo.getBoundingClientRect().bottom && getComputedStyle(panel).overflowY === 'visible';
-  }), 'mobile workbench stacks without trapping parameter scrolling');
+    return panel.getBoundingClientRect().top >= demo.getBoundingClientRect().bottom && panel.querySelector('.settings-scroll').clientHeight <= innerHeight * .6 + 1;
+  }), 'mobile workbench stacks with a bounded parameter scroller and a separate footer');
   await page.screenshot({ path: path.join(output, 'studio-mobile.png'), fullPage: true });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'mobile studio has no horizontal overflow');
   await ready(base);

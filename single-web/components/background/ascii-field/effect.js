@@ -2,6 +2,7 @@
 window.mountAsciiField = function mountAsciiField(root, initial = {}) {
   const defaults = { color: '#3f6bff', multicolor: false, colors: ['#1b2a4a', '#2f6df6', '#38c6d9', '#c4f5e4'], pattern: 'flow', characters: ' .:-=+*#%@', cellSize: 9, scale: .4, density: .7, fade: .6, glow: .53, twinkle: .23, speed: 1, seed: 28, animate: true, interactive: true, radius: 100, magnify: .6, wake: .7, background: '' };
   const config = { ...defaults, ...initial, colors: (initial.colors || defaults.colors).slice() };
+  Object.assign(config, { source: initial.source || 'field', image: initial.image || '', imageFit: initial.imageFit || 'contain', imageInvert: initial.imageInvert ?? true, imageContrast: initial.imageContrast ?? 1.3, imageMotion: initial.imageMotion ?? .15 });
   const canvas = root.querySelector('canvas') || root.appendChild(document.createElement('canvas'));
   const ctx = canvas.getContext('2d');
   const atlas = document.createElement('canvas'), atlasCtx = atlas.getContext('2d');
@@ -14,6 +15,7 @@ window.mountAsciiField = function mountAsciiField(root, initial = {}) {
   let wake = new Float32Array(0), glowData = null;
   let time = 0, last = 0, frame = 0, visible = true, destroyed = false, seedHash = 0, centers = [];
   let rings = [];
+  let picture = null, imageVersion = 0, pendingImage = null;
   const pointer = { x: 0, y: 0, active: false, lens: 0, lastX: null, lastY: null, touchId: null };
 
   const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
@@ -38,6 +40,62 @@ window.mountAsciiField = function mountAsciiField(root, initial = {}) {
   function reseed() {
     seedHash = Math.imul((config.seed | 0) + 1, 2654435761) | 0;
     centers = [0, 1, 2].map(i => [.15 + .7 * hash(i, 11), .15 + .7 * hash(i, 23), .6 + .8 * hash(i, 37)]);
+  }
+  function cancelImage() {
+    imageVersion++;
+    if (pendingImage) {
+      pendingImage.node.onload = pendingImage.node.onerror = null;
+      pendingImage.node.src = ''; pendingImage.resolve(false); pendingImage = null;
+    }
+  }
+  // Decode only embedded local raster images; exported instances need no network access.
+  function setImage(source) {
+    if (destroyed) return Promise.resolve(false);
+    cancelImage();
+    if (!source) { picture = null; config.image = ''; render(); kick(); return Promise.resolve(true); }
+    if (typeof source !== 'string' || !/^data:image\/(?:png|jpeg|webp);base64,/i.test(source)) return Promise.reject(new Error('请选择 PNG、JPG 或 WebP 图片'));
+    const version = imageVersion, node = new Image();
+    return new Promise((resolve, reject) => {
+      pendingImage = { node, resolve };
+      node.onload = () => {
+        if (destroyed || version !== imageVersion) { resolve(false); return; }
+        try {
+          const scale = Math.min(1, 1024 / Math.max(node.naturalWidth, node.naturalHeight));
+          const w = Math.max(1, Math.round(node.naturalWidth * scale)), h = Math.max(1, Math.round(node.naturalHeight * scale));
+          const buffer = document.createElement('canvas'); buffer.width = w; buffer.height = h;
+          const sample = buffer.getContext('2d', { willReadFrequently: true });
+          sample.drawImage(node, 0, 0, w, h);
+          const pixels = sample.getImageData(0, 0, w, h).data;
+          const luminance = new Float32Array(w * h), alpha = new Float32Array(w * h);
+          for (let i = 0; i < luminance.length; i++) {
+            const p = i * 4;
+            luminance[i] = (pixels[p] * .2126 + pixels[p + 1] * .7152 + pixels[p + 2] * .0722) / 255;
+            alpha[i] = pixels[p + 3] / 255;
+          }
+          picture = { width: w, height: h, luminance, alpha };
+          config.image = source; pendingImage = null; node.onload = node.onerror = null;
+          render(); kick(); resolve(true);
+        } catch (error) { pendingImage = null; reject(error); }
+      };
+      node.onerror = () => { if (version === imageVersion) pendingImage = null; reject(new Error('无法读取这张图片，请换一张重试')); };
+      node.src = source;
+    });
+  }
+  function imageShape(x, y, t) {
+    if (!picture) return 0;
+    const w = picture.width, h = picture.height;
+    const fit = (config.imageFit === 'cover' ? Math.max : Math.min)(width / w, height / h);
+    // Small sampling waves keep the subject recognisable while the glyphs move.
+    const motion = config.imageMotion * Math.min(width, height) * .025;
+    x += Math.sin(y / Math.max(1, height) * 9 + t * 1.8) * Math.sin(t * .7) * motion;
+    y += Math.sin(x / Math.max(1, width) * 7 - t * 1.2) * Math.sin(t * .6) * motion * .6;
+    const u = (x - (width - w * fit) / 2) / fit, v = (y - (height - h * fit) / 2) / fit;
+    if (u < 0 || v < 0 || u > w - 1 || v > h - 1) return 0;
+    const ix = Math.floor(u), iy = Math.floor(v), fx = u - ix, fy = v - iy;
+    const a = iy * w + ix, b = iy * w + Math.min(w - 1, ix + 1), c = Math.min(h - 1, iy + 1) * w + ix, d = Math.min(h - 1, iy + 1) * w + Math.min(w - 1, ix + 1);
+    const interpolate = data => (data[a] * (1 - fx) + data[b] * fx) * (1 - fy) + (data[c] * (1 - fx) + data[d] * fx) * fy;
+    const light = interpolate(picture.luminance), value = config.imageInvert ? 1 - light : light;
+    return clamp((value - .5) * config.imageContrast + .5) * interpolate(picture.alpha);
   }
   // Field shape in [0,1] for a point in CSS pixels at time t.
   function shape(x, y, t) {
@@ -116,11 +174,11 @@ window.mountAsciiField = function mountAsciiField(root, initial = {}) {
           const dx = x - pointer.x, dy = y - pointer.y, d = Math.hypot(dx, dy);
           if (d < R) { const k = 1 - d / R; focus = k * k * (3 - 2 * k) * lens; sx = pointer.x + dx * (1 - mag * focus); sy = pointer.y + dy * (1 - mag * focus); }
         }
-        const base = shape(sx, sy, t);
+        const base = config.source === 'image' ? imageShape(sx, sy, t) : shape(sx, sy, t);
         let v = clamp((base - (1 - config.density)) / Math.max(config.density, .001));
         v *= 1 - config.fade * smooth(.3, 1.05, Math.hypot(nx * .92, ny) / 1.36);
         const h = hash(col, row, seedHash ^ 0x5bd1e995);
-        if (h < twinkleRate) {
+        if (h < twinkleRate && (config.source !== 'image' || base > .03)) {
           const pulse = Math.pow(Math.max(0, Math.sin(time * (.6 + h * 9) + h * 97)), 28);
           v = Math.max(v, pulse * (.55 + .45 * config.twinkle));
         }
@@ -257,12 +315,15 @@ window.mountAsciiField = function mountAsciiField(root, initial = {}) {
   }) : null;
   viewport?.observe(root);
   accessibility(); reseed(); resize(); render(); kick();
+  const ready = config.image ? setImage(config.image).catch(() => false) : Promise.resolve(true);
 
   return {
+    ready, setImage,
     update(next) {
       if (destroyed) return;
       const prev = { ...config };
-      Object.assign(config, next);
+      const { image, ...parameters } = next;
+      Object.assign(config, parameters);
       if (next.colors) config.colors = next.colors.slice();
       if (prev.seed !== config.seed) reseed();
       if (prev.cellSize !== config.cellSize) resize();
@@ -270,10 +331,11 @@ window.mountAsciiField = function mountAsciiField(root, initial = {}) {
       if (!config.interactive) clear();
       if ('interactive' in next) accessibility();
       render(); kick();
+      if ('image' in next) return setImage(image);
     },
     play(enabled = true) { if (destroyed) return; config.animate = Boolean(enabled); if (!busy()) { cancelAnimationFrame(frame); frame = 0; last = 0; } kick(); },
     reset() { if (destroyed) return; config.animate = false; time = 0; clear(); render(); },
     getConfig() { return { ...config, colors: config.colors.slice() }; },
-    destroy() { if (destroyed) return; destroyed = true; clear(); events.abort(); observer.disconnect(); viewport?.disconnect(); }
+    destroy() { if (destroyed) return; destroyed = true; cancelImage(); picture = null; clear(); events.abort(); observer.disconnect(); viewport?.disconnect(); }
   };
 };

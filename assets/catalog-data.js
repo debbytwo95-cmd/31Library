@@ -1,6 +1,49 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "arc-ring-gallery-studio",
+    "section": "components",
+    "category": "gallery",
+    "title": "Arc Ring Gallery · 弧环画廊",
+    "interactions": [
+      "hover",
+      "drag",
+      "swipe",
+      "scroll"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "横向图片沿大圆环自动流转，悬停轻转、拖拽惯性及滚轮转动，纯图片无可见文字。",
+    "source": "Details MCP 页面 https://www.details.so/mcp 及用户截图；独立实现弧形圆环布局，观察到原页持续转动与滚动位移，按用户要求默认自动播放，保留真实拖拽、滚轮和键盘操作。",
+    "keywords": "图片 画廊 弧形 圆环 轮播 拖拽 arc ring gallery details mcp",
+    "previewHeight": 340,
+    "href": "./single-web/components/gallery/arc-ring-gallery-studio/index.html"
+  },
+  {
+    "id": "waveflow-carousel-studio",
+    "section": "components",
+    "category": "gallery",
+    "title": "Waveflow Carousel · 波浪轮播",
+    "interactions": [
+      "hover",
+      "drag",
+      "swipe"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "纯图片双排波浪自动轮播，可独立拖拽与滑动，支持播放速度、双排方向及镜像、平行和错相。",
+    "source": "Interface Studio 的 Framer Waveflow Carousel：https://www.framer.com/marketplace/components/waveflow-carousel/；根据公开预览独立实现，未使用付费源码，按用户要求自动播放并移除可见文字。",
+    "keywords": "画廊 图片 波浪 轮播 双排 拖拽 惯性 waveflow carousel gallery framer",
+    "previewHeight": 340,
+    "href": "./single-web/components/gallery/waveflow-carousel-studio/index.html"
+  },
+  {
     "id": "plucked-underline-studio",
     "section": "components",
     "category": "text",

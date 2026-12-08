@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -19,6 +19,7 @@ useStudioRuntime([
   <div class="main-shell">
     <header class="topbar"><StudioBreadcrumbs title="Download Button" category="按钮" /></header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>DOWNLOAD BUTTON · 下载按钮</span><span class="tag">按压交互 · press</span></div>
         <div class="title-row"><h1>Download Button<span class="title-period">.</span></h1></div>
@@ -33,7 +34,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="download-button.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
-        <aside class="settings" aria-label="下载按钮参数">
+        <SettingsPanel aria-label="下载按钮参数">
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">点击开始；进度中再次点击取消。受控模式由下方进度滑块推进。</p>
           <div class="select-control"><label for="label">初始文字</label><input id="label" type="text" maxlength="28" value="Download"></div>
@@ -44,9 +45,10 @@ useStudioRuntime([
           <div class="select-control"><label for="successColor">完成颜色</label><input id="successColor" type="color" value="#16a34a"></div>
           <div class="toggle-row"><label for="controlled">外部控制进度</label><input id="controlled" type="checkbox"></div>
           <div class="range-control"><label for="progress">受控下载进度<output id="progress-output" for="progress">0<span>%</span></output></label><input id="progress" type="range" min="0" max="100" step="1" value="0" disabled></div>
-          <div class="settings-foot">停留设为 0 时保持完成态；调整外观参数会回到初态。</div>
-        </aside>
+          <div class="settings-note">停留设为 0 时保持完成态；调整外观参数会回到初态。</div>
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles">
         <div class="section-heading"><h2>从点击，到完成<span>Download &amp; open</span></h2></div>
         <div class="principle-grid">
@@ -55,7 +57,7 @@ useStudioRuntime([
           <article><div class="principle-top">03 / OPEN</div><h3>完成后打开</h3><p>达到 100% 后揭示绿色勾选并切换为 Open，激活调用 onOpen。完成态停留后复位，0 秒则保持。</p></article>
         </div>
       </section>
-      <DownloadGuide title="把下载反馈，带进你的项目" description="复制独立组件、下载离线 HTML，或复制包含当前参数的提示词。" />
+
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>本页仅演示下载状态，不发起文件请求；Open 发出打开事件，不会打开虚构文件。支持鼠标、键盘与触屏，失焦、页面隐藏、取消及销毁会清理当前下载。减少动态效果时关闭滚动、位移和缩放，模拟时长缩短为 0.6 秒。</p>
         <p>放置完整的 <code>.library-download</code> 容器，引入一次样式与脚本，调用 <code>LibraryDownloadButton.mount(root, config)</code>。接入真实下载时设置 <code>progress: 0</code>，在 <code>onDownload</code> 启动任务，通过 <code>update({ progress: 0.5 })</code> 推进，达到 1 后完成；在 <code>onCancel</code> 取消实际请求、<code>onOpen</code> 打开真实文件。组件支持 <code>reset()</code>、<code>destroy()</code> 和多实例，移除容器前请销毁实例。</p>

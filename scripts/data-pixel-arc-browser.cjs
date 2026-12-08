@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 /* Run after build + preview: node scripts/data-pixel-arc-browser.cjs [base URL] */
 const { chromium } = require('playwright');
@@ -118,14 +119,13 @@ async function main() {
   await page.locator('#copy-prompt').click();
   await page.waitForFunction(()=>document.getElementById('copy-prompt').dataset.copyState==='copied');
   assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes(JSON.stringify(edited)));
-  const waiting=page.waitForEvent('download'); await page.locator('#download').click();
-  const download=await waiting, downloaded=path.join(output,'data-pixel-arc.html'); await download.saveAs(downloaded);
+    const downloaded = path.join(output, 'data-pixel-arc.html'); await writeExample(downloaded, snippet);
   assert.ok((await fs.readFile(downloaded,'utf8')).includes(JSON.stringify(edited)));
   await page.locator('#reset').click();
   assert.equal(await page.locator('#code-panel').isVisible(),true);
   assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');
   assert.equal(await root.evaluate(node=>node.libraryComponent.getConfig().density),89);
-  pass('edited configuration and dark background match code, actual clipboard/prompt and downloaded HTML; reset preserves code tab and restores dark background');
+  pass('edited configuration and dark background match code, actual clipboard/prompt and document code HTML; reset preserves code tab and restores dark background');
   const example=await context.newPage(); observe(example);
   await example.goto(pathToFileURL(downloaded).href);
   const exportRoot=example.locator('.library-data-pixel-arc');
@@ -135,7 +135,7 @@ async function main() {
   assert.equal(await exportRoot.getAttribute('data-motion'),'active');
   await example.mouse.move(0,0); await example.waitForTimeout(1000);
   assert.equal(await exportRoot.getAttribute('data-motion'),'idle');
-  pass('downloaded example runs offline with the edited parameters and real WebGL interaction');
+  pass('document code example runs offline with the edited parameters and real WebGL interaction');
   await example.close(); await page.bringToFront();
   await page.locator('#preview-tab').click();
   // Integrate the actual clipboard payload into the existing page, twice.

@@ -1,4 +1,15 @@
 /* Workbench-only styles; the exported component carries its own scoped CSS. */
+.ascii-image-panel { margin-top: 0; padding-bottom: var(--library-space-4); border-bottom: 1px solid var(--library-border-divider); }
+.ascii-image-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--library-space-2); margin-bottom: var(--library-space-2); }
+.lab-workspace .settings .ascii-image-heading h3 { margin: 0; font-size: var(--library-text-sm); font-weight: 600; }
+.ascii-image-drop { margin-top: var(--library-space-3); padding: var(--library-space-4); border: 1px dashed var(--library-border-default); border-radius: var(--library-radius-md); background: var(--library-bg-page); }
+.ascii-image-drop.is-dragging { border-color: var(--library-border-strong); background: var(--library-bg-subtle); }
+.ascii-image-thumbnail { display: block; width: 100%; height: 100px; object-fit: contain; margin-bottom: var(--library-space-3); border-radius: var(--library-radius-xs); }
+.ascii-image-name { margin: 0 0 var(--library-space-3); overflow-wrap: anywhere; color: var(--library-text-secondary); font-size: var(--library-text-sm); }
+.ascii-image-actions { display: flex; gap: var(--library-space-2); flex-wrap: wrap; }
+.ascii-image-drop #image-help, .ascii-image-status { margin: var(--library-space-2) 0 0; font-size: var(--library-text-xs); color: var(--library-text-tertiary); line-height: 1.6; }
+.ascii-image-status:empty { display: none; }
+.ascii-image-status[data-state=error] { color: var(--library-status-danger); }
 .library-ascii-preview {
     position: relative;
     overflow: hidden;

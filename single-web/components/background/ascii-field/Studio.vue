@@ -2,7 +2,7 @@
 import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -32,6 +32,7 @@ useStudioRuntime([
           Field" category="背景" />
     </header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span class="tag">鼠标交互 · hover / press</span></div>
         <div class="title-row">
@@ -49,8 +50,32 @@ useStudioRuntime([
           </div>
           <CodePanel filename="ASCII Field" technology="HTML · CSS · JavaScript" note="代码同步当前参数" detail="" />
         </div>
-        <aside class="settings" aria-label="光场参数">
-          <SettingsHeading title="光场参数"><span id="state" class="settings-state">已暂停 · Canvas 2D</span></SettingsHeading>
+        <SettingsPanel aria-label="光场参数">
+          <SettingsHeading title="调试你的参数"><span id="state" class="settings-state">已暂停 · Canvas 2D</span></SettingsHeading>
+          <section class="ascii-image-panel" aria-labelledby="image-heading">
+            <div class="ascii-image-heading">
+              <h3 id="image-heading">图片转字符</h3>
+              <button id="upload-image" class="library-button" type="button" data-variant="secondary" data-size="sm" aria-describedby="image-help">上传图片</button>
+            </div>
+            <label for="source">画面来源</label>
+            <select id="source"><option value="field">生成光场</option><option id="image-mode" value="image" disabled>上传图片</option></select>
+            <div id="image-drop" class="ascii-image-drop">
+              <img id="image-thumbnail" class="ascii-image-thumbnail" alt="当前上传的图片" hidden>
+              <p id="image-name" class="ascii-image-name">选择图片，或将图片拖到这里</p>
+              <div class="ascii-image-actions">
+                <button id="clear-image" class="library-button" type="button" data-variant="ghost" data-size="sm" disabled>清除图片</button>
+              </div>
+              <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <p id="image-help">PNG、JPG、WebP，最大 10 MB。图片仅在本地处理。</p>
+              <p id="image-status" class="ascii-image-status" role="status" aria-live="polite"></p>
+            </div>
+            <div id="image-adjustments" hidden>
+              <label for="imageFit">图片显示</label><select id="imageFit"><option value="contain">完整显示</option><option value="cover">铺满裁切</option></select>
+              <label for="imageInvert">暗部字符加密</label><input id="imageInvert" type="checkbox" checked>
+              <label for="imageContrast">图片对比度<output id="imageContrast-value" for="imageContrast"></output><input id="imageContrast" type="range" min="0.5" max="3" step="0.05" value="1.3"></label>
+              <label for="imageMotion">图片波动<output id="imageMotion-value" for="imageMotion"></output><input id="imageMotion" type="range" min="0" max="1" step="0.01" value="0.15"></label>
+            </div>
+          </section>
           <div class="ascii-controls">
             <label for="multicolor">多色</label><input id="multicolor" type="checkbox">
             <label for="color" id="color-row">字符颜色</label><input id="color" type="color" value="#3f6bff">
@@ -95,10 +120,13 @@ useStudioRuntime([
             <label for="wake">拖尾<output id="wake-value" for="wake"></output><input id="wake" type="range" min="0"
                 max="1" step="0.01" value="0.7"></label>
           </div>
-        </aside>
+        </SettingsPanel>
       </section>
+      </div>
       <section class="integration-notes">
         <h2>原理与使用</h2>
+        <p>上传 PNG、JPG 或 WebP 图片后，按图片明暗生成字符画，保留原图构图与现有透镜、拖尾和涟漪交互。可选择完整显示或铺满裁切，调节明暗映射、对比度与波动幅度；开启“漂移动画”后字符画轻微波动和闪烁，关闭后保持静止。图片中的人物与物体不会自行产生视频动作。清除图片可返回生成光场；重置会清除图片、恢复默认参数并暂停。</p>
+        <p>图片仅在浏览器本地处理，最长边缩至 1280px，不上传服务器。代码文档与下载示例内嵌当前启用的图片，可离线运行；提示词描述同一组图片参数，改编时需提供相同图片。</p>
         <p>按行高把容器切成等宽字符网格。每格采样一个 0–1
           的光场值：漂移形态用两级域扭曲分形噪声拉成弯曲光带，交错形态叠加两组正弦波，环形形态从三个种子中心向外扩散。值经过覆盖阈值和椭圆渐隐，映射为由稀到密的字符与浓淡；高值区域在低分辨率画布上模糊成一层底部辉光，少数格子随机闪烁。
         </p>
@@ -109,7 +137,7 @@ useStudioRuntime([
           按当前保存的默认参数开启漂移；关闭漂移动画后，只有真实指针交互期间逐帧绘制，交互余波结束即停止。重置恢复默认外观参数并暂停漂移。从代码文档中取出代码后放置完整容器，容器尺寸即光场尺寸，可在其中叠放内容。多个实例独立；<code>root.libraryComponent.play(true)</code>
           开始漂移，<code>reset()</code> 暂停并清除交互痕迹，移除前调用 <code>destroy()</code>。减少动态效果时不漂移、不发出涟漪。</p>
       </section>
-      <DownloadGuide title="带进你的项目" description="复制或下载代码文档，交给 Agent 或取出代码接入已有页面，下载示例验证效果；提示词用于辅助改编，精确效果以代码为准。" />
+
     </main>
   </div>
 </template>

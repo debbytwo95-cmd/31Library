@@ -21,6 +21,10 @@
 
 ## 使用位置
 
+- `single-web/components/gallery/arc-ring-gallery-studio/`（Arc Ring Gallery · 弧环画廊）：yellow-lily-sky、white-flower-motion-blur、orange-petals-macro、face-orange-petals-blur、pink-petals-motion-blur、doves-orange-silhouette、peach-flower-blur、red-flower-motion-blur 八张 JPEG 重复两组，组成 16 张圆环卡片；封面、预览和交付使用同一组图片，离线 HTML 内嵌。
+
+- `single-web/components/gallery/waveflow-carousel-studio/`（Waveflow Carousel · 波浪轮播）：上下两排按上表顺序及半组偏移循环使用全部 12 张 JPEG。封面与实时预览共用；代码文档及独立 HTML 交付内嵌同一组图片。
+
 - `single-web/components/gallery/fan-gallery-studio/`（Fan Gallery · 扇形画廊）：默认五张卡片依次使用 apple-gradient-blur、red-flower-motion-blur、yellow-lily-sky、peach-gradient-blur、doves-orange-silhouette 五张 JPEG；数量可调 1–15，图片编辑可选上表全部 12 张资源。封面与默认预览共用，复制代码与下载示例以 data URI 内嵌当前已应用图片。
 
 - `single-web/components/gallery/elliptical-gallery-studio/`（Elliptical Gallery · 椭圆环绕画廊）：17 张卡片按上表顺序循环使用，复制代码与下载示例以 data URI 内嵌。

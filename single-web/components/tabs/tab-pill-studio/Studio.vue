@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -30,6 +30,7 @@ useStudioRuntime([
       <span class="topbar-note">A little stretch between sections.</span>
     </header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>TAB PILL · 弹性胶囊标签页</span><span class="tag">点击交互 · press</span></div>
         <div class="title-row">
@@ -63,7 +64,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="tab-pill.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
-        <aside class="settings" aria-label="标签页参数">
+        <SettingsPanel aria-label="标签页参数">
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">调整两条边的弹簧，再点击不同标签观察拉伸。</p>
           <div class="range-control"><label for="leadStiffness">前缘刚度<output id="leadStiffness-output"
@@ -78,9 +79,10 @@ useStudioRuntime([
           <div class="range-control"><label for="trailDamping">后缘阻尼<output id="trailDamping-output"
                 for="trailDamping">19</output></label><input id="trailDamping" type="range" min="8" max="40" step="1"
               value="19"></div>
-          <div class="settings-foot">单位质量为 1 · 刚度 s⁻² · 阻尼 s⁻¹</div>
-        </aside>
+          <div class="settings-note">单位质量为 1 · 刚度 s⁻² · 阻尼 s⁻¹</div>
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles">
         <div class="section-heading">
           <h2>两条边，一段弹性<span>Two edges, one springy pill</span></h2>
@@ -103,7 +105,7 @@ useStudioRuntime([
           </article>
         </div>
       </section>
-      <DownloadGuide title="把这一点弹性，带进你的项目" description="复制独立组件代码、下载可运行 HTML，或复制包含当前参数的提示词。" />
+
       <section class="integration-notes">
         <h2>使用与接入</h2>
         <p>鼠标点击、触屏轻触、键盘 Enter／空格均可选择。Tab 聚焦选中项后，左右方向键循环切换，Home／End

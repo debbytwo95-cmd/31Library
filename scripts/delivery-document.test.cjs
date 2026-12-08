@@ -31,7 +31,7 @@ test('module attachments explain external resources, relative paths and source a
   });
   assert.ok(markdown.includes('type="module"'));
   assert.ok(markdown.includes('通过 HTTP 服务运行'));
-  assert.ok(markdown.includes('源码包一并上传给 Agent'));
-  assert.ok(markdown.includes('不内嵌源码包中的二进制资源'));
+  assert.ok(markdown.includes('原项目的配套脚本、资源目录及许可文件'));
+  assert.ok(markdown.includes('不内嵌配套目录中的二进制资源'));
   assert.ok(markdown.includes(readme));
 });

@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 /* Build first, then run against the repository's Vite preview server. */
 const { chromium } = require('playwright');
@@ -165,8 +166,7 @@ async function main() {
     await page.locator('.delivery-status').filter({ hasText: '已复制提示词' }).waitFor();
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
     assert.ok(prompt.includes('#9A31C0A0') && prompt.includes('660') && prompt.includes('oklch'));
-    const downloading = page.waitForEvent('download'); await page.locator('#download').click();
-    const download = await downloading, exported = path.join(output, download.suggestedFilename()); await download.saveAs(exported);
+    const exported = path.join(output, 'color-picker.html'); await writeExample(exported, snippet);
     const html = await fs.readFile(exported, 'utf8');
     assert.ok(html.includes('"maxSwatches":3') && html.includes('"label":"Brand"'));
     assert.ok(html.includes('"addIcon":"data:image/svg+xml;base64,'));

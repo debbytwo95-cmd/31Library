@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -112,9 +113,7 @@ async function main() {
     await page.waitForFunction(() => document.querySelector('#copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
     assert.ok(prompt.includes('SMOKE INTO CLEAR TYPE'));assert.ok(prompt.includes('"delay":0.1'));
-    const downloadEvent = page.waitForEvent('download');await page.locator('#download').click();
-    const download = await downloadEvent;
-    const file = path.join(output,'smoky-text.html');await download.saveAs(file);
+    const file = path.join(output, 'smoky-text.html'); await writeExample(file, snippet);
     const example = await context.newPage();await example.goto(pathToFileURL(file).href);
     await example.locator('.library-smoky-text-char').first().waitFor();
     assert.equal(await example.locator('.library-header').count(), 0);

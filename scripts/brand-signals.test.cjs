@@ -83,7 +83,7 @@ test('the Vue template references only brand graphics that exist', () => {
         if (fs.existsSync(file)) assert.match(html, new RegExp('data-logo="[^"]*/31Library/assets/icons/brand-' + brand + '\\.svg"'), 'existing graphic resolves under the repository subpath');
         else assert.doesNotMatch(html, new RegExp('(?:data-logo|src|href)="[^"]*brand-' + brand + '\\.'), 'missing graphic is not referenced');
     }
-    for (const id of ['duration', 'intensity', 'zoom', 'boxes', 'links', 'logo-status', 'reset', 'copy-code', 'download']) assert.match(html, new RegExp('id="' + id + '"'), id);
+    for (const id of ['duration', 'intensity', 'zoom', 'boxes', 'links', 'logo-status', 'reset', 'copy-code', 'copy-prompt']) assert.match(html, new RegExp('id="' + id + '"'), id);
     assert.equal((html.match(/class="brand-signal-canvas"/g) || []).length, 3);
     assert.doesNotMatch(html, /LIVE PLAYGROUND/i);
 });

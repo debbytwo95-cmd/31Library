@@ -7,7 +7,7 @@
     "blur cancellation, automatic reset, edited code/clipboard/prompt/download, reset preserves theme and code tab",
     "390px layout, long label and deep-link refresh",
     "actual exported component: existing-page style isolation, independent instances and destroyed instance inert",
-    "downloaded HTML opens offline with embedded font/icons and operates",
+    "document code HTML opens offline with embedded font/icons and operates",
     "touch tap start/cancel, reduced motion completion and no arrow loop"
   ],
   "errors": [],

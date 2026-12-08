@@ -1,3 +1,31 @@
+/* Detail introductions follow Glyph Corona; long titles grow without clipping. */
+html:not([data-cover]) .main-shell .studio-viewport > .intro {
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    flex: none;
+}
+html:not([data-cover]) .main-shell .studio-viewport > .intro > .title-row {
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 19px 0 var(--library-space-4);
+}
+html:not([data-cover]) .main-shell .studio-viewport > .intro > .title-row > h1 {
+    margin: 0;
+    min-width: 0;
+    white-space: normal;
+}
+html:not([data-cover]) .main-shell .studio-viewport > .intro > .intro-copy {
+    margin: 0;
+    line-height: 24.7px;
+}
+@media (max-width: 759px) {
+    html:not([data-cover]) .main-shell .studio-viewport > .intro > .title-row { padding: 18px 0 0; }
+    html:not([data-cover]) .main-shell .studio-viewport > .intro > .intro-copy { line-height: 23px; }
+}
+
 /* Narrow workbenches stack; desktop previews stay beside scrollable settings. */
 html:not([data-cover]) .main-shell .workspace {
     display: grid;
@@ -117,50 +145,157 @@ html:not([data-cover]) .main-shell .workspace[data-category=background] .stage:i
     aspect-ratio: auto;
 }
 html:not([data-cover]) .main-shell .workspace .settings {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--library-space-2);
-    align-items: start;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
     width: 100%;
     max-width: none;
 }
-html:not([data-cover]) .main-shell .workspace .settings > :not(.library-property) { grid-column: 1 / -1; }
+.main-shell .settings-scroll {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    column-gap: var(--library-space-2);
+    align-content: start;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    padding: 0 var(--library-space-5) var(--library-space-5);
+    overflow: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+    max-height: 60dvh;
+}
+.main-shell .settings-scroll::-webkit-scrollbar { display: none; }
+.main-shell .settings-scroll > :not(.library-property) { grid-column: 1 / -1; }
+.main-shell .settings-scroll > .settings-heading {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--library-space-2);
+    box-sizing: border-box;
+    min-height: calc(var(--library-control-sm) + var(--library-space-5) + var(--library-space-3));
+    margin: 0;
+    padding-block: var(--library-space-5) var(--library-space-3);
+    background: var(--library-bg-surface);
+}
+.main-shell .settings-scroll > .settings-heading h2 {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    font: 500 var(--library-text-xl)/var(--library-leading-xl) var(--library-font);
+    letter-spacing: .2px;
+    color: var(--library-text-primary);
+}
+.main-shell .settings-scroll > .settings-heading #reset { flex: none; }
+.main-shell .settings-scroll > .settings-intro {
+    margin: 0 0 19px;
+    font-size: var(--library-text-xs);
+    line-height: 13px;
+    color: var(--library-text-secondary);
+}
+.main-shell .settings-footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    gap: 10px;
+    padding: var(--library-space-4) var(--library-space-5) var(--library-space-5);
+    border-top: 1px solid var(--library-border-divider);
+    background: var(--library-bg-surface);
+}
+.main-shell .settings-footer .delivery-secondary {
+    width: 100%;
+    min-height: var(--library-control-md);
+    justify-content: center;
+    background: var(--library-bg-inverse);
+    border-color: var(--library-bg-inverse);
+    color: var(--library-text-on-inverse);
+}
+.main-shell .settings-footer button.delivery-secondary:hover:not(:disabled) {
+    background: var(--library-bg-inverse-hover);
+    border-color: var(--library-bg-inverse-hover);
+}
+.main-shell .settings-footer .settings-foot {
+    display: block;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    font-size: var(--library-text-xs);
+    line-height: var(--library-leading-xs);
+    color: var(--library-text-secondary);
+}
+.main-shell .settings-note { margin-block: var(--library-space-4) 0; font-size: var(--library-text-xs); color: var(--library-text-secondary); }
+/* Announce routine delivery feedback without moving the fixed action and its 10px note. */
+.main-shell .delivery-status:not([data-state=danger]):not([data-state=warning]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    margin: 0;
+    padding: 0;
+}
+.main-shell .settings-footer .delivery-status:is([data-state=danger], [data-state=warning]) { margin: 0; }
 html:not([data-cover]) .main-shell .workspace .settings .preset-group { width: min(100%); }
 @media (max-width: 959px) {
-    html:not([data-cover]) .main-shell .workspace .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .main-shell .settings-scroll { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-    html:not([data-cover]) .main-shell .workspace .settings { grid-template-columns: minmax(0, 1fr); }
+    .main-shell .settings-scroll { grid-template-columns: minmax(0, 1fr); }
     html:not([data-cover]) .main-shell .workspace .stage { min-height: 365px; }
     html:not([data-cover]) .main-shell .workspace .stage > .field { min-height: 220px; }
 }
 
 @media (min-width: 1024px) {
+    html:not([data-cover]) .main-shell > .topbar { height: 77px; }
+    html:not([data-cover]) .main-shell > main { padding-top: 0; }
+    html:not([data-cover]) .main-shell .studio-viewport {
+        display: flex;
+        flex-direction: column;
+        gap: var(--library-space-8);
+        height: calc(100dvh - var(--library-header-height) - 77px);
+        min-height: 0;
+        padding-block: var(--library-space-8) var(--library-space-5);
+    }
+    html:not([data-cover]) .main-shell .studio-viewport > .intro { height: auto; min-height: 0; flex: none; }
+    html:not([data-cover]) .main-shell .studio-viewport > .workspace {
+        --library-workbench-height: 100%;
+        flex: 1 1 0;
+        min-height: 0;
+        grid-template-rows: minmax(0, 1fr);
+        align-items: stretch;
+        margin-top: 0;
+        padding-top: 0;
+    }
     html:not([data-cover]) .main-shell .workspace:has(> .settings) {
-        --library-workbench-height: min(720px, calc(100dvh - var(--library-header-height) - 2 * var(--library-space-5)));
-        grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 360px);
+        grid-template-columns: minmax(0, 1fr) var(--library-settings-width);
         align-items: start;
-        margin-top: var(--library-space-8);
         padding-top: 0;
         scroll-margin-top: calc(var(--library-header-height) + var(--library-space-5));
     }
-    html:not([data-cover]) .main-shell .workspace:has(> .settings) > .demo-column {
-        position: sticky;
-        top: calc(var(--library-header-height) + var(--library-space-5));
+    html:not([data-cover]) .main-shell .studio-viewport > .workspace > .demo-column {
+        position: relative;
         height: var(--library-workbench-height);
         min-height: 0;
     }
-    html:not([data-cover]) .main-shell .workspace:has(> .settings) > .demo-column > :is(.stage:not([data-stage-fullscreen]):not(:fullscreen), .code-panel) {
+    html:not([data-cover]) .main-shell .studio-viewport > .workspace > .demo-column > :is(.stage:not([data-stage-fullscreen]):not(:fullscreen), .code-panel) {
         flex: 1 1 0;
         height: 0;
         min-height: 0;
     }
-    html:not([data-cover]) .main-shell .workspace:has(> .settings) .stage:not([data-stage-fullscreen]):not(:fullscreen) > .field {
+    html:not([data-cover]) .main-shell .studio-viewport > .workspace .stage:not([data-stage-fullscreen]):not(:fullscreen) > .field {
         flex: 1;
         min-height: 0;
     }
-    html:not([data-cover]) .main-shell .workspace:has(> .settings) .stage:not([data-stage-fullscreen]):not(:fullscreen) > .field > * {
+    html:not([data-cover]) .main-shell .studio-viewport > .workspace .stage:not([data-stage-fullscreen]):not(:fullscreen) > .field > * {
         min-height: 0;
         max-height: 100%;
     }
@@ -172,13 +307,11 @@ html:not([data-cover]) .main-shell .workspace .settings .preset-group { width: m
     html:not([data-cover]) .main-shell .workspace > .settings {
         box-sizing: border-box;
         container: library-settings / inline-size;
-        grid-template-columns: minmax(0, 1fr);
-        grid-auto-rows: max-content;
         height: var(--library-workbench-height);
         min-height: 0;
         max-height: var(--library-workbench-height);
         padding-top: 0;
-        overflow: hidden auto;
+        overflow: hidden;
         overscroll-behavior-y: contain;
         scrollbar-gutter: auto;
         scrollbar-width: none;
@@ -189,18 +322,7 @@ html:not([data-cover]) .main-shell .workspace .settings .preset-group { width: m
         width: 0;
         height: 0;
     }
-    html:not([data-cover]) .main-shell .workspace > .settings > .settings-heading {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        margin: 0;
-        padding-block: var(--library-space-5) var(--library-space-3);
-        background: var(--library-bg-surface);
-    }
-    html:not([data-cover]) .main-shell .workspace > .settings > .settings-heading h2 {
-        flex-wrap: wrap;
-        min-width: 0;
-    }
+    .main-shell .settings-scroll { grid-template-columns: minmax(0, 1fr); max-height: none; }
 }
 
 /* Project-specific field groups also collapse inside a narrow parameter rail. */

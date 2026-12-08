@@ -4,9 +4,12 @@
     const buildVersion = document.currentScript?.dataset?.libraryBuild || document.documentElement?.dataset?.libraryBuild;
     const cache = new Map();
     async function read(url, binary = false) {
-        if (buildVersion) {
-            const resource = new URL(url, root);
-            if (resource.origin === root.origin) resource.searchParams.set('library-build', buildVersion);
+        const resource = new URL(url, root);
+        if (resource.origin === root.origin) {
+            // The dev server would answer a fetch for CSS with a compiled module; ask for the file itself
+            // (scripts/delivery-source.mjs). Static hosting ignores the query.
+            resource.searchParams.set('library-source', 'raw');
+            if (buildVersion) resource.searchParams.set('library-build', buildVersion);
             url = resource.href;
         }
         const key = url + ':' + binary;
@@ -49,7 +52,7 @@
             '将此 Markdown 文件作为附件上传给 Agent，并在对话中说明目标页面及修改需求。下方代码包含导出时的当前参数，仅包含组件本身。',
             '## 接入方式\n\n代码按 HTML、CSS、JavaScript 标注分区。将完整 HTML 容器放入目标页面，CSS 引入一次，JavaScript 在容器之后执行。' + (bundle.module ? ' JavaScript 使用 ES module，保留 script 的 type="module"，通过 HTTP 服务运行。' : ''),
         ];
-        if (options.archive) sections.push('## 配套资源\n\n此组件需要外部资源。请同时点击工作台的「下载示例（源码包）」，将源码包一并上传给 Agent，并保留包内相对路径及许可文件。本文档不内嵌源码包中的二进制资源。');
+        if (options.archive) sections.push('## 配套资源\n\n此组件需要外部资源。请同时提供原项目的配套脚本、资源目录及许可文件，并保留相对路径。本文档不内嵌配套目录中的二进制资源；具体文件见下方组件说明。');
         if (options.readme) sections.push('## 组件说明\n\n' + fenced(options.readme, 'text'));
         sections.push('## 当前参数与行为\n\n' + fenced(options.prompt, 'text'));
         sections.push('## 组件代码\n\n' + fenced(snippet(bundle), 'html'));
@@ -131,7 +134,7 @@
     }
     function register(options) {
         if (document.documentElement.hasAttribute('data-cover')) return { refresh() {} };
-        const copyButton = document.getElementById('copy-code'), downloadButton = document.getElementById('download');
+        const copyButton = document.getElementById('copy-code');
         const fileClipboard = document.querySelector('meta[name="library-file-clipboard"]');
         const canCopyFile = fileClipboard?.dataset?.token && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
         const codeLabel = canCopyFile ? '复制代码文档' : '下载代码文档';
@@ -141,13 +144,8 @@
             const icon = copyButton.querySelector('img');
             if (icon) { icon.src = new URL('assets/icons/copy.svg', root).href; icon.dataset.libraryIcon = 'copy'; }
         }
-        const downloadLabel = downloadButton.querySelector('span') || downloadButton;
-        downloadLabel.textContent = options.archive ? '下载示例（源码包）' : '下载示例';
-        const promptButton = document.createElement('button'); promptButton.id = 'copy-prompt'; promptButton.className = 'delivery-secondary';
-        promptButton.type = 'button';
-        promptButton.innerHTML = `<span class="delivery-copy-icons" aria-hidden="true"><img class="library-icon design-icon delivery-copy-original" data-library-icon="copy" src="${new URL('assets/icons/copy.svg', root).href}" width="16" height="16" alt=""><span class="delivery-copy-success"></span></span><span class="delivery-copy-roll" aria-hidden="true"><span class="delivery-copy-words"><span>复制提示词</span><span>已复制</span></span></span>`;
-        downloadButton.before(promptButton);
-        const status = document.createElement('p'); status.className = 'delivery-status'; status.setAttribute('role', 'status'); downloadButton.closest('.guide').after(status);
+        const promptButton = document.getElementById('copy-prompt');
+        const status = document.getElementById('delivery-status');
         const fallback = document.createElement('dialog'); fallback.className = 'delivery-dialog';
         fallback.innerHTML = '<form method="dialog"><strong>手动复制</strong><button>关闭</button></form><textarea aria-label="待复制内容" readonly></textarea>';
         document.body.append(fallback);
@@ -176,18 +174,6 @@
             finally { copyButton.disabled = false; copyButton.setAttribute('aria-busy', 'false'); }
         });
         mountPromptCopy(promptButton, () => copyText(options.prompt(), '已复制提示词，包含当前参数'));
-        downloadButton.addEventListener('click', async () => {
-            downloadButton.disabled = true;
-            downloadButton.setAttribute('aria-busy', 'true'); notify('正在准备示例…');
-            try {
-                const bundle = await options.bundle(true);
-                if (options.archive) {
-                    download(zip({ 'index.html': example(bundle, options.title), 'README.md': options.readme, 'component.html': snippet(bundle), 'prompt.txt': bundle.prompt || options.prompt(), ...bundle.files }), options.id + '.zip');
-                } else download(new Blob([example(bundle, options.title)], { type: 'text/html;charset=utf-8' }), options.id + '.html');
-                notify('已下载示例，包含当前参数', 'success');
-            } catch { notify('下载失败，请检查本地资源后重试', 'danger'); }
-            finally { downloadButton.disabled = false; downloadButton.setAttribute('aria-busy', 'false'); }
-        });
         let version = 0;
         async function refresh() {
             const current = ++version;

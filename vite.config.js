@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projectEntries } from './scripts/project-entries.mjs';
 import { fileClipboardPlugin } from './scripts/file-clipboard.mjs';
+import { deliverySourceMiddleware } from './scripts/delivery-source.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const pages = projectEntries(root);
@@ -23,6 +24,10 @@ function deliveryResources() {
         server.ws.send({ type: 'full-reload' });
         return [];
       }
+    },
+    configureServer(server) {
+      // Runs before Vite's transforms: delivery receives sources, not compiled modules.
+      server.middlewares.use(deliverySourceMiddleware({ root }));
     },
     configResolved(config) {
       building = config.command === 'build';

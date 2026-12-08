@@ -1,3 +1,4 @@
+const { exampleHTML } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 // Run after npm run build + npm run preview; accepts the dev root as an override.
 const { chromium } = require('playwright');
@@ -110,9 +111,7 @@ async function main() {
     await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
     for (const value of ['Explore', '12px', '750ms', '550ms', '#163254', 'dark']) assert.ok(prompt.includes(value), value);
-    const downloadEvent = page.waitForEvent('download'); await page.locator('#download').click();
-    const download = await downloadEvent; assert.equal(await download.failure(), null);
-    const html = await fs.readFile(await download.path(), 'utf8');
+    const html = exampleHTML(snippet);
     assert.ok(html.includes('"enterMs":750') && html.includes('data:font/ttf;base64,'));
     await fs.writeFile(path.join(output, 'dot-button.html'), html);
     await page.locator('#reset').click();

@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -75,8 +76,7 @@ let browser;
     await page.locator('#copy-prompt').click();
     await page.waitForFunction(() => document.querySelector('#copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText()); assert(prompt.includes('"fontSize":64')); assert(prompt.includes('无自动演示'));
-    const [download] = await Promise.all([page.waitForEvent('download'),page.locator('#download').click()]);
-    const file = path.join(output,'odometer.html'); await download.saveAs(file);
+    const file = path.join(output, 'odometer.html'); await writeExample(file, snippet);
     const html = await fs.readFile(file,'utf8'); assert(html.includes('"startValue":123456')); assert(html.includes('data:font/ttf;base64,'));
     await page.locator('#reset').click(); assert.equal(await page.locator('#code-panel').isVisible(),true);
     assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark'); assert.equal(await value(),'48210');

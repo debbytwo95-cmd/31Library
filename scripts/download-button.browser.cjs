@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 /* Run after npm run build and npm run preview. Exercises the real compiled studio and its delivered component. */
 const { chromium } = require('playwright');
@@ -110,10 +111,7 @@ async function main() {
     await page.waitForFunction(() => document.querySelector('#copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
     assert.ok(prompt.includes('5.7') && prompt.includes('Get file') && prompt.includes('dark'));
-    const downloading = page.waitForEvent('download'); await page.locator('#download').click();
-    const download = await downloading;
-    assert.equal(await download.failure(), null);
-    const offlinePath = path.join(output, download.suggestedFilename()); await download.saveAs(offlinePath);
+    const offlinePath = path.join(output, 'download-button.html'); await writeExample(offlinePath, snippet);
     await fs.writeFile(path.join(output, 'component.html'), snippet);
     await page.locator('#reset').click();
     assert.equal(await page.locator('#code-panel').isVisible(), true);
@@ -167,7 +165,7 @@ async function main() {
     await offline.locator('button').click();
     await offline.locator('.library-download[data-state="loading"]').waitFor();
     await offline.close();
-    pass('downloaded HTML opens offline with embedded font/icons and operates');
+    pass('document code HTML opens offline with embedded font/icons and operates');
 
     const touchContext = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
     const touch = await touchContext.newPage(); await touch.goto(detail);

@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "real upload, thumbnail, normal image animation and stable paused frame",
+    "contain/cover, inversion, contrast, source switching and corrupt-file preservation",
+    "actual code document embeds the selected image; two offline instances decode, isolate parameters and destroy",
+    "reset clears image and pauses; clear returns to the generated field",
+    "390px touch image interaction, upload panel without horizontal overflow and clear control",
+    "reduced motion keeps the uploaded picture still"
+  ],
+  "errors": []
+}

@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 /* Run npm run build and npm run preview first. Uses real browser input and normal motion. */
 const { chromium } = require('playwright');
@@ -117,8 +118,7 @@ async function main() {
     await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState==='copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
     for (const value of ['45 px','19 ms/px','2.5 px','20 px','dark','无自动演示','#portfolio']) assert.ok(prompt.includes(value),value);
-    const downloading = page.waitForEvent('download');await page.locator('#download').click();const download = await downloading;
-    assert.equal(await download.failure(),null);const offlinePath = path.join(output,download.suggestedFilename());await download.saveAs(offlinePath);
+    const offlinePath = path.join(output, 'plucked-underline.html'); await writeExample(offlinePath, snippet);
     await fs.writeFile(path.join(output,'component.html'),snippet);await fs.writeFile(path.join(output,'prompt.txt'),prompt);
     await page.locator('#reset').click();assert.equal(await page.locator('#code-panel').isVisible(),true);
     assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');
@@ -156,7 +156,7 @@ async function main() {
     assert.equal(await offlineRoot.locator('a').first().getAttribute('href'),'#portfolio');
     await offlineRoot.locator('a').first().hover();await offline.locator('[data-plucked]').waitFor();
     await offlineRoot.locator('a').first().click();assert.equal(new URL(offline.url()).hash,'#portfolio');
-    await offline.close();pass('downloaded HTML runs offline with edited font/config and actual native link navigation');
+    await offline.close();pass('document code HTML runs offline with edited font/config and actual native link navigation');
 
     const touchContext = await browser.newContext({ viewport:{ width:390,height:844 },hasTouch:true,isMobile:true,reducedMotion:'no-preference' });
     const touch = await touchContext.newPage();observe(touch);await touch.goto(detail);await touch.locator('body[data-library-ready="true"]').waitFor();

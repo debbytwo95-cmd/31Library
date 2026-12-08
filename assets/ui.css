@@ -292,6 +292,10 @@
 
 .delivery-copy-icons { position: relative; display: block; flex: none; width: 16px; height: 16px; }
 .delivery-copy-original, .delivery-copy-success { position: absolute; inset: 0; }
+.delivery-copy-original {
+    background: currentColor;
+    mask: url("icons/copy.svg") center / contain no-repeat;
+}
 .delivery-copy-success {
     background: var(--library-status-success);
     mask: url("icons/check.svg") center / contain no-repeat;

@@ -102,7 +102,9 @@ test('all live pages mount the shared Vue shell without project overrides', () =
         if (!page.endsWith('components/index.html') && page !== 'index.html') {
             const studio = fs.readFileSync(page.replace('index.html', 'Studio.vue'), 'utf8');
             assert.match(studio, /<StudioToolbar(?:\s|\/?>)/, page);
-            assert.match(studio, /<DownloadGuide\b/, page);
+            assert.match(studio, /class="studio-viewport"/, page);
+            assert.match(studio, /<SettingsPanel\b|<StudioToolbar prompt\s*\/>/, page);
+            assert.doesNotMatch(studio, /<DownloadGuide\b/, page);
             assert.doesNotMatch(studio, /class="library-(?:header|footer)"/, page);
         }
     }

@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 /* Build + npm run preview first. Real browser input, normal motion and offline delivery. */
 const { chromium } = require('playwright');
@@ -97,14 +98,13 @@ async function main() {
     await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState==='copied');
     const prompt=await page.evaluate(() => navigator.clipboard.readText());
     for(const value of ['45 px','55 ms','510 s⁻²','21 s⁻¹','12 px','0.28','dark','无自动演示']) assert.ok(prompt.includes(value),value);
-    const downloading=page.waitForEvent('download');await page.locator('#download').click();const download=await downloading;
-    assert.equal(await download.failure(),null);const offlinePath=path.join(output,download.suggestedFilename());await download.saveAs(offlinePath);
+    const offlinePath = path.join(output, 'roll-links.html'); await writeExample(offlinePath, snippet);
     await fs.writeFile(path.join(output,'component.html'),snippet);await fs.writeFile(path.join(output,'prompt.txt'),prompt);
     await page.locator('#reset').click();assert.equal(await page.locator('#code-panel').isVisible(),true);
     assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');
     for(const [id,value] of [['fontSize','32'],['stagger','30'],['stiffness','380'],['damping','24'],['gap','2'],['dim','0.48']]) assert.equal(await page.locator('#'+id).inputValue(),value);
     await page.locator('#preview-tab').click();await settled();assert.equal((await state()).active,-1);
-    pass('all edited parameters and theme in code document, prompt and downloaded HTML; literal text and graphemes; reset retains tab/theme');
+    pass('all edited parameters and theme in code document, prompt and document code HTML; literal text and graphemes; reset retains tab/theme');
 
     await page.locator('[data-stage-theme="light"]').click();await page.locator('#preview-tab').focus();
     await page.evaluate(() => scrollTo({ top:0,behavior:'instant' }));await page.screenshot({ path:path.join(output,'desktop.png'),fullPage:true });
@@ -148,7 +148,7 @@ async function main() {
     await offline.locator('.library-roll-links button').first().hover();
     await offline.locator('.library-roll-links[data-moving="false"][data-active="0"]').waitFor();
     assert.equal(await offline.locator('.library-roll-links').evaluate(node => node.libraryComponent.inspect().config.fontSize),45);
-    await offline.close();pass('downloaded HTML runs offline with edited configuration, embedded Inter and license');
+    await offline.close();pass('document code HTML runs offline with edited configuration, embedded Inter and license');
 
     const touchContext=await browser.newContext({ viewport:{ width:390,height:844 },hasTouch:true,isMobile:true,reducedMotion:'no-preference' });
     const touch=await touchContext.newPage();observe(touch);await touch.goto(detail);await touch.locator('body[data-library-ready="true"]').waitFor();

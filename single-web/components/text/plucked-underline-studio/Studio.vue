@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -20,6 +20,7 @@ useStudioRuntime([
   <div class="main-shell">
     <header class="topbar"><StudioBreadcrumbs title="Plucked Underline" category="文字" /></header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>PLUCKED UNDERLINE · 拨弦下划线</span><span class="tag">悬停交互</span></div>
         <div class="title-row"><h1>Plucked Underline<span class="title-period">.</span></h1></div>
@@ -34,7 +35,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="plucked-underline.html" technology="HTML · CSS · JavaScript · SVG" note="组件代码同步当前参数" detail="CSS linear() · 宽度决定振动时长" />
         </div>
-        <aside class="settings" aria-label="拨弦下划线参数">
+        <SettingsPanel aria-label="拨弦下划线参数">
           <SettingsHeading title="调试你的参数" />
           <div class="range-control"><label for="words">链接文字（逗号分隔）</label><input id="words" type="text" value="Bio, Work, Notes, Archive, Projects, Get in touch" maxlength="500" aria-describedby="links-help"></div>
           <div class="range-control"><label for="hrefs">链接地址（逗号分隔）</label><input id="hrefs" type="text" value="#bio, #work, #notes, #archive, #projects, #contact" maxlength="2400" aria-describedby="links-help"></div>
@@ -44,9 +45,11 @@ useStudioRuntime([
           <div class="range-control"><label for="depthLimit">弯曲深度上限<output id="depthLimit-output" for="depthLimit">5<span>px</span></output></label><input id="depthLimit" type="range" min="2" max="8" step="0.5" value="5"></div>
           <div class="range-control"><label for="strokeWidth">弦线粗细<output id="strokeWidth-output" for="strokeWidth">1.5<span>px</span></output></label><input id="strokeWidth" type="range" min="0.5" max="3" step="0.5" value="1.5"></div>
           <div class="range-control"><label for="gap">链接间距<output id="gap-output" for="gap">4<span>px</span></output></label><input id="gap" type="range" min="0" max="32" step="1" value="4"></div>
-          <div class="settings-foot" id="selection-status" role="status">所有参数实时生效</div>
-        </aside>
+
+          <p id="selection-status" class="settings-note" aria-live="polite"></p>
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles">
         <div class="section-heading"><h2>每一个链接，都有自己的音长<span>Pluck, ring, settle</span></h2></div>
         <div class="principle-grid">
@@ -55,7 +58,7 @@ useStudioRuntime([
           <article><div class="principle-top">03 / SETTLE</div><h3>收起仍有余振</h3><p>移出后用 110ms 收起下划线，余振在收拢期间继续。键盘聚焦立即显示平直线；触屏与笔在按下时拨弦，振动结束后停留 400ms 再收起。</p></article>
         </div>
       </section>
-      <DownloadGuide title="把拨弦下划线，带进你的项目" description="复制独立组件代码、下载离线 HTML，或复制包含当前参数的提示词。" />
+
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>默认不自动演示。鼠标每次进入后只拨弦一次，退出再进入可重拨；触屏或笔按下拨弦，点击仍遵循原生链接。工作台为方便调参拦截跳转并在参数区显示选择结果。Tab 显示焦点环和平直下划线，Enter 激活原生链接。触屏取消、窗口失焦、离页和重置清除临时状态；系统减少动态效果时立即显隐，不播放振荡。</p>
         <p>放置 <code>nav.library-plucked-underline</code>，引入一次隔离样式和脚本，再调用 <code>LibraryPluckedUnderline.mount(root, config)</code>。实例提供 <code>update(config)</code>、<code>reset()</code>、<code>inspect()</code>、<code>destroy()</code>；支持多实例，移除容器前销毁以清理监听、ResizeObserver、触屏计时器和 CSS 过渡。设置自己的 href；需要当前页指示时在对应链接添加 <code>aria-current="page"</code>。</p>

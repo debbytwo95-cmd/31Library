@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const readTestPage = require('./read-test-page.cjs');
 
 class Node {
     constructor(width = 0) {
@@ -33,7 +34,8 @@ function environment({ reduced = false, write = async () => {} } = {}) {
     const window = new Node(), document = new Node(), media = new Node(), frames = new Map(), timers = new Map(), created = [];
     let now = 0, id = 0, prompt = '当前参数\n' + '保留完整提示词'.repeat(100);
     media.matches = reduced;
-    const ids = new Map(['copy-code', 'download', 'code-tab', 'code-panel', 'source-code'].map(key => [key, new Node()]));
+    const ids = new Map(['copy-code', 'copy-prompt', 'delivery-status', 'code-tab', 'code-panel', 'source-code'].map(key => [key, new Node()]));
+    ids.get('copy-prompt').innerHTML = readTestPage('single-web/components/button/magnetic-button-studio/index.html').match(/<button id="copy-prompt"[\s\S]*?<\/button>/)[0];
     ids.get('code-panel').hidden = true;
     document.currentScript = { src: 'http://localhost/31Library/assets/delivery.js' };
     document.documentElement = { hasAttribute: () => false };
@@ -48,7 +50,7 @@ function environment({ reduced = false, write = async () => {} } = {}) {
     vm.runInContext(fs.readFileSync('assets/copy-springs.js', 'utf8'), context);
     vm.runInContext(fs.readFileSync('assets/delivery.js', 'utf8'), context);
     window.LibraryDelivery.register({ title: 'Example', prompt: () => prompt });
-    const button = ids.get('download').beforeNode;
+    const button = ids.get('copy-prompt');
     function tick(ms) {
         const end = now + ms;
         while (now < end) {

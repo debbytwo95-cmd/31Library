@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 import ParameterRange from './ParameterRange.vue';
@@ -29,6 +29,7 @@ useStudioRuntime([
 <div class="main-shell">
     <header class="topbar"><StudioBreadcrumbs title="Fan Gallery" category="画廊" /></header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>FAN GALLERY · 扇形画廊</span><span class="tag">悬停 / 弹性让位</span></div>
         <div class="title-row"><h1>Fan Gallery<span class="title-period">.</span></h1></div>
@@ -43,7 +44,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="fan-gallery.html" technology="React · CSS · Spring" note="组件代码同步当前参数" detail="React 与图片已内嵌" />
         </div>
-        <aside class="settings" id="controls" aria-label="扇形画廊参数">
+        <SettingsPanel id="controls" aria-label="扇形画廊参数">
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">拖动滑块或直接输入数值。预设保留卡宽，可搭配任意入场；选择预设或入场方式后重播。</p>
           <fieldset class="fan-control-group">
@@ -82,8 +83,9 @@ useStudioRuntime([
             <div class="settings-actions"><button id="apply-images" class="library-button" data-variant="secondary" type="button">应用图片</button><button id="reset-images" class="library-button" data-variant="ghost" type="button">重置图片</button></div>
           </fieldset>
           <div class="settings-actions"><button id="replay" class="library-button" data-variant="secondary" type="button">重新入场</button></div>
-        </aside>
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles">
         <div class="section-heading"><h2>一条曲线，五个视角<span>每张图片都有自己的弹簧</span></h2></div>
         <div class="principle-grid">
@@ -92,7 +94,7 @@ useStudioRuntime([
           <article><div class="principle-top">03 / ARRIVE</div><h3>六种抵达</h3><p>色卡展开、弧线发牌、下方升起、侧面翻转、圆弧扫入与整叠到达。时长、弹性与逐张延迟分别可调。</p></article>
         </div>
       </section>
-      <DownloadGuide title="把扇形画廊，带进你的项目" description="当前参数与同一组本地图片同步交付，附 React 原组件与静态示例。" />
+
       <section class="integration-notes"><h2>交互与接入</h2>
         <p>鼠标按卡片静止位置的横向槽位选择；触屏轻触选择卡片，轻触外侧或取消操作可清除。Tab 聚焦，左右方向键切换，Home / End 直达两端，Escape 收回。可选 items.href 将卡片变成真实链接。移出后保留键盘焦点，失焦或窗口失去焦点时清除临时交互。</p>
         <p>默认 trigger 为 scroll，viewportStart 为 75%，once 为 true。可选择挂载入场、滚动、手动或悬停触发；独立设置上下滚动入场线，按住滑块可查看视口辅助线。普通数值实时更新，选择预设或入场方式后主动重播，不加入闲置循环。预设保持当前卡宽，支持 1–15 张图片；图片编辑需点击应用。减少动态效果时直接终态。重置恢复默认参数和五张默认图片、清除选择，保留主题和页签。</p>

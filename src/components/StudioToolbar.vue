@@ -1,5 +1,7 @@
 <script setup>
 import LibraryIcon from './LibraryIcon.vue';
+import PromptCopyButton from './PromptCopyButton.vue';
+defineProps({ prompt: Boolean });
 </script>
 
 <template>
@@ -9,6 +11,8 @@ import LibraryIcon from './LibraryIcon.vue';
       <button id="code-tab" class="tab" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1"><LibraryIcon name="code" />代码</button>
     </div>
     <slot />
+    <PromptCopyButton v-if="prompt" />
     <button id="copy-code" class="toolbar-copy" type="button" title="下载 Markdown 文档，作为附件上传给 Agent"><LibraryIcon name="download" /><span>下载代码文档</span></button>
+    <p v-if="prompt" id="delivery-status" class="delivery-status" role="status"></p>
   </div>
 </template>

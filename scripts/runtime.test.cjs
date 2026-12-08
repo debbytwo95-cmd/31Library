@@ -105,6 +105,10 @@ test('delivery resources share the page build revision and retain repository pat
     const css = new URL(requests[0]), image = new URL(requests[1]);
     assert.equal(css.pathname, '/31Library/assets/example.css'); assert.equal(css.searchParams.get('theme'), 'dark');
     assert.equal(css.searchParams.get('library-build'), 'fresh-build'); assert.equal(image.searchParams.get('library-build'), 'fresh-build');
+    // Marked as source reads so the dev server returns files rather than compiled modules.
+    assert.equal(css.searchParams.get('library-source'), 'raw'); assert.equal(image.searchParams.get('library-source'), 'raw');
+    await window.LibraryDelivery.read('https://cdn.example/font.css');
+    assert.equal(requests[2], 'https://cdn.example/font.css', 'other origins are requested unchanged');
 });
 test('fluid renderer preserves parameters and random widths without starting playback', () => {
     const env = environment();

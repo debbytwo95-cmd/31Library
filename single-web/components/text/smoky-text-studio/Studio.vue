@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -19,6 +19,7 @@ useStudioRuntime([
   <div class="main-shell">
     <header class="topbar"><StudioBreadcrumbs title="Smoky Text" category="文字" /></header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>SMOKY TEXT · 烟雾文字</span><span class="tag">自动播放 / 悬停</span></div>
         <div class="title-row"><h1>Smoky Text<span class="title-period">.</span></h1></div>
@@ -39,7 +40,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="smoky-text.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="CSS 关键帧 · 原生 JavaScript" />
         </div>
-        <aside class="settings" aria-label="烟雾文字参数">
+        <SettingsPanel aria-label="烟雾文字参数">
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">打开页面自动播放一次；悬停或点击文字可再次播放，调整参数后保持静止。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" maxlength="300" value="SMOKY TEXT"></div>
@@ -50,9 +51,10 @@ useStudioRuntime([
           <div class="range-control"><label for="position">起烟方向</label><select id="position"><option value="bottomLeft">左下角吹入</option><option value="topLeft">左上角吹入</option></select></div>
           <div class="range-control"><label for="animationMode">动画模式</label><select id="animationMode"><option value="singleLine">整段逐字</option><option value="inPlace">原地聚拢</option></select></div>
           <div class="range-control"><label for="color">烟雾颜色</label><input id="color" type="color" value="#3f3f46"></div>
-          <div class="settings-foot">文字保持单行；窄容器下自动缩小字号以完整显示</div>
-        </aside>
+          <div class="settings-note">文字保持单行；窄容器下自动缩小字号以完整显示</div>
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles">
         <div class="section-heading"><h2>烟雾如何聚成字形<span>阴影、变换与错峰</span></h2></div>
         <div class="principle-grid">
@@ -61,7 +63,7 @@ useStudioRuntime([
           <article><div class="principle-top">03 / STAGGER</div><h3>错峰依次抵达</h3><p>整段逐字按顺序错开延迟；原地聚拢则所有字母同时从放大烟团压缩到位。</p></article>
         </div>
       </section>
-      <DownloadGuide title="把烟雾文字，带进你的项目" description="复制独立组件代码、下载可离线打开的 HTML，或复制包含当前参数的提示词。" />
+
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>打开详情页时自动播放一次，完成后保留清晰文字。鼠标进入文字、点击文字，或键盘 Tab 聚焦文字后按 Enter／空格可再次播放，触屏轻触同样有效。移出文字不会打断正在进行的聚拢；取消、失焦或页面隐藏时立即恢复完整文字。参数、主题与页签切换不会自动重播，重置恢复默认参数并回到清晰静止状态，保留主题与当前页签。索引封面保持悬停触发、移出复位。</p>
         <p>放置交付结构，引入一次 CSS 和脚本，调用 <code>LibrarySmokyText.mount(root, config)</code>。实例提供 <code>play()</code>、<code>reset()</code>、<code>update(config)</code> 和 <code>destroy()</code>；重复挂载会先清理旧实例，移除容器前调用 destroy 释放关键帧、观察器和事件。</p>

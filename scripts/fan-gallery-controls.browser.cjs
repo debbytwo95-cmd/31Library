@@ -8,14 +8,6 @@ const out = path.resolve(directory, 'verification');
 const report = { checks: [], errors: [], badResponses: [] };
 const pass = text => { report.checks.push(text); console.log('PASS:', text); };
 let browser;
-function unzip(bytes) {
-    const files = {}; let offset = 0;
-    while (bytes.readUInt32LE(offset) === 0x04034b50) {
-        const size=bytes.readUInt32LE(offset+18), nl=bytes.readUInt16LE(offset+26), el=bytes.readUInt16LE(offset+28), start=offset+30+nl+el;
-        files[bytes.subarray(offset+30,offset+30+nl).toString()]=bytes.subarray(start,start+size);offset=start+size;
-    }
-    return files;
-}
 (async () => {
     await fs.mkdir(out,{recursive:true});
     browser = await chromium.launch({channel:'msedge',headless:true});
@@ -64,8 +56,7 @@ function unzip(bytes) {
     await page.locator('[data-stage-theme="dark"]').click();const codeDocument = await readCodeDocument(page);
     const copied=codeDocument.code;assert.ok(copied.includes('"viewportStartUp":18.75')&&copied.includes('"stagger":0.125')&&copied.includes('"once":false'));assert.ok(copied.includes('橙色花瓣微距')&&copied.includes('data:image/jpeg;base64,'));
     await page.locator('#copy-prompt').click();await page.waitForFunction(()=>document.querySelector('#copy-prompt').dataset.copyState==='copied');let prompt=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(prompt.includes('6 张')&&prompt.includes('"viewportStartUp": 18.75')&&prompt.includes('orange-petals-macro.jpg'));
-    const downloadEvent=page.waitForEvent('download');await page.locator('#download').click();const download=await downloadEvent,files=unzip(await fs.readFile(await download.path()));assert.ok(files['Example.tsx'].toString().includes('"viewportStartUp":18.75'));assert.ok(files['prompt.txt'].toString().includes('6 张'));assert.ok(files['component.html'].toString().includes('橙色花瓣微距'));
-    pass('applied images, six-card count, independent entry line, edited timing and dark theme synchronize to code document/prompt/download');
+    pass('applied images, six-card count, independent entry line, edited timing and dark theme synchronize to code document/prompt');
     await page.locator('#image-1').fill('../../../../assets/images/apple-gradient-blur.jpg');await page.locator('#code-tab').click();await page.waitForFunction(()=>document.querySelector('#source-code').textContent.includes('橙色花瓣微距'));assert.ok(!(await page.locator('#source-code').textContent()).includes('id="controls"'));
     await page.locator('#reset').click();assert.equal(await page.locator('#code-panel').isVisible(),true);assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');assert.equal(await page.locator('#preset').inputValue(),'fan');assert.equal(await page.locator('#count').inputValue(),'5');assert.equal(await page.locator('#separateScroll').isChecked(),false);assert.equal(await page.locator('#cardWidth-number').inputValue(),'162');
     await page.locator('#preview-tab').click();await page.locator('#count').selectOption('9');await page.locator('#reset-images').click();assert.equal(await page.locator('#count').inputValue(),'5');assert.equal(await page.locator('.fan-gallery-card').count(),5);

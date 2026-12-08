@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -32,6 +32,7 @@ useStudioRuntime([
       <StudioBreadcrumbs title="Curve Fill Button" category="按钮" /><span class="topbar-note">A little motion goes a long way.</span>
     </header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>CURVE FILL BUTTON · 曲线填充按钮</span><span class="tag">鼠标交互 · hover / press</span></div>
         <div class="title-row">
@@ -52,7 +53,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="curve-fill-button.html" technology="HTML · CSS · JavaScript" note="参数与下方设置实时同步" detail="GSAP 3.15 · 字体内嵌" />
         </div>
-        <aside class="settings" aria-label="动效参数">
+        <SettingsPanel aria-label="动效参数">
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">保留弧线的柔软，调出合适的节奏。</p>
           <div class="preset-group" role="group" aria-label="动效预设"><button data-preset="default" class="selected"
@@ -77,9 +78,10 @@ useStudioRuntime([
               <option value="power1.inOut">柔和进出</option>
             </select></div>
           <label class="color-control" for="fillColor">填充颜色<input type="color" id="fillColor" value="#525252"></label>
-          <div class="settings-foot"><span></span>所有参数实时生效</div>
-        </aside>
+
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles" id="principles">
         <div class="section-heading">
           <h2>方向，决定填充的起点<span>The anatomy of a curve</span></h2>
@@ -102,7 +104,7 @@ useStudioRuntime([
           </article>
         </div>
       </section>
-      <DownloadGuide title="把这个细节，带进你的作品" description="复制或下载代码文档，交给 Agent 或取出代码接入已有页面，或下载可直接打开的示例。三个入口均同步当前参数。" />
+
       <section class="integration-notes">
         <h2>使用与接入</h2>
         <p>鼠标从四个方向移入或离开；键盘 Tab 聚焦展开，Enter / 空格激活；触屏按住展开、松手收回。触屏不模拟悬停。系统减少动态效果时直接切换填充状态。</p>

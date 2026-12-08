@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 /* Run after build + preview: node scripts/glyph-corona.browser.cjs [base URL] */
 const { chromium } = require('playwright');
@@ -159,10 +160,9 @@ async function main() {
   const prompt = await page.evaluate(() => navigator.clipboard.readText());
   assert.ok(prompt.includes('字符行高 16 px') && prompt.includes('构图种子 42') && prompt.includes('#ffd7a0'));
   assert.ok(!/smaili|three.js|参考/.test(prompt), 'prompt names no source site');
-  const waiting = page.waitForEvent('download'); await page.locator('#download').click();
-  const download = await waiting, downloaded = path.join(output, 'glyph-corona.html'); await download.saveAs(downloaded);
+    const downloaded = path.join(output, 'glyph-corona.html'); await writeExample(downloaded, snippet);
   assert.ok((await fs.readFile(downloaded, 'utf8')).includes('"cell":16'));
-  pass('edited parameters reach the code panel, real clipboard code (logo embedded as data URI), prompt and downloaded HTML');
+  pass('edited parameters reach the code panel, real clipboard code (logo embedded as data URI), prompt and document code HTML');
   await page.locator('#reset').click();
   assert.equal(await page.locator('#code-panel').isVisible(), true, 'reset keeps the code tab');
   const restored = await root.evaluate(node => node.libraryComponent.getConfig());
@@ -185,7 +185,7 @@ async function main() {
   await example.mouse.move(0, 0); await example.waitForTimeout(2600);
   assert.equal(await exportRoot.getAttribute('data-motion'), 'idle');
   await example.close(); await page.bringToFront();
-  pass('downloaded example runs offline with the edited parameters, embedded logo and real interaction');
+  pass('document code example runs offline with the edited parameters, embedded logo and real interaction');
   // integrate the copied component twice
   await page.evaluate(snippet => {
     const fragment = new DOMParser().parseFromString(snippet, 'text/html');

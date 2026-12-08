@@ -16,10 +16,10 @@ html:not([data-cover]) .main-shell { flex: 1 0 auto; padding-bottom: var(--libra
 body > main.main,
 .main-shell > main,
 .main-shell > .topbar { padding-inline: var(--library-page-gutter); }
-/* The detail content width excludes the surrounding page gutters. */
+/* Detail pages fill the available width; shared gutters align them with the shell. */
 html:not([data-cover]) .main-shell > :is(main, .topbar) {
-    width: 100%;
-    max-width: calc(var(--library-detail-content-width) + 2 * var(--library-page-gutter));
+    width: var(--library-detail-content-width);
+    max-width: none;
     margin-inline: auto;
 }
 :root:has(.main-shell) {

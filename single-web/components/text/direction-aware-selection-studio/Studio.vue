@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -27,6 +27,7 @@ useStudioRuntime([
 <div class="main-shell">
     <header class="topbar"><StudioBreadcrumbs title="Direction Aware Selection" category="文字" /></header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>DIRECTION AWARE SELECTION · 方向感知选择</span><span class="tag">悬停 / 按压</span></div>
         <div class="title-row"><h1>Direction Aware Selection<span class="title-period">.</span></h1></div>
@@ -41,7 +42,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="direction-aware-selection.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
-        <aside class="settings" aria-label="方向感知选择参数">
+        <SettingsPanel aria-label="方向感知选择参数">
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">经过姓名或项目名称，唤起透明弹性选框。姓名上方显示手写提示与箭头。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" value="Hi, I'm Evelyn Gao. I build 31Library for developers and designers." maxlength="120"></div>
@@ -54,9 +55,10 @@ useStudioRuntime([
           <div class="range-control"><label for="bounce">选框回弹<output id="bounce-output" for="bounce">0.15</output></label><input id="bounce" type="range" min="0" max="0.4" step="0.01" value="0.15"></div>
           <div class="range-control"><label for="padding">水平外扩<output id="padding-output" for="padding">10<span>px</span></output></label><input id="padding" type="range" min="4" max="20" step="1" value="10"></div>
           <div class="toggle-row"><label for="showSize">显示尺寸</label><input id="showSize" type="checkbox" checked></div>
-          <div class="settings-foot">所有参数实时生效</div>
-        </aside>
+
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles">
         <div class="section-heading"><h2>一个选框，跟随方向<span>从文字到图层</span></h2></div>
         <div class="principle-grid">
@@ -65,7 +67,7 @@ useStudioRuntime([
           <article><div class="principle-top">03 / REST</div><h3>离开即静止</h3><p>移出后清除选区。初始与闲置时只保留文字；参数变化不自动播放交互。</p></article>
         </div>
       </section>
-      <DownloadGuide title="把方向选择，带进你的项目" description="独立组件、完整 HTML 示例与提示词，均同步当前参数。" />
+
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>正文保持完整句子与标点，姓名 Evelyn Gao 和项目名 31Library 可选择；透明选框不填色、不改变文字颜色，尺寸标签保留蓝底白字。Tab 聚焦，左右方向键及 Home / End 在选区间移动；Enter、空格或轻触选择，Escape 清除。触屏不模拟悬停方向。移出、取消、失焦、页面隐藏或切换代码页签时清除状态并恢复提示，减少动态效果时直接切换。重置恢复默认参数与静止初态，保留主题和页签。</p>
         <p>放置 <code>.library-direction-selection</code> 容器，引入一次 CSS 和脚本，再调用 <code>LibraryDirectionSelection.mount(root, config)</code>。实例提供 <code>update(config)</code>、<code>reset()</code> 与 <code>destroy()</code>；支持多实例，重复挂载自动清理旧实例，移除前请销毁。</p>

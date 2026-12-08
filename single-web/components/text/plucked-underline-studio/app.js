@@ -14,7 +14,7 @@
     $('reset').addEventListener('click',() => {
         Object.assign(config,defaults,{ words:[...defaults.words],hrefs:[...defaults.hrefs] });
         $('words').value = config.words.join(', ');$('hrefs').value = config.hrefs.join(', ');
-        $('selection-status').textContent = '所有参数实时生效';sync();
+        $('selection-status').textContent = '';sync();
     });
     root.addEventListener('click',event => {
         const link = event.target.closest('a');if (!link) return;event.preventDefault();

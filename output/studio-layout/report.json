@@ -1,0 +1,89 @@
+{
+  "results": [
+    {
+      "name": "magnetic",
+      "width": 1162,
+      "height": 850,
+      "controlHeight": 370,
+      "scrolled": 72
+    },
+    {
+      "name": "magnetic",
+      "width": 1366,
+      "height": 768,
+      "controlHeight": 288,
+      "scrolled": 154
+    },
+    {
+      "name": "magnetic",
+      "width": 1024,
+      "height": 600,
+      "controlHeight": 120,
+      "scrolled": 322
+    },
+    {
+      "name": "magnetic",
+      "width": 390,
+      "height": 844,
+      "controlHeight": 475,
+      "scrolled": 0
+    },
+    {
+      "name": "fan",
+      "width": 1162,
+      "height": 850,
+      "controlHeight": 387,
+      "scrolled": 1406
+    },
+    {
+      "name": "fan",
+      "width": 1366,
+      "height": 768,
+      "controlHeight": 305,
+      "scrolled": 1431
+    },
+    {
+      "name": "fan",
+      "width": 1024,
+      "height": 600,
+      "controlHeight": 137,
+      "scrolled": 1656
+    },
+    {
+      "name": "fan",
+      "width": 390,
+      "height": 844,
+      "controlHeight": 506,
+      "scrolled": 1360
+    },
+    {
+      "name": "sequin",
+      "width": 1162,
+      "height": 850,
+      "controlHeight": 370,
+      "scrolled": 1706
+    },
+    {
+      "name": "sequin",
+      "width": 1366,
+      "height": 768,
+      "controlHeight": 288,
+      "scrolled": 1788
+    },
+    {
+      "name": "sequin",
+      "width": 1024,
+      "height": 600,
+      "controlHeight": 120,
+      "scrolled": 1956
+    },
+    {
+      "name": "sequin",
+      "width": 390,
+      "height": 844,
+      "controlHeight": 506,
+      "scrolled": 1602
+    }
+  ],
+  "errors": []
+}

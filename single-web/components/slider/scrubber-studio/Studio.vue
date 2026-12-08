@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -29,6 +29,7 @@ useStudioRuntime([
       <StudioBreadcrumbs title="Scrubber" category="滑块" />
     </header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>SCRUBBER · 数值拖动滑块</span><span class="tag">指针与键盘 · hover / press / drag / input</span>
         </div>
@@ -57,7 +58,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="scrubber.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
-        <aside class="settings" aria-label="滑块参数">
+        <SettingsPanel aria-label="滑块参数">
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">范围决定边界，步长决定精度；小数位只影响显示，刻度只提供视觉参考。</p>
           <div class="range-control"><label for="label">控件名称</label><input id="label" type="text" maxlength="32"
@@ -79,8 +80,9 @@ useStudioRuntime([
           <div class="range-control"><label for="width">控件宽度 <output id="width-output" for="width">320
                 px</output></label><input id="width" type="range" min="200" max="480" step="10" value="320"></div>
           <p id="parameter-status" class="settings-status" role="status"></p>
-        </aside>
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles">
         <div class="section-heading">
           <h2>一条轨道，三层反馈<span>A value at your fingertips</span></h2>
@@ -103,7 +105,7 @@ useStudioRuntime([
           </article>
         </div>
       </section>
-      <DownloadGuide title="把这条滑块，带进你的项目" description="复制独立组件代码、下载可运行 HTML，或复制包含当前参数的提示词。" />
+
       <section class="integration-notes">
         <h2>使用与接入</h2>
         <p>支持鼠标点击、拖动、触屏和触笔。Tab 聚焦后，方向键按步长调整，Home／End 到达首尾；手柄展开提供键盘聚焦反馈，操作时不显示外描边。触屏不模拟悬停；取消、失焦和切换后台会清理临时状态。开启“减少动态效果”时立即更新。</p>
@@ -113,7 +115,7 @@ useStudioRuntime([
           <code>value</code>、<code>setValue(value)</code>、<code>update(config)</code>、<code>settle()</code>、<code>reset()</code>、<code>destroy()</code>；多实例独立，移除前调用
           <code>destroy()</code>。程序配置更新不触发数值回调，<code>setValue</code> 默认触发。</p>
         <p>无第三方运行库；下载示例内嵌 Inter 字体与 OFL 许可，可直接打开。重置恢复默认参数及 0.50，保留主题与预览／代码页签。工作台通过 HTTP 访问以读取交付资源。</p>
-        
+
       </section>
     </main>
   </div>

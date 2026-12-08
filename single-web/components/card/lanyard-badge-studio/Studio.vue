@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -29,6 +29,7 @@ useStudioRuntime([
       <StudioBreadcrumbs title="Lanyard Badge" category="卡片" />
     </header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>LANYARD BADGE · 挂绳工牌</span><span class="tag">悬停 / 拖拽</span></div>
         <div class="title-row"><h1>Lanyard Badge<span class="title-period">.</span></h1></div>
@@ -43,7 +44,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="lanyard-badge.html" technology="HTML · CSS · JavaScript · three.js" note="代码同步当前参数" detail="three.js 与卡面图片内嵌，可离线使用" />
         </div>
-        <aside class="settings" aria-label="挂绳工牌参数">
+        <SettingsPanel aria-label="挂绳工牌参数">
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">工牌初始静止，只响应真实的拖拽、悬停与方向键。</p>
           <div class="lanyard-controls">
@@ -75,8 +76,9 @@ useStudioRuntime([
             <div class="range-control"><label for="restingYaw">静止转角<output id="restingYaw-output" for="restingYaw"></output></label><input id="restingYaw" type="range" min="-45" max="45" step="1"></div>
             <div class="toggle-row"><label for="draggable">拖拽卡片</label><input id="draggable" type="checkbox"></div>
           </div>
-        </aside>
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles">
         <div class="section-heading"><h2>一根挂绳，两层摆动<span>真实操作驱动，静止时不耗帧</span></h2></div>
         <div class="principle-grid">
@@ -85,7 +87,7 @@ useStudioRuntime([
           <article><div class="principle-top">03 / FLOAT</div><h3>文字悬浮</h3><p>身份与说明文字分层浮在卡面前方，在卡面投下柔和阴影，随卡片转动和指针位置产生视差。</p></article>
         </div>
       </section>
-      <DownloadGuide title="把挂绳工牌，带进你的项目" description="组件代码与 HTML 示例包含当前参数、卡面图片和 three.js 运行时。" />
+
       <section class="integration-notes"><h2>交互与接入</h2>
         <p>鼠标或触屏按住卡面拖拽，松手后自然摆动回到静止；从卡面以外开始的触屏手势保持页面滚动。鼠标扫过卡面会按移动方向轻推工牌，指针位置让卡片和浮字轻微转向，移出后回正。容器取得焦点后，左右方向键轻推一次。失焦、取消或离开窗口时释放拖拽。系统减少动态效果时加大阻尼并关闭悬停推动，拖拽仍可使用。没有自动演示、闲置摆动或模拟输入，运动收敛后停止渲染循环。</p>
         <p>照片取自仓库示例图片，也可选择无图片的渐变光环卡面。</p>

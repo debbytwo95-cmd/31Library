@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 /* Run after npm run build and npm run preview. Uses real input and the actual delivered component. */
 const { chromium } = require('playwright');
@@ -79,9 +80,7 @@ async function main() {
     await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
     for (const value of ['1.7 s','55%','36 px','dark','无自动演示','柔边揭示 <tag>']) assert.ok(prompt.includes(value),value);
-    const downloading = page.waitForEvent('download');await page.locator('#download').click();
-    const download = await downloading;assert.equal(await download.failure(),null);
-    const offlinePath = path.join(output,download.suggestedFilename());await download.saveAs(offlinePath);
+    const offlinePath = path.join(output, 'fade-left-to-right.html'); await writeExample(offlinePath, snippet);
     await fs.writeFile(path.join(output,'component.html'),snippet);
     await page.locator('#reset').click();assert.equal(await page.locator('#code-panel').isVisible(),true);
     assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');

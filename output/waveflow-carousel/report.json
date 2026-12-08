@@ -1,0 +1,136 @@
+{
+  "checks": [
+    "index.html: category/search/drag filter, cover autoplay/reset, cover/title link, return and refresh",
+    "single-web/components/index.html: category/search/drag filter, cover autoplay/reset, cover/title link, return and refresh",
+    "pure images; default opposite autoplay, same-direction option and pause switch",
+    "real hover/drag, independent row inertia, moving/settled states, keyboard/Home, code pause and preview resume",
+    "edited parameters/theme in actual copied prompt, code document and embedded offline HTML; reset keeps theme/tab and pauses",
+    "offline exported autoplay; independent instances in an existing page, remount and destroy",
+    "reduced motion stops autoplay/inertia and retains immediate keyboard control; changing preference resumes",
+    "390px touch: real horizontal drag/cancel/release and autoplay recovery, stacked controls and no horizontal overflow",
+    "no page errors or failed resources"
+  ],
+  "motion": [
+    {
+      "release": {
+        "offsets": [
+          -197.1701027997934,
+          35.22169556608872
+        ],
+        "velocities": [
+          -12.356947873811249,
+          0
+        ],
+        "moving": true,
+        "dragging": false,
+        "reducedMotion": false,
+        "autoplay": false,
+        "disposed": false
+      },
+      "middle": {
+        "offsets": [
+          -269.5663722692947,
+          35.22169556608872
+        ],
+        "velocities": [
+          -8.013174080209845,
+          0
+        ],
+        "moving": true,
+        "dragging": false,
+        "reducedMotion": false,
+        "autoplay": false,
+        "disposed": false
+      }
+    }
+  ],
+  "errors": [],
+  "badResponses": [],
+  "touch": {
+    "box": {
+      "x": 239.8000030517578,
+      "y": 515.8006591796875,
+      "width": 47.64060974121094,
+      "height": 47.640625
+    },
+    "state": {
+      "offsets": [
+        -183.58620560922117,
+        32.475094498110046
+      ],
+      "velocities": [
+        -29.982962963295392,
+        0
+      ],
+      "moving": false,
+      "dragging": true,
+      "reducedMotion": false,
+      "autoplay": false,
+      "disposed": false
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "x": 263.62030029296875,
+        "y": 539.6209716796875,
+        "target": "waveflow-tile-inner",
+        "pointerType": "touch"
+      },
+      {
+        "type": "touchstart",
+        "target": "waveflow-tile-inner"
+      },
+      {
+        "type": "pointermove",
+        "x": 251.62030029296875,
+        "y": 539.6209716796875,
+        "target": "waveflow-tile-inner",
+        "pointerType": "touch"
+      },
+      {
+        "type": "pointermove",
+        "x": 239.62030029296875,
+        "y": 539.6209716796875,
+        "target": "waveflow-row",
+        "pointerType": "touch"
+      },
+      {
+        "type": "touchmove",
+        "target": "waveflow-tile-inner"
+      },
+      {
+        "type": "pointermove",
+        "x": 227.62030029296875,
+        "y": 539.6209716796875,
+        "target": "waveflow-row",
+        "pointerType": "touch"
+      },
+      {
+        "type": "touchmove",
+        "target": "waveflow-tile-inner"
+      },
+      {
+        "type": "pointermove",
+        "x": 215.62030029296875,
+        "y": 539.6209716796875,
+        "target": "waveflow-row",
+        "pointerType": "touch"
+      },
+      {
+        "type": "touchmove",
+        "target": "waveflow-tile-inner"
+      },
+      {
+        "type": "pointermove",
+        "x": 203.62030029296875,
+        "y": 539.6209716796875,
+        "target": "waveflow-row",
+        "pointerType": "touch"
+      },
+      {
+        "type": "touchmove",
+        "target": "waveflow-tile-inner"
+      }
+    ]
+  }
+}

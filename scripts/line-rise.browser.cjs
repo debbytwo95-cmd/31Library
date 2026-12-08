@@ -1,3 +1,4 @@
+const { writeExample } = require('./code-document-example.cjs');
 const readCodeDocument = require('./read-code-document.cjs');
 /* Build and start npm run preview first. Exercises real input and delivered code. */
 const { chromium } = require('playwright');
@@ -92,9 +93,7 @@ async function main() {
     await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
     for (const value of ['1.1 s','0.17 s','36 px','9 em','dark','无自动演示']) assert.ok(prompt.includes(value),value);
-    const downloading = page.waitForEvent('download');await page.locator('#download').click();
-    const download = await downloading;assert.equal(await download.failure(),null);
-    const offlinePath = path.join(output,download.suggestedFilename());await download.saveAs(offlinePath);
+    const offlinePath = path.join(output, 'line-rise.html'); await writeExample(offlinePath, snippet);
     await fs.writeFile(path.join(output,'component.html'),snippet);
     await page.locator('#reset').click();assert.equal(await page.locator('#code-panel').isVisible(),true);
     assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');

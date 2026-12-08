@@ -2,7 +2,8 @@
 html[data-cover] body{margin:0;overflow:hidden;min-height:0}
 html[data-cover] body>:not(.main-shell):not(.icon-library),
 html[data-cover] .main-shell>:not(main),
-html[data-cover] main>:not(.workspace),
+html[data-cover] main>:not(.studio-viewport),
+html[data-cover] .studio-viewport>:not(.workspace),
 html[data-cover] .workspace>:not(.demo-column),
 html[data-cover] .demo-column>:not(.stage),
 html[data-cover] .stage>:not(.field),
@@ -10,6 +11,7 @@ html[data-cover] .center-mark,
 html[data-cover] .attraction-ring{display:none!important}
 html[data-cover] .main-shell,
 html[data-cover] main,
+html[data-cover] .studio-viewport,
 html[data-cover] .workspace,
 html[data-cover] .demo-column{display:block;width:100%;max-width:none;min-width:0;min-height:0;height:auto;margin:0;padding:0;aspect-ratio:auto}
 html[data-cover] .stage{display:block;position:relative;width:100%;height:calc(var(--cover-component-height,64px) + 160px);min-height:0;margin:0;border:0;border-radius:0;background:var(--library-bg-surface)}

@@ -3,7 +3,7 @@ import StudioToolbar from '../../../../src/components/StudioToolbar.vue';
 import StageThemes from '../../../../src/components/StageThemes.vue';
 import CodePanel from '../../../../src/components/CodePanel.vue';
 import SettingsHeading from '../../../../src/components/SettingsHeading.vue';
-import DownloadGuide from '../../../../src/components/DownloadGuide.vue';
+import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 
@@ -32,6 +32,7 @@ useStudioRuntime([
       <StudioBreadcrumbs title="Pixel Word Swap" category="文字" />
     </header>
     <main>
+      <div class="studio-viewport">
       <section class="intro">
         <div class="eyebrow"><span>PIXEL WORD SWAP · 像素换词</span><span class="tag">像素马赛克</span></div>
         <div class="title-row"><h1>Pixel Word Swap<span class="title-period">.</span></h1></div>
@@ -53,7 +54,7 @@ useStudioRuntime([
           </div>
           <CodePanel filename="pixel-word-swap.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 Canvas 2D · JavaScript" />
         </div>
-        <aside class="settings" aria-label="像素换词参数">
+        <SettingsPanel aria-label="像素换词参数">
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">默认自动轮换，每个词停留后经像素马赛克换到下一个；悬停标题、点击、轻触或 Enter／空格立即换词。</p>
           <div class="range-control"><label for="prefix">前缀</label><input id="prefix" type="text" value="Create any" maxlength="60"></div>
@@ -65,9 +66,10 @@ useStudioRuntime([
           <div class="range-control"><label for="duration">切换时长<output id="duration-output" for="duration">650<span>ms</span></output></label><input id="duration" type="range" min="200" max="1600" step="10" value="650"></div>
           <div class="range-control"><label for="pixel">最大像素块（占字号）<output id="pixel-output" for="pixel">12.5<span>%</span></output></label><input id="pixel" type="range" min="4" max="25" step="0.5" value="12.5"></div>
           <div class="toggle-row"><label for="autoplay">自动轮换</label><input id="autoplay" type="checkbox" checked></div>
-          <div class="settings-foot">所有参数实时生效</div>
-        </aside>
+
+        </SettingsPanel>
       </section>
+      </div>
       <section class="principles">
         <div class="section-heading"><h2>一个词，三段节奏<span>Hold · Pixelate · Reflow</span></h2></div>
         <div class="principle-grid">
@@ -76,7 +78,7 @@ useStudioRuntime([
           <article><div class="principle-top">03 / REFLOW</div><h3>句子让位</h3><p>词槽宽度以 easeInOutCubic 在新旧词宽之间过渡，每行重新居中，前后文字随之平移。换行按最长词预留，切换时不跳行。</p></article>
         </div>
       </section>
-      <DownloadGuide title="把像素换词，带进你的项目" description="复制独立组件代码、下载可运行 HTML，或复制包含当前参数的提示词。" />
+
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>页面和索引封面打开后自动轮换：每个词停留 1300ms，再用 650ms 经像素马赛克换到下一个词。鼠标或触控笔悬停标题、点击、轻触或 Enter／空格立即换到下一个词，切换进行中连续操作最多排队一次，之后重新计算停留。关闭“自动轮换”后保持静止，只在悬停期间循环，移出后完成当前切换再停住。系统开启“减少动态效果”时直接换词，不显示马赛克。失焦、页面隐藏或切到代码页签时暂停计时，返回后继续。窄容器按最长词预留宽度自动换行。</p>
         <p>将交付结构放入目标页面，引入一次样式和脚本，再调用 <code>LibraryPixelWordSwap.mount(root, config)</code>。传入 <code>autoplay: false</code> 可关闭自动轮换。返回 <code>next()</code>、<code>play()</code>、<code>pause()</code>、<code>update(config)</code>、<code>reset()</code>、<code>refresh()</code> 和 <code>destroy()</code>；支持多实例独立运行，移除实例前请销毁，以清理事件、观察器、计时器与动画帧。文字绘制在 Canvas 2D 上，按钮保留完整句子作为可访问名称。原生 HTML、CSS、JavaScript，无第三方运行库；标题使用仓库内 Source Serif 4（SIL OFL 1.1）替代原站商用字体，交付内嵌同一字体及许可。中文词组使用系统衬线字体回退。</p>

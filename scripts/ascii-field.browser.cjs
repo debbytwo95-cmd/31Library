@@ -1,0 +1,98 @@
+/* Run after npm run build. Exercises the actual image controls and standalone delivery. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const http = require('node:http');
+const readCodeDocument = require('./read-code-document.cjs');
+const root = path.resolve(__dirname, '..'), output = path.join(root, 'output/ascii-field');
+const report = { checks: [], errors: [] };
+const pass = message => { report.checks.push(message); console.log('PASS:', message); };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ttf': 'font/ttf' };
+let browser, server;
+async function main() {
+  await fs.mkdir(output, { recursive: true });
+  const dist = path.join(root, 'dist');
+  server = http.createServer(async (request, response) => {
+    try {
+      const url = new URL(request.url, 'http://localhost');
+      if (!url.pathname.startsWith('/31Library/')) throw new Error('Unknown prefix');
+      const file = path.resolve(dist, decodeURIComponent(url.pathname.slice('/31Library/'.length)) || 'index.html');
+      if (!file.startsWith(dist + path.sep)) throw new Error('Outside build');
+      const bytes = await fs.readFile(file); response.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' }); response.end(bytes);
+    } catch { response.writeHead(404); response.end(); }
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = 'http://127.0.0.1:' + server.address().port + '/31Library/';
+  const detail = base + 'single-web/components/background/ascii-field/index.html';
+  const image = path.join(root, 'assets/images/doves-orange-silhouette.jpg');
+  browser = await chromium.launch({ headless: true, ...(process.platform === 'win32' ? { channel: 'msedge' } : {}) });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference', acceptDownloads: true });
+  const page = await context.newPage();
+  const watch = page => page.on('pageerror', error => report.errors.push(error.message)); watch(page);
+  const ready = async (page, url) => { await page.goto(url); await page.locator('body[data-library-ready=true]').waitFor(); };
+  const upload = async page => { await page.locator('#image-file').setInputFiles(image); await page.waitForFunction(() => document.getElementById('source').value === 'image' && !document.getElementById('image-adjustments').hidden); };
+  const frame = page => page.locator('#ascii canvas').evaluate(canvas => canvas.toDataURL());
+  await ready(page, base + 'single-web/components/index.html?section=components&category=background');
+  await page.getByRole('link', { name: /ASCII Field · 字符光场/ }).click(); await page.locator('body[data-library-ready=true]').waitFor();
+  await upload(page); assert.match(await page.locator('#image-name').textContent(), /doves-orange/);
+  assert.equal(await page.locator('#pattern').isDisabled(), true);
+  await page.locator('#imageMotion').press('End');
+  const moving = await frame(page); await page.waitForTimeout(400); assert.notEqual(await frame(page), moving);
+  await page.locator('#animate').uncheck(); await page.mouse.move(30, 20); await page.waitForTimeout(1300);
+  const still = await frame(page); await page.waitForTimeout(350); assert.equal(await frame(page), still);
+  pass('real upload, thumbnail, normal image animation and stable paused frame');
+  await page.locator('#imageFit').selectOption('cover'); assert.notEqual(await frame(page), still);
+  const cover = await frame(page); await page.locator('#imageInvert').uncheck(); assert.notEqual(await frame(page), cover);
+  await page.locator('#imageContrast').press('End');
+  await page.locator('#source').selectOption('field'); assert.equal(await page.locator('#image-adjustments').isHidden(), true);
+  await page.locator('#source').selectOption('image'); assert.equal(await page.locator('#image-adjustments').isVisible(), true);
+  const thumbnail = await page.locator('#image-thumbnail').getAttribute('src');
+  await page.locator('#image-file').setInputFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not an image') });
+  await page.waitForFunction(() => document.getElementById('image-status').dataset.state === 'error');
+  assert.equal(await page.locator('#image-thumbnail').getAttribute('src'), thumbnail);
+  pass('contain/cover, inversion, contrast, source switching and corrupt-file preservation');
+  const delivery = await readCodeDocument(page); assert.ok(delivery.code.includes(thumbnail));
+  assert.match(delivery.markdown, /图片对比度 3/); assert.match(delivery.code, /"imageFit":"cover"/);
+  const offline = await context.newPage(); watch(offline);
+  await offline.route('**/*', route => route.abort());
+  const snippet = delivery.code.replace('<div class="library-ascii-field"><canvas aria-hidden="true"></canvas></div>', '<div class="library-ascii-field"><canvas aria-hidden="true"></canvas></div>'.repeat(2));
+  await offline.setContent('<!doctype html><html><body>' + snippet + '</body></html>');
+  const imageInstances = await offline.evaluate(async () => {
+    const nodes = [...document.querySelectorAll('.library-ascii-field')];
+    await Promise.all(nodes.map(node => node.libraryComponent.ready));
+    const before = nodes.map(node => node.libraryComponent.getConfig());
+    nodes[0].libraryComponent.update({ imageContrast: .5 });
+    const second = nodes[1].libraryComponent.getConfig().imageContrast;
+    nodes.forEach(node => node.libraryComponent.destroy());
+    return { count: nodes.length, embedded: before.every(config => config.image.startsWith('data:image/png;base64,')), contrast: before[1].imageContrast, second };
+  });
+  assert.deepEqual(imageInstances, { count: 2, embedded: true, contrast: 3, second: 3 });
+  await fs.writeFile(path.join(output, 'image-component.md'), delivery.markdown);
+  pass('actual code document embeds the selected image; two offline instances decode, isolate parameters and destroy');
+  await page.locator('#imageFit').selectOption('contain'); await page.locator('#imageInvert').check();
+  await upload(page);
+  await page.locator('#imageContrast').press('Home');
+  for (let i = 0; i < 16; i++) await page.locator('#imageContrast').press('ArrowRight');
+  await page.locator('.settings-scroll').evaluate(node => { node.scrollTop = 0; });
+  await page.screenshot({ path: path.join(output, 'desktop-upload.png') });
+  await page.locator('#reset').click(); assert.equal(await page.locator('#source').inputValue(), 'field'); assert.equal(await page.locator('#animate').isChecked(), false);
+  await upload(page); await page.locator('#clear-image').click(); assert.equal(await page.locator('#image-mode').isDisabled(), true);
+  pass('reset clears image and pauses; clear returns to the generated field');
+  const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
+  const mobile = await mobileContext.newPage(); watch(mobile); await ready(mobile, detail); await upload(mobile);
+  assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  await mobile.locator('#ascii').tap(); await mobile.locator('#imageMotion').press('End');
+  await mobile.locator('#upload-image').scrollIntoViewIfNeeded(); await mobile.screenshot({ path: path.join(output, 'mobile-upload.png'), fullPage: true });
+  await mobile.locator('#clear-image').click(); assert.equal(await mobile.locator('#source').inputValue(), 'field');
+  pass('390px touch image interaction, upload panel without horizontal overflow and clear control');
+  const reducedContext = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  const reduced = await reducedContext.newPage(); watch(reduced); await ready(reduced, detail); await upload(reduced);
+  const safe = await frame(reduced); await reduced.waitForTimeout(350); assert.equal(await frame(reduced), safe);
+  pass('reduced motion keeps the uploaded picture still');
+  assert.deepEqual(report.errors, []);
+}
+main().catch(error => { report.failure = error.stack; console.error(error); process.exitCode = 1; }).finally(async () => {
+  await browser?.close(); await new Promise(resolve => server ? server.close(resolve) : resolve());
+  await fs.writeFile(path.join(output, 'report.json'), JSON.stringify(report, null, 2));
+});

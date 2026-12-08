@@ -5,45 +5,48 @@
     "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
     "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
-    "plucked-underline-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "roll-links-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "odometer-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "color-picker-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "sequin-orrery-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "light-bloom-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "data-pixel-arc-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "smoky-text-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "line-rise-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "fade-left-to-right-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "download-button-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "lanyard-badge-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "dot-button-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "brand-signals: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "fan-gallery-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "depth-field-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "elliptical-gallery-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "pixel-word-swap-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "orbit-gallery-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "trail-logo: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "spectral-logo: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "sand-gather: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "direction-aware-selection-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "blur-reveal-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "goo-morph-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "weight-wave-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "word-roll-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "copy-button-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "scrubber-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "tab-pill-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "hold-button-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "halftone-horizon-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "curve-fill-button-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "icon-button-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "magnetic-button-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "earth-replica: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "ascii-field: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "glyph-corona-studio: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
-    "fluid-glow: direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh",
+    "arc-ring-gallery-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "waveflow-carousel-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "plucked-underline-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "roll-links-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "odometer-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "color-picker-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "sequin-orrery-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "light-bloom-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "data-pixel-arc-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "smoky-text-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "line-rise-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "fade-left-to-right-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "download-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "lanyard-badge-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "dot-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "brand-signals: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "fan-gallery-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "depth-field-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "elliptical-gallery-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "pixel-word-swap-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "orbit-gallery-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "trail-logo: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "spectral-logo: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "sand-gather: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "direction-aware-selection-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "blur-reveal-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "goo-morph-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "weight-wave-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "word-roll-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "copy-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "scrubber-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "tab-pill-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "hold-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "halftone-horizon-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "curve-fill-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "icon-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "magnetic-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "earth-replica: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "ascii-field: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "glyph-corona-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "fluid-glow: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "1024–2560px detail widths: percentage layout, fixed 360px controls and shared gutters",
     "desktop workbenches: shared height, independent parameter scrolling, sticky heading and laptop viewport",
     "mobile catalog: independently adjustable index/display top and bottom spacing",
     "desktop/mobile layouts and shared alignment",
@@ -53,14 +56,19 @@
   "badResponses": [],
   "downloads": [
     {
-      "id": "plucked-underline-studio",
-      "filename": "plucked-underline-component.md",
-      "bytes": 64636
+      "id": "arc-ring-gallery-studio",
+      "filename": "arc-ring-gallery-component.md",
+      "bytes": 395590
+    },
+    {
+      "id": "waveflow-carousel-studio",
+      "filename": "waveflow-carousel-component.md",
+      "bytes": 791562
     },
     {
       "id": "plucked-underline-studio",
-      "filename": "plucked-underline.html",
-      "bytes": 62676
+      "filename": "plucked-underline-component.md",
+      "bytes": 64636
     },
     {
       "id": "roll-links-studio",
@@ -68,19 +76,9 @@
       "bytes": 62565
     },
     {
-      "id": "roll-links-studio",
-      "filename": "roll-links.html",
-      "bytes": 61241
-    },
-    {
       "id": "odometer-studio",
       "filename": "odometer-component.md",
       "bytes": 63492
-    },
-    {
-      "id": "odometer-studio",
-      "filename": "odometer.html",
-      "bytes": 61635
     },
     {
       "id": "color-picker-studio",
@@ -88,19 +86,9 @@
       "bytes": 142989
     },
     {
-      "id": "color-picker-studio",
-      "filename": "color-picker.html",
-      "bytes": 141043
-    },
-    {
       "id": "sequin-orrery-studio",
       "filename": "sequin-orrery-component.md",
       "bytes": 67421
-    },
-    {
-      "id": "sequin-orrery-studio",
-      "filename": "sequin-orrery.html",
-      "bytes": 64851
     },
     {
       "id": "light-bloom-studio",
@@ -108,19 +96,9 @@
       "bytes": 17885
     },
     {
-      "id": "light-bloom-studio",
-      "filename": "light-bloom.html",
-      "bytes": 15371
-    },
-    {
       "id": "data-pixel-arc-studio",
       "filename": "data-pixel-arc-component.md",
       "bytes": 14372
-    },
-    {
-      "id": "data-pixel-arc-studio",
-      "filename": "data-pixel-arc.html",
-      "bytes": 12407
     },
     {
       "id": "smoky-text-studio",
@@ -128,19 +106,9 @@
       "bytes": 66726
     },
     {
-      "id": "smoky-text-studio",
-      "filename": "smoky-text.html",
-      "bytes": 64200
-    },
-    {
       "id": "line-rise-studio",
       "filename": "line-rise-component.md",
       "bytes": 58913
-    },
-    {
-      "id": "line-rise-studio",
-      "filename": "line-rise.html",
-      "bytes": 57664
     },
     {
       "id": "fade-left-to-right-studio",
@@ -148,19 +116,9 @@
       "bytes": 56943
     },
     {
-      "id": "fade-left-to-right-studio",
-      "filename": "fade-left-to-right.html",
-      "bytes": 55749
-    },
-    {
       "id": "download-button-studio",
       "filename": "download-button-component.md",
       "bytes": 69760
-    },
-    {
-      "id": "download-button-studio",
-      "filename": "download-button.html",
-      "bytes": 67957
     },
     {
       "id": "lanyard-badge-studio",
@@ -168,19 +126,9 @@
       "bytes": 721332
     },
     {
-      "id": "lanyard-badge-studio",
-      "filename": "lanyard-badge.html",
-      "bytes": 718546
-    },
-    {
       "id": "dot-button-studio",
       "filename": "dot-button-component.md",
       "bytes": 57762
-    },
-    {
-      "id": "dot-button-studio",
-      "filename": "dot-button.html",
-      "bytes": 56574
     },
     {
       "id": "brand-signals",
@@ -188,29 +136,14 @@
       "bytes": 104539
     },
     {
-      "id": "brand-signals",
-      "filename": "brand-signals.html",
-      "bytes": 100852
-    },
-    {
       "id": "fan-gallery-studio",
       "filename": "fan-gallery-component.md",
-      "bytes": 537569
-    },
-    {
-      "id": "fan-gallery-studio",
-      "filename": "fan-gallery.zip",
-      "bytes": 1680559
+      "bytes": 537560
     },
     {
       "id": "depth-field-studio",
       "filename": "depth-field-component.md",
-      "bytes": 1071071
-    },
-    {
-      "id": "depth-field-studio",
-      "filename": "depth-field.zip",
-      "bytes": 2826307
+      "bytes": 1071062
     },
     {
       "id": "elliptical-gallery-studio",
@@ -218,19 +151,9 @@
       "bytes": 705358
     },
     {
-      "id": "elliptical-gallery-studio",
-      "filename": "elliptical-gallery.html",
-      "bytes": 701319
-    },
-    {
       "id": "pixel-word-swap-studio",
       "filename": "pixel-word-swap-component.md",
       "bytes": 187417
-    },
-    {
-      "id": "pixel-word-swap-studio",
-      "filename": "pixel-word-swap.html",
-      "bytes": 184928
     },
     {
       "id": "orbit-gallery-studio",
@@ -238,19 +161,9 @@
       "bytes": 747096
     },
     {
-      "id": "orbit-gallery-studio",
-      "filename": "orbit-gallery.html",
-      "bytes": 745616
-    },
-    {
       "id": "trail-logo",
       "filename": "trail-logo-component.md",
       "bytes": 87854
-    },
-    {
-      "id": "trail-logo",
-      "filename": "trail-logo.html",
-      "bytes": 85031
     },
     {
       "id": "spectral-logo",
@@ -258,19 +171,9 @@
       "bytes": 64071
     },
     {
-      "id": "spectral-logo",
-      "filename": "spectral-logo.html",
-      "bytes": 63037
-    },
-    {
       "id": "sand-gather",
       "filename": "sand-gather-component.md",
       "bytes": 48202
-    },
-    {
-      "id": "sand-gather",
-      "filename": "sand-gather.html",
-      "bytes": 44921
     },
     {
       "id": "direction-aware-selection-studio",
@@ -278,19 +181,9 @@
       "bytes": 654988
     },
     {
-      "id": "direction-aware-selection-studio",
-      "filename": "direction-aware-selection.html",
-      "bytes": 652880
-    },
-    {
       "id": "blur-reveal-studio",
       "filename": "blur-reveal-component.md",
       "bytes": 58086
-    },
-    {
-      "id": "blur-reveal-studio",
-      "filename": "blur-reveal.html",
-      "bytes": 56866
     },
     {
       "id": "goo-morph-studio",
@@ -298,19 +191,9 @@
       "bytes": 60148
     },
     {
-      "id": "goo-morph-studio",
-      "filename": "goo-morph.html",
-      "bytes": 58776
-    },
-    {
       "id": "weight-wave-studio",
       "filename": "weight-wave-component.md",
       "bytes": 487186
-    },
-    {
-      "id": "weight-wave-studio",
-      "filename": "weight-wave.html",
-      "bytes": 485884
     },
     {
       "id": "word-roll-studio",
@@ -318,19 +201,9 @@
       "bytes": 61363
     },
     {
-      "id": "word-roll-studio",
-      "filename": "word-roll.html",
-      "bytes": 60051
-    },
-    {
       "id": "copy-button-studio",
       "filename": "copy-button-component.md",
       "bytes": 63633
-    },
-    {
-      "id": "copy-button-studio",
-      "filename": "copy-button.html",
-      "bytes": 62499
     },
     {
       "id": "scrubber-studio",
@@ -338,19 +211,9 @@
       "bytes": 62670
     },
     {
-      "id": "scrubber-studio",
-      "filename": "scrubber.html",
-      "bytes": 61585
-    },
-    {
       "id": "tab-pill-studio",
       "filename": "tab-pill-component.md",
       "bytes": 60250
-    },
-    {
-      "id": "tab-pill-studio",
-      "filename": "tab-pill.html",
-      "bytes": 59230
     },
     {
       "id": "hold-button-studio",
@@ -358,19 +221,9 @@
       "bytes": 62699
     },
     {
-      "id": "hold-button-studio",
-      "filename": "hold-button.html",
-      "bytes": 61824
-    },
-    {
       "id": "halftone-horizon-studio",
       "filename": "halftone-horizon-component.md",
       "bytes": 20800
-    },
-    {
-      "id": "halftone-horizon-studio",
-      "filename": "halftone-horizon.html",
-      "bytes": 18628
     },
     {
       "id": "curve-fill-button-studio",
@@ -378,19 +231,9 @@
       "bytes": 131226
     },
     {
-      "id": "curve-fill-button-studio",
-      "filename": "curve-fill-button.html",
-      "bytes": 129969
-    },
-    {
       "id": "icon-button-studio",
       "filename": "icon-button-component.md",
       "bytes": 57505
-    },
-    {
-      "id": "icon-button-studio",
-      "filename": "icon-button.html",
-      "bytes": 56604
     },
     {
       "id": "magnetic-button-studio",
@@ -398,29 +241,14 @@
       "bytes": 58694
     },
     {
-      "id": "magnetic-button-studio",
-      "filename": "magnetic-button.html",
-      "bytes": 57731
-    },
-    {
       "id": "earth-replica",
       "filename": "connected-earth-component.md",
-      "bytes": 111457
-    },
-    {
-      "id": "earth-replica",
-      "filename": "connected-earth.zip",
-      "bytes": 20574008
+      "bytes": 111448
     },
     {
       "id": "ascii-field",
       "filename": "ascii-field-component.md",
-      "bytes": 20126
-    },
-    {
-      "id": "ascii-field",
-      "filename": "ascii-field.html",
-      "bytes": 18415
+      "bytes": 24454
     },
     {
       "id": "glyph-corona-studio",
@@ -428,19 +256,9 @@
       "bytes": 37039
     },
     {
-      "id": "glyph-corona-studio",
-      "filename": "glyph-corona.html",
-      "bytes": 33627
-    },
-    {
       "id": "fluid-glow",
       "filename": "fluid-glow-component.md",
-      "bytes": 13864
-    },
-    {
-      "id": "fluid-glow",
-      "filename": "fluid-glow.html",
-      "bytes": 12703
+      "bytes": 13878
     }
   ]
 }

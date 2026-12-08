@@ -7,6 +7,8 @@ const vm = require('node:vm');
 class NodeStub extends EventTarget {
     constructor() { super(); this.style = { setProperty() {} }; this.dataset = {}; this.attributes = {}; this.hidden = false; this.width = 128; this.height = 84; }
     setAttribute(key, value) { this.attributes[key] = value; }
+    getAttribute(key) { return this.attributes[key] ?? null; }
+    removeAttribute(key) { delete this.attributes[key]; }
     getBoundingClientRect() { return { left: 0, top: 0, width: 128, height: 84 }; }
     querySelector(selector) { return selector === 'canvas' ? this.canvas : null; }
     emit(name, values = {}) { const event = new Event(name, { cancelable: true }); Object.assign(event, values); this.dispatchEvent(event); return event; }
@@ -16,14 +18,22 @@ class NodeStub extends EventTarget {
 }
 function environment(reduce = false) {
     const window = new NodeStub(), document = new NodeStub(), media = new NodeStub(), frames = new Map();
-    let now = 0, next = 0, draws = 0;
+    let now = 0, next = 0, draws = 0, pixels = new Uint8ClampedArray(4 * 4).fill(255);
+    const images = [];
+    class ImageStub {
+        naturalWidth = 2; naturalHeight = 2;
+        set src(value) { this.source = value; if (value) images.push(this); }
+        get src() { return this.source; }
+        decode() { return Promise.resolve(); }
+    }
     media.matches = reduce;
     function canvas() {
         const node = new NodeStub();
         const context = new Proxy({}, {
             get(target, key) {
                 if (key === 'createImageData') return (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) });
-                if (key === 'drawImage') return () => { draws++; };
+                if (key === 'drawImage') return () => { draws++; node.draws = (node.draws || 0) + 1; };
+                if (key === 'getImageData') return () => ({ data: pixels });
                 return target[key] || (() => ({ addColorStop() {} }));
             },
             set(target, key, value) { target[key] = value; return true; }
@@ -31,13 +41,13 @@ function environment(reduce = false) {
         node.getContext = () => context; return node;
     }
     document.createElement = canvas; document.hidden = false;
-    const context = vm.createContext({ window, document, matchMedia: () => media, AbortController,
+    const context = vm.createContext({ window, document, Image: ImageStub, matchMedia: () => media, AbortController,
         performance: { now: () => now }, ResizeObserver: class { observe() {} disconnect() {} },
         requestAnimationFrame: fn => { frames.set(++next, fn); return next; }, cancelAnimationFrame: id => frames.delete(id) });
     vm.runInContext(fs.readFileSync('single-web/components/background/ascii-field/effect.js', 'utf8'), context);
     function tick(count = 1) { for (let i = 0; i < count; i++) { now += 16; const jobs = [...frames.values()]; frames.clear(); jobs.forEach(fn => fn(now)); } }
     function root() { const node = new NodeStub(); node.canvas = canvas(); return node; }
-    return { window, document, media, frames, context, tick, root, draws: () => draws, mount: window.mountAsciiField };
+    return { window, document, media, frames, context, tick, root, images, setPixels: value => { pixels = value; }, load: () => images.shift()?.onload?.(), draws: () => draws, mount: window.mountAsciiField };
 }
 
 test('ASCII field stays idle, settles interaction, and cleans up independent instances', () => {
@@ -83,6 +93,26 @@ test('ASCII touch capture, cancellation, keyboard, visibility and reduced motion
     reduced.window.emit('blur'); assert.equal(still.capture, null); assert.equal(reduced.frames.size, 0); safe.destroy();
 });
 
+test('ASCII images map luminance and alpha, retain the previous image on failure, and cancel stale loads', async () => {
+    const env = environment(), root = env.root(), effect = env.mount(root, { animate: false, source: 'image', glow: 0, fade: 0, twinkle: 0, density: 1 });
+    const source = 'data:image/png;base64,cGljdHVyZQ==';
+    const black = new Uint8ClampedArray(16); for (let i = 3; i < black.length; i += 4) black[i] = 255;
+    env.setPixels(black); let loaded = effect.setImage(source); env.load(); assert.equal(await loaded, true);
+    root.canvas.draws = 0; effect.update({ imageMotion: 0 }); assert.ok(root.canvas.draws > 0, 'dark pixels generate dense type');
+    assert.equal(effect.getConfig().image, source); assert.equal(env.frames.size, 0);
+    env.setPixels(new Uint8ClampedArray(16).fill(255)); loaded = effect.setImage(source); env.load(); await loaded;
+    root.canvas.draws = 0; effect.update({ imageInvert: true }); assert.equal(root.canvas.draws, 0, 'white pixels remain blank');
+    effect.update({ imageInvert: false }); assert.ok(root.canvas.draws > 0, 'the inverse mapping draws the light areas');
+    env.setPixels(new Uint8ClampedArray(16)); loaded = effect.setImage(source); env.load(); await loaded;
+    root.canvas.draws = 0; effect.update({ imageInvert: true }); assert.equal(root.canvas.draws, 0, 'transparent pixels never fill the image box');
+    await assert.rejects(effect.setImage('https://example.com/picture.png')); assert.equal(effect.getConfig().image, source);
+    loaded = effect.setImage(source); const failed = env.images.shift(); failed.onerror(); await assert.rejects(loaded); assert.equal(effect.getConfig().image, source);
+    const stale = effect.setImage(source); const latest = effect.setImage(source); assert.equal(await stale, false);
+    env.load(); env.load(); assert.equal(await latest, true);
+    const cancelled = effect.setImage(source); effect.destroy(); assert.equal(await cancelled, false); assert.equal(env.frames.size, 0);
+    env.load();
+});
+
 test('ASCII workbench delivers the edited parameters and executable isolated code', async () => {
     const env = environment(), ids = new Map(), html = readTestPage('single-web/components/background/ascii-field/index.html');
     for (const tag of html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)) {
@@ -116,4 +146,16 @@ test('ASCII workbench delivers the edited parameters and executable isolated cod
     a.libraryComponent.destroy(); b.libraryComponent.destroy();
     ids.get('reset').emit('click'); assert.equal(ids.get('custom-background').checked, false); assert.equal(ids.get('density').value, .7);
     assert.equal(ids.get('animate').checked, false); assert.equal(ids.get('seed').value, 28); assert.equal(env.frames.size, 0);
+    const source = 'data:image/png;base64,aW1hZ2U=';
+    const loaded = ids.get('ascii').libraryComponent.setImage(source); env.load(); await loaded;
+    ids.get('source').value = 'image'; ids.get('source').emit('change');
+    ids.get('imageContrast').value = '2.1'; ids.get('imageContrast').emit('input');
+    const imageBundle = await options.bundle(); assert.match(imageBundle.js, /"source":"image"/); assert.ok(imageBundle.js.includes(source));
+    assert.match(options.prompt(), /图片对比度 2.1/); assert.equal(ids.get('pattern').disabled, true);
+    ids.get('source').value = 'field'; ids.get('source').emit('change'); assert.ok(!(await options.bundle()).js.includes(source));
+    ids.get('clear-image').emit('click'); assert.equal(ids.get('ascii').libraryComponent.getConfig().image, '');
+    assert.equal(ids.get('source').value, 'field'); assert.equal(ids.get('image-adjustments').hidden, true);
+    ids.get('image-file').files = [{ name: 'video.mp4', type: 'video/mp4', size: 12 }]; ids.get('image-file').emit('change');
+    assert.equal(ids.get('image-status').dataset.state, 'error');
+    ids.get('ascii').libraryComponent.destroy();
 });
