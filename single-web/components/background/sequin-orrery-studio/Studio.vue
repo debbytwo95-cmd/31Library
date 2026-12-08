@@ -60,7 +60,7 @@ useStudioRuntime([
         <p>轨道周期以速度 50% 为基准；速度 75% 为 1.5 倍，0% 冻结基础轨道但保留指针反馈。光珠半径及线宽以 1200 × 800 构图为基准并随缩放变化；环心与地平线百分比相对构图高度，位置偏移相对容器宽高。DPR 上限 1.5、像素预算 420 万，并按 GPU 耗时动态降低分辨率。</p>
         <p>放置 <code>.library-sequin-orrery</code> 容器与 canvas，引入一次隔离 CSS 与脚本，调用 <code>mountSequinOrrery(root, config)</code>。实例通过 <code>root.libraryComponent</code> 提供 <code>update(config)</code>、<code>getConfig()</code>、<code>reset()</code>、<code>play()</code>、<code>pause()</code>、<code>destroy()</code>。reset 清除交互与时间并暂停旋转，play 恢复旋转，pause 暂停；工作台重置同时恢复默认参数并保留主题和页签。多实例独立，重复挂载清理旧实例；销毁释放事件、观察器、RAF、查询与 GPU 资源。下载为可离线打开的 HTML，需要浏览器支持 WebGL2，无图片、字体、网络或第三方运行库依赖。</p>
       </section>
-      <DownloadGuide title="把星环，带进你的项目" description="复制组件代码、下载离线 HTML，或复制包含当前参数、配色与接入步骤的提示词。" />
+      <DownloadGuide title="把星环，带进你的项目" description="复制或下载代码文档、下载离线 HTML，或复制包含当前参数、配色与接入步骤的提示词。" />
     </main>
   </div>
 </template>

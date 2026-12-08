@@ -13,6 +13,6 @@
 
 `effect.js` 的 `mountGlyphCorona(root, config)` 同时用于封面、详情和导出，返回 `update`、`play`、`open`、`reset`、`getConfig`、`destroy`。只在开场、流转或交互余波期间逐帧绘制（默认流转开启时持续绘制）；离开视口或页面隐藏时暂停。减少动态效果时不播放开场与流转、不发出涟漪，保留拖尾闪烁。销毁时清理事件、ResizeObserver、IntersectionObserver、RAF 与全部 WebGL 资源；支持上下文丢失后恢复。
 
-交付通过 `assets/delivery.js` 提供复制组件代码、下载独立离线 HTML 与复制提示词；导出时把当前标志图片转为 data URI 内嵌。
+交付通过 `assets/delivery.js` 提供复制或下载代码文档、下载独立离线 HTML 与复制提示词；导出时把当前标志图片转为 data URI 内嵌。
 
 本地 `npm run dev` 后访问 `http://127.0.0.1:8080/single-web/components/background/glyph-corona-studio/index.html`。构建 `npm run build` 并 `npm run preview` 后运行专项浏览器回归 `node scripts/glyph-corona.browser.cjs`（可传其他预览 base URL），截图与报告输出到 `output/glyph-corona/`。

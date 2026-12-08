@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 /* Build and start npm run preview first. Exercises real input and delivered code. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -84,8 +85,8 @@ async function main() {
     assert.equal(await root.locator('.library-line-rise-content').textContent(),editedText);
     assert.equal(await root.locator('tag').count(),0);
     await page.locator('#code-tab').click();await page.waitForFunction(() => document.getElementById('source-code').textContent.includes('"stagger":0.17'));
-    await page.locator('#copy-code').click();await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state === 'success');
-    const snippet = await page.evaluate(() => navigator.clipboard.readText());
+    const codeDocument = await readCodeDocument(page);
+    const snippet = codeDocument.code;
     for (const value of ['"duration":1.1','"stagger":0.17','"width":9','"fontSize":36','data-appearance="dark"','Inter font license','data:font/ttf;base64,',editedText.replaceAll('"','\\"')]) assert.ok(snippet.includes(value),value);
     assert.ok(!snippet.includes('class="library-header"'));
     await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState === 'copied');

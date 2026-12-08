@@ -6,7 +6,7 @@
 
 在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/components/text/word-roll-studio/`。
 
-页面提供前缀、词组、轮换间隔、字号、错峰、刚度和阻尼调节，复制组件代码、下载单文件 HTML 与复制提示词均使用当前配置。字体通过公共交付工具内嵌 Inter 及 OFL 许可，无外部运行库。
+页面提供前缀、词组、轮换间隔、字号、错峰、刚度和阻尼调节，复制或下载代码文档、下载单文件 HTML 与复制提示词均使用当前配置。字体通过公共交付工具内嵌 Inter 及 OFL 许可，无外部运行库。
 
 复用：放置 `.library-word-roll` 结构，引入 `word-roll.css` 与 `effect.js`，调用 `LibraryWordRoll.mount(root, config)`。返回 `next()`、`update(config)`、`reset()`、`play()`、`pause()`、`destroy()`；重置恢复当前配置首词，重置后继续按间隔轮换，暂停和销毁清理计时器，销毁还释放事件、观察器与动画帧。多实例独立，系统减少动态效果时直接切换。
 

@@ -9,6 +9,6 @@ import LibraryIcon from './LibraryIcon.vue';
       <button id="code-tab" class="tab" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1"><LibraryIcon name="code" />代码</button>
     </div>
     <slot />
-    <button id="copy-code" class="toolbar-copy"><LibraryIcon name="copy" /><span>复制组件代码</span></button>
+    <button id="copy-code" class="toolbar-copy" type="button" title="下载 Markdown 文档，作为附件上传给 Agent"><LibraryIcon name="download" /><span>下载代码文档</span></button>
   </div>
 </template>

@@ -6,7 +6,7 @@
 
 ## 接入
 
-复制组件代码或下载单文件 HTML，包含当前参数、主题、内嵌图标与 Inter 字体及字体许可，可离线打开。放置 `.library-download`，引入样式、效果脚本，再调用：
+复制或下载代码文档或下载单文件 HTML，包含当前参数、主题、内嵌图标与 Inter 字体及字体许可，可离线打开。放置 `.library-download`，引入样式、效果脚本，再调用：
 
 ```js
 const runtime = LibraryDownloadButton.mount(root, {

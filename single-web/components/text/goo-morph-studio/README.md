@@ -28,7 +28,7 @@
 
 封面、详情、复制代码和下载示例共用 `effect.js`、`goo-morph.css` 与相同默认参数。三个交付按钮均使用当前参数；异步生成代码前先取得参数快照。
 
-复制组件代码可直接放入已有页面，包含结构、隔离样式、运行逻辑，以及内嵌 Inter 字体和许可。下载得到单文件 `goo-morph.html`，无需第三方运行库或网络资源。工作台本身需通过 HTTP 打开，以便交付模块读取源码与字体。
+复制或下载代码文档可直接放入已有页面，包含结构、隔离样式、运行逻辑，以及内嵌 Inter 字体和许可。下载得到单文件 `goo-morph.html`，无需第三方运行库或网络资源。工作台本身需通过 HTTP 打开，以便交付模块读取源码与字体。
 
 初始化：`root.libraryComponent = LibraryGooMorph.mount(root, config)`。返回 `next()`、`update(config)`、`reset()`、`finish()` 、`play()`、`pause()` 和 `destroy()`。各实例生成唯一滤镜 id，重复挂载会清理旧实例；移除节点前调用 `destroy()`，释放事件、观察器和动画帧。停留期间仅保留一个计时器，不运行动画帧；暂停和销毁清理计时器。传入 `autoplay:false` 可手动控制播放。
 

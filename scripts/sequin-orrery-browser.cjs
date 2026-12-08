@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 /* Build and start npm run preview before running this real-browser check. */
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -75,8 +76,8 @@ async function main(){
   for(const [id,value] of [['tilt','32'],['rings','190'],['scale','108'],['dotSize','3.2'],['accentColor','#bb33dd']])await page.locator('#'+id).fill(value);
   const edited=await root.evaluate(n=>n.libraryComponent.getConfig());await page.locator('#code-tab').click();
   await page.waitForFunction(()=>document.getElementById('source-code').textContent.includes('"tilt":32'));
-  await page.locator('#copy-code').click();await page.waitForFunction(()=>document.querySelector('.delivery-status').dataset.state==='success');
-  const snippet=await page.evaluate(()=>navigator.clipboard.readText());assert.ok(snippet.includes(JSON.stringify(edited)));assert.ok(!snippet.includes('main-shell'));
+  const codeDocument = await readCodeDocument(page);
+  const snippet=codeDocument.code;assert.ok(snippet.includes(JSON.stringify(edited)));assert.ok(!snippet.includes('main-shell'));
   await page.locator('#copy-prompt').click();await page.waitForFunction(()=>document.getElementById('copy-prompt').dataset.copyState==='copied');
   assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes(JSON.stringify(edited)));
   const waiting=page.waitForEvent('download');await page.locator('#download').click();const download=await waiting;
@@ -84,7 +85,7 @@ async function main(){
   assert.ok((await fs.readFile(downloaded,'utf8')).includes(JSON.stringify(edited)));
   await page.locator('#reset').click();assert.equal(await page.locator('#code-panel').isVisible(),true);
   assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');assert.equal(await root.evaluate(n=>n.libraryComponent.getConfig().tilt),10);
-  pass('edited parameters/theme match code, actual clipboard, prompt and download; reset preserves tab/theme');
+  pass('edited parameters/theme match code, code document, prompt and download; reset preserves tab/theme');
   const example=await context.newPage();observe(example);await example.goto(pathToFileURL(downloaded).href);
   const exported=example.locator('.library-sequin-orrery');await exported.waitFor();assert.equal(await exported.getAttribute('data-renderer'),'WebGL2');
   assert.deepEqual(await exported.evaluate(n=>n.libraryComponent.getConfig()),edited);

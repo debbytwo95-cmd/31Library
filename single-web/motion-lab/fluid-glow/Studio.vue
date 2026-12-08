@@ -48,9 +48,9 @@ useStudioRuntime([
 <h3>光带粗细</h3><div class="lab-actions"><button data-width-mode="thick" aria-pressed="false">粗</button><button data-width-mode="thin" aria-pressed="true">细</button><button data-width-mode="random" aria-pressed="false">随机</button><button id="shuffle-widths" hidden>重新随机</button></div><div class="lab-actions"><button id="center-flow">位移归位</button></div>
 <label for="color">光效颜色 <output id="color-value">#FF5C37</output></label><input id="color" type="color" value="#ff5c37"><div class="lab-actions" role="group" aria-label="预设颜色"><button data-color="#ff5c37" aria-pressed="true">橙</button><button data-color="#388cff" aria-pressed="false">蓝</button><button data-color="#29e1cc" aria-pressed="false">青</button><button data-color="#b56aff" aria-pressed="false">紫</button><button data-color="#ff5fbc" aria-pressed="false">粉</button></div></aside>
       </section>
-      <section class="integration-notes"><h2>原理与使用</h2><p>18 根光轨叠加相位波动，以离屏画布生成光带，再合成柔光、辉光和清晰核心。点击“拆解光轨”观察曲线。颜色、粗细与位移均会带入代码、示例和提示词；随机模式保留当前每根光线的宽度。</p><p>无第三方依赖与外部资源，下载 HTML 可直接打开。复制代码后放置完整容器，样式引入一次，在结构之后初始化。多个实例互不影响；移除前调用 <code>root.libraryComponent.destroy()</code>，<code>reset()</code> 暂停并恢复静态。</p><p>播放按钮支持鼠标、触屏与键盘，Tab 聚焦、Enter／空格激活。减少动态效果时降低速度。视觉参考：uiuxarih 视频研究；这是根据画面建立的近似模型，不代表原作者的技术实现。</p></section>
+      <section class="integration-notes"><h2>原理与使用</h2><p>18 根光轨叠加相位波动，以离屏画布生成光带，再合成柔光、辉光和清晰核心。点击“拆解光轨”观察曲线。颜色、粗细与位移均会带入代码、示例和提示词；随机模式保留当前每根光线的宽度。</p><p>无第三方依赖与外部资源，下载 HTML 可直接打开。从代码文档中取出代码后放置完整容器，样式引入一次，在结构之后初始化。多个实例互不影响；移除前调用 <code>root.libraryComponent.destroy()</code>，<code>reset()</code> 暂停并恢复静态。</p><p>播放按钮支持鼠标、触屏与键盘，Tab 聚焦、Enter／空格激活。减少动态效果时降低速度。视觉参考：uiuxarih 视频研究；这是根据画面建立的近似模型，不代表原作者的技术实现。</p></section>
       <details class="integration-notes"><summary>查看参考视频</summary><video src="uiuxarih.mp4" controls playsinline preload="none" style="display:block;width:100%;max-width:720px;margin-top:16px;border-radius:14px" aria-label="uiuxarih 原始视觉参考"></video></details>
-      <DownloadGuide title="带进你的项目" description="复制组件代码接入已有页面，下载示例验证效果；提示词用于辅助改编，精确效果以代码为准。" />
+      <DownloadGuide title="带进你的项目" description="复制或下载代码文档，交给 Agent 或取出代码接入已有页面，下载示例验证效果；提示词用于辅助改编，精确效果以代码为准。" />
     </main>
   </div>
 </template>

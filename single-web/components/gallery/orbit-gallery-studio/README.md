@@ -19,7 +19,7 @@
 
 ## 交付与复用
 
-复制组件代码、下载 HTML、复制提示词均使用当前参数。代码与示例内嵌同一图片和 Inter 字体及 SIL OFL 许可，可离线直接打开。把容器放入页面，引入样式/脚本后执行：
+复制或下载代码文档、下载 HTML、复制提示词均使用当前参数。代码与示例内嵌同一图片和 Inter 字体及 SIL OFL 许可，可离线直接打开。把容器放入页面，引入样式/脚本后执行：
 
 ```js
 const instance = LibraryOrbitGallery.mount(root, config, [

@@ -54,7 +54,7 @@ useStudioRuntime([
         <p>详情默认开启“光线流转”：从开场结束后的画面起，光束持续缓慢旋转演化，少量字符偶尔重新翻动；关闭后停在当前画面。点击“播放开场”时，字符从标志向外逐圈翻动并落定为点号。鼠标移动时指针附近的字符在 1.1 秒内闪烁衰减；点击从落点发出一圈 2.2 秒内扩散消失的字符涟漪。触屏按下发出涟漪，按住滑动留下拖尾，纵向滑动仍可滚动页面；键盘聚焦后按 Enter 或空格从中心发出涟漪。封面初始静止，指针移入时流转，移出回到静止画面。重置恢复默认参数（含光线流转开启）并清除拖尾与涟漪。减少动态效果时不播放开场与流转、不发出涟漪，保留指针附近的字符闪烁。</p>
         <p>放置组件结构，引入一次隔离 CSS 与脚本，调用 <code>mountGlyphCorona(root, config)</code>；通过 <code>root.libraryComponent</code> 的 <code>update(config)</code>、<code>play(true)</code>、<code>open()</code>、<code>reset()</code>、<code>getConfig()</code>、<code>destroy()</code> 管理实例。多实例独立；<code>reset()</code> 回到开场结束的画面并保留流转设置，<code>play(false)</code> 停止流转；未流转且无交互余波时、离开视口或页面隐藏时不逐帧绘制。销毁释放事件、观察器、动画帧与 WebGL 资源。需要 WebGL；导出的标志图片以 data URI 内嵌，可离线打开。</p>
       </section>
-      <DownloadGuide title="把字符光冕，带进你的项目" description="复制组件代码、下载离线 HTML，或复制包含当前参数、标志与配色的提示词。" />
+      <DownloadGuide title="把字符光冕，带进你的项目" description="复制或下载代码文档、下载离线 HTML，或复制包含当前参数、标志与配色的提示词。" />
     </main>
   </div>
 </template>

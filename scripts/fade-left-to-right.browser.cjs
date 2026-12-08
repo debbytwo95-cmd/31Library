@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 /* Run after npm run build and npm run preview. Uses real input and the actual delivered component. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -71,8 +72,8 @@ async function main() {
     await page.locator('[data-stage-theme="dark"]').click();await state('false');
     await page.locator('#code-tab').click();
     await page.waitForFunction(() => document.getElementById('source-code').textContent.includes('1.7'));
-    await page.locator('#copy-code').click();await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state === 'success');
-    const snippet = await page.evaluate(() => navigator.clipboard.readText());
+    const codeDocument = await readCodeDocument(page);
+    const snippet = codeDocument.code;
     for (const value of ['1.7','"softness":55','"fontSize":36','data-appearance="dark"','Inter font license','data:font/ttf;base64,','柔边揭示 <tag>']) assert.ok(snippet.includes(value),value);
     assert.ok(!snippet.includes('class="library-header"'));
     await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState === 'copied');

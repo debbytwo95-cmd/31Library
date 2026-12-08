@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 /* Run after npm run build and npm run preview. Exercises the real compiled studio and its delivered component. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -101,9 +102,8 @@ async function main() {
     await page.locator('#successColor').fill('#2563eb');
     await page.locator('#code-tab').click();
     await page.waitForFunction(() => document.querySelector('#source-code').textContent.includes('5.7'));
-    await page.locator('#copy-code').click();
-    await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state === 'success');
-    const snippet = await page.evaluate(() => navigator.clipboard.readText());
+    const codeDocument = await readCodeDocument(page);
+    const snippet = codeDocument.code;
     for (const text of ['Get file', 'View file', '5.7', '#2563eb', 'data-appearance="dark"', 'data:image/svg+xml;base64,', 'Inter font license']) assert.ok(snippet.includes(text), text);
     assert.ok(!snippet.includes('class="library-header"'));
     await page.locator('#copy-prompt').click();

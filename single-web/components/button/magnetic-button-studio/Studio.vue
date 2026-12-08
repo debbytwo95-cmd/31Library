@@ -58,7 +58,7 @@ useStudioRuntime([
         <article><div class="principle-top"><span>02 / FOLLOW</span><img class="principle-art design-icon" src="../../../../assets/icons/principle-follow.svg" width="55" height="30" alt=""></div><h3>跟随，多一点层次</h3><p>按钮与文字以不同幅度追随光标，<br>在平面里，创造细微的空间感。</p></article>
         <article><div class="principle-top"><span>03 / RELEASE</span><img class="principle-art design-icon" src="../../../../assets/icons/principle-release.svg" width="55" height="30" alt=""></div><h3>离开，弹性回到原点</h3><p>弹簧模拟带来柔和的回弹与停顿，<br>每次交互，都有一个轻盈的落点。</p></article>
       </div></section>
-      <DownloadGuide id="guide" title="把这份引力，带进你的作品" description="复制组件代码接入已有页面，或下载可直接打开的示例。提示词可用于辅助改编，精确效果以代码为准。" />
+      <DownloadGuide id="guide" title="把这份引力，带进你的作品" description="复制或下载代码文档，交给 Agent 或取出代码接入已有页面，或下载可直接打开的示例。提示词可用于辅助改编，精确效果以代码为准。" />
     </main>
   </div>
   

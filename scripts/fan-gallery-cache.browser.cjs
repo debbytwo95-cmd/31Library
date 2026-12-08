@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises'), path = require('node:path');
@@ -36,11 +37,11 @@ let browser;
         pass(attempt+': exactly 14 range controls, unique IDs, no fallback labels and synchronized script revision');
     }
     const requests=[];page.on('request',request=>{if(request.resourceType()==='fetch')requests.push(request.url());});
-    await page.locator('#copy-code').click();await page.waitForFunction(()=>document.querySelector('.delivery-status')?.dataset.state==='success');
+    const codeDocument = await readCodeDocument(page);
     const revision=await page.evaluate(()=>document.documentElement.dataset.libraryBuild);
     assert.ok(requests.length>3);for(const request of requests)assert.equal(new URL(request).searchParams.get('library-build'),revision);
-    assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes('data:image/jpeg;base64,'));
-    pass('copied component reads scripts, styles, images and licenses from the same build revision');
+    assert.ok((codeDocument.code).includes('data:image/jpeg;base64,'));
+    pass('code document reads scripts, styles, images and licenses from the same build revision');
     await page.locator('#controls').screenshot({path:path.join(out,'cache-fix-desktop.png')});
     await page.setViewportSize({width:390,height:844});await page.locator('#controls').screenshot({path:path.join(out,'cache-fix-mobile.png')});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

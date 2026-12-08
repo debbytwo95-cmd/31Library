@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 /* Run after build + preview: node scripts/light-bloom-browser.cjs [base URL] */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -126,9 +127,8 @@ async function main() {
   const edited=await root.evaluate(node=>node.libraryComponent.getConfig());
   await page.locator('#code-tab').click();
   await page.waitForFunction(()=>document.getElementById('source-code').textContent.includes('"rise":48'));
-  await page.locator('#copy-code').click();
-  await page.waitForFunction(()=>document.querySelector('.delivery-status').dataset.state==='success');
-  const snippet=await page.evaluate(()=>navigator.clipboard.readText());
+  const codeDocument = await readCodeDocument(page);
+  const snippet=codeDocument.code;
   assert.ok(snippet.includes(JSON.stringify(edited)));
   assert.ok(!snippet.includes('class="main-shell"'));
   await page.locator('#copy-prompt').click();

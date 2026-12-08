@@ -52,7 +52,7 @@ useStudioRuntime([
         <p>延伸、扩散、浓度、颗粒、暗角为百分比；速度 100% 表示着色器时间每秒推进 2，漂移为时间倍率的百分比，光束数量为噪声采样频率。跟随强度最高 100% 达到指针位置，超过部分继续增强亮度；提亮增量为强度乘 0.25。指针与亮度的指数跟随速率分别为 8/s、5/s，DPR 最高 2。柔光模式不使用光束数量、浓度和漂移参数。</p>
         <p>复制结构、引入一次隔离 CSS 与脚本，调用 <code>mountLightBloom(root, config)</code>。实例通过 <code>root.libraryComponent</code> 提供 <code>update(config)</code>、<code>getConfig()</code>、<code>reset()</code>、<code>play()</code>、<code>pause()</code>、<code>destroy()</code>；reset 清除交互并暂停播放，play 恢复；工作台重置同时恢复默认参数并保留主题与页签。重复挂载先清理旧实例，多实例独立；销毁释放事件、观察器、动画帧和 WebGL 资源。下载为可离线打开的独立 HTML，浏览器须支持 WebGL，不依赖图片、字体或外部网络。</p>
       </section>
-      <DownloadGuide title="把光晕，带进你的项目" description="复制组件代码、下载离线 HTML，或复制包含当前参数、配色与接入步骤的提示词。" />
+      <DownloadGuide title="把光晕，带进你的项目" description="复制或下载代码文档、下载离线 HTML，或复制包含当前参数、配色与接入步骤的提示词。" />
     </main>
   </div>
 </template>

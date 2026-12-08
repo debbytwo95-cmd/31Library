@@ -52,7 +52,7 @@ useStudioRuntime([
         <p>网格密度表示短边格数；像素填充为格宽百分比；速度 100% 对应着色器时间每秒推进 2.4；探针强度 100% 对应最大叠加 0.45；位置、下沉和厚度按容器高度百分比计算，衰减指数为参数除以 100。探针半径为短边的 28%，跟随速率为每秒 9，像素比最高为 2。</p>
         <p>将组件结构放入已有页面，引入一次隔离 CSS 与脚本，调用 <code>mountDataPixelArc(root, config)</code>；可通过 <code>root.libraryComponent</code> 的 <code>update(config)</code>、<code>getConfig()</code>、<code>reset()</code>、<code>destroy()</code> 管理实例。多实例独立；销毁释放事件、尺寸观察、动画帧与 WebGL 资源，重复挂载会先销毁旧实例。下载为可离线打开的独立 HTML，要求浏览器启用 WebGL；无 WebGL 时显示明确提示。无图片、字体或外部网络依赖。</p>
       </section>
-      <DownloadGuide title="把像素光带，带进你的项目" description="复制组件代码、下载离线 HTML，或复制包含当前参数、配色与接入说明的提示词。" />
+      <DownloadGuide title="把像素光带，带进你的项目" description="复制或下载代码文档、下载离线 HTML，或复制包含当前参数、配色与接入说明的提示词。" />
     </main>
   </div>
 </template>

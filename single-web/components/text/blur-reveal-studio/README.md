@@ -6,7 +6,7 @@
 
 默认参数：文字 `Coming into focus`、字号 32px、单字时长 400ms、逐字间隔 30ms、起始模糊 8px，autoPlay 为 true。预览和封面使用 `effect.js`、`blur-reveal.css` 与同一组默认值。
 
-工作台提供复制组件代码、下载单文件 HTML 和复制提示词，均使用当前参数与主题。交付仅包含组件结构、隔离 CSS 和原生 JavaScript，内嵌 Inter 字体及 SIL OFL 许可；中文使用系统字体。下载文件可直接打开。
+工作台提供复制或下载代码文档、下载单文件 HTML 和复制提示词，均使用当前参数与主题。交付仅包含组件结构、隔离 CSS 和原生 JavaScript，内嵌 Inter 字体及 SIL OFL 许可；中文使用系统字体。下载文件可直接打开。
 
 将交付结构放入页面，引入一次样式与脚本，再执行 `LibraryBlurReveal.mount(root, config)`。实例提供 `play()`、`update(config)`、`reset()`、`resume()`、`destroy()`。多个实例各自独立；移除前调用 `destroy()`，再次挂载同一容器会先清理旧实例。动效使用现代浏览器的 Web Animations API，不支持时显示静态文字。
 

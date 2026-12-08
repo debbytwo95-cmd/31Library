@@ -18,7 +18,7 @@ npm --prefix single-web/components/slider/scrubber-studio run check
 
 ## 复用
 
-复制组件代码中的 HTML、CSS 和 JavaScript。仅导出组件，不包含导航、参数面板或封面逻辑。下载内嵌字体及 OFL 许可。
+使用代码文档中的 HTML、CSS 和 JavaScript。仅导出组件，不包含导航、参数面板或封面逻辑。下载内嵌字体及 OFL 许可。
 
 初始化 `LibraryScrubber.mount(root, config)`；同一实例只挂载一次，重新初始化前调用 `destroy()`。
 

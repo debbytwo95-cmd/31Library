@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const http = require('node:http');
 const vm = require('node:vm');
+const readCodeDocument = require('./read-code-document.cjs');
 
 const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
@@ -218,15 +219,20 @@ async function main() {
     assert.ok(!source.includes('资源读取失败'), item.id);
     assert.ok(!source.includes('class="library-header"'), item.id);
     if (changed) assert.ok(source.includes(changed), item.id + ': current range value in exported code');
+    assert.equal(await page.locator('#copy-code').textContent(), '下载代码文档');
+    const clipboardMarker = '31Library attachment download: ' + item.id;
+    await page.evaluate(text => navigator.clipboard.writeText(text), clipboardMarker);
+    const document = await readCodeDocument(page);
+    assert.equal(document.code, source, item.id + ': document preserves the full current component');
+    assert.ok(document.markdown.includes('作为附件上传给 Agent') && document.markdown.includes('## 当前参数与行为'), item.id + ': attachment instructions and parameters');
+    if (changed) assert.ok(document.code.includes(changed), item.id + ': changed parameter in code document');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), clipboardMarker, item.id + ': code document leaves clipboard untouched');
+    report.downloads.push({ id: item.id, filename: document.filename, bytes: Buffer.byteLength(document.markdown) });
     if (await page.locator('#reset').count()) {
       await page.locator('#reset').click();
       assert.equal(await page.locator('#code-panel').isVisible(), true, item.id + ': reset preserves tab');
       if (await dark.count()) assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'), 'dark', item.id + ': reset preserves theme');
     }
-    await page.locator('#copy-code').click();
-    await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state === 'success');
-    const copied = await page.evaluate(() => navigator.clipboard.readText());
-    assert.ok(copied.includes('<!-- HTML'), item.id + ': copied component code');
     await page.locator('#copy-prompt').click();
     await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState === 'copied');
     assert.ok((await page.evaluate(() => navigator.clipboard.readText())).length > 100, item.id + ': prompt');
@@ -243,7 +249,7 @@ async function main() {
     // Full-page deep links must survive an ordinary refresh.
     await page.reload();
     await page.locator('body[data-library-ready="true"]').waitFor();
-    pass(item.id + ': direct URL, parameter/code, tabs, theme/reset, copy/prompt, download and refresh');
+    pass(item.id + ': direct URL, parameter/code document, tabs, theme/reset, prompt, example download and refresh');
   }
   const magnetic = entries.find(item => item.id === 'magnetic-button-studio');
   const fan = entries.find(item => item.id === 'fan-gallery-studio');

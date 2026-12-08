@@ -60,7 +60,7 @@ useStudioRuntime([
         <p>使用 ReactDrops Depth Field 1.4.19 原组件，保留其 DOM 渲染器、固定自然比例图片盒、CSS perspective 与深度排序。逐帧只更新 transform 与 opacity；视口尺寸由 ResizeObserver 缓存，滚动事件只登记来源，在动画帧读取滚动位置，不测量布局。</p>
         <p>鼠标滚轮、键盘及触屏引起的真实页面滚动均能推动前进，未滚动时保持设定巡航速度。按钮可用 Tab 与 Enter，暂停、重新入场和重置位于参数区。系统减少动态效果时展示静态图场，关闭连续穿行、旋转、入场和滚动推动。隐藏页面、移出可见区域与代码页签时暂停计时。</p>
         <p>React 项目从 <code>./components/depth-field</code> 导入 <code>DepthField</code>，传入图片数组与参数；CSS 随组件导入。静态页面引入 <code>dist/depth-field.css</code> 与 <code>dist/depth-field.js</code>，调用 <code>LibraryDepthField.mount(element, config, images)</code>；提供 update、pause、resume、replay、reset、setVisible、getConfig、destroy，多实例独立，移除节点前调用 destroy。重复挂载会先清理旧实例。</p>
-        <p>图片来自公共 assets/images，复制代码与下载 HTML 内嵌同一组图片、Inter Variable 字体与许可，可离线打开。字体栈保留 Plus Jakarta Sans、Inter Variable、sans-serif，仓库没有 Plus Jakarta Sans 文件，实际使用本地 Inter Variable。演示链接使用仓库相对路径；离线示例将主按钮指向示例内说明。源码重新构建运行 npm install 与 npm run build，部署静态 dist 文件无需 Node。</p>
+        <p>图片来自公共 assets/images，代码文档与下载 HTML 内嵌同一组图片、Inter Variable 字体与许可，可离线打开。字体栈保留 Plus Jakarta Sans、Inter Variable、sans-serif，仓库没有 Plus Jakarta Sans 文件，实际使用本地 Inter Variable。演示链接使用仓库相对路径；离线示例将主按钮指向示例内说明。源码重新构建运行 npm install 与 npm run build，部署静态 dist 文件无需 Node。</p>
       </section>
     </main>
   </div>

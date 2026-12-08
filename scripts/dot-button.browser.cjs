@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 // Run after npm run build + npm run preview; accepts the dev root as an override.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -101,9 +102,8 @@ async function main() {
     await page.locator('[data-stage-theme="dark"]').click();
     await page.locator('#code-tab').click();
     await page.waitForFunction(() => document.getElementById('source-code').textContent.includes('"enterMs":750'));
-    await page.locator('#copy-code').click();
-    await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state === 'success');
-    const snippet = await page.evaluate(() => navigator.clipboard.readText());
+    const codeDocument = await readCodeDocument(page);
+    const snippet = codeDocument.code;
     assert.ok(snippet.includes('"dotSize":12') && snippet.includes('"leaveMs":550') && snippet.includes('#163254'));
     assert.ok(!snippet.includes('main-shell'));
     await page.locator('#copy-prompt').click();

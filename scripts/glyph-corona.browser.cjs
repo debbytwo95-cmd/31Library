@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 /* Run after build + preview: node scripts/glyph-corona.browser.cjs [base URL] */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -149,9 +150,8 @@ async function main() {
   await root.screenshot({ path:path.join(output, 'edited.png') });
   await page.locator('#code-tab').click();
   await page.waitForFunction(() => document.getElementById('source-code').textContent.includes('"cell":16'));
-  await page.locator('#copy-code').click();
-  await page.waitForFunction(() => document.querySelector('.delivery-status').dataset.state === 'success');
-  const snippet = await page.evaluate(() => navigator.clipboard.readText());
+  const codeDocument = await readCodeDocument(page);
+  const snippet = codeDocument.code;
   for (const part of ['"cell":16', '"markSize":0.28', '"seed":42', '"ink":"#ffd7a0"', '"image":"data:image/png;base64,']) assert.ok(snippet.includes(part), 'snippet has ' + part);
   assert.ok(!snippet.includes('class="main-shell"') && !snippet.includes('assets/icons'));
   await page.locator('#copy-prompt').click();

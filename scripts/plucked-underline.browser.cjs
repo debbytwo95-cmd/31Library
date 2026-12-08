@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 /* Run npm run build and npm run preview first. Uses real browser input and normal motion. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -109,8 +110,8 @@ async function main() {
     assert.equal(await root.locator('tag').count(),0);
     await page.locator('[data-stage-theme="dark"]').click();await page.locator('#code-tab').click();
     await page.waitForFunction(() => document.getElementById('source-code').textContent.includes('"msPerPixel":19'));
-    await page.locator('#copy-code').click();await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state==='success');
-    const snippet = await page.evaluate(() => navigator.clipboard.readText());
+    const codeDocument = await readCodeDocument(page);
+    const snippet = codeDocument.code;
     for (const value of ['"fontSize":45','"msPerPixel":19','"depthLimit":7','"strokeWidth":2.5','"gap":20','data-appearance="dark"','data:font/ttf;base64,','Inter font license','#portfolio']) assert.ok(snippet.includes(value),value);
     assert.ok(!snippet.includes('class="main-shell"'));
     await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState==='copied');
@@ -130,7 +131,7 @@ async function main() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth+1));
     assert.ok(await links.evaluateAll(nodes => nodes.every(node => node.getBoundingClientRect().height>=44)));
     await page.reload();await ready();
-    pass('all edited parameters/theme/hrefs in actual clipboard, prompt and download; reset preserves tab/theme; wide and narrow layout and long links');
+    pass('all edited parameters/theme/hrefs in code document, prompt and download; reset preserves tab/theme; wide and narrow layout and long links');
 
     const embedded = await context.newPage();observe(embedded);
     const duplicate = snippet.replace(/(<nav class="library-plucked-underline"[^>]*><\/nav>)/,'$1$1');

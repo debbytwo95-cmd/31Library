@@ -70,7 +70,7 @@ useStudioRuntime([
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>无需点击即可自动播放，每轮完成后停驻 1400ms。悬停、点击、轻触或 Enter／空格立即重播；移出或取消后清晰复位，再继续循环。窗口失焦、页面隐藏或切换代码页签时暂停，恢复后继续。重置恢复默认参数并暂停，操作文字或切回预览恢复播放。参数调整后等待 1400ms 开始；减少动态效果时保持清晰文字，不播放模糊。支持中文、组合字符及长文本自然换行。</p>
         <p>放置交付结构，引入一次 CSS 和脚本，调用 <code>LibraryBlurReveal.mount(root, config)</code>。实例提供 <code>play()</code>、<code>update(config)</code>、<code>reset()</code>、<code>resume()</code> 和 <code>destroy()</code>。多个实例独立运行，移除容器前调用 destroy 清理事件与动画；重复挂载会自动清理旧实例。</p>
-        <p>基于原生 HTML、CSS、JavaScript 与 Web Animations API，无第三方运行库。预览使用仓库 Inter Semibold，交付内嵌同一字体与许可；中文采用系统字体回退。下载 HTML 可直接打开，工作台通过 HTTP 使用。复制代码、示例与提示词均同步当前文字、字号、时长、间隔、模糊及主题。</p>
+        <p>基于原生 HTML、CSS、JavaScript 与 Web Animations API，无第三方运行库。预览使用仓库 Inter Semibold，交付内嵌同一字体与许可；中文采用系统字体回退。下载 HTML 可直接打开，工作台通过 HTTP 使用。代码文档、示例与提示词均同步当前文字、字号、时长、间隔、模糊及主题。</p>
       </section>
     </main>
   </div>

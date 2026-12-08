@@ -71,7 +71,7 @@ useStudioRuntime([
         <p>打开后图片在约 1.1 秒内由内向外旋入，随后自动旋转。悬停或 Tab 聚焦图片使轨道减速停驻，当前图片在 340ms 内放大并恢复清晰；移出恢复旋转。鼠标或触屏水平拖拽改变相位，松手保留拖拽速度并逐渐回到巡航速度，触屏纵向仍可滚动页面。触屏轻触图片放大停驻，再次轻触或轻触空白处释放。鼠标点击图片或空格切换暂停与继续，左右键步进，Home／Escape 复位并暂停。重置恢复默认参数、保留主题与页签，点击参数区“继续旋转”恢复。</p>
         <p>页面失焦、隐藏、代码页签或滚出视口时暂停；恢复可见后继续。减少动态效果时取消开场、自动旋转、惯性和放大过渡，保留拖动和键盘操作。不添加中央文案、卡片标签、图标或链接。</p>
         <p>放置 <code>.library-elliptical-gallery</code> 容器，引入一次 CSS 和脚本，调用 <code>LibraryEllipticalGallery.mount(root,config,items)</code>，<code>items</code> 为 <code>{src,alt,ratio}</code> 列表，缺少比例时按图片加载尺寸。提供 <code>update/reset/pause/resume/getConfig/destroy</code>，多实例独立；删除节点前调用 destroy 清理事件、动画和观察器。重复挂载自动销毁旧实例。</p>
-        <p>原生 HTML、CSS、JavaScript、ResizeObserver 与 IntersectionObserver，无第三方运行库。示例图片存放在仓库 <code>assets/images/</code>，可供其他项目复用；复制代码与下载示例以 data URI 内嵌同一组图片，同步当前参数、方向及主题，下载 HTML 可直接打开。示例图片仅作界面演示，版权归原作者，正式使用前请替换或确认授权。</p>
+        <p>原生 HTML、CSS、JavaScript、ResizeObserver 与 IntersectionObserver，无第三方运行库。示例图片存放在仓库 <code>assets/images/</code>，可供其他项目复用；代码文档与下载示例以 data URI 内嵌同一组图片，同步当前参数、方向及主题，下载 HTML 可直接打开。示例图片仅作界面演示，版权归原作者，正式使用前请替换或确认授权。</p>
         <p>参考来源：<a href="https://www.melius.com/?ref=minimal.gallery" target="_blank" rel="noreferrer">Melius 首页图片环绕</a>。轨道比例、透视、速度、开场旋入、悬停减速放大与拖拽惯性按原站脚本复刻，沿用本次会话已要求的自动播放。</p>
       </section>
     </main>

@@ -8,7 +8,7 @@
 
 详情和独立交付默认 `autoplay:true`，挂载时自动播放一次，完成后保留清晰文字，不循环；传入 `autoplay:false` 可关闭首次自动播放。工具栏不提供重播按钮。真实鼠标进入、点击、触屏轻触或 Enter／空格可再次播放；详情移出不打断聚拢，索引封面仍保持悬停触发、移出立即复位，取消、失焦、页面隐藏时恢复清晰文字。参数、主题、页签和重置均不自动重播；重置保留主题和页签。减少动态效果时直接显示最终状态。调用 `LibrarySmokyText.mount(root, config)` 返回 `play/reset/update/destroy`，每个实例有独立关键帧名称，颜色互不覆盖，重复挂载与销毁会清理关键帧样式表、ResizeObserver 与事件。
 
-复制组件代码、下载单文件 HTML 与提示词使用当前参数，异步读取资源前截取快照；下载示例内嵌 Inter 字体与许可，可直接离线打开。
+复制或下载代码文档、下载单文件 HTML 与提示词使用当前参数，异步读取资源前截取快照；下载示例内嵌 Inter 字体与许可，可直接离线打开。
 
 从仓库根目录运行 `npm run dev`，访问 `/single-web/components/text/smoky-text-studio/`；构建预览使用 `/31Library/single-web/components/text/smoky-text-studio/`。
 

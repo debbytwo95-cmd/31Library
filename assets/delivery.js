@@ -38,6 +38,23 @@
     function example(bundle, title) {
         return `<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{margin:0;padding:32px;background:${bundle.background || '#f7f7f8'}}.library-example{max-width:1320px;margin:auto;display:grid;min-height:calc(100svh - 64px);align-content:center;justify-items:center}.library-example>.library-magnetic-field,.library-example>.library-fluid-glow,.library-example>.library-earth{width:100%}</style></head><body><main class="library-example">\n${snippet(bundle)}\n</main></body></html>`;
     }
+    function fenced(content, language) {
+        const runs = String(content).match(/`+/g) || [];
+        const fence = '`'.repeat(runs.reduce((length, run) => Math.max(length, run.length + 1), 3));
+        return `${fence}${language}\n${content}\n${fence}`;
+    }
+    function codeDocument(bundle, options) {
+        const sections = [
+            `# ${options.title}\n\n组件：${options.id}`,
+            '将此 Markdown 文件作为附件上传给 Agent，并在对话中说明目标页面及修改需求。下方代码包含导出时的当前参数，仅包含组件本身。',
+            '## 接入方式\n\n代码按 HTML、CSS、JavaScript 标注分区。将完整 HTML 容器放入目标页面，CSS 引入一次，JavaScript 在容器之后执行。' + (bundle.module ? ' JavaScript 使用 ES module，保留 script 的 type="module"，通过 HTTP 服务运行。' : ''),
+        ];
+        if (options.archive) sections.push('## 配套资源\n\n此组件需要外部资源。请同时点击工作台的「下载示例（源码包）」，将源码包一并上传给 Agent，并保留包内相对路径及许可文件。本文档不内嵌源码包中的二进制资源。');
+        if (options.readme) sections.push('## 组件说明\n\n' + fenced(options.readme, 'text'));
+        sections.push('## 当前参数与行为\n\n' + fenced(options.prompt, 'text'));
+        sections.push('## 组件代码\n\n' + fenced(snippet(bundle), 'html'));
+        return sections.join('\n\n') + '\n';
+    }
     async function copy(text) {
         if (navigator.clipboard && isSecureContext) { await navigator.clipboard.writeText(text); return; }
         const input = document.createElement('textarea'); input.value = text; input.style.cssText = 'position:fixed;left:-9999px'; document.body.append(input); input.select();
@@ -115,7 +132,15 @@
     function register(options) {
         if (document.documentElement.hasAttribute('data-cover')) return { refresh() {} };
         const copyButton = document.getElementById('copy-code'), downloadButton = document.getElementById('download');
-        copyButton.querySelector('span') ? copyButton.querySelector('span').textContent = '复制组件代码' : copyButton.textContent = '复制组件代码';
+        const fileClipboard = document.querySelector('meta[name="library-file-clipboard"]');
+        const canCopyFile = fileClipboard?.dataset?.token && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+        const codeLabel = canCopyFile ? '复制代码文档' : '下载代码文档';
+        copyButton.querySelector('span') ? copyButton.querySelector('span').textContent = codeLabel : copyButton.textContent = codeLabel;
+        if (canCopyFile) {
+            copyButton.title = '复制文档文件，在支持文件粘贴的客户端按 Ctrl+V 添加附件';
+            const icon = copyButton.querySelector('img');
+            if (icon) { icon.src = new URL('assets/icons/copy.svg', root).href; icon.dataset.libraryIcon = 'copy'; }
+        }
         const downloadLabel = downloadButton.querySelector('span') || downloadButton;
         downloadLabel.textContent = options.archive ? '下载示例（源码包）' : '下载示例';
         const promptButton = document.createElement('button'); promptButton.id = 'copy-prompt'; promptButton.className = 'delivery-secondary';
@@ -132,9 +157,22 @@
             catch { fallback.querySelector('textarea').value = text; fallback.showModal(); fallback.querySelector('textarea').select(); notify('请在弹窗中手动复制', 'warning'); return false; }
         }
         copyButton.addEventListener('click', async () => {
-            copyButton.disabled = true; copyButton.setAttribute('aria-busy', 'true'); notify('正在准备组件代码…');
-            try { const bundle = await options.bundle(); await copyText(snippet(bundle), '已复制组件代码，包含当前参数'); }
-            catch { notify('资源读取失败，请通过本地服务打开页面后重试', 'danger'); }
+            if (copyButton.disabled) return;
+            copyButton.disabled = true; copyButton.setAttribute('aria-busy', 'true'); notify('正在准备代码文档…');
+            try {
+                const prompt = options.prompt();
+                const bundle = await options.bundle();
+                const content = codeDocument(bundle, { ...options, prompt }), filename = options.id + '-component.md';
+                if (canCopyFile) {
+                    const response = await fetch(fileClipboard.content, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Library-Clipboard': fileClipboard.dataset.token }, body: JSON.stringify({ filename, content }) });
+                    if (!response.ok || !(await response.json()).copied) throw new Error('File clipboard unavailable');
+                    notify('已复制文档文件，在客户端按 Ctrl+V 粘贴附件', 'success');
+                } else {
+                    download(new Blob([content], { type: 'text/markdown;charset=utf-8' }), filename);
+                    notify('已下载代码文档，可作为附件上传给 Agent', 'success');
+                }
+            }
+            catch { notify(canCopyFile ? '文档复制失败，请重试；若服务已重启，请刷新页面' : '代码文档生成失败，请通过本地服务打开页面后重试', 'danger'); }
             finally { copyButton.disabled = false; copyButton.setAttribute('aria-busy', 'false'); }
         });
         mountPromptCopy(promptButton, () => copyText(options.prompt(), '已复制提示词，包含当前参数'));
@@ -161,5 +199,5 @@
         document.querySelector('.tabs').addEventListener('keydown', () => queueMicrotask(refresh));
         return { refresh };
     }
-    window.LibraryDelivery = { read, fontCSS, snippet, example, zip, register };
+    window.LibraryDelivery = { read, fontCSS, snippet, example, codeDocument, zip, register };
 })();

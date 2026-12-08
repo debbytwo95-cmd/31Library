@@ -24,7 +24,7 @@
 
 放置 `.library-direction-selection` 容器，引入 `selection.css`、`effect.js`，调用 `LibraryDirectionSelection.mount(root, config)`。返回 `update(config)`、`reset()`、`destroy()`；删除容器前销毁。可挂载多个实例，样式使用专属前缀，不修改目标页面的通用标签。重复挂载自动清理旧实例。
 
-工作台通过公共 `delivery.js` 提供复制组件代码、下载 HTML 和复制提示词，异步读取前快照当前参数及主题。下载 HTML 内嵌效果、Inter、Caveat 字体和各自许可，可直接双击打开；复制代码同样不依赖网络或仓库路径。中文回退系统字体。Caveat 源自 Google Fonts 官方仓库，字体及 OFL 许可存于 `assets/fonts/caveat-variable.ttf`、`CAVEAT-OFL.txt`。工作台图标仅引用仓库 `assets/icons/`。
+工作台通过公共 `delivery.js` 提供复制或下载代码文档、下载 HTML 和复制提示词，异步读取前快照当前参数及主题。下载 HTML 内嵌效果、Inter、Caveat 字体和各自许可，可直接双击打开；复制代码同样不依赖网络或仓库路径。中文回退系统字体。Caveat 源自 Google Fonts 官方仓库，字体及 OFL 许可存于 `assets/fonts/caveat-variable.ttf`、`CAVEAT-OFL.txt`。工作台图标仅引用仓库 `assets/icons/`。
 
 ## 验证
 

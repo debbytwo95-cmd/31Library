@@ -1,6 +1,6 @@
 <script setup>
 import LibraryIcon from './LibraryIcon.vue';
-defineProps({ title: { type: String, default: '带进你的项目' }, description: { type: String, default: '复制组件代码接入已有页面，下载示例验证效果；提示词用于辅助改编，精确效果以代码为准。' }, id: { type: String, default: undefined } });
+defineProps({ title: { type: String, default: '带进你的项目' }, description: { type: String, default: '本地复制代码文档后，可在客户端按 Ctrl+V 粘贴附件；网页版可下载文档，下载示例用于验证效果。' }, id: { type: String, default: undefined } });
 </script>
 
 <template>

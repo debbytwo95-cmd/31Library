@@ -97,7 +97,7 @@ useStudioRuntime([
         <p>鼠标按卡片静止位置的横向槽位选择；触屏轻触选择卡片，轻触外侧或取消操作可清除。Tab 聚焦，左右方向键切换，Home / End 直达两端，Escape 收回。可选 items.href 将卡片变成真实链接。移出后保留键盘焦点，失焦或窗口失去焦点时清除临时交互。</p>
         <p>默认 trigger 为 scroll，viewportStart 为 75%，once 为 true。可选择挂载入场、滚动、手动或悬停触发；独立设置上下滚动入场线，按住滑块可查看视口辅助线。普通数值实时更新，选择预设或入场方式后主动重播，不加入闲置循环。预设保持当前卡宽，支持 1–15 张图片；图片编辑需点击应用。减少动态效果时直接终态。重置恢复默认参数和五张默认图片、清除选择，保留主题和页签。</p>
         <p>React 项目从 <code>./components/fan-gallery</code> 导入 <code>FanGallery</code>，传入 items 和参数，组件自动引入 CSS。静态页面引入 <code>dist/fan-gallery.css</code> 与 <code>dist/fan-gallery.js</code>，调用 <code>LibraryFanGallery.mount(element, config, items)</code>；返回 update、play、replay、finish、reset、getConfig 和 destroy。多实例独立，移除前调用 destroy；重复挂载先清理旧实例。</p>
-        <p>复制代码排除公共导航与工作台；图片、React 运行时和许可内嵌，可接入已有页面。下载包内 index.html 可离线打开，Example.tsx 为本次参数的 React 用法。修改源码后运行 npm install、npm run build，静态部署无需构建。图片来自仓库 assets/images，仅供界面演示。</p>
+        <p>代码文档排除公共导航与工作台；图片、React 运行时和许可内嵌，可接入已有页面。下载包内 index.html 可离线打开，Example.tsx 为本次参数的 React 用法。修改源码后运行 npm install、npm run build，静态部署无需构建。图片来自仓库 assets/images，仅供界面演示。</p>
       </section>
     </main>
   </div>

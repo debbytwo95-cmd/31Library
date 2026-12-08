@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
@@ -101,9 +102,8 @@ async function main() {
     await settled();
     await page.locator('#code-tab').click();
     await page.waitForFunction(() => document.querySelector('#source-code').textContent.includes('SMOKE INTO'));
-    await page.locator('#copy-code').click();
-    await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state === 'success');
-    const snippet = await page.evaluate(() => navigator.clipboard.readText());
+    const codeDocument = await readCodeDocument(page);
+    const snippet = codeDocument.code;
     assert.ok(snippet.includes('SMOKE INTO CLEAR TYPE'));
     assert.ok(snippet.includes('"duration":0.4'));assert.ok(snippet.includes('"delay":0.1'));
     assert.ok(snippet.includes('"color":"#3f3f46"'));
@@ -137,7 +137,7 @@ async function main() {
     assert.equal(await existing.locator('style[data-smoky-text]').count(), 1);
     assert.equal(await existing.locator('.library-smoky-text').nth(1).getAttribute('data-playing'), 'true');
     await existing.close();await example.close();await page.bringToFront();
-    pass('edited single-line text/direction/timing/color reflected in actual clipboard, prompt and offline download; snippet in existing page, two independent instances and destruction');
+    pass('edited single-line text/direction/timing/color reflected in code document, prompt and offline download; snippet in existing page, two independent instances and destruction');
 
     await page.locator('#reset').click();
     assert.equal(await page.locator('#code-panel').isVisible(), true);

@@ -29,7 +29,7 @@
 
 ## 交付
 
-工作台提供“复制组件代码”“下载示例”“复制提示词”，均使用当前参数。交付包含组件结构、隔离样式与原生 JavaScript，内嵌 Inter Semibold 及 SIL OFL 许可；分区标注使用系统等宽字体（工作台预览使用仓库内的 Cousine Bold）。下载的单文件 HTML 可直接打开，需要支持 WebGL2 的浏览器。
+工作台提供“复制或下载代码文档”“下载示例”“复制提示词”，均使用当前参数。代码文档为可上传给 Agent 的 Markdown 附件。交付包含组件结构、隔离样式与原生 JavaScript，内嵌 Inter Semibold 及 SIL OFL 许可；分区标注使用系统等宽字体（工作台预览使用仓库内的 Cousine Bold）。下载的单文件 HTML 可直接打开，需要支持 WebGL2 的浏览器。
 
 接入：放置 `.library-trail-logo` 结构，引入一次样式，在结构之后执行脚本。实例挂在 `root.libraryComponent`，提供 `update(config)`、`getConfig()`、`play(on)`、`isPlaying()`、`reset()`、`destroy()`；移除容器前调用 `destroy()` 清理事件、观察器、动画帧与 WebGL 资源。
 

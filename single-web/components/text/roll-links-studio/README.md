@@ -8,7 +8,7 @@
 
 鼠标悬停、Tab 聚焦触发上滚，离开后回滚。点击、Enter、空格重新播放；触屏轻触播放一次后回滚。取消、窗口失焦及页面隐藏立即复位。减少动态效果直接更新状态。停稳后无动画帧，无自动演示。
 
-复制组件代码、下载单文件 HTML、复制提示词同步当前参数与主题；HTML 内嵌 Inter Semibold 及 OFL 许可，可直接离线打开。
+复制或下载代码文档、下载单文件 HTML、复制提示词同步当前参数与主题；HTML 内嵌 Inter Semibold 及 OFL 许可，可直接离线打开。
 
 接入时放置 `.library-roll-links` 容器，引入一次 `roll-links.css`、`effect.js`，调用 `LibraryRollLinks.mount(root, config)`。实例提供 `update(config)`、`reset()`、`inspect()`、`destroy()`；重复挂载会先销毁旧实例。移除实例前调用 `destroy()` 清理事件、ResizeObserver 与动画帧。按钮激活派发 `roll-links:activate`，`detail` 含 `index`、`word`，导航目的地由宿主绑定。支持多个独立实例。
 

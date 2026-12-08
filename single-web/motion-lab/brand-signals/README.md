@@ -45,7 +45,7 @@
 
 ## 交付
 
-工作台提供“复制组件代码”“下载示例”“复制提示词”，均使用当前参数。交付内容包含组件结构、`effect.css` 和原生 JavaScript，内嵌 Inter Semibold 及 SIL OFL 许可；坐标标签使用系统等宽字体，工作台预览使用仓库内的 Cousine。已补充的品牌图形以 data URI 内嵌；缺少的图形不会产生引用，可通过 `update({ logos: { formance: url } })` 或卡片的 `data-logo` 属性另行指定。
+工作台提供“复制或下载代码文档”“下载示例”“复制提示词”，均使用当前参数。交付内容包含组件结构、`effect.css` 和原生 JavaScript，内嵌 Inter Semibold 及 SIL OFL 许可；坐标标签使用系统等宽字体，工作台预览使用仓库内的 Cousine。已补充的品牌图形以 data URI 内嵌；缺少的图形不会产生引用，可通过 `update({ logos: { formance: url } })` 或卡片的 `data-logo` 属性另行指定。
 
 实例挂载在 `root.libraryComponent` 上，提供 `getConfig()`、`update(config)`、`clear()`、`reset()`、`inspect()` 和 `destroy()`。移除容器前调用 `destroy()`，清理事件、观察器、动画帧以及动态创建的标签层。
 

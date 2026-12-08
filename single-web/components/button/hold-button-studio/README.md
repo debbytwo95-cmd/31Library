@@ -8,7 +8,7 @@
 - 详情可调：长按时长、成功态停留、回弹阻尼。
 - 操作：鼠标、触屏、键盘 Enter/空格；取消、离页、窗口失焦清理按压状态；尊重减少动态效果。
 - 可复用：独立类名，多个实例互不影响；每个按钮提供 `libraryComponent.update(config)`、`reset()`、`destroy()`、`onComplete` 回调。
-- 交付：复制组件代码、下载单文件 HTML、复制提示词，均同步当前参数；无第三方运行依赖。
+- 交付：复制或下载代码文档、下载单文件 HTML、复制提示词，均同步当前参数；无第三方运行依赖。
 - 浏览：`single-web/components/button/hold-button-studio/index.html`。封面使用同一组件且不自动演示，长按完成后可跳转详情。
 
 在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/components/button/hold-button-studio/index.html`。

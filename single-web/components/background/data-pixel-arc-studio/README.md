@@ -8,7 +8,7 @@
 
 参数：density 为短边格数 24–260；dotSize 为填充百分比 20–100；speed 为速度百分比 0–100（100 对应着色器时间 2.4/s）；hover 为强度百分比 0–200（100 对应增量 0.45）。center 0–100、drop 0–300、thickness 2–120 均以高度百分比计；falloff 50–600 除以 100 为指数。background/baseColor/accentColor/highlight 为六位十六进制颜色。DPR 最高 2，探针半径为短边 28%，指数跟随速率为 9/s。
 
-交付通过 `assets/delivery.js` 提供复制组件代码、下载独立离线 HTML 和复制提示词。异步读取 CSS 前截取当前配置（含背景色），没有图片、字体或网络运行依赖。交付不含工作台与索引跳转逻辑。
+交付通过 `assets/delivery.js` 提供复制或下载代码文档、下载独立离线 HTML 和复制提示词。异步读取 CSS 前截取当前配置（含背景色），没有图片、字体或网络运行依赖。交付不含工作台与索引跳转逻辑。
 
 本地 `npm run dev`；构建 `npm run build` 后启动 `npm run preview`，访问 `http://127.0.0.1:8181/31Library/single-web/components/background/data-pixel-arc-studio/index.html`。
 

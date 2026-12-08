@@ -110,7 +110,7 @@ useStudioRuntime([
           </article>
         </div>
       </section>
-      <DownloadGuide id="guide" title="把这个细节，带进你的作品" description="复制组件代码接入已有页面，或下载可直接打开的示例。提示词可用于辅助改编，精确效果以代码为准。" />
+      <DownloadGuide id="guide" title="把这个细节，带进你的作品" description="复制或下载代码文档，交给 Agent 或取出代码接入已有页面，或下载可直接打开的示例。提示词可用于辅助改编，精确效果以代码为准。" />
     </main>
   </div>
   

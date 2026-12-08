@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 const { chromium } = require('../single-web/components/gallery/fan-gallery-studio/node_modules/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises'), path = require('node:path');
@@ -73,8 +74,8 @@ async function unzip(download) {
     const code = await page.locator('#source-code').textContent();
     for (const expected of ['"spacing":0.95', '"tilt":28', '"lift":70', '"stackFrom":"right"', '"trigger":"manual"', 'data:image/jpeg;base64,', '#18181c']) assert.ok(code.includes(expected), expected);
     assert.ok(!code.includes('class="library-header"') && !code.includes('id="controls"'));
-    await page.locator('#copy-code').click(); await page.waitForFunction(() => document.querySelector('.delivery-status').textContent.includes('已复制组件代码'));
-    assert.equal((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n'), code.replace(/\r\n/g, '\n'));
+    const codeDocument = await readCodeDocument(page);
+    assert.equal((codeDocument.code).replace(/\r\n/g, '\n'), code.replace(/\r\n/g, '\n'));
     await page.locator('#copy-prompt').click(); await page.waitForFunction(() => document.querySelector('#copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText()); assert.ok(prompt.includes('"cardWidth": 210') && prompt.includes('"lift": 70') && prompt.includes('dark'));
     const downloadPromise = page.waitForEvent('download'); await page.locator('#download').click(); const files = await unzip(await downloadPromise);

@@ -102,7 +102,7 @@ useStudioRuntime([
           </article>
         </div>
       </section>
-      <DownloadGuide title="把这个细节，带进你的作品" description="复制组件代码接入已有页面，或下载可直接打开的示例。三个入口均同步当前参数。" />
+      <DownloadGuide title="把这个细节，带进你的作品" description="复制或下载代码文档，交给 Agent 或取出代码接入已有页面，或下载可直接打开的示例。三个入口均同步当前参数。" />
       <section class="integration-notes">
         <h2>使用与接入</h2>
         <p>鼠标从四个方向移入或离开；键盘 Tab 聚焦展开，Enter / 空格激活；触屏按住展开、松手收回。触屏不模拟悬停。系统减少动态效果时直接切换填充状态。</p>

@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 /* Build first, then run against the repository's Vite preview server. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -155,9 +156,8 @@ async function main() {
     await page.locator('[data-stage-theme=dark]').click();
     const snapshot = await state();
     await page.locator('#code-tab').click(); await page.locator('#source-code').filter({ hasText: 'Brand' }).waitFor();
-    await page.locator('#copy-code').click();
-    await page.locator('.delivery-status').filter({ hasText: '已复制组件代码' }).waitFor();
-    const snippet = await page.evaluate(() => navigator.clipboard.readText());
+    const codeDocument = await readCodeDocument(page);
+    const snippet = codeDocument.code;
     assert.ok(snippet.includes('"value":"#9A31C0A0"') && snippet.includes('"motionMs":660'));
     assert.ok(snippet.includes('data-appearance="dark"') && snippet.includes('data:image/svg+xml;base64,'));
     assert.ok(!snippet.includes('main-shell') && !snippet.includes('site-header'));

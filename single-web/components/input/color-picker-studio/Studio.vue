@@ -55,7 +55,7 @@ useStudioRuntime([
           <article><div class="principle-top">03 / COLLECT</div><h3>保留你的色板</h3><p>保存当前颜色，拖动或用 Alt 加左右键排序；Delete 删除。超过上限移除最旧色块，减少动态效果时保留操作与淡入淡出。</p></article>
         </div>
       </section>
-      <DownloadGuide title="把颜色选择器，带进你的项目" description="复制组件代码、下载离线 HTML，或复制包含当前颜色与色板的提示词。" />
+      <DownloadGuide title="把颜色选择器，带进你的项目" description="复制或下载代码文档、下载离线 HTML，或复制包含当前颜色与色板的提示词。" />
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>支持鼠标、触屏和键盘。方向键调整滑块，Shift 或 PageUp／PageDown 加大步长，Home／End 到边界。Enter 应用输入，第一次 Escape 丢弃草稿，再按关闭。色板方向键移动焦点，Alt 加方向键排序，Delete／Backspace 删除。色板只在当前实例内保存，不跨刷新持久化。</p>
         <p>屏幕取色仅在支持 EyeDropper API 的安全环境出现，点击“取色”后由系统取色器处理，Escape 取消；其余浏览器仍可使用完整色域和文本输入。对比度将前景透明度叠加到指定的不透明背景上，AA／AAA 按普通文字阈值，AA large 按大字阈值。</p>

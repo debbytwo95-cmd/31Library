@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 /* Build + npm run preview first. Real browser input, normal motion and offline delivery. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
@@ -89,8 +90,8 @@ async function main() {
     assert.equal(await buttons.nth(3).locator('.library-roll-links-char').count(),3,'graphemes remain whole');
     await page.locator('[data-stage-theme="dark"]').click();await page.locator('#code-tab').click();
     await page.waitForFunction(() => document.getElementById('source-code').textContent.includes('"stagger":55'));
-    await page.locator('#copy-code').click();await page.waitForFunction(() => document.querySelector('.delivery-status')?.dataset.state==='success');
-    const snippet=await page.evaluate(() => navigator.clipboard.readText());
+    const codeDocument = await readCodeDocument(page);
+    const snippet=codeDocument.code;
     for(const value of ['"fontSize":45','"stagger":55','"stiffness":510','"damping":21','"gap":12','"dim":0.28','data-appearance="dark"','data:font/ttf;base64,','Inter font license']) assert.ok(snippet.includes(value),value);
     assert.ok(!snippet.includes('class="main-shell"'));
     await page.locator('#copy-prompt').click();await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState==='copied');
@@ -103,7 +104,7 @@ async function main() {
     assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');
     for(const [id,value] of [['fontSize','32'],['stagger','30'],['stiffness','380'],['damping','24'],['gap','2'],['dim','0.48']]) assert.equal(await page.locator('#'+id).inputValue(),value);
     await page.locator('#preview-tab').click();await settled();assert.equal((await state()).active,-1);
-    pass('all edited parameters and theme in actual clipboard, prompt and downloaded HTML; literal text and graphemes; reset retains tab/theme');
+    pass('all edited parameters and theme in code document, prompt and downloaded HTML; literal text and graphemes; reset retains tab/theme');
 
     await page.locator('[data-stage-theme="light"]').click();await page.locator('#preview-tab').focus();
     await page.evaluate(() => scrollTo({ top:0,behavior:'instant' }));await page.screenshot({ path:path.join(output,'desktop.png'),fullPage:true });

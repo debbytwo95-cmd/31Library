@@ -1,3 +1,4 @@
+const readCodeDocument = require('./read-code-document.cjs');
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
@@ -68,9 +69,8 @@ let browser;
         await page.locator('#'+id).fill(val); await page.locator('#'+id).dispatchEvent('input');
     }
     await page.locator('#code-tab').click(); await page.waitForFunction(() => document.querySelector('#source-code').textContent.includes('"startValue":123456'));
-    await page.locator('#copy-code').click();
-    await page.waitForFunction(() => document.querySelector('.delivery-status').dataset.state === 'success');
-    const snippet = await page.evaluate(() => navigator.clipboard.readText());
+    const codeDocument = await readCodeDocument(page);
+    const snippet = codeDocument.code;
     for (const text of ['"startValue":123456','"step":999','"fontSize":64','data-appearance="dark"','"group":false','"stagger":120']) assert(snippet.includes(text),text);
     await page.locator('#copy-prompt').click();
     await page.waitForFunction(() => document.querySelector('#copy-prompt').dataset.copyState === 'copied');
