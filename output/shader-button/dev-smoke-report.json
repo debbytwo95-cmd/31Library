@@ -1,0 +1,51 @@
+{
+  "url": "http://127.0.0.1:8080/single-web/components/button/shader-button-studio/index.html",
+  "before": {
+    "config": {
+      "label": "Shader Button",
+      "seed": 32,
+      "speed": 1.6,
+      "scale": 0.4,
+      "amplitude": 0.6,
+      "frequency": 0.1,
+      "definition": 4,
+      "bands": 2.4,
+      "height": 72,
+      "padding": 48,
+      "radius": 48,
+      "border": 2,
+      "foreground": "#ffffff"
+    },
+    "active": false,
+    "time": 0.26739199999999996,
+    "frames": 18,
+    "running": true,
+    "destroyed": false,
+    "renderer": "webgl2"
+  },
+  "after": {
+    "config": {
+      "label": "Shader Button",
+      "seed": 32,
+      "speed": 1.6,
+      "scale": 0.4,
+      "amplitude": 0.6,
+      "frequency": 0.1,
+      "definition": 4,
+      "bands": 2.4,
+      "height": 72,
+      "padding": 48,
+      "radius": 48,
+      "border": 2,
+      "foreground": "#ffffff"
+    },
+    "active": false,
+    "time": 0.9010920000000003,
+    "frames": 56,
+    "running": true,
+    "destroyed": false,
+    "renderer": "webgl2"
+  },
+  "pixelsChanged": true,
+  "errors": []
+}

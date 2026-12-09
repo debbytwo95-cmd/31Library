@@ -5,6 +5,9 @@
     "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
     "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
+    "shader-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "pixel-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "tactical-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "arc-ring-gallery-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "waveflow-carousel-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "plucked-underline-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
@@ -45,6 +48,7 @@
     "earth-replica: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "ascii-field: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "glyph-corona-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "ascii-media-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "fluid-glow: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "1024–2560px detail widths: percentage layout, fixed 360px controls and shared gutters",
     "desktop workbenches: shared height, independent parameter scrolling, sticky heading and laptop viewport",
@@ -55,6 +59,21 @@
   "errors": [],
   "badResponses": [],
   "downloads": [
+    {
+      "id": "shader-button-studio",
+      "filename": "shader-button-component.md",
+      "bytes": 72633
+    },
+    {
+      "id": "pixel-button-studio",
+      "filename": "pixel-button-component.md",
+      "bytes": 60516
+    },
+    {
+      "id": "tactical-button-studio",
+      "filename": "tactical-button-component.md",
+      "bytes": 62018
+    },
     {
       "id": "arc-ring-gallery-studio",
       "filename": "arc-ring-gallery-component.md",
@@ -254,6 +273,11 @@
       "id": "glyph-corona-studio",
       "filename": "glyph-corona-component.md",
       "bytes": 37039
+    },
+    {
+      "id": "ascii-media-studio",
+      "filename": "ascii-media-component.md",
+      "bytes": 100327
     },
     {
       "id": "fluid-glow",

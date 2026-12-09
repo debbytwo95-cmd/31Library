@@ -1,0 +1,302 @@
+{
+  "count": 9,
+  "results": [
+    {
+      "id": "pixel-button-studio",
+      "preview": [
+        {
+          "text": "Get Started",
+          "family": "Inter, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "cover": [
+        {
+          "text": "Get Started",
+          "family": "Inter, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "standalone": [
+        {
+          "text": "Get Started",
+          "family": "LibraryButtonInter, Inter, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ]
+    },
+    {
+      "id": "tactical-button-studio",
+      "preview": [
+        {
+          "text": "ButtonButton",
+          "family": "Inter, \"Noto Sans SC\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "cover": [
+        {
+          "text": "ButtonButton",
+          "family": "Inter, \"Noto Sans SC\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "standalone": [
+        {
+          "text": "ButtonButton",
+          "family": "LibraryButtonInter, Inter, \"Noto Sans SC\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ]
+    },
+    {
+      "id": "download-button-studio",
+      "preview": [
+        {
+          "text": "Download",
+          "family": "Inter, \"Noto Sans SC\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "cover": [
+        {
+          "text": "Download",
+          "family": "Inter, \"Noto Sans SC\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "standalone": [
+        {
+          "text": "Download",
+          "family": "LibraryDownloadInter, Inter, \"Noto Sans SC\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ]
+    },
+    {
+      "id": "dot-button-studio",
+      "preview": [
+        {
+          "text": "Button",
+          "family": "Inter, \"Noto Sans SC\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "cover": [
+        {
+          "text": "Button",
+          "family": "Inter, \"Noto Sans SC\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "standalone": [
+        {
+          "text": "Button",
+          "family": "LibraryButtonInter, Inter, \"Noto Sans SC\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ]
+    },
+    {
+      "id": "copy-button-studio",
+      "preview": [
+        {
+          "text": "CopyCopied",
+          "family": "Inter, \"Noto Sans SC\", \"Helvetica Neue\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "cover": [
+        {
+          "text": "CopyCopied",
+          "family": "Inter, \"Noto Sans SC\", \"Helvetica Neue\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "standalone": [
+        {
+          "text": "CopyCopied",
+          "family": "LibraryCopyInter, Inter, \"Noto Sans SC\", \"Helvetica Neue\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ]
+    },
+    {
+      "id": "hold-button-studio",
+      "preview": [
+        {
+          "text": "Hold to publish Hold to publish",
+          "family": "Inter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "cover": [
+        {
+          "text": "Hold to publish Hold to publish",
+          "family": "Inter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "standalone": [
+        {
+          "text": "Hold to publish Hold to publish",
+          "family": "LibraryButtonInter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ]
+    },
+    {
+      "id": "curve-fill-button-studio",
+      "preview": [
+        {
+          "text": "Get started",
+          "family": "Inter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "cover": [
+        {
+          "text": "Get started",
+          "family": "Inter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "standalone": [
+        {
+          "text": "Get started",
+          "family": "LibraryButtonInter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ]
+    },
+    {
+      "id": "icon-button-studio",
+      "preview": [
+        {
+          "text": "Get started",
+          "family": "Inter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "cover": [
+        {
+          "text": "Get started",
+          "family": "Inter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "standalone": [
+        {
+          "text": "Get started",
+          "family": "LibraryButtonInter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ]
+    },
+    {
+      "id": "magnetic-button-studio",
+      "preview": [
+        {
+          "text": "Get started",
+          "family": "Inter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "cover": [
+        {
+          "text": "Get started",
+          "family": "Inter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ],
+      "standalone": [
+        {
+          "text": "Get started",
+          "family": "LibraryButtonInter, Arial, sans-serif",
+          "size": "15px",
+          "weight": "600",
+          "line": "15px",
+          "spacing": "-0.3px"
+        }
+      ]
+    }
+  ]
+}

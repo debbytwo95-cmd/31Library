@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "index.html: search/category/filter, live cover and return/refresh",
+    "single-web/components/index.html: search/category/filter, live cover and return/refresh",
+    "hover glow: lower crescent inset 0 -8px 32px 4px, clipped oversize 8px, beam expands to 288 degrees",
+    "normal motion: continuous border before hover and after leave, radial reveal, shimmer and click ripple",
+    "both pixel modes: Always persists and shimmers without hover, On Hover clears, switching is immediate",
+    "keyboard activation, real parameter input, current prompt and document, reset preserves theme/tab, desktop layout",
+    "offline exported example, two independent instances and destroy",
+    "reduced motion is static and retains operation",
+    "390px mobile layout, actual touch tap and cancellation",
+    "no page errors or failed resources"
+  ],
+  "errors": [],
+  "badResponses": []
+}

@@ -1,0 +1,56 @@
+.library-tactical-button {
+    --tactical-travel:4px;
+    --tactical-duration:600ms;
+    --tactical-delay:100ms;
+    --tactical-background:#18191b;
+    --tactical-foreground:#ffffff;
+    --tactical-corner-color:#b9bbc6;
+    --tactical-base:var(--tactical-background);
+    --tactical-ink:var(--tactical-foreground);
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
+    isolation:isolate;
+    flex:none;
+    width:max-content;
+    max-width:100%;
+    padding:12px 24px;
+    margin:0;
+    border:0;
+    border-radius:0;
+    overflow:visible;
+    background:transparent;
+    color:var(--tactical-ink);
+    font:600 15px/1 Inter,"Noto Sans SC",Arial,sans-serif;
+    letter-spacing:-.02em;
+    text-decoration:none;
+    vertical-align:middle;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+}
+.library-tactical-button[data-size=medium] { padding:8px 16px; }
+.library-tactical-button[data-appearance=dark] { --tactical-base:var(--tactical-foreground);--tactical-ink:var(--tactical-background); }
+.library-tactical-background { position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--tactical-base);transition:inset var(--tactical-duration) cubic-bezier(.16,1,.3,1),filter var(--tactical-duration) cubic-bezier(.16,1,.3,1); }
+.library-tactical-label { position:relative;display:block;min-width:0;transition:transform var(--tactical-duration) cubic-bezier(.16,1,.3,1); }
+.library-tactical-measure { display:block;visibility:hidden;white-space:pre;overflow:hidden; }
+.library-tactical-text { position:absolute;left:50%;top:50%;display:block;width:max-content;white-space:pre;transform:translate(-50%,-50%) scaleX(var(--tactical-text-fit,1));pointer-events:none; }
+/* These strokes are the component's four structural border fragments, not UI icons. */
+.library-tactical-corner { position:absolute;box-sizing:border-box;width:8px;height:8px;pointer-events:none;border:0 solid var(--tactical-corner-color);transition:transform var(--tactical-duration) cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--tactical-delay) * var(--tactical-order)); }
+.library-tactical-corner[data-corner=tl] { top:0;left:0;border-top-width:1px;border-left-width:1px;--tactical-x:-1;--tactical-y:-1;--tactical-order:1; }
+.library-tactical-corner[data-corner=bl] { bottom:0;left:0;border-bottom-width:1px;border-left-width:1px;--tactical-x:-1;--tactical-y:1;--tactical-order:2; }
+.library-tactical-corner[data-corner=br] { bottom:0;right:0;border-bottom-width:1px;border-right-width:1px;--tactical-x:1;--tactical-y:1;--tactical-order:3; }
+.library-tactical-corner[data-corner=tr] { top:0;right:0;border-top-width:1px;border-right-width:1px;--tactical-x:1;--tactical-y:-1;--tactical-order:4; }
+.library-tactical-button[data-active] .library-tactical-corner { transform:translate(calc(var(--tactical-travel) * var(--tactical-x)),calc(var(--tactical-travel) * var(--tactical-y))); }
+.library-tactical-button[data-active] .library-tactical-background { inset:var(--tactical-travel);filter:blur(1px); }
+.library-tactical-button[data-active][data-size=large] .library-tactical-label { transform:scale(.95); }
+.library-tactical-button:focus-visible { outline:2px solid var(--tactical-corner-color);outline-offset:8px; }
+.library-tactical-button:disabled { opacity:.5;cursor:default; }
+.library-tactical-button[data-instant] .library-tactical-corner,.library-tactical-button[data-instant] .library-tactical-background,.library-tactical-button[data-instant] .library-tactical-label { transition:none; }
+@media(prefers-reduced-motion:reduce) {
+    .library-tactical-button .library-tactical-corner,.library-tactical-button .library-tactical-background,.library-tactical-button .library-tactical-label { transition:none; }
+    .library-tactical-button[data-active] .library-tactical-corner,.library-tactical-button[data-active] .library-tactical-label { transform:none; }
+    .library-tactical-button[data-active] .library-tactical-background { inset:0;filter:none;opacity:.8; }
+}

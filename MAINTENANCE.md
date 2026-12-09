@@ -1,6 +1,12 @@
 # 新增与维护清单
 
+液态渐变按钮专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/shader-button.browser.cjs`。覆盖双索引搜索、分类和交互筛选、封面默认持续流动及真实悬停，WebGL 2 正常动态画面、收暗过渡、移出不重置、暂停与恢复，键盘和触屏取消、参数与主题重置、代码文档下载与提示词、离线 HTML、双实例与销毁、减少动态效果及窄屏布局。Windows 附件粘贴另运行 `node scripts/shader-button-clipboard.browser.cjs`。报告与截图位于 `output/shader-button/`。
+
+战术按钮专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/tactical-button.browser.cjs`。覆盖双索引搜索、分类筛选、封面真实悬停与复位、四角错峰运动、底板内收与解码结束、键盘及触屏取消、参数与主题重置、代码文档和提示词、离线示例、双实例与销毁、减少动态效果及窄屏布局。Windows 原生附件粘贴另运行 `node scripts/tactical-button-clipboard.browser.cjs`。报告与截图位于 `output/tactical-button/`。
+
 字符光场图片专项：先 `npm run build`，再运行 `node scripts/ascii-field.browser.cjs`。覆盖本地图片上传、正常波动与暂停、显示方式／反相／对比度、损坏文件保留原图、当前图片和参数的代码文档、离线双实例、清除与重置、390px 触屏及减少动态效果。报告与截图位于 `output/ascii-field/`。
+
+字符影像专项：先 `npm run build`，再运行 `node scripts/ascii-media.browser.cjs`（自行以 `/31Library/` 子路径提供构建产物；也可传入预览地址）。覆盖双索引、静止封面的真实指针拨散与复位、默认图片主体与背景的墨量对比、更换三类图片与透明 PNG、损坏及不支持的文件、真实 WebM 上传的逐帧跟随与暂停、拨散后完全复原、当前参数的代码文档（视频内嵌当前帧）与提示词、重置、离线示例与补充视频、双实例和销毁、减少动态效果及 390px 触屏。报告与截图位于 `output/ascii-media/`。
 
 弧环画廊专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/arc-ring-gallery.browser.cjs`。覆盖双索引搜索、分类与筛选、封面真实经过及移出复位，截图默认值、纯图片默认自动播放与速度、拖拽暂停及松手惯性恢复、滚轮、键盘、取消和降动效，当前参数代码文档与提示词、静态站文档下载、Windows 原生文件粘贴、离线双实例及销毁、窄屏真实触屏与纵向滚动。报告及截图位于 `output/arc-ring-gallery/`。
 
@@ -96,3 +102,5 @@ Windows 文件剪贴板由 `scripts/file-clipboard.mjs` 接入 Vite 开发与预
 背景详情的全屏功能在构建后运行 `node scripts/stage-fullscreen.browser.cjs`。脚本自行提供仓库子路径服务，在正常动态效果下从真实索引进入各背景效果，检查按钮对齐、原生全屏与 Esc、画布铺满与真实输入、参数和焦点保留、封面及导出隔离，以及手机视口的替代全屏、焦点约束和卸载清理。截图与报告位于 `output/stage-fullscreen/`。
 
 共用参数颜色面板在构建后运行 `node scripts/property-color-pickers.browser.cjs`。检查所有含颜色参数的工作台、面板真实展开与拖动、格式和 Hex 双向同步、无效草稿、六位色值、重置与焦点恢复、手机视口定位、禁用与卸载，以及独立 Color Picker 的透明度和面板 ID。截图与报告位于 `output/property-color-pickers/`。
+
+像素流光按钮专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/pixel-button.browser.cjs`，验证双索引搜索、分类与筛选，真实封面交互及复位，悬停前后持续循环的描边及 72° / 288° 亮弧范围、偏底部与两端的 8px 外扩裁切内光晕、On Hover / Always 两种像素模式及切换、径向显现、闪烁、点击涟漪与收敛，Get Started 默认文字、键盘与 390px 触屏取消，当前参数代码文档与提示词、离线双实例与销毁、减少动态效果和资源加载。Windows 原生附件粘贴另运行 `node scripts/pixel-button-clipboard.browser.cjs`。报告与截图位于 `output/pixel-button/`。

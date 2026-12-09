@@ -1,6 +1,69 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "shader-button-studio",
+    "section": "components",
+    "category": "button",
+    "title": "Shader Button · 液态渐变按钮",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "WebGL",
+      "GLSL",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "黄绿色液态着色器持续流动，真实交互时内发光柔和收暗，离开后恢复亮度并继续流动。",
+    "source": "Shouvik Biswas 的 Framer Shader Button：https://framer.com/m/Shader-Button-v12VJe.js@PhehsfTqnG7o5bWDuNUT；适配其 Liquid Gradient GLSL，按用户要求保留默认持续流动，Inter 15px/600，箭头使用公共 assets/icons/arrow-right.svg。",
+    "keywords": "按钮 液态 渐变 流动 着色器 shader liquid gradient framer",
+    "previewHeight": 232,
+    "href": "./single-web/components/button/shader-button-studio/index.html"
+  },
+  {
+    "id": "pixel-button-studio",
+    "section": "components",
+    "category": "button",
+    "title": "Pixel Button · 像素流光按钮",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript",
+      "Canvas"
+    ],
+    "description": "描边光线持续循环；像素支持悬停径向显现与始终显示两种模式，点击扩散涟漪。",
+    "source": "Imesh Dilshan 的 Framer Pixel Button：https://www.framer.com/marketplace/components/pixel-button/；根据公开预览独立实现，未使用付费源码；按用户要求保留循环描边及 On Hover / Always 两种像素模式。",
+    "keywords": "像素 粒子 流光 按钮 pixel button framer canvas",
+    "previewHeight": 216,
+    "href": "./single-web/components/button/pixel-button-studio/index.html"
+  },
+  {
+    "id": "tactical-button-studio",
+    "section": "components",
+    "category": "button",
+    "title": "Tactical Button · 战术按钮",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "四角边框错峰外扩，底板收拢与模糊，文字由乱码逐字解码；支持 L/M 尺寸与真实按压。",
+    "source": "Till Janek 的 Framer Tactical Button：https://framer.com/m/Tactical-Button-Ju8bob.js@cRxLcWE6wl3I8NBE0htu；根据公开模块与 Text Scramble、Corner 子模块适配 Vue 工作台及独立 DOM 运行时。",
+    "keywords": "按钮 战术 四角 边框 乱码 解码 tactical button scramble framer",
+    "previewHeight": 199,
+    "href": "./single-web/components/button/tactical-button-studio/index.html"
+  },
+  {
     "id": "arc-ring-gallery-studio",
     "section": "components",
     "category": "gallery",
@@ -786,6 +849,23 @@ window.LibraryCatalog = [
     "description": "光从中央标志背后放射，印成等宽字符点阵并拖出光隙阴影；指针划过字符闪烁，点击发出字符涟漪。",
     "source": "仓库内实现：原生 WebGL 1 两遍着色器，标志使用 assets/icons/site-logo.png",
     "keywords": "字符 ascii 光束 光冕 日冕 标志 阴影 点阵 涟漪 等宽 glyph corona light rays logo shader",
+    "previewHeight": 180
+  },
+  {
+    "id": "ascii-media-studio",
+    "section": "components",
+    "category": "background",
+    "href": "./single-web/components/background/ascii-media-studio/index.html",
+    "title": "ASCII Media · 字符影像",
+    "interactions": [
+      "hover"
+    ],
+    "technologies": [
+      "Canvas 2D"
+    ],
+    "description": "把图片或视频印成一行行字符，自动分离主体与背景；换素材后轮廓依然清楚，指针划过字符散开再聚拢。",
+    "source": "用户提供的视频截图（网页首屏的点阵字符背景），原始链接待补充；仓库内以原生 Canvas 2D 实现",
+    "keywords": "ascii 字符 影像 图片 视频 点阵 半调 上传 背景 主体 轮廓 ascii media image video halftone dither canvas",
     "previewHeight": 180
   },
   {

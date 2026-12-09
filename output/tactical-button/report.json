@@ -1,0 +1,14 @@
+{
+  "base": "http://127.0.0.1:8181/31Library/",
+  "checks": [
+    "index.html: category/search/filter, real cover hover/leave, click and restored return",
+    "single-web/components/index.html: category/search/filter, real cover hover/leave, click and restored return",
+    "normal motion: staged corners, inset/blur, stable width, scramble completion and return; desktop layout",
+    "keyboard Enter/Space, pointer cancellation and window blur",
+    "all edited parameters, actual code document and prompt clipboard; reset preserves tab/theme, refresh",
+    "exported snippet in existing page; two independent instances, style isolation, destroy, offline normal animation",
+    "reduced motion, 390px layout and browser touch press/release/cancel"
+  ],
+  "errors": [],
+  "badResponses": []
+}

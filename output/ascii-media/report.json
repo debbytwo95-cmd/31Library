@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "index.html: category/search/filter, still cover scatters under a real pointer and settles, title navigation, return and refresh",
+    "single-web/components/index.html: category/search/filter, still cover scatters under a real pointer and settles, title navigation, return and refresh",
+    "default picture: the figure is printed densely (15.5% ink) and the background stays blank (0.00%), with no idle loop",
+    "swapped pictures: light subject on a dark gradient, a subject as light as its background, and a full-bleed picture all print without adjusting parameters",
+    "transparent PNG prints by its outline; broken and unsupported files report an error and keep the current picture",
+    "real WebM upload: glyphs follow the moving shape frame by frame, and pausing stops on the current frame with no draw loop",
+    "pointer scatter: glyphs break up along the path, settle within two seconds back to the identical frame, and stay still when the option is off",
+    "edited parameters reach the code panel, the code document (current video frame embedded, video left for the user to supply) and the prompt",
+    "reset restores the sample picture and default parameters, removes the video and keeps the selected tab; the default export embeds the sample picture",
+    "document code runs offline with the edited parameters and embedded frame, answers a real pointer, keeps the exported pause setting and plays a supplied video on play(true)",
+    "copied component integrates twice in an existing page; instances run independently and destroy stops drawing",
+    "reduced motion: the video rests on its first frame and the scatter settles faster; playback resumes when the setting is lifted",
+    "390px layout has no horizontal overflow; a touch drag scatters glyphs and settles after release",
+    "no console errors or failed requests"
+  ],
+  "errors": [],
+  "badResponses": []
+}

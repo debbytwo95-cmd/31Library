@@ -1,0 +1,21 @@
+{
+  "base": "http://127.0.0.1:8181/31Library/",
+  "checks": [
+    "index.html: search/category/filter, continuous cover shader motion and hover brightness, click and restored return",
+    "single-web/components/index.html: search/category/filter, continuous cover shader motion and hover brightness, click and restored return",
+    "normal WebGL moves without input, hover opacity, leave keeps timeline, speed zero pauses/resumes; desktop layout",
+    "keyboard Enter/Space, cancellation, blur and disabled cleanup",
+    "all edited parameters affect runtime and actual code document/prompt clipboard; reset preserves theme/tab; refresh",
+    "offline exported WebGL with current parameters, existing page/two independent instances, scoped styles, remount and GPU destroy",
+    "actual WebGL context loss/restoration and no-WebGL static fallback",
+    "reduced motion has no frame loop; 390px layout; real browser touch hold/release/cancel"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "webgl": {
+    "colors": 429,
+    "green": 16948,
+    "pixels": 16948,
+    "error": 0
+  }
+}

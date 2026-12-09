@@ -1,0 +1,11 @@
+@import './component.css';
+/* Workbench-only styles; the exported component carries component.css alone. */
+.settings-heading h2{display:flex;align-items:baseline;gap:12px}
+.settings-state{font-size:12px;font-weight:400;color:var(--library-text-tertiary)}
+.workspace .field{display:flex;justify-content:center}
+.ascii-media-upload{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ascii-media-file{margin:0;color:var(--library-text-tertiary);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.ascii-media-file[data-state=error]{color:var(--library-status-danger)}
+.stage.is-dropping .library-ascii-media{outline:2px dashed var(--library-border-strong);outline-offset:-10px}
+html[data-cover] .library-ascii-media{min-height:0;aspect-ratio:3/2}
+@media(max-width:600px){.library-ascii-media{min-height:320px;aspect-ratio:1/1}.settings-heading h2{flex-wrap:wrap;gap:8px}}

@@ -1,0 +1,44 @@
+.library-shader-button {
+    --shader-height:72px;
+    --shader-padding:48px;
+    --shader-radius:48px;
+    --shader-border:2px;
+    --shader-foreground:#ffffff;
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    isolation:isolate;
+    box-sizing:border-box;
+    flex:none;
+    width:max-content;
+    max-width:100%;
+    height:var(--shader-height);
+    min-height:var(--shader-height);
+    padding:12px var(--shader-padding);
+    margin:0;
+    border:0;
+    border-radius:var(--shader-radius);
+    overflow:hidden;
+    background:#0a1202;
+    color:var(--shader-foreground);
+    font:600 15px/1 Inter,"Noto Sans SC",Arial,sans-serif;
+    letter-spacing:-.02em;
+    vertical-align:middle;
+    text-decoration:none;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+}
+.library-shader-canvas,.library-shader-glow { position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);pointer-events:none;z-index:-1;transition:opacity 400ms cubic-bezier(.4,0,.6,1); }
+.library-shader-glow { background:rgba(10,18,2,.02);box-shadow:inset 0 0 16px rgba(217,249,157,.64);mix-blend-mode:hard-light; }
+.library-shader-button::after { content:"";position:absolute;inset:0;pointer-events:none;border:var(--shader-border) solid rgba(255,255,255,.24);border-radius:inherit;box-sizing:border-box; }
+.library-shader-label { position:relative;min-width:0;overflow-wrap:anywhere;font:inherit;letter-spacing:inherit; }
+.library-shader-icon { position:relative;display:block;flex:none;width:20px;height:20px;background:currentColor;mask:url("../../../../assets/icons/arrow-right.svg") center / contain no-repeat;-webkit-mask:url("../../../../assets/icons/arrow-right.svg") center / contain no-repeat; }
+.library-shader-button[data-active] .library-shader-canvas,.library-shader-button[data-active] .library-shader-glow { opacity:.4; }
+.library-shader-button:focus-visible { outline:2px solid #65a30d;outline-offset:4px; }
+.library-shader-button:disabled { cursor:default;opacity:.5; }
+@media(prefers-reduced-motion:reduce) {
+    .library-shader-canvas,.library-shader-glow { transition:none; }
+}
