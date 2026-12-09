@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-09",
+  "preview": "http://127.0.0.1:8181/31Library/single-web/components/input/price-switch-studio/index.html",
+  "dev": "http://127.0.0.1:8080/single-web/components/input/price-switch-studio/index.html",
+  "passed": [
+    "node scripts/sync-catalog.mjs --check",
+    "node scripts/catalog-structure.test.mjs",
+    "npm run check",
+    "npm run build",
+    "npm run test:browser",
+    "node scripts/check.mjs http://127.0.0.1:8181/31Library/",
+    "node scripts/price-switch.browser.cjs",
+    "node scripts/price-switch-clipboard.browser.cjs",
+    "node --check single-web/components/input/price-switch-studio/effect.js",
+    "node --check single-web/components/input/price-switch-studio/app.js",
+    "existing Vite dev server mounts the component at 8080",
+    "manual inspection of desktop, mobile and moving-frame screenshots"
+  ],
+  "npmTest": {
+    "passed": 146,
+    "failed": 1,
+    "existingFailure": "scripts/orbit-gallery.test.cjs:133 expects all 13 JPEG files in assets/images, while Orbit Gallery uses its fixed 12-image list. Reproduced by running that unchanged test alone. Price Switch does not use images; the Orbit Gallery code, test and image files were not changed."
+  },
+  "notes": [
+    "Full repository browser suite passed; subsequent responsive typography changes were rechecked by the Price Switch browser suite.",
+    "Reference state layouts and defaults came from the public Framer module. The independent DOM spring is an approximation of Framer Motion timing.",
+    "No commit, push or deployment was performed."
+  ]
+}

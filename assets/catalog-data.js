@@ -1,6 +1,25 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "price-switch-studio",
+    "section": "components",
+    "category": "input",
+    "title": "Price Switch · 价格切换",
+    "interactions": [
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "免费与月付、年付之间的双层弹簧胶囊切换，付费周期随主胶囊滑动展开。",
+    "source": "Framer Price Switch：https://framer.com/m/Price-Switch-Kcqii4.js@3X5t8yeU84KTXYN2YQfO；根据公开模块的三态布局、400ms/0.2 弹簧参数与默认配色适配为 Vue 工作台及独立 DOM 运行时，作者未确认。",
+    "keywords": "价格 切换 免费 付费 月付 年付 订阅 price switch pricing premium monthly annual framer",
+    "previewHeight": 216,
+    "href": "./single-web/components/input/price-switch-studio/index.html"
+  },
+  {
     "id": "shader-button-studio",
     "section": "components",
     "category": "button",

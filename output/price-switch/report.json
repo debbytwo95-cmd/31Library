@@ -1,0 +1,140 @@
+{
+  "checks": [
+    "index.html: input category, search/press filter, cover hover/reset, cover/title navigation, return and refresh",
+    "single-web/components/index.html: input category, search/press filter, cover hover/reset, cover/title navigation, return and refresh",
+    "idle, real Premium expansion, spring frames, end states, monthly slide, Free reset, rapid reversal, synthetic click ignored",
+    "keyboard Home/End/arrows/Enter/Space, ARIA and roving focus, blur and cancellation settle",
+    "all edited values, literal text, embedded font/license and theme in current document and copied prompt; reset retains theme/tab",
+    "desktop full viewport, 360px settings, fixed prompt footer/10px hint gap, mobile layout and extreme long text bounds",
+    "export runs offline; two instances in existing page, isolated input/style, remount and destroy",
+    "real touch tap and touchcancel, reduced motion for touch/mouse",
+    "static subpath production downloads complete Markdown without local clipboard capability"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": [
+    {
+      "phase": "free",
+      "value": "free",
+      "moving": false,
+      "positions": [
+        4,
+        339,
+        28,
+        58,
+        22,
+        0,
+        0
+      ],
+      "target": [
+        4,
+        339,
+        28,
+        58,
+        22,
+        0,
+        0
+      ],
+      "config": {
+        "width": 492,
+        "height": 56,
+        "duration": 400,
+        "bounce": 0.2,
+        "freeLabel": "Free",
+        "premiumLabel": "Premium",
+        "monthlyLabel": "Monthly",
+        "annualLabel": "Annual",
+        "background": "#ebebeb",
+        "activeBackground": "#000000",
+        "freeText": "#ffffff",
+        "paidText": "#000000",
+        "inactiveText": "#999999",
+        "borderColor": "#c7c7c7",
+        "borderWidth": 1,
+        "shadow": true
+      }
+    },
+    {
+      "phase": "unfolding",
+      "value": "annual",
+      "moving": true,
+      "positions": [
+        125.1707660495401,
+        353.4014435058879,
+        18.067969995939343,
+        86.80288701177594,
+        30.9388270036546,
+        0.4966015002030333,
+        0
+      ],
+      "target": [
+        248,
+        368,
+        8,
+        116,
+        40,
+        1,
+        0
+      ],
+      "config": {
+        "width": 492,
+        "height": 56,
+        "duration": 400,
+        "bounce": 0.2,
+        "freeLabel": "Free",
+        "premiumLabel": "Premium",
+        "monthlyLabel": "Monthly",
+        "annualLabel": "Annual",
+        "background": "#ebebeb",
+        "activeBackground": "#000000",
+        "freeText": "#ffffff",
+        "paidText": "#000000",
+        "inactiveText": "#999999",
+        "borderColor": "#c7c7c7",
+        "borderWidth": 1,
+        "shadow": true
+      }
+    },
+    {
+      "phase": "annual",
+      "value": "annual",
+      "moving": false,
+      "positions": [
+        248,
+        368,
+        8,
+        116,
+        40,
+        1,
+        0
+      ],
+      "target": [
+        248,
+        368,
+        8,
+        116,
+        40,
+        1,
+        0
+      ],
+      "config": {
+        "width": 492,
+        "height": 56,
+        "duration": 400,
+        "bounce": 0.2,
+        "freeLabel": "Free",
+        "premiumLabel": "Premium",
+        "monthlyLabel": "Monthly",
+        "annualLabel": "Annual",
+        "background": "#ebebeb",
+        "activeBackground": "#000000",
+        "freeText": "#ffffff",
+        "paidText": "#000000",
+        "inactiveText": "#999999",
+        "borderColor": "#c7c7c7",
+        "borderWidth": 1,
+        "shadow": true
+      }
+    }
+  ]
+}
