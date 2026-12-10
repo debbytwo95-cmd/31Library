@@ -3,7 +3,7 @@
     "index.html: gallery category/search/scroll filter, cover hover swings to next and back to rest, cover/title link, return and refresh",
     "single-web/components/index.html: gallery category/search/scroll filter, cover hover swings to next and back to rest, cover/title link, return and refresh",
     "detail: centred active card, peeking tilted neighbours, unlinked at rest, labels and list",
-    "pointer between two cards forms one image-coloured strand, it stays while the pointer rests (loop stopped), holds after leaving, thins and breaks",
+    "strand width follows pointer distance: hairline 0.09 → 0.92 on the gap, 0.60× from the card centre, necks 0.30→0.96; far pointer thins and snaps; idle when resting",
     "real list hover: travel 267ms, swings 17.0/-6.0/2.0°, labels after arrival, settle 2183ms; only transform/opacity written, 4 layouts, median frame 16.7ms",
     "rapid hover sweeps retarget mid-flight without jumps or queueing; labels update once per arrival",
     "wheel steps (rate-limited, page not scrolled), arrow/Home/End keys with list focus following, neighbour card click",
@@ -15,20 +15,30 @@
     "no page errors or failed resources"
   ],
   "motion": {
+    "strands": {
+      "restNeck": 0.3,
+      "gapNeck": 0.965,
+      "centreNeck": 0.674,
+      "ratio": 0.5974848128828153,
+      "grow": [
+        0.08899996391603819,
+        0.9249999799178376
+      ]
+    },
     "step": {
-      "arrival": 266.60000000000036,
-      "settled": 2183.2,
+      "arrival": 266.59999999999854,
+      "settled": 2183.199999999999,
       "peaks": [
-        16.972278266100027,
-        -6.044123117151796,
-        1.977989393066048,
-        -0.8422022433250795,
-        0.39499096887119595
+        16.959699052840165,
+        -6.026526055311555,
+        1.9657322875437466,
+        -0.8386061701827433,
+        0.39412160237105015
       ],
-      "swapAt": 316.60000000000036,
+      "swapAt": 316.59999999999854,
       "frames": 132,
       "medianFrame": 16.69999999999891,
-      "p95Frame": 16.700000000000728,
+      "p95Frame": 16.799999999999272,
       "styleWrites": [
         "transform",
         "z-index",
@@ -40,8 +50,8 @@
       "labelChanges": 3
     },
     "breeze": {
-      "maxAngle": 17.083694501760597,
-      "settled": 3099.800000000003
+      "maxAngle": 17.070639501270588,
+      "settled": 3099.9000000000015
     }
   },
   "errors": [],

@@ -19,7 +19,7 @@ test('normalize clamps every range and rejects unknown choices', () => {
     assert.equal(low.aspect,defaults.aspect); assert.equal(low.stringColor,defaults.stringColor);
     assert.equal(low.hoverSwitch,false); assert.equal(low.wheel,false);
     const high = model.normalize({ cardWidth:9e9,stringWidth:99,stiffness:9e9,breeze:500,cardWidth2:1 });
-    assert.deepEqual([high.cardWidth,high.stringWidth,high.stiffness,high.breeze],[480,24,400,100]);
+    assert.deepEqual([high.cardWidth,high.stringWidth,high.stiffness,high.breeze],[480,40,400,100]);
     assert.equal(model.normalize({ cardWidth:'abc' }).cardWidth,defaults.cardWidth);
     for (const ratio of Object.keys(aspects)) assert.equal(model.normalize({ aspect:ratio }).aspect,ratio);
 });
@@ -91,7 +91,7 @@ test('zero swing keeps cards level; higher sway damps the pendulum sooner', () =
 
 test('real Vue controls match the runtime ranges and defaults', () => {
     const page = readTestPage(project + 'index.html');
-    const ranges = { cardWidth:[200,480],radius:[0,40],stringLength:[80,280],stringWidth:[1,24],tilt:[0,30],depth:[0,60],swing:[0,30],sway:[5,60],stiffness:[60,400],damping:[6,40],breeze:[0,100] };
+    const ranges = { cardWidth:[200,480],radius:[0,40],stringLength:[80,280],stringWidth:[1,40],tilt:[0,30],depth:[0,60],swing:[0,30],sway:[5,60],stiffness:[60,400],damping:[6,40],breeze:[0,100] };
     const inputs = [...page.matchAll(/<input[^>]+type="range"[^>]*>/g)].map(match => match[0]);
     assert.equal(inputs.length,Object.keys(ranges).length);
     assert.ok(inputs[0].includes('id="cardWidth"'),'first range is the card width');

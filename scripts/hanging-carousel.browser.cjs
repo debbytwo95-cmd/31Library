@@ -80,31 +80,53 @@ async function main() {
     assert.equal(await option(0).getAttribute('aria-current'),'true');
     const rest = await state(); assert.equal(rest.moving,false); assert.equal(rest.cards.length,5);
     assert.deepEqual(rest.cards.map(item => item.depth),[-2,-1,0,1,2]);
-    const strands = () => root.evaluate(node => [...node.querySelectorAll('.hanging-string')].filter(item => getComputedStyle(item).visibility === 'visible').map(item => ({ fill:getComputedStyle(item).backgroundImage,opacity:Number(getComputedStyle(item).opacity),width:new DOMMatrix(getComputedStyle(item).transform).a })));
+    const strands = () => root.evaluate(node => [...node.querySelectorAll('.hanging-string')].filter(item => getComputedStyle(item).visibility === 'visible').map(item => {
+        const matrix = new DOMMatrix(getComputedStyle(item).transform);
+        return { fill:getComputedStyle(item).backgroundImage,opacity:Number(getComputedStyle(item).opacity),width:Math.hypot(matrix.a,matrix.b) };
+    }));
+    const neck = () => root.locator('.hanging-card.is-active .hanging-neck-bottom').evaluate(node => { const matrix = new DOMMatrix(getComputedStyle(node).transform); return Math.hypot(matrix.a,matrix.b); });
+    const idle = () => page.waitForFunction(() => !document.querySelector('#hanging-carousel').libraryComponent.inspect().animating,null,{ timeout:6000 });
+    const sampleWidths = ms => page.evaluate(ms => new Promise(resolve => {
+        const out = [], start = performance.now();
+        const frame = () => {
+            out.push([...document.querySelectorAll('#hanging-carousel .hanging-string')].filter(item => getComputedStyle(item).visibility === 'visible').map(item => { const matrix = new DOMMatrix(getComputedStyle(item).transform); return Math.hypot(matrix.a,matrix.b); }));
+            if (performance.now() - start < ms) requestAnimationFrame(frame); else resolve(out);
+        };
+        requestAnimationFrame(frame);
+    }),ms);
     const geometry = await root.evaluate(node => {
         const box = node.getBoundingClientRect(), active = node.querySelector('.hanging-card.is-active').getBoundingClientRect();
-        return { box:{ x:box.x,y:box.y,width:box.width,height:box.height },active:{ x:active.x - box.x + active.width / 2,y:active.y - box.y + active.height / 2,width:active.width,height:active.height,bottom:active.bottom,top:active.top,centre:active.x + active.width / 2 } };
+        return { box:{ x:box.x,y:box.y,width:box.width,height:box.height },active:{ x:active.x - box.x + active.width / 2,y:active.y - box.y + active.height / 2,width:active.width,height:active.height,bottom:active.bottom,top:active.top,centre:active.x + active.width / 2,middle:active.y + active.height / 2 } };
     });
     assert.ok(Math.abs(geometry.active.x - geometry.box.width / 2) < 2 && Math.abs(geometry.active.y - geometry.box.height / 2) < 2,'active card centred');
-    assert.equal((await strands()).length,0,'no strand until the pointer passes between two cards');
+    assert.equal((await strands()).length,0,'no strand until the pointer comes near a gap');
+    const restNeck = await neck();
     pass('detail: centred active card, peeking tilted neighbours, unlinked at rest, labels and list');
 
-    // Strands: only the gap the pointer passes through links, holds, then thins and breaks after the pointer leaves.
-    await page.mouse.move(geometry.box.x + 40,geometry.box.y + geometry.box.height * .3); await page.waitForTimeout(200);
-    await page.mouse.move(geometry.active.centre,geometry.active.bottom + 60,{ steps:10 }); await page.waitForTimeout(450);
-    const formed = await strands(), linked = (await state()).links;
-    assert.equal(formed.length,1,'only the passed gap links'); assert.ok(formed[0].fill.includes('linear-gradient') && formed[0].opacity === 1);
-    assert.deepEqual(linked.filter(link => link.value > 0).map(link => [link.value,link.inside]),[[1,true]]);
+    // Strands follow the pointer's distance to the gap between two cards: hairline first, thicker when nearer, snapping when far.
+    await page.mouse.move(geometry.box.x + 20,geometry.box.y + geometry.box.height * .5); await page.waitForTimeout(150);
+    assert.ok((await state()).links.every(link => link.target === 0),'a far pointer reaches no gap');
+    const growing = sampleWidths(1500);
+    await page.mouse.move(geometry.active.centre,geometry.active.bottom + geometry.active.height * .36,{ steps:8 });
+    const grow = (await growing).filter(widths => widths.length).map(widths => Math.max(...widths));
+    assert.ok(grow.length > 10 && grow[0] < grow.at(-1) * .35,'appears as a hairline and thickens: ' + grow[0].toFixed(3) + ' → ' + grow.at(-1).toFixed(3));
+    await idle();
+    const onGap = await strands(), gapNeck = await neck();
+    assert.equal(onGap.length,1,'only the gap within reach links'); assert.ok(onGap[0].fill.includes('linear-gradient') && onGap[0].opacity === 1);
+    assert.ok(gapNeck > restNeck * 2.5,'the necks flare with the strand: ' + restNeck.toFixed(2) + ' → ' + gapNeck.toFixed(2));
     await page.screenshot({ path:path.join(output,'desktop.png') });
-    await page.waitForFunction(() => !document.querySelector('#hanging-carousel').libraryComponent.inspect().animating,null,{ timeout:5000 });
-    assert.equal((await strands()).length,1,'a resting pointer keeps the strand without a running loop');
-    await page.mouse.move(geometry.box.x + 40,geometry.box.y + geometry.box.height * .3,{ steps:6 });
-    await page.waitForTimeout(700); assert.equal((await strands()).length,1,'holds after the pointer leaves');
-    const breaking = await (async () => { for (let i = 0; i < 40; i++) { const now = await strands(); if (!now.length || now[0].width < formed[0].width * .5) return now; await page.waitForTimeout(25); } return null; })();
-    assert.ok(breaking && (!breaking.length || breaking[0].width < formed[0].width * .5),'thins before it breaks');
-    await page.waitForFunction(() => !document.querySelector('#hanging-carousel').libraryComponent.inspect().animating,null,{ timeout:4000 });
-    assert.equal((await strands()).length,0,'the strand breaks');
-    pass('pointer between two cards forms one image-coloured strand, it stays while the pointer rests (loop stopped), holds after leaving, thins and breaks');
+    await page.mouse.move(geometry.active.centre,geometry.active.middle,{ steps:8 }); await idle();
+    const atCentre = await strands(), centreNeck = await neck(), ratio = Math.min(...atCentre.map(item => item.width)) / onGap[0].width;
+    assert.equal(atCentre.length,2,'from the card centre both gaps are within reach');
+    assert.ok(ratio > .3 && ratio < .75,'farther pointer, thinner strand: ' + ratio.toFixed(2));
+    assert.ok(centreNeck < gapNeck && centreNeck > restNeck,'necks follow the strand width');
+    const thinning = sampleWidths(1600);
+    await page.mouse.move(geometry.box.x + 20,geometry.active.middle,{ steps:6 });
+    const thin = (await thinning).map(widths => widths.length ? Math.max(...widths) : 0);
+    assert.ok(thin.some(width => width > 0 && width < atCentre[0].width * .5) && thin.at(-1) === 0,'thins to a hairline, then snaps');
+    await idle(); assert.equal((await strands()).length,0); assert.ok(Math.abs(await neck() - restNeck) < .01);
+    report.motion.strands = { restNeck,gapNeck,centreNeck,ratio,grow:[grow[0],grow.at(-1)] };
+    pass(`strand width follows pointer distance: hairline ${grow[0].toFixed(2)} → ${grow.at(-1).toFixed(2)} on the gap, ${ratio.toFixed(2)}× from the card centre, necks ${restNeck.toFixed(2)}→${gapNeck.toFixed(2)}; far pointer thins and snaps; idle when resting`);
 
     // Single step by real list hover; sample every frame.
     const cdp = await context.newCDPSession(page); await cdp.send('Performance.enable');
@@ -266,7 +288,7 @@ async function main() {
         };
         requestAnimationFrame(frame);
     }));
-    await page.mouse.move(box.x + box.width / 2,box.y + box.height + 60,{ steps:6 });
+    await page.mouse.move(box.x + box.width / 2,box.y + box.height + 60);
     const reducedStrand = await fadeIn, widest = Math.max(...reducedStrand.map(sample => sample.width));
     assert.ok(reducedStrand.some(sample => sample.opacity > 0 && sample.opacity < 1),'reduced-motion strand fades in');
     assert.ok(reducedStrand.every(sample => sample.width > widest * .9),'reduced-motion strand does not thicken');
