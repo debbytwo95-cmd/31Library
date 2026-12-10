@@ -5,19 +5,20 @@
 (() => {
     'use strict';
     const defaults = Object.freeze({
-        cardWidth:354, aspect:'3:2', radius:16, stringLength:170, stringWidth:13, tilt:16, depth:28,
+        cardWidth:354, aspect:'3:2', radius:16, stringLength:170, stringWidth:24, tilt:16, depth:28,
         swing:12, sway:25, stiffness:140, damping:16, breeze:50,
         stringColor:'image', hoverSwitch:true, wheel:true
     });
-    const ranges = [['cardWidth',200,480],['radius',0,40],['stringLength',80,280],['stringWidth',1,24],['tilt',0,30],['depth',0,60],['swing',0,30],['sway',5,60],['stiffness',60,400],['damping',6,40],['breeze',0,100]];
+    const ranges = [['cardWidth',200,480],['radius',0,40],['stringLength',80,280],['stringWidth',1,40],['tilt',0,30],['depth',0,60],['swing',0,30],['sway',5,60],['stiffness',60,400],['damping',6,40],['breeze',0,100]];
     const aspects = Object.freeze({ '3:2':1.5,'4:3':4 / 3,'1:1':1,'4:5':.8 });
     // Design base: a 760px tall stage (the reference frame); narrower stages scale down further.
     const BASE_HEIGHT = 760, BASE_WIDTH = 640, PERSPECTIVE = 1400;
     const MAX_SPEED = 14, SWING_STIFFNESS = 260, SHIFT_STIFFNESS = 60, SHIFT_DAMPING = 4, VISIBLE = 2.4;
-    // Strands exist only where the pointer passes between two cards (footage: a hairline thickens in ~0.3s,
-    // holds ~1s after the pointer leaves, then thins over ~0.5s and snaps). Unlinked necks shrink to a small nub.
-    const LINK_FORM = .3, LINK_HOLD = 1, LINK_BREAK = .5, STUB_X = .4, STUB_Y = .25;
-    const smooth = value => value * value * (3 - 2 * value);
+    // Strands follow the pointer's distance (measured on the footage): full width with the pointer on the gap,
+    // about half at a card's centre, none beyond ~250px at the 760px base. Width lags the target (grow ~0.4s,
+    // thin ~0.33s); a strand appears as a hairline once in reach and snaps when it has thinned to a hairline.
+    // Unlinked necks shrink to a small nub; the flares at both card edges scale with their strand.
+    const LINK_REACH = 250, LINK_GROW = .4, LINK_THIN = .33, LINK_FORM_AT = .08, LINK_BREAK_AT = .06, LINK_FADE = .25, STUB_X = .3, STUB_Y = .2;
     const clamp = (value,min,max) => Math.min(max,Math.max(min,value));
     const mod = (value,size) => ((value % size) + size) % size;
     function normalize(input) {
@@ -86,7 +87,7 @@
         const list = element('ol','hanging-list'), status = element('span','hanging-sr');
         list.setAttribute('aria-label','项目列表'); status.setAttribute('aria-live','polite');
         const strings = [], cards = [];
-        const links = Array.from({ length:slots },() => ({ value:0,inside:false,hold:0,geometry:null,opacity:'' }));
+        const links = Array.from({ length:slots },() => ({ width:0,target:0,exists:false,alpha:0,geometry:null,opacity:'' }));
         for (let slot = 0; slot < slots; slot++) {
             const project = projects[slot % count];
             const string = element('span','hanging-string'), card = element('div','hanging-card'), face = element('div','hanging-face');
@@ -158,7 +159,7 @@
             // Footage strands: ~13px at the 760px base, flaring into a concave neck at each card edge.
             const stringWidth = Math.max(1,config.stringWidth * scale); stringPixels = stringWidth;
             for (const [name,value] of [['card-width',cardWidth],['card-height',cardHeight],['radius',config.radius * scale],['perspective',perspective],
-                ['neck-width',(30 + config.stringWidth * 2.6) * scale],['neck-height',(14 + config.stringWidth) * scale],['string-width',stringWidth]]) {
+                ['neck-width',(20 + config.stringWidth * 2.2) * scale],['neck-height',(10 + config.stringWidth * .8) * scale],['string-width',stringWidth]]) {
                 root.style.setProperty('--hanging-' + name,value.toFixed(2) + 'px');
             }
             render();
@@ -190,7 +191,7 @@
                 if (z !== card.z) { card.z = z; card.node.style.zIndex = z; }
                 // Each neck grows with its strand: a nub when unlinked, a full flare when linked, shorter while the chain moves fast.
                 for (const [neck,key,link] of [[card.top,'topScale',links[(slot + slots - 1) % slots]],[card.bottom,'bottomScale',links[slot]]]) {
-                    const grown = reduced ? (link.value > 0 ? 1 : 0) : smooth(link.value);
+                    const grown = link.exists || link.alpha > 0 ? link.width : 0;
                     const value = 'scale(' + (STUB_X + (1 - STUB_X) * grown).toFixed(3) + ',' + ((STUB_Y + (1 - STUB_Y) * grown) * (1 - tension)).toFixed(3) + ')';
                     if (card[key] !== value) { card[key] = value; neck.style.transform = value; }
                 }
@@ -204,13 +205,13 @@
                 if (!upper || !lower || lower.index !== upper.index + 1) { link.geometry = null; hide(); return; }
                 const [ax,ay] = upper.bottom, [bx,by] = lower.top, length = Math.max(0,Math.hypot(bx - ax,by - ay));
                 link.geometry = [ax,ay,bx,by];
-                if (link.value <= 0) { hide(); return; }
+                if (!link.exists && link.alpha <= 0) { hide(); return; }
                 const natural = Math.hypot(lower.restTop[0] - upper.restBottom[0],lower.restTop[1] - upper.restBottom[1]);
                 // Gooey strand: it thins as it stretches past its rest length and while the chain is moving fast.
                 const thin = clamp(Math.pow(natural / Math.max(1,length),1.5) * (1 - .55 * tension),.25,1.2);
-                // Forming and breaking: a hairline that thickens, or thins and snaps. Reduced motion only fades it.
-                const hair = Math.min(1,1.2 / stringPixels), grown = reduced ? 1 : hair + (1 - hair) * smooth(link.value);
-                const opacity = (reduced ? link.value : Math.min(1,link.value * 8)).toFixed(3);
+                // Width follows the pointer's distance, never thinner than a hairline; reduced motion fades strands in and out.
+                const hair = Math.min(1,1.2 / stringPixels), grown = hair + (1 - hair) * link.width;
+                const opacity = link.alpha.toFixed(3);
                 const angle = Math.atan2(ax - bx,by - ay) * 180 / Math.PI;
                 if (string.style.visibility !== 'visible') string.style.visibility = 'visible';
                 if (link.opacity !== opacity) { link.opacity = opacity; string.style.opacity = opacity; }
@@ -252,35 +253,42 @@
             const project = projects[index];
             status.textContent = (index + 1) + ' / ' + count + '：' + project.title + (project.category ? '，' + project.category : '');
         }
-        // "Between two cards": near the gap's segment, reaching a little way into either card.
-        function inZone(link,x,y) {
-            if (!link.geometry) return false;
-            const [ax,ay,bx,by] = link.geometry, dx = bx - ax, dy = by - ay, t = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1);
-            if (t < -.25 || t > 1.25) return false;
-            return Math.hypot(x - ax - dx * t,y - ay - dy * t) < cardWidth * .5;
+        // Target width from the pointer's distance to the gap between two cards (base px, so it scales with the stage).
+        function reach(link) {
+            if (!pointer || !link.geometry) return 0;
+            const [ax,ay,bx,by] = link.geometry, dx = bx - ax, dy = by - ay;
+            const t = clamp(((pointer.x - ax) * dx + (pointer.y - ay) * dy) / (dx * dx + dy * dy || 1),0,1);
+            return clamp(1 - Math.hypot(pointer.x - ax - dx * t,pointer.y - ay - dy * t) / scale / LINK_REACH,0,1);
         }
-        function updateLinks(now,seconds) {
+        function updateLinks(seconds) {
+            const reduced = media.matches;
             let busy = false;
             for (const link of links) {
-                const inside = Boolean(pointer) && inZone(link,pointer.x,pointer.y);
-                if (link.inside && !inside) link.hold = now + LINK_HOLD * 1000;
-                link.inside = inside;
-                const target = inside || now < link.hold ? 1 : 0;
-                if (link.value < target) link.value = Math.min(1,link.value + seconds / LINK_FORM);
-                else if (link.value > target) link.value = Math.max(0,link.value - seconds / LINK_BREAK);
-                if (link.value !== target || (!inside && link.value > 0)) busy = true;
+                const target = link.target = reach(link);
+                if (!link.exists && target > LINK_FORM_AT) { link.exists = true; link.width = reduced ? target : 0; }
+                if (link.exists) {
+                    if (reduced) link.width = target;
+                    else link.width += (target - link.width) * (1 - Math.exp(-seconds / (target > link.width ? LINK_GROW : LINK_THIN)));
+                    if (Math.abs(target - link.width) < .004) link.width = target;
+                    if (target < LINK_BREAK_AT && link.width < LINK_BREAK_AT) { link.exists = false; if (!reduced) link.width = 0; }
+                }
+                const alpha = link.exists ? 1 : 0;
+                link.alpha = reduced ? (alpha > link.alpha ? Math.min(alpha,link.alpha + seconds / LINK_FADE) : Math.max(alpha,link.alpha - seconds / LINK_FADE)) : alpha;
+                if (!link.exists && link.alpha <= 0) link.width = 0;
+                if ((link.exists && link.width !== target) || link.alpha !== alpha) busy = true;
             }
             return busy;
         }
-        const zonesChanged = () => links.some(link => link.inside !== (Boolean(pointer) && inZone(link,pointer.x,pointer.y)));
-        function clearLinks() { links.forEach(link => { link.value = 0; link.inside = false; link.hold = 0; }); }
+        // Start the loop when a pointer change can form, move or break a strand.
+        const linksNeedUpdate = () => links.some(link => link.exists || link.alpha > 0 || reach(link) > LINK_FORM_AT);
+        function clearLinks() { links.forEach(link => { link.width = link.target = link.alpha = 0; link.exists = false; }); }
         function tick(time) {
             frame = 0;
             const seconds = last ? Math.min(.05,(time - last) / 1000) : 1 / 60; last = time;
             step(model,config,seconds);
             const done = settled(model);
             if (done) rest(model);
-            const linking = updateLinks(time,seconds);
+            const linking = updateLinks(seconds);
             render();
             if (shown !== active() && Math.abs(model.target - model.position) < .05 && Math.abs(model.velocity) < .5) showLabels(active());
             root.dataset.moving = String(!done);
@@ -339,7 +347,7 @@
         listen(root,'pointermove',event => {
             const box = scene.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top, time = event.timeStamp;
             const previous = pointer; pointer = { x,y,time };
-            if (zonesChanged()) start();
+            if (linksNeedUpdate()) start();
             if (!previous || media.matches || !config.breeze || disposed) return;
             const elapsed = Math.max(8,time - previous.time);
             if (elapsed > 120) return;
@@ -357,13 +365,13 @@
             });
             if (touched) start();
         });
-        // A tap between two cards links them too; leaving starts every open strand's hold-then-break.
+        // A tap near a gap links it too; leaving lets every strand thin out and snap.
         listen(root,'pointerdown',event => {
             const box = scene.getBoundingClientRect();
             pointer = { x:event.clientX - box.left,y:event.clientY - box.top,time:event.timeStamp };
-            if (zonesChanged()) start();
+            if (linksNeedUpdate()) start();
         });
-        listen(root,'pointerleave',() => { pointer = null; if (links.some(link => link.inside)) start(); });
+        listen(root,'pointerleave',() => { pointer = null; if (linksNeedUpdate()) start(); });
         // Switching to reduced motion ends travel and swing at once; a strand already fading keeps fading.
         listen(media,'change',() => { if (media.matches) { rest(model); showLabels(active(),true); root.dataset.moving = 'false'; } render(); });
         const observer = new ResizeObserver(measure); observer.observe(root);
@@ -384,7 +392,7 @@
             inspect:() => ({
                 position:model.position,velocity:model.velocity,target:model.target,active:active(),shown,
                 moving:Boolean(frame) && !settled(model),animating:Boolean(frame),reducedMotion:media.matches,disposed,
-                links:links.map((link,slot) => ({ slot,value:link.value,inside:link.inside,visible:Boolean(link.geometry) })).filter(link => link.visible).map(({ slot,value,inside }) => ({ slot,value,inside })),
+                links:links.map((link,slot) => ({ slot,width:link.width,target:link.target,exists:link.exists,alpha:link.alpha,visible:Boolean(link.geometry) })).filter(link => link.visible).map(({ visible,...link }) => link),
                 cards:cards.filter(card => card.visible).map(card => {
                     const slot = Number(card.node.dataset.slot), state = model.cards[slot];
                     return { project:slot % count,depth:card.depth,angle:state.angle,spin:state.spin,shift:state.shift };

@@ -15,7 +15,7 @@ window.LibraryCatalog = [
       "CSS",
       "JavaScript"
     ],
-    "description": "图片卡片纵向垂挂，指针经过两张卡片之间时拉出取色的黏稠绳子，离开后变细断开；悬停列表或滚动切换，卡片落入、过冲并像钟摆一样摆几下后静止。",
+    "description": "图片卡片纵向垂挂，指针靠近两张卡片之间时拉出取色的黏稠绳子，越近越粗，远离后变细断开；悬停列表或滚动切换，卡片落入、过冲并像钟摆一样摆几下后静止。",
     "source": "Yousuf Soomro 的作品集录屏：https://x.com/YousufSoomroDev/status/2088657289410687111（关键帧 https://kitesmotion.com/a/carousel-of-images-hanging-on-strings-687111）；按录屏独立实现循环挂链、取色细绳与弹簧摆动，未复刻加载计数与圆环开场，项目名与图片使用仓库示例内容。",
     "keywords": "画廊 图片 悬挂 挂绳 细绳 轮播 钟摆 弹簧 摆动 列表 hanging string carousel pendulum gallery portfolio",
     "previewHeight": 340,
