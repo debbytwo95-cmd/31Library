@@ -7,9 +7,9 @@ import SettingsPanel from '../../../../src/components/SettingsPanel.vue';
 import StudioBreadcrumbs from '../../../../src/components/StudioBreadcrumbs.vue';
 import { useStudioRuntime } from '../../../../src/composables/useStudioRuntime.js';
 const ranges = [
-  ['size','标志画幅',20,82,78,'%'],['lines','灯丝行数',8,48,23,'行'],['thickness','顶部灯丝占比',25,95,88,'%'],
-  ['taper','底部相对宽度',10,100,28,'%'],['entryDuration','入场时长',400,4000,1600,'ms'],
-  ['heat','热光强度',20,180,100,'%'],['glow','光晕扩散',0,150,85,'%'],['grain','颗粒强度',0,50,18,'%'],
+  ['size','标志画幅',20,82,76,'%'],['lines','灯丝行数',8,48,20,'行'],['thickness','灯丝基准粗细',0,100,78,'%'],
+  ['taper','粗细渐变强度',0,100,77,'%'],['entryDuration','入场时长',400,4000,2560,'ms'],['rowStagger','逐节错峰',0,100,82,'%'],
+  ['heat','热光强度',20,180,60,'%'],['glow','辉光强度',0,150,78,'%'],['streak','横向拖光',0,100,38,'%'],['ambient','环境投光',0,200,100,'%'],['grain','颗粒强度',0,50,18,'%'],
   ['distortion','热浪扭曲',0,100,35,'%'],['speed','升温波动速度',20,200,100,'%']
 ];
 useStudioRuntime([{src:'effect.js'},{src:'../../../../assets/copy-springs.js'},{src:'../../../../assets/delivery.js'},{src:'../../../../assets/lab-workbench.js'},{src:'app.js'}]);
@@ -31,13 +31,14 @@ useStudioRuntime([{src:'effect.js'},{src:'../../../../assets/copy-springs.js'},{
           <div class="lab-actions"><button id="opening" type="button">重播入场</button></div>
           <div class="heater-controls">
             <div v-for="[key,label,min,max,value,unit] in ranges" :key="key" class="range-control"><label :for="key">{{ label }}<output :id="key+'-value'" :for="key">{{ value }} {{ unit }}</output></label><input :id="key" type="range" :min="min" :max="max" step="1" :value="value"></div>
-            <div class="range-control"><label for="color">热光颜色</label><input id="color" type="color" value="#ff6529"></div>
+            <div class="range-control"><label for="color">热光颜色</label><input id="color" type="color" value="#f16a39"></div>
           </div>
         </SettingsPanel>
       </section></div>
       <section class="integration-notes"><h2>原理与使用</h2>
-        <p>参考 Aryna Livadari 在 Unicorn Studio 的「Animated logo as heater effect」可见画面及用户补充：横向灯丝从上往下逐渐变细，间隙逐渐加宽；入场时从上往下一节一节亮起。叠加上亮下暖的热光渐变、柔光、向下重影与颗粒；使用仓库 31Library 标志，浅色数字镂空。未取得原始工程参数，具体时长与输入映射为本次适配。</p>
-        <p>详情加载标志后播放一次入场，默认 1600ms，随后静止，可点「重播入场」再次播放。各行中心等距，顶部灯丝占每行 88%，底部收窄至顶部的 28%，因此间隙从上往下扩大；每节按行号错峰点亮，未亮部分的光晕也同步遮蔽。封面初始完整静止，真实移入才播放逐节入场，移出取消并恢复完整静止画面。鼠标进入后约 0.8 秒升温，热浪与亮度波动只在操作期间推进；离开后约 1.4 秒冷却复位。触屏按住、键盘 Enter 或空格按住升温，松开或取消冷却，允许纵向滚动。失焦、隐藏、重置立即清除动画；减少动态效果时直接显示完整标志，只保留即时亮度反馈。</p>
+        <p>已对照 Aryna Livadari 的 Unicorn Studio「Electric Heater Mark」图层控制项和片元着色器，采用原参考的 20 行、基准粗细 78%、渐变强度 77%、0° 竖向渐变、热光强度 60% 与光晕 78%。灯丝沿标志高度连续变细，间隙逐渐加宽；粗细与入场时序沿用参考公式，标志采用已确认的 31Library 站点图标，鼠标升温与输入映射为工作台适配。</p>
+        <p>详情加载标志后播放一次 2560ms 入场，可点「重播入场」再次播放。默认每节间隔约 62.53ms，先以目标宽度 14% 的暗红细丝点燃，在前 160ms 内短暂闪烁，再用 220ms 长到完整粗细；约 1.44 秒全部长齐，整体热光从约 0.49 秒起持续升温到 2.56 秒。顶部与底部行中心的灯丝分别占行距约 90.11% 和 30.13%，来自原参考粗细混合公式。光晕随整体热量平滑增强。原参考的闲置循环不继承，结束后静止。封面初始完整静止，真实移入播放入场，移出复位。触屏与键盘按住升温，松开或取消冷却；失焦、隐藏、重置清除动画，减少动态效果时直接显示完整标志。</p>
+        <p>光晕投影按原参考分三层计算：以 6 个方向、两圈半径采样标志轮廓，得到红橙色辉光；向左右各采样 6 次，形成横向拖光，默认长度控制值 38%；背后叠加 <code>#1a0402</code> 暗红环境投光，宽、高扩散尺度分别为标志的 1.25 倍和 2.25 倍。三层随整体升温曲线增强，保留轮廓外扩散与内部镂空的映光，不做逐行硬裁切。辉光、拖光和环境投光可分别调节，封面、预览与导出共用同一着色器。</p>
         <p>原生 WebGL 1，无第三方依赖。先放置专属结构、引入隔离 CSS 和脚本，再调用 <code>mountHeaterLogo(root, config)</code>；标志采用暗色实体、浅色镂空的图片遮罩。通过 <code>root.libraryComponent</code> 调用 <code>update(config)</code>、<code>getConfig()</code>、<code>open()</code>、<code>reset()</code>、<code>destroy()</code>。<code>entrance:false</code> 可关闭首次入场，<code>open()</code> 从头重播，<code>reset()</code> 取消入场并显示完整静止画面。多实例独立，销毁释放事件、观察器、动画与 GPU 资源。代码文档内嵌同一标志，可离线运行，浏览器需支持 WebGL。重置恢复参数并保留主题与页签。</p>
       </section>
     </main>

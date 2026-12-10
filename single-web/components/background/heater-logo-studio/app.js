@@ -5,7 +5,7 @@
   const image=new URL('../../../../assets/icons/site-logo.png',location.href).href;
   const theme=()=>stage.dataset.theme==='dark'?'#080302':'#ffffff';
   const effect=mountHeaterLogo(root,{image,background:theme(),entrance:!cover}), initial=effect.getConfig();
-  const numbers=['size','lines','thickness','taper','entryDuration','heat','glow','grain','distortion','speed'];
+  const numbers=['size','lines','thickness','taper','entryDuration','rowStagger','heat','glow','streak','ambient','grain','distortion','speed'];
   const cleanup=[];let delivery;
   function listen(node,type,fn){node.addEventListener(type,fn);cleanup.push(()=>node.removeEventListener(type,fn));}
   function sync(){const c=effect.getConfig();numbers.forEach(key=>{const input=$(key);input.value=c[key];input.style.setProperty('--progress',100*(c[key]-Number(input.min))/(Number(input.max)-Number(input.min))+'%');$(key+'-value').value=c[key]+(key==='lines'?' 行':key==='entryDuration'?' ms':' %');});$('color').value=c.color;delivery?.refresh();}
@@ -30,7 +30,17 @@
       let binary='';new Uint8Array(bytes).forEach(byte=>binary+=String.fromCharCode(byte));c.image='data:image/png;base64,'+btoa(binary);
       return {html:'<div class="library-heater-logo" role="group" aria-label="热光标志：鼠标移入，触屏或键盘按住 Enter、空格升温"><canvas aria-hidden="true"></canvas></div>',css,js:'(()=>{const mountHeaterLogo='+mountHeaterLogo.toString()+';document.querySelectorAll(".library-heater-logo").forEach(root=>mountHeaterLogo(root,'+JSON.stringify(c)+'));})();',background:c.background};
     },
-    prompt(){const c=effect.getConfig();delete c.image;return '实现 Heater Logo · 热光标志背景，参考 https://www.unicorn.studio/dashboard/remix/5ci97b6SheXbBBMWLBh1（Aryna Livadari，Animated logo as heater effect）及用户补充的渐变灯丝、逐节点亮入场。用原生 WebGL 1，无第三方库，暗色实体/浅色镂空的标志遮罩来自同附代码文档内嵌的 assets/icons/site-logo.png，不能自行绘制替代图标。图像居中保留四周12.5%内边距。横向灯丝中心等距，从上往下宽度逐行线性收窄、间隙逐渐扩大；顶部占比thickness/100，底部占比thickness*taper/10000，不是等宽灯丝。上亮下暖的橙红到奶白渐变，3px与25px柔光、四层向下重影、颗粒和暗角。当前参数 '+JSON.stringify(c)+'。size为画幅占短边百分比（实体占画幅75%），lines为实际灯丝行数，thickness为顶部灯丝占行距百分比，taper为底部相对顶部宽度百分比，entryDuration为入场总时长ms；heat/glow/grain/distortion/speed为百分比，color/background为十六进制颜色。entrance默认true，标志图片就绪后从上到下一节一节亮起一次：按行号index计算smoothstep(0,1.5,progress*(lines+1.5)-index)，重影和柔光也按对应行同步显现，禁止先显示整块光晕。完成后完整静止，不循环。open()从头重播，reset()取消并显示完整静止画面。封面传entrance:false，初始完整静止；真实移入open()，移出reset()。鼠标进入约0.8秒升温，操作期间推进亮度波动与细微热浪；移出约1.4秒冷却并完全复位。触屏或键盘Enter/空格按住升温，松开/取消冷却，允许纵向滚动；聚焦不触发。失焦、隐藏、reset立即复位，离开视口暂停入场与RAF。prefers-reduced-motion直接显示全部灯丝，不逐节点亮，只保留即时亮度反馈。不添加自动演示、虚拟光标、闲置循环或模拟输入；仅播放用户要求的一次逐节入场。原工程参数未取得，具体时长、升温冷却及输入映射为本次适配。复制专属HTML、CSS、JS，调用mountHeaterLogo(root,config)，容器提供宽高。提供update/getConfig/open/reset/destroy；重挂载先销毁，多实例独立，销毁清理事件、观察器、RAF和GPU资源，处理WebGL上下文恢复。不带导航、工作台或封面跳转，内嵌同一标志可离线运行。在正常动态效果下验证逐节入场的早期、中期、完整结束、重播及取消，核对灯丝宽度递减和间距递增，再测减少动态效果、双实例和交付。';}
+    prompt(){
+      const c=effect.getConfig();delete c.image;
+      return [
+        '实现 Heater Logo · 热光标志背景。已核对 Aryna Livadari 的 Electric Heater Mark 控制项与着色器：https://www.unicorn.studio/dashboard/remix/5ci97b6SheXbBBMWLBh1。使用原生 WebGL 1，无第三方依赖；保留仓库 assets/icons/site-logo.png 的暗色实体、浅色镂空遮罩，同附代码文档内嵌同一图片，不自行绘制替代图标。',
+        '当前参数 '+JSON.stringify(c)+'。size为画幅占短边百分比，图片四周各留12.5%，有效标志高度为size的75%；lines为行数。thickness是参考粗细控制值%，基准占比=mix(.25,.92,thickness/100)；taper是渐变强度%，沿标志底到顶y计算targetDuty=mix(基准占比,mix(.14,.96,y),taper/100)。灯丝中心等距，宽度连续由上到下收窄，间隙逐渐扩大；用0.65px边缘抗锯齿。参考默认20行、thickness78、taper77，顶部和底部行中心占比约90.11%和30.13%。',
+        'entryDuration为入场总时长ms，rowStagger为错峰控制值%。令D=entryDuration/1000，rowGrow=min(.22,D*.25)，step=min(.15*rowStagger/100,max(D*.55-rowGrow,.01)/max(lines-1,1))，每行age=秒数-index*step。从上到下一节一节点燃：前60ms亮度smoothstep渐入；前160ms以26Hz伪随机值短暂闪烁并收敛；宽度从目标的14%开始，在age=.03秒后用rowGrow时长smoothstep长到100%。rowsEnd=(lines-1)*step+rowGrow，整体升温用smoothstep(rowsEnd*.35,D,秒数)，不让全部灯丝一出现就达到最终亮度。默认D=2.56秒、rowStagger82，行间隔约62.53ms，最后一行1.188秒点燃、1.438秒长齐，整体.4928秒开始升温、2.56秒完成。原WebGL2整数哈希适配为WebGL1哈希，随机闪烁样本不保证逐帧相同。',
+        '灯丝核心比边缘亮，粗段与内部更热，细段及轮廓偏暗红；余烬色#c7331c、中间色color（默认#f16a39）、高温色#f7d2af。光晕采用原参考三层采样：横向左右各6次，f=i/6，dx=f²*max(streak/100*.45,.02)标志宽度，权重exp(-2.6f)，总和/3.2，再乘mix(灯丝遮罩,.45,.35)、glow/100、升温曲线和.72；轮廓辉光在6个60°方向分别取3.5%和9.5%标志尺寸的遮罩，权重.65/.35、总和/6，乘(1-灯丝遮罩)、glow/100、升温曲线和.85；背后环境投光颜色#1a0402，坐标按标志宽1.25倍/高2.25倍归一化，exp(-1.3*距离平方)衰减，乘1.15、画框暗角、升温曲线和ambient/100。streak默认38%是横向拖光长度，glow默认78%是辉光强度，ambient默认100%是环境光相对原参考强度；光晕随热量平滑增强，不按行硬裁切，不添加向下重复描影。heat、grain、distortion、speed为百分比，background为十六进制颜色。浅色封面按同一光场做透明暖色叠加，保留可读性。',
+        'entrance默认true，图片就绪后只播放一次，结束后静止；open()从头重播，reset()取消并显示完整静止画面。封面传entrance:false，真实移入open()，移出reset()。鼠标移入升温，触屏或键盘Enter/空格按住升温，松开/取消冷却，允许页面纵向滚动；聚焦不触发。失焦、隐藏与reset取消动画，离开视口暂停RAF。prefers-reduced-motion直接显示完整静态标志。用户仅要求一次入场，不继承参考的Loop intro；不添加自动演示、虚拟光标、闲置循环或模拟输入。',
+        '复制专属HTML、隔离CSS与JS，调用mountHeaterLogo(root,config)，容器提供宽高。提供update/getConfig/open/reset/destroy；多实例独立，重挂载先销毁，清理事件、观察器、RAF与GPU资源，支持上下文恢复。不带公共导航、参数工作台或封面跳转，内嵌标志可离线运行。实际挂载后，在正常动态设置下验证入场点燃、细丝长粗、全部长齐、后续升温、完整结束、重播及取消，并验证减少动态效果、参数交付和双实例销毁。'
+      ].join('\n');
+    }
   });
   const destroy=effect.destroy;effect.destroy=()=>{cleanup.splice(0).forEach(remove=>remove());observer.disconnect();destroy();};sync();
 })();

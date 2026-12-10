@@ -66,12 +66,12 @@
     {
       "id": "heater-logo-studio",
       "filename": "heater-logo-component.md",
-      "bytes": 17702
+      "bytes": 21086
     },
     {
       "id": "hanging-carousel-studio",
       "filename": "hanging-carousel-component.md",
-      "bytes": 770700
+      "bytes": 771767
     },
     {
       "id": "lenticular-card-studio",
@@ -306,7 +306,7 @@
     {
       "id": "fluid-glow",
       "filename": "fluid-glow-component.md",
-      "bytes": 13872
+      "bytes": 13880
     }
   ]
 }

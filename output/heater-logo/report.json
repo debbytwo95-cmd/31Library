@@ -2,7 +2,8 @@
   "checks": [
     "index.html: search/category/filter, light cover real hover and reset, both navigation targets, return and refresh",
     "single-web/components/index.html: search/category/filter, light cover real hover and reset, both navigation targets, return and refresh",
-    "GPU pixels: widths decrease and gaps increase top-to-bottom; entry lights individual rows progressively, completes once, replays and cancels",
+    "original shader calibration: 20 rows, continuous duty gradient, 62.53ms stagger, hairline ignition/growth, later heat ramp, completion/replay/cancel",
+    "GPU pixels isolate reference contour bloom, horizontal streak length and broad maroon ambient projection",
     "normal motion: initial idle, rising heat, time evolution, cooling and identical final frame",
     "keyboard focus remains idle, Enter holds/release cools, reset cancels Space",
     "edited parameters incl zero, themes, 10px fixed footer, current prompt and embedded code, reset preserves theme/tab",
@@ -15,49 +16,904 @@
   "errors": [],
   "badResponses": [],
   "profile": {
+    "reference": {
+      "rows": 20,
+      "base": 78,
+      "gradient": 77,
+      "firstDuty": 0.901113,
+      "lastDuty": 0.301283
+    },
     "upper": [
       {
-        "width": 11,
-        "gap": 2.607608695652175,
-        "red": 250
+        "width": 12,
+        "gap": 3.2475000000000023,
+        "red": 255,
+        "green": 212,
+        "blue": 175,
+        "peak": 255,
+        "pitch": 15.247500000000002
       },
       {
         "width": 11,
-        "gap": 2.607608695652175,
-        "red": 252
+        "gap": 4.247500000000002,
+        "red": 255,
+        "green": 217,
+        "blue": 179,
+        "peak": 255,
+        "pitch": 15.247500000000002
+      },
+      {
+        "width": 11,
+        "gap": 4.247500000000002,
+        "red": 255,
+        "green": 218,
+        "blue": 180,
+        "peak": 255,
+        "pitch": 15.247500000000002
       },
       {
         "width": 10,
-        "gap": 3.607608695652175,
-        "red": 254
-      },
-      {
-        "width": 9,
-        "gap": 4.607608695652175,
-        "red": 250
+        "gap": 5.247500000000002,
+        "red": 255,
+        "green": 218,
+        "blue": 180,
+        "peak": 255,
+        "pitch": 15.247500000000002
       }
     ],
     "lower": [
       {
-        "width": 5,
-        "gap": 8.607608695652175,
-        "red": 170
+        "width": 7,
+        "gap": 8.247500000000002,
+        "red": 255,
+        "green": 177,
+        "blue": 133,
+        "peak": 255,
+        "pitch": 15.247500000000002
       },
       {
         "width": 6,
-        "gap": 7.607608695652175,
-        "red": 164
+        "gap": 9.247500000000002,
+        "red": 255,
+        "green": 163,
+        "blue": 118,
+        "peak": 255,
+        "pitch": 15.247500000000002
       },
       {
-        "width": 5,
-        "gap": 8.607608695652175,
-        "red": 156
+        "width": 7,
+        "gap": 8.247500000000002,
+        "red": 255,
+        "green": 147,
+        "blue": 103,
+        "peak": 255,
+        "pitch": 15.247500000000002
       },
       {
-        "width": 5,
-        "gap": 8.607608695652175,
-        "red": 150
+        "width": 6,
+        "gap": 9.247500000000002,
+        "red": 255,
+        "green": 144,
+        "blue": 97,
+        "peak": 255,
+        "pitch": 15.247500000000002
       }
     ]
+  },
+  "entrance": [
+    {
+      "stage": "ignition",
+      "progress": "0.085",
+      "rows": [
+        {
+          "width": 9,
+          "gap": 6.247500000000002,
+          "red": 91,
+          "green": 28,
+          "blue": 16,
+          "peak": 94,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 4,
+          "gap": 11.247500000000002,
+          "red": 60,
+          "green": 19,
+          "blue": 11,
+          "peak": 60,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 2,
+          "gap": 13.247500000000002,
+          "red": 17,
+          "green": 5,
+          "blue": 3,
+          "peak": 22,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 7,
+          "green": 2,
+          "blue": 1,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 8,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 8,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 7,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 8,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 8,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 7,
+          "green": 2,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 8,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 8,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 7,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 7,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 8,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 8,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 7,
+          "green": 2,
+          "blue": 1,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 8,
+          "green": 3,
+          "blue": 2,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 7,
+          "green": 2,
+          "blue": 1,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 7,
+          "green": 2,
+          "blue": 1,
+          "peak": 8,
+          "pitch": 15.247500000000002
+        }
+      ]
+    },
+    {
+      "stage": "growing",
+      "progress": "0.274",
+      "rows": [
+        {
+          "width": 13,
+          "gap": 2.2475000000000023,
+          "red": 95,
+          "green": 31,
+          "blue": 17,
+          "peak": 99,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 13,
+          "gap": 2.2475000000000023,
+          "red": 108,
+          "green": 35,
+          "blue": 19,
+          "peak": 108,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 12,
+          "gap": 3.2475000000000023,
+          "red": 99,
+          "green": 32,
+          "blue": 17,
+          "peak": 103,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 12,
+          "gap": 3.2475000000000023,
+          "red": 99,
+          "green": 32,
+          "blue": 17,
+          "peak": 109,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 11,
+          "gap": 4.247500000000002,
+          "red": 110,
+          "green": 35,
+          "blue": 20,
+          "peak": 110,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 11,
+          "gap": 4.247500000000002,
+          "red": 111,
+          "green": 35,
+          "blue": 20,
+          "peak": 111,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 10,
+          "gap": 5.247500000000002,
+          "red": 102,
+          "green": 32,
+          "blue": 18,
+          "peak": 107,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 9,
+          "gap": 6.247500000000002,
+          "red": 107,
+          "green": 33,
+          "blue": 19,
+          "peak": 109,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 6,
+          "gap": 9.247500000000002,
+          "red": 107,
+          "green": 33,
+          "blue": 18,
+          "peak": 107,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 2,
+          "gap": 13.247500000000002,
+          "red": 97,
+          "green": 30,
+          "blue": 16,
+          "peak": 97,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 2,
+          "gap": 13.247500000000002,
+          "red": 20,
+          "green": 7,
+          "blue": 4,
+          "peak": 32,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 10,
+          "green": 4,
+          "blue": 2,
+          "peak": 11,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 10,
+          "green": 3,
+          "blue": 2,
+          "peak": 11,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 10,
+          "green": 4,
+          "blue": 2,
+          "peak": 11,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 11,
+          "green": 4,
+          "blue": 3,
+          "peak": 11,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 11,
+          "green": 4,
+          "blue": 3,
+          "peak": 11,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 10,
+          "green": 3,
+          "blue": 2,
+          "peak": 11,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 11,
+          "green": 4,
+          "blue": 3,
+          "peak": 11,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 9,
+          "green": 3,
+          "blue": 2,
+          "peak": 10,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 0,
+          "gap": 15.247500000000002,
+          "red": 9,
+          "green": 3,
+          "blue": 2,
+          "peak": 10,
+          "pitch": 15.247500000000002
+        }
+      ]
+    },
+    {
+      "stage": "all-rows-warming",
+      "progress": "0.612",
+      "rows": [
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 211,
+          "green": 103,
+          "blue": 67,
+          "peak": 219,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 240,
+          "green": 123,
+          "blue": 82,
+          "peak": 240,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 224,
+          "green": 113,
+          "blue": 75,
+          "peak": 233,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 13,
+          "gap": 2.2475000000000023,
+          "red": 224,
+          "green": 112,
+          "blue": 74,
+          "peak": 247,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 13,
+          "gap": 2.2475000000000023,
+          "red": 249,
+          "green": 123,
+          "blue": 80,
+          "peak": 249,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 12,
+          "gap": 3.2475000000000023,
+          "red": 251,
+          "green": 122,
+          "blue": 78,
+          "peak": 251,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 12,
+          "gap": 3.2475000000000023,
+          "red": 231,
+          "green": 109,
+          "blue": 68,
+          "peak": 244,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 11,
+          "gap": 4.247500000000002,
+          "red": 242,
+          "green": 111,
+          "blue": 69,
+          "peak": 245,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 11,
+          "gap": 4.247500000000002,
+          "red": 246,
+          "green": 110,
+          "blue": 66,
+          "peak": 246,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 10,
+          "gap": 5.247500000000002,
+          "red": 233,
+          "green": 101,
+          "blue": 59,
+          "peak": 249,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 10,
+          "gap": 5.247500000000002,
+          "red": 251,
+          "green": 106,
+          "blue": 61,
+          "peak": 251,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 9,
+          "gap": 6.247500000000002,
+          "red": 238,
+          "green": 98,
+          "blue": 55,
+          "peak": 251,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 9,
+          "gap": 6.247500000000002,
+          "red": 230,
+          "green": 94,
+          "blue": 51,
+          "peak": 240,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 8,
+          "gap": 7.247500000000002,
+          "red": 235,
+          "green": 95,
+          "blue": 52,
+          "peak": 240,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 8,
+          "gap": 7.247500000000002,
+          "red": 245,
+          "green": 99,
+          "blue": 54,
+          "peak": 245,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 7,
+          "gap": 8.247500000000002,
+          "red": 237,
+          "green": 95,
+          "blue": 52,
+          "peak": 237,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 10,
+          "gap": 5.247500000000002,
+          "red": 224,
+          "green": 89,
+          "blue": 48,
+          "peak": 224,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 6,
+          "gap": 9.247500000000002,
+          "red": 241,
+          "green": 96,
+          "blue": 52,
+          "peak": 241,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 6,
+          "gap": 9.247500000000002,
+          "red": 213,
+          "green": 83,
+          "blue": 45,
+          "peak": 226,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 5,
+          "gap": 10.247500000000002,
+          "red": 186,
+          "green": 70,
+          "blue": 38,
+          "peak": 194,
+          "pitch": 15.247500000000002
+        }
+      ]
+    },
+    {
+      "stage": "complete",
+      "progress": "1.000",
+      "rows": [
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 218,
+          "blue": 173,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 248,
+          "blue": 197,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 230,
+          "blue": 182,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 15,
+          "gap": 0.24750000000000227,
+          "red": 255,
+          "green": 231,
+          "blue": 182,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 255,
+          "blue": 203,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 255,
+          "blue": 205,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 239,
+          "blue": 189,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 15,
+          "gap": 0.24750000000000227,
+          "red": 255,
+          "green": 250,
+          "blue": 198,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 254,
+          "blue": 201,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 241,
+          "blue": 190,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 255,
+          "blue": 203,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 240,
+          "blue": 187,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 15,
+          "gap": 0.24750000000000227,
+          "red": 255,
+          "green": 227,
+          "blue": 175,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 222,
+          "blue": 168,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 220,
+          "blue": 162,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 202,
+          "blue": 145,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 15,
+          "gap": 0.24750000000000227,
+          "red": 255,
+          "green": 181,
+          "blue": 126,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 187,
+          "blue": 125,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 14,
+          "gap": 1.2475000000000023,
+          "red": 255,
+          "green": 157,
+          "blue": 102,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        },
+        {
+          "width": 12,
+          "gap": 3.2475000000000023,
+          "red": 255,
+          "green": 126,
+          "blue": 75,
+          "peak": 255,
+          "pitch": 15.247500000000002
+        }
+      ]
+    }
+  ],
+  "optics": {
+    "bare": {
+      "ring": [
+        8,
+        3,
+        2
+      ],
+      "streak": [
+        7,
+        3,
+        2
+      ],
+      "ambient": [
+        7,
+        3,
+        2
+      ]
+    },
+    "halo": {
+      "ring": [
+        29,
+        10,
+        6
+      ],
+      "streak": [
+        15,
+        5,
+        3
+      ],
+      "ambient": [
+        7,
+        3,
+        2
+      ]
+    },
+    "streaks": {
+      "ring": [
+        34,
+        12,
+        7
+      ],
+      "streak": [
+        17,
+        6,
+        4
+      ],
+      "ambient": [
+        7,
+        3,
+        2
+      ]
+    },
+    "ambient": {
+      "ring": [
+        30,
+        6,
+        4
+      ],
+      "streak": [
+        29,
+        6,
+        3
+      ],
+      "ambient": [
+        21,
+        5,
+        3
+      ]
+    }
   }
 }
