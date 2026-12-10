@@ -80,16 +80,31 @@ async function main() {
     assert.equal(await option(0).getAttribute('aria-current'),'true');
     const rest = await state(); assert.equal(rest.moving,false); assert.equal(rest.cards.length,5);
     assert.deepEqual(rest.cards.map(item => item.depth),[-2,-1,0,1,2]);
+    const strands = () => root.evaluate(node => [...node.querySelectorAll('.hanging-string')].filter(item => getComputedStyle(item).visibility === 'visible').map(item => ({ fill:getComputedStyle(item).backgroundImage,opacity:Number(getComputedStyle(item).opacity),width:new DOMMatrix(getComputedStyle(item).transform).a })));
     const geometry = await root.evaluate(node => {
         const box = node.getBoundingClientRect(), active = node.querySelector('.hanging-card.is-active').getBoundingClientRect();
-        const strings = [...node.querySelectorAll('.hanging-string')].filter(item => item.style.visibility !== 'hidden');
-        const fill = getComputedStyle(strings[0]).backgroundImage;
-        return { box:{ width:box.width,height:box.height },active:{ x:active.x - box.x + active.width / 2,y:active.y - box.y + active.height / 2,width:active.width,height:active.height },strings:strings.length,fill };
+        return { box:{ x:box.x,y:box.y,width:box.width,height:box.height },active:{ x:active.x - box.x + active.width / 2,y:active.y - box.y + active.height / 2,width:active.width,height:active.height,bottom:active.bottom,top:active.top,centre:active.x + active.width / 2 } };
     });
     assert.ok(Math.abs(geometry.active.x - geometry.box.width / 2) < 2 && Math.abs(geometry.active.y - geometry.box.height / 2) < 2,'active card centred');
-    assert.ok(geometry.strings >= 4 && geometry.fill.includes('linear-gradient'),'image-coloured strings link the visible cards');
+    assert.equal((await strands()).length,0,'no strand until the pointer passes between two cards');
+    pass('detail: centred active card, peeking tilted neighbours, unlinked at rest, labels and list');
+
+    // Strands: only the gap the pointer passes through links, holds, then thins and breaks after the pointer leaves.
+    await page.mouse.move(geometry.box.x + 40,geometry.box.y + geometry.box.height * .3); await page.waitForTimeout(200);
+    await page.mouse.move(geometry.active.centre,geometry.active.bottom + 60,{ steps:10 }); await page.waitForTimeout(450);
+    const formed = await strands(), linked = (await state()).links;
+    assert.equal(formed.length,1,'only the passed gap links'); assert.ok(formed[0].fill.includes('linear-gradient') && formed[0].opacity === 1);
+    assert.deepEqual(linked.filter(link => link.value > 0).map(link => [link.value,link.inside]),[[1,true]]);
     await page.screenshot({ path:path.join(output,'desktop.png') });
-    pass('detail: centred active card, peeking tilted neighbours, image-coloured strings, labels and list at rest');
+    await page.waitForFunction(() => !document.querySelector('#hanging-carousel').libraryComponent.inspect().animating,null,{ timeout:5000 });
+    assert.equal((await strands()).length,1,'a resting pointer keeps the strand without a running loop');
+    await page.mouse.move(geometry.box.x + 40,geometry.box.y + geometry.box.height * .3,{ steps:6 });
+    await page.waitForTimeout(700); assert.equal((await strands()).length,1,'holds after the pointer leaves');
+    const breaking = await (async () => { for (let i = 0; i < 40; i++) { const now = await strands(); if (!now.length || now[0].width < formed[0].width * .5) return now; await page.waitForTimeout(25); } return null; })();
+    assert.ok(breaking && (!breaking.length || breaking[0].width < formed[0].width * .5),'thins before it breaks');
+    await page.waitForFunction(() => !document.querySelector('#hanging-carousel').libraryComponent.inspect().animating,null,{ timeout:4000 });
+    assert.equal((await strands()).length,0,'the strand breaks');
+    pass('pointer between two cards forms one image-coloured strand, it stays while the pointer rests (loop stopped), holds after leaving, thins and breaks');
 
     // Single step by real list hover; sample every frame.
     const cdp = await context.newCDPSession(page); await cdp.send('Performance.enable');
@@ -121,13 +136,13 @@ async function main() {
     for (let i = 1; i < 3; i++) assert.ok(Math.sign(peaks[i]) === -Math.sign(peaks[i - 1]) && Math.abs(peaks[i]) < Math.abs(peaks[i - 1]),'pendulum decays');
     assert.ok(swapAt >= arrival - 40,'labels change once the chain arrives');
     assert.ok(frames.at(-1).t < 3500 && !step.end.moving,'settles and stops the loop');
-    assert.ok(writes.every(key => ['transform','visibility','z-index'].includes(key)),'scene writes only transform (plus layer/visibility toggles): ' + writes);
+    assert.ok(writes.every(key => ['transform','opacity','visibility','z-index'].includes(key)),'scene writes only transform/opacity (plus layer/visibility toggles): ' + writes);
     assert.ok(report.motion.step.layouts <= 6,'no per-frame layout: ' + report.motion.step.layouts);
     assert.ok(report.motion.step.medianFrame < 20,'60fps frame pacing: ' + report.motion.step.medianFrame);
     assert.deepEqual([await label('index'),await label('name'),await label('category'),await label('year')],['02','Petal Study','Motion','2025']);
     assert.equal(await option(1).getAttribute('aria-current'),'true');
     assert.ok((await state()).cards.every(item => item.angle === 0 && item.shift === 0));
-    pass(`real list hover: travel ${Math.round(arrival)}ms, swings ${peaks.slice(0,3).map(value => value.toFixed(1)).join('/')}°, labels after arrival, settle ${Math.round(frames.at(-1).t)}ms; only transform written, ${report.motion.step.layouts} layouts, median frame ${report.motion.step.medianFrame.toFixed(1)}ms`);
+    pass(`real list hover: travel ${Math.round(arrival)}ms, swings ${peaks.slice(0,3).map(value => value.toFixed(1)).join('/')}°, labels after arrival, settle ${Math.round(frames.at(-1).t)}ms; only transform/opacity written, ${report.motion.step.layouts} layouts, median frame ${report.motion.step.medianFrame.toFixed(1)}ms`);
 
     // Interrupt: fast sweep and reversal; no queue, labels change once.
     await page.evaluate(() => {
@@ -241,9 +256,24 @@ async function main() {
     const box = await root.locator('.hanging-card.is-active').boundingBox();
     await page.mouse.move(box.x - 40,box.y + 40); await page.mouse.move(box.x + box.width + 40,box.y + 40,{ steps:6 });
     assert.equal((await state()).moving,false);
+    await page.mouse.move(box.x - 60,box.y + box.height / 2); await page.waitForTimeout(1800);
+    const fadeIn = page.evaluate(() => new Promise(resolve => {
+        const samples = [], start = performance.now();
+        const frame = () => {
+            const strand = [...document.querySelectorAll('#hanging-carousel .hanging-string')].find(item => getComputedStyle(item).visibility === 'visible');
+            if (strand) samples.push({ opacity:Number(getComputedStyle(strand).opacity),width:Math.hypot(...['a','b'].map(key => new DOMMatrix(getComputedStyle(strand).transform)[key])) });
+            if (performance.now() - start < 700) requestAnimationFrame(frame); else resolve(samples);
+        };
+        requestAnimationFrame(frame);
+    }));
+    await page.mouse.move(box.x + box.width / 2,box.y + box.height + 60,{ steps:6 });
+    const reducedStrand = await fadeIn, widest = Math.max(...reducedStrand.map(sample => sample.width));
+    assert.ok(reducedStrand.some(sample => sample.opacity > 0 && sample.opacity < 1),'reduced-motion strand fades in');
+    assert.ok(reducedStrand.every(sample => sample.width > widest * .9),'reduced-motion strand does not thicken');
+    assert.equal((await state()).moving,false);
     await page.locator('#preview-panel').screenshot({ path:path.join(output,'reduced-motion.png') });
     await page.emulateMedia({ reducedMotion:'no-preference' }); await hoverOption(6); assert.equal((await state()).moving,true); await still();
-    pass('reduced motion: instant project change with opacity-only fades, no swing or breeze; normal motion returns');
+    pass('reduced motion: instant project change with opacity-only fades, strands fade in without thickening, no swing or breeze; normal motion returns');
 
     const mobile = await browser.newContext({ viewport:{ width:390,height:844 },isMobile:true,hasTouch:true,reducedMotion:'no-preference' });
     const phone = await mobile.newPage(); observe(phone); await phone.goto(detail); await phone.locator('body[data-library-ready=true]').waitFor();

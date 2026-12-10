@@ -14,6 +14,10 @@
     // Design base: a 760px tall stage (the reference frame); narrower stages scale down further.
     const BASE_HEIGHT = 760, BASE_WIDTH = 640, PERSPECTIVE = 1400;
     const MAX_SPEED = 14, SWING_STIFFNESS = 260, SHIFT_STIFFNESS = 60, SHIFT_DAMPING = 4, VISIBLE = 2.4;
+    // Strands exist only where the pointer passes between two cards (footage: a hairline thickens in ~0.3s,
+    // holds ~1s after the pointer leaves, then thins over ~0.5s and snaps). Unlinked necks shrink to a small nub.
+    const LINK_FORM = .3, LINK_HOLD = 1, LINK_BREAK = .5, STUB_X = .4, STUB_Y = .25;
+    const smooth = value => value * value * (3 - 2 * value);
     const clamp = (value,min,max) => Math.min(max,Math.max(min,value));
     const mod = (value,size) => ((value % size) + size) % size;
     function normalize(input) {
@@ -65,7 +69,7 @@
     function mount(root,input = {},items = []) {
         root.libraryComponent?.destroy();
         let config = normalize(input), disposed = false, frame = 0, last = 0, width = 1, height = 1, scale = 1, chainX = .5;
-        let cardWidth = 1, cardHeight = 1, spacing = 1, perspective = PERSPECTIVE, shown = -1, pointer = null;
+        let cardWidth = 1, cardHeight = 1, spacing = 1, stringPixels = 1, perspective = PERSPECTIVE, shown = -1, pointer = null;
         let wheelSum = 0, wheelLock = 0, wheelLast = 0;
         const media = matchMedia('(prefers-reduced-motion: reduce)'), cleanups = [], animations = new Set();
         const listen = (node,type,handler,options) => { node.addEventListener(type,handler,options); cleanups.push(() => node.removeEventListener(type,handler,options)); };
@@ -82,6 +86,7 @@
         const list = element('ol','hanging-list'), status = element('span','hanging-sr');
         list.setAttribute('aria-label','项目列表'); status.setAttribute('aria-live','polite');
         const strings = [], cards = [];
+        const links = Array.from({ length:slots },() => ({ value:0,inside:false,hold:0,geometry:null,opacity:'' }));
         for (let slot = 0; slot < slots; slot++) {
             const project = projects[slot % count];
             const string = element('span','hanging-string'), card = element('div','hanging-card'), face = element('div','hanging-face');
@@ -93,7 +98,7 @@
                 if (image.complete && image.naturalWidth) queueMicrotask(() => sample(slot)); else listen(image,'load',() => sample(slot));
             }
             card.append(top,bottom,face); strings.push(string);
-            cards.push({ node:card,top,bottom,image:face.firstChild,colors:null,visible:true,depth:0,z:0,index:0,neckScale:1 });
+            cards.push({ node:card,top,bottom,image:face.firstChild,colors:null,visible:true,depth:0,z:0,index:0,topScale:'',bottomScale:'' });
         }
         scene.append(...strings,...cards.map(card => card.node));
         const fields = {};
@@ -151,7 +156,7 @@
             cardWidth = config.cardWidth * scale; cardHeight = cardWidth / aspects[config.aspect];
             spacing = cardHeight + config.stringLength * scale; perspective = PERSPECTIVE * scale;
             // Footage strands: ~13px at the 760px base, flaring into a concave neck at each card edge.
-            const stringWidth = Math.max(1,config.stringWidth * scale);
+            const stringWidth = Math.max(1,config.stringWidth * scale); stringPixels = stringWidth;
             for (const [name,value] of [['card-width',cardWidth],['card-height',cardHeight],['radius',config.radius * scale],['perspective',perspective],
                 ['neck-width',(30 + config.stringWidth * 2.6) * scale],['neck-height',(14 + config.stringWidth) * scale],['string-width',stringWidth]]) {
                 root.style.setProperty('--hanging-' + name,value.toFixed(2) + 'px');
@@ -165,7 +170,7 @@
             return [ox + (point.x - ox) * f,oy + (point.y - oy) * f];
         }
         function render() {
-            const position = model.position, cx = width * chainX, cy = height / 2, tension = clamp(Math.abs(model.velocity) / 5,0,.75);
+            const position = model.position, cx = width * chainX, cy = height / 2, tension = clamp(Math.abs(model.velocity) / 5,0,.75), reduced = media.matches;
             const ends = new Array(slots);
             cards.forEach((card,slot) => {
                 const index = chainIndex(slot,position,slots), d = index - position, state = model.cards[slot];
@@ -183,22 +188,33 @@
                 card.node.style.transform = 'translate3d(' + (x - cardWidth / 2).toFixed(2) + 'px,' + (y - cardHeight / 2).toFixed(2) + 'px,0) rotateZ(' + rz.toFixed(3) + 'deg) rotateX(' + rx.toFixed(3) + 'deg)';
                 const z = 10 - Math.round(Math.abs(d) * 2);
                 if (z !== card.z) { card.z = z; card.node.style.zIndex = z; }
-                const neckScale = Math.round((1 - tension) * 100) / 100;
-                if (neckScale !== card.neckScale) { card.neckScale = neckScale; card.top.style.transform = card.bottom.style.transform = neckScale === 1 ? '' : 'scaleY(' + neckScale + ')'; }
+                // Each neck grows with its strand: a nub when unlinked, a full flare when linked, shorter while the chain moves fast.
+                for (const [neck,key,link] of [[card.top,'topScale',links[(slot + slots - 1) % slots]],[card.bottom,'bottomScale',links[slot]]]) {
+                    const grown = reduced ? (link.value > 0 ? 1 : 0) : smooth(link.value);
+                    const value = 'scale(' + (STUB_X + (1 - STUB_X) * grown).toFixed(3) + ',' + ((STUB_Y + (1 - STUB_Y) * grown) * (1 - tension)).toFixed(3) + ')';
+                    if (card[key] !== value) { card[key] = value; neck.style.transform = value; }
+                }
                 // Strings run from card edge to card edge, under the pointed necks; the rest pose gives each strand its natural length.
                 const reach = cardHeight / 2 - 1, restX = cx, restY = cy + d * spacing, restZ = clamp(d,-1.6,1.6) * config.tilt;
                 ends[slot] = { top:attach(x,y,rz,rx,-reach),bottom:attach(x,y,rz,rx,reach),restTop:attach(restX,restY,restZ,rx,-reach),restBottom:attach(restX,restY,restZ,rx,reach),index };
             });
             strings.forEach((string,slot) => {
-                const upper = ends[slot], lower = ends[(slot + 1) % slots];
-                if (!upper || !lower || lower.index !== upper.index + 1) { if (string.style.visibility !== 'hidden') string.style.visibility = 'hidden'; return; }
+                const upper = ends[slot], lower = ends[(slot + 1) % slots], link = links[slot];
+                const hide = () => { if (string.style.visibility !== 'hidden') string.style.visibility = 'hidden'; };
+                if (!upper || !lower || lower.index !== upper.index + 1) { link.geometry = null; hide(); return; }
                 const [ax,ay] = upper.bottom, [bx,by] = lower.top, length = Math.max(0,Math.hypot(bx - ax,by - ay));
+                link.geometry = [ax,ay,bx,by];
+                if (link.value <= 0) { hide(); return; }
                 const natural = Math.hypot(lower.restTop[0] - upper.restBottom[0],lower.restTop[1] - upper.restBottom[1]);
                 // Gooey strand: it thins as it stretches past its rest length and while the chain is moving fast.
                 const thin = clamp(Math.pow(natural / Math.max(1,length),1.5) * (1 - .55 * tension),.25,1.2);
+                // Forming and breaking: a hairline that thickens, or thins and snaps. Reduced motion only fades it.
+                const hair = Math.min(1,1.2 / stringPixels), grown = reduced ? 1 : hair + (1 - hair) * smooth(link.value);
+                const opacity = (reduced ? link.value : Math.min(1,link.value * 8)).toFixed(3);
                 const angle = Math.atan2(ax - bx,by - ay) * 180 / Math.PI;
-                string.style.visibility = '';
-                string.style.transform = 'translate(' + ax.toFixed(2) + 'px,' + ay.toFixed(2) + 'px) rotate(' + angle.toFixed(3) + 'deg) scale(' + thin.toFixed(3) + ',' + (length / 100).toFixed(4) + ')';
+                if (string.style.visibility !== 'visible') string.style.visibility = 'visible';
+                if (link.opacity !== opacity) { link.opacity = opacity; string.style.opacity = opacity; }
+                string.style.transform = 'translate(' + ax.toFixed(2) + 'px,' + ay.toFixed(2) + 'px) rotate(' + angle.toFixed(3) + 'deg) scale(' + (thin * grown).toFixed(3) + ',' + (length / 100).toFixed(4) + ')';
             });
         }
         function text(name,index) {
@@ -236,20 +252,45 @@
             const project = projects[index];
             status.textContent = (index + 1) + ' / ' + count + '：' + project.title + (project.category ? '，' + project.category : '');
         }
+        // "Between two cards": near the gap's segment, reaching a little way into either card.
+        function inZone(link,x,y) {
+            if (!link.geometry) return false;
+            const [ax,ay,bx,by] = link.geometry, dx = bx - ax, dy = by - ay, t = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1);
+            if (t < -.25 || t > 1.25) return false;
+            return Math.hypot(x - ax - dx * t,y - ay - dy * t) < cardWidth * .5;
+        }
+        function updateLinks(now,seconds) {
+            let busy = false;
+            for (const link of links) {
+                const inside = Boolean(pointer) && inZone(link,pointer.x,pointer.y);
+                if (link.inside && !inside) link.hold = now + LINK_HOLD * 1000;
+                link.inside = inside;
+                const target = inside || now < link.hold ? 1 : 0;
+                if (link.value < target) link.value = Math.min(1,link.value + seconds / LINK_FORM);
+                else if (link.value > target) link.value = Math.max(0,link.value - seconds / LINK_BREAK);
+                if (link.value !== target || (!inside && link.value > 0)) busy = true;
+            }
+            return busy;
+        }
+        const zonesChanged = () => links.some(link => link.inside !== (Boolean(pointer) && inZone(link,pointer.x,pointer.y)));
+        function clearLinks() { links.forEach(link => { link.value = 0; link.inside = false; link.hold = 0; }); }
         function tick(time) {
             frame = 0;
             const seconds = last ? Math.min(.05,(time - last) / 1000) : 1 / 60; last = time;
             step(model,config,seconds);
             const done = settled(model);
             if (done) rest(model);
+            const linking = updateLinks(time,seconds);
             render();
             if (shown !== active() && Math.abs(model.target - model.position) < .05 && Math.abs(model.velocity) < .5) showLabels(active());
-            if (!done && !disposed) frame = requestAnimationFrame(tick);
-            else { last = 0; root.dataset.moving = 'false'; }
+            root.dataset.moving = String(!done);
+            if ((!done || linking) && !disposed) frame = requestAnimationFrame(tick);
+            else last = 0;
         }
         function start() {
             if (frame || disposed) return;
-            root.dataset.moving = 'true'; frame = requestAnimationFrame(tick);
+            if (!settled(model)) root.dataset.moving = 'true';
+            frame = requestAnimationFrame(tick);
         }
         function stop() { cancelAnimationFrame(frame); frame = 0; last = 0; root.dataset.moving = 'false'; }
         // Reduced motion: no travel or swing, the scene and labels cross-fade instead.
@@ -264,7 +305,7 @@
             model.target = target; highlight();
             if (instant || media.matches) {
                 if (changed && !instant) fade();
-                stop(); rest(model); render(); showLabels(active(),instant || !changed);
+                rest(model); render(); showLabels(active(),instant || !changed); root.dataset.moving = 'false';
             } else start();
             if (changed) root.dispatchEvent(new CustomEvent('hangingchange',{ bubbles:true,detail:{ index:active(),item:{ ...projects[active()] } } }));
         }
@@ -298,6 +339,7 @@
         listen(root,'pointermove',event => {
             const box = scene.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top, time = event.timeStamp;
             const previous = pointer; pointer = { x,y,time };
+            if (zonesChanged()) start();
             if (!previous || media.matches || !config.breeze || disposed) return;
             const elapsed = Math.max(8,time - previous.time);
             if (elapsed > 120) return;
@@ -315,8 +357,15 @@
             });
             if (touched) start();
         });
-        listen(root,'pointerleave',() => { pointer = null; });
-        listen(media,'change',() => { if (media.matches) { stop(); rest(model); render(); showLabels(active(),true); } });
+        // A tap between two cards links them too; leaving starts every open strand's hold-then-break.
+        listen(root,'pointerdown',event => {
+            const box = scene.getBoundingClientRect();
+            pointer = { x:event.clientX - box.left,y:event.clientY - box.top,time:event.timeStamp };
+            if (zonesChanged()) start();
+        });
+        listen(root,'pointerleave',() => { pointer = null; if (links.some(link => link.inside)) start(); });
+        // Switching to reduced motion ends travel and swing at once; a strand already fading keeps fading.
+        listen(media,'change',() => { if (media.matches) { rest(model); showLabels(active(),true); root.dataset.moving = 'false'; } render(); });
         const observer = new ResizeObserver(measure); observer.observe(root);
 
         const api = {
@@ -329,12 +378,13 @@
             },
             goTo:(index,options = {}) => goTo(index,options.instant),
             next:() => move(1), prev:() => move(-1),
-            reset() { if (disposed) return; stop(); model.target = model.position = 0; rest(model); highlight(); render(); showLabels(0,true); },
-            settle() { if (disposed) return; stop(); rest(model); render(); showLabels(active(),true); },
+            reset() { if (disposed) return; stop(); model.target = model.position = 0; rest(model); clearLinks(); highlight(); render(); showLabels(0,true); },
+            settle() { if (disposed) return; stop(); rest(model); clearLinks(); render(); showLabels(active(),true); },
             getConfig:() => ({ ...config }),
             inspect:() => ({
                 position:model.position,velocity:model.velocity,target:model.target,active:active(),shown,
-                moving:Boolean(frame),reducedMotion:media.matches,disposed,
+                moving:Boolean(frame) && !settled(model),animating:Boolean(frame),reducedMotion:media.matches,disposed,
+                links:links.map((link,slot) => ({ slot,value:link.value,inside:link.inside,visible:Boolean(link.geometry) })).filter(link => link.visible).map(({ slot,value,inside }) => ({ slot,value,inside })),
                 cards:cards.filter(card => card.visible).map(card => {
                     const slot = Number(card.node.dataset.slot), state = model.cards[slot];
                     return { project:slot % count,depth:card.depth,angle:state.angle,spin:state.spin,shift:state.shift };
