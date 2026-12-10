@@ -128,7 +128,9 @@ test('delivery captures edited parameters before I/O and embeds every local reso
         fontCSS:async () => '/* Inter SIL OFL */ @font-face{font-family:LibraryButtonInter;src:url(data:font/ttf;base64,AA==)}'
     };
     vm.runInContext(fs.readFileSync(directory + 'app.js','utf8'),env.context);
-    const sampleFiles = fs.readdirSync('assets/images').filter(file => file.endsWith('.jpg'));
+    // Only the registered samples (the image table in assets/images/README.md); other files there, such as
+    // ASCII Media's upload fixture, are not gallery samples.
+    const sampleFiles = [...fs.readFileSync('assets/images/README.md','utf8').matchAll(/^\| `([a-z0-9-]+\.jpg)` \|/gm)].map(match => match[1]);
     const previewSources = cards(nodes.get('orbit-gallery')).map(card => card.children[0].src);
     assert.equal(new Set(previewSources).size,sampleFiles.length);
     for (const src of previewSources) {
