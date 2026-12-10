@@ -3,8 +3,8 @@
     "index.html: gallery category/search/scroll filter, cover hover swings to next and back to rest, cover/title link, return and refresh",
     "single-web/components/index.html: gallery category/search/scroll filter, cover hover swings to next and back to rest, cover/title link, return and refresh",
     "detail: centred active card, peeking tilted neighbours, unlinked at rest, labels and list",
-    "strand width follows pointer distance: hairline 0.09 → 0.92 on the gap, 0.60× from the card centre, necks 0.30→0.96; far pointer thins and snaps; idle when resting",
-    "real list hover: travel 267ms, swings 17.0/-6.0/2.0°, labels after arrival, settle 2183ms; only transform/opacity written, 4 layouts, median frame 16.7ms",
+    "strand width follows pointer distance: hairline 0.09 → 0.93 on the gap, 0.60× from the card centre, necks 0.00→0.95; far pointer thins and snaps; idle when resting",
+    "real list hover: travel 267ms, swings 16.9/-6.0/2.0°, labels after arrival, settle 2183ms; only transform/opacity written, 4 layouts, median frame 16.7ms",
     "rapid hover sweeps retarget mid-flight without jumps or queueing; labels update once per arrival",
     "wheel steps (rate-limited, page not scrolled), arrow/Home/End keys with list focus following, neighbour card click",
     "pointer breeze swings nearby cards (17.1°) without changing the project, then rests",
@@ -16,29 +16,29 @@
   ],
   "motion": {
     "strands": {
-      "restNeck": 0.3,
-      "gapNeck": 0.965,
-      "centreNeck": 0.674,
+      "restNeck": 0,
+      "gapNeck": 0.951,
+      "centreNeck": 0.534,
       "ratio": 0.5974848128828153,
       "grow": [
-        0.08899996391603819,
-        0.9249999799178376
+        0.08900002284872516,
+        0.9259998003266524
       ]
     },
     "step": {
-      "arrival": 266.59999999999854,
-      "settled": 2183.199999999999,
+      "arrival": 266.7000000000007,
+      "settled": 2183.300000000001,
       "peaks": [
-        16.959699052840165,
-        -6.026526055311555,
-        1.9657322875437466,
-        -0.8386061701827433,
-        0.39412160237105015
+        16.943404903746835,
+        -6.022330470791934,
+        1.9679830519776327,
+        -0.8399563751041915,
+        0.3949836474946013
       ],
-      "swapAt": 316.59999999999854,
+      "swapAt": 316.7000000000007,
       "frames": 132,
       "medianFrame": 16.69999999999891,
-      "p95Frame": 16.799999999999272,
+      "p95Frame": 16.700000000000728,
       "styleWrites": [
         "transform",
         "z-index",
@@ -50,8 +50,8 @@
       "labelChanges": 3
     },
     "breeze": {
-      "maxAngle": 17.070639501270588,
-      "settled": 3099.9000000000015
+      "maxAngle": 17.103112024820003,
+      "settled": 3100
     }
   },
   "errors": [],

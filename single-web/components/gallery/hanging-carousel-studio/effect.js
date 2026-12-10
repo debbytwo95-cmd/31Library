@@ -17,8 +17,8 @@
     // Strands follow the pointer's distance (measured on the footage): full width with the pointer on the gap,
     // about half at a card's centre, none beyond ~250px at the 760px base. Width lags the target (grow ~0.4s,
     // thin ~0.33s); a strand appears as a hairline once in reach and snaps when it has thinned to a hairline.
-    // Unlinked necks shrink to a small nub; the flares at both card edges scale with their strand.
-    const LINK_REACH = 250, LINK_GROW = .4, LINK_THIN = .33, LINK_FORM_AT = .08, LINK_BREAK_AT = .06, LINK_FADE = .25, STUB_X = .3, STUB_Y = .2;
+    // The flares at both card edges scale with their strand; without a strand they vanish and the edge stays clean.
+    const LINK_REACH = 250, LINK_GROW = .4, LINK_THIN = .33, LINK_FORM_AT = .08, LINK_BREAK_AT = .06, LINK_FADE = .25;
     const clamp = (value,min,max) => Math.min(max,Math.max(min,value));
     const mod = (value,size) => ((value % size) + size) % size;
     function normalize(input) {
@@ -189,10 +189,10 @@
                 card.node.style.transform = 'translate3d(' + (x - cardWidth / 2).toFixed(2) + 'px,' + (y - cardHeight / 2).toFixed(2) + 'px,0) rotateZ(' + rz.toFixed(3) + 'deg) rotateX(' + rx.toFixed(3) + 'deg)';
                 const z = 10 - Math.round(Math.abs(d) * 2);
                 if (z !== card.z) { card.z = z; card.node.style.zIndex = z; }
-                // Each neck grows with its strand: a nub when unlinked, a full flare when linked, shorter while the chain moves fast.
+                // Each neck grows with its strand: none when unlinked, a full flare when linked, shorter while the chain moves fast.
                 for (const [neck,key,link] of [[card.top,'topScale',links[(slot + slots - 1) % slots]],[card.bottom,'bottomScale',links[slot]]]) {
                     const grown = link.exists || link.alpha > 0 ? link.width : 0;
-                    const value = 'scale(' + (STUB_X + (1 - STUB_X) * grown).toFixed(3) + ',' + ((STUB_Y + (1 - STUB_Y) * grown) * (1 - tension)).toFixed(3) + ')';
+                    const value = 'scale(' + grown.toFixed(3) + ',' + (grown * (1 - tension)).toFixed(3) + ')';
                     if (card[key] !== value) { card[key] = value; neck.style.transform = value; }
                 }
                 // Strings run from card edge to card edge, under the pointed necks; the rest pose gives each strand its natural length.

@@ -101,6 +101,7 @@ async function main() {
     assert.ok(Math.abs(geometry.active.x - geometry.box.width / 2) < 2 && Math.abs(geometry.active.y - geometry.box.height / 2) < 2,'active card centred');
     assert.equal((await strands()).length,0,'no strand until the pointer comes near a gap');
     const restNeck = await neck();
+    assert.equal(restNeck,0,'unlinked card edges stay clean: no neck stub');
     pass('detail: centred active card, peeking tilted neighbours, unlinked at rest, labels and list');
 
     // Strands follow the pointer's distance to the gap between two cards: hairline first, thicker when nearer, snapping when far.
