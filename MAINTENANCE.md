@@ -10,6 +10,8 @@
 
 弧环画廊专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/arc-ring-gallery.browser.cjs`。覆盖双索引搜索、分类与筛选、封面真实经过及移出复位，截图默认值、纯图片默认自动播放与速度、拖拽暂停及松手惯性恢复、滚轮、键盘、取消和降动效，当前参数代码文档与提示词、静态站文档下载、Windows 原生文件粘贴、离线双实例及销毁、窄屏真实触屏与纵向滚动。报告及截图位于 `output/arc-ring-gallery/`。
 
+悬挂轮播专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/hanging-carousel.browser.cjs`；挂链与摆动模型测试为 `node --test scripts/hanging-carousel.test.cjs`（已纳入 `npm test`）。覆盖双索引分类、搜索和滚动筛选、封面移入摆到下一项及移出摆回静止、封面与标题跳转、真实列表悬停的单步移动、过冲摆动与静止时间、挂链到位后才更换文字、快速扫过与中途反向不排队、滚轮限速且不滚动页面、方向键与 Home／End、点击上下卡片、指针风动、只写 transform 且无逐帧布局、当前参数提示词与代码文档、离线 HTML、双实例隔离与销毁、减少动态效果只做透明度淡入，以及 390px 窄屏布局、真实轻触切换和纵向页面滚动。报告与截图位于 `output/hanging-carousel/`。
+
 波浪轮播专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/waveflow-carousel.browser.cjs`。覆盖双索引分类、搜索和筛选、封面移入播放及移出复位、纯图片双排自动轮播、正常拖拽与惯性收敛、键盘、取消、减少动态效果、当前参数代码文档与提示词、离线 HTML、双实例隔离和销毁，以及窄屏真实触屏拖拽和松手恢复。报告与截图位于 `output/waveflow-carousel/`。
 
 字符光冕专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/glyph-corona.browser.cjs`。覆盖双索引、封面悬停流转与移出停帧、指针拖尾、点击与键盘涟漪、详情默认光线流转及开关、按钮触发的开场、关闭流转后空闲不逐帧绘制、标志形状切换、降动效、当前参数三种交付（含内嵌标志）、离线 HTML、双实例与销毁及窄屏触屏；报告与截图位于 `output/glyph-corona/`。

@@ -1,0 +1,49 @@
+{
+  "checks": [
+    "index.html: gallery category/search/scroll filter, cover hover swings to next and back to rest, cover/title link, return and refresh",
+    "single-web/components/index.html: gallery category/search/scroll filter, cover hover swings to next and back to rest, cover/title link, return and refresh",
+    "detail: centred active card, peeking tilted neighbours, image-coloured strings, labels and list at rest",
+    "real list hover: travel 267ms, swings 17.0/-6.0/2.0°, labels after arrival, settle 2183ms; only transform written, 4 layouts, median frame 16.7ms",
+    "rapid hover sweeps retarget mid-flight without jumps or queueing; labels update once per arrival",
+    "wheel steps (rate-limited, page not scrolled), arrow/Home/End keys with list focus following, neighbour card click",
+    "pointer breeze swings nearby cards (17.0°) without changing the project, then rests",
+    "edited parameters/theme in the copied prompt, code document and embedded offline HTML; reset keeps theme/tab and returns to the first project",
+    "offline export works with real hover; independent instances, remount and destroy cleanup",
+    "reduced motion: instant project change with opacity-only fades, no swing or breeze; normal motion returns",
+    "390px: compact layout clear of the list, real taps on list and neighbour card, page touch scroll kept, no horizontal overflow",
+    "no page errors or failed resources"
+  ],
+  "motion": {
+    "step": {
+      "arrival": 266.6,
+      "settled": 2183.2999999999997,
+      "peaks": [
+        16.96022909859714,
+        -6.037271750622501,
+        1.9759096173651185,
+        -0.8426908704968276,
+        0.39506195082188006
+      ],
+      "swapAt": 316.69999999999993,
+      "frames": 132,
+      "medianFrame": 16.699999999999818,
+      "p95Frame": 16.700000000000273,
+      "styleWrites": [
+        "transform",
+        "z-index",
+        "visibility"
+      ],
+      "layouts": 4
+    },
+    "rapid": {
+      "labelChanges": 3
+    },
+    "breeze": {
+      "maxAngle": 17.044072637342186,
+      "settled": 3116.5
+    }
+  },
+  "errors": [],
+  "nativeTransitionAborts": [],
+  "badResponses": []
+}
