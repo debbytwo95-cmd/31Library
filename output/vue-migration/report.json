@@ -5,6 +5,8 @@
     "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
     "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
+    "lenticular-card-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "price-switch-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "shader-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "pixel-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "tactical-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
@@ -60,9 +62,19 @@
   "badResponses": [],
   "downloads": [
     {
+      "id": "lenticular-card-studio",
+      "filename": "lenticular-card-component.md",
+      "bytes": 255986
+    },
+    {
+      "id": "price-switch-studio",
+      "filename": "price-switch-component.md",
+      "bytes": 64408
+    },
+    {
       "id": "shader-button-studio",
       "filename": "shader-button-component.md",
-      "bytes": 72633
+      "bytes": 72629
     },
     {
       "id": "pixel-button-studio",
@@ -282,7 +294,7 @@
     {
       "id": "fluid-glow",
       "filename": "fluid-glow-component.md",
-      "bytes": 13878
+      "bytes": 13882
     }
   ]
 }

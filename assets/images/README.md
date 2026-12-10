@@ -21,6 +21,8 @@
 
 ## 使用位置
 
+- `single-web/components/card/lenticular-card-studio/`（Lenticular Card · 柱镜照片卡片）：默认左／中／右图为 orange-lily-blur、yellow-lily-sky、peach-flower-blur；柔焦组合为 red-flower-motion-blur、orange-lily-blur、white-flower-motion-blur。封面与预览共用，代码文档内嵌当前三张 JPEG。
+
 - `single-web/components/gallery/arc-ring-gallery-studio/`（Arc Ring Gallery · 弧环画廊）：yellow-lily-sky、white-flower-motion-blur、orange-petals-macro、face-orange-petals-blur、pink-petals-motion-blur、doves-orange-silhouette、peach-flower-blur、red-flower-motion-blur 八张 JPEG 重复两组，组成 16 张圆环卡片；封面、预览和交付使用同一组图片，离线 HTML 内嵌。
 
 - `single-web/components/gallery/waveflow-carousel-studio/`（Waveflow Carousel · 波浪轮播）：上下两排按上表顺序及半组偏移循环使用全部 12 张 JPEG。封面与实时预览共用；代码文档及独立 HTML 交付内嵌同一组图片。

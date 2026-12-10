@@ -1,0 +1,123 @@
+{
+  "checks": [
+    "index.html: category/search/filter, cover motion/reset, navigation/return/refresh",
+    "single-web/components/index.html: category/search/filter, cover motion/reset, navigation/return/refresh",
+    "idle, normal spring during/end, both image directions, leave/reset, synthetic input ignored",
+    "keyboard directions/Home/Escape and window blur",
+    "current edited document and real copied prompt, embedded images/font/license, reset keeps theme/tab",
+    "360px settings, viewport workspace, fixed footer/10px gap, 390px layout",
+    "exported code runs offline; existing page with two independent instances, remount and destroy",
+    "390px real touch drag, release and cancellation",
+    "reduced motion directly changes image, no rotation or spring",
+    "static-hosted Markdown download",
+    "no page errors or failed resource responses"
+  ],
+  "motion": [
+    {
+      "phase": "rest",
+      "x": 0,
+      "y": 0,
+      "target": [
+        0,
+        0
+      ],
+      "moving": false,
+      "reduced": false,
+      "config": {
+        "width": 280,
+        "tilt": 26,
+        "perspective": 850,
+        "pitch": 3,
+        "sheen": 0.55,
+        "stiffness": 180,
+        "damping": 22,
+        "radius": 14,
+        "images": [
+          "http://127.0.0.1:8181/31Library/assets/images/orange-lily-blur.jpg",
+          "http://127.0.0.1:8181/31Library/assets/images/yellow-lily-sky.jpg",
+          "http://127.0.0.1:8181/31Library/assets/images/peach-flower-blur.jpg"
+        ]
+      }
+    },
+    {
+      "phase": "moving",
+      "x": 0.4039645807194718,
+      "y": -0.26930966412096924,
+      "target": [
+        0.8999999999999999,
+        -0.5999998744374799
+      ],
+      "moving": true,
+      "reduced": false,
+      "config": {
+        "width": 280,
+        "tilt": 26,
+        "perspective": 850,
+        "pitch": 3,
+        "sheen": 0.55,
+        "stiffness": 180,
+        "damping": 22,
+        "radius": 14,
+        "images": [
+          "http://127.0.0.1:8181/31Library/assets/images/orange-lily-blur.jpg",
+          "http://127.0.0.1:8181/31Library/assets/images/yellow-lily-sky.jpg",
+          "http://127.0.0.1:8181/31Library/assets/images/peach-flower-blur.jpg"
+        ]
+      }
+    },
+    {
+      "phase": "right",
+      "x": 0.8999999999999999,
+      "y": -0.5999998744374799,
+      "target": [
+        0.8999999999999999,
+        -0.5999998744374799
+      ],
+      "moving": false,
+      "reduced": false,
+      "config": {
+        "width": 280,
+        "tilt": 26,
+        "perspective": 850,
+        "pitch": 3,
+        "sheen": 0.55,
+        "stiffness": 180,
+        "damping": 22,
+        "radius": 14,
+        "images": [
+          "http://127.0.0.1:8181/31Library/assets/images/orange-lily-blur.jpg",
+          "http://127.0.0.1:8181/31Library/assets/images/yellow-lily-sky.jpg",
+          "http://127.0.0.1:8181/31Library/assets/images/peach-flower-blur.jpg"
+        ]
+      }
+    },
+    {
+      "phase": "returned",
+      "x": 0,
+      "y": 0,
+      "target": [
+        0,
+        0
+      ],
+      "moving": false,
+      "reduced": false,
+      "config": {
+        "width": 280,
+        "tilt": 26,
+        "perspective": 850,
+        "pitch": 3,
+        "sheen": 0.55,
+        "stiffness": 180,
+        "damping": 22,
+        "radius": 14,
+        "images": [
+          "http://127.0.0.1:8181/31Library/assets/images/orange-lily-blur.jpg",
+          "http://127.0.0.1:8181/31Library/assets/images/yellow-lily-sky.jpg",
+          "http://127.0.0.1:8181/31Library/assets/images/peach-flower-blur.jpg"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "badResponses": []
+}
