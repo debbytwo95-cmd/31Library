@@ -22,6 +22,26 @@ window.LibraryCatalog = [
     "href": "./single-web/components/gallery/hanging-carousel-studio/index.html"
   },
   {
+    "id": "lenticular-card-studio",
+    "section": "components",
+    "category": "card",
+    "title": "Lenticular Card · 柱镜照片卡片",
+    "interactions": [
+      "hover",
+      "drag"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "随倾角切换三张照片，竖向棱纹、彩虹反光与双轴弹簧共同模拟柱镜卡片。",
+    "source": "Kites Motion 收录的 danqi（@ohhdanqi）视频及六帧图：https://kitesmotion.com/a/lenticular-photo-card-that-changes-as-it-tilts-086256；原帖 https://x.com/ohhdanqi/status/2085777273920086256。根据可见参考独立适配 CSS 分层与弹簧，未取得原始源码；使用仓库花卉图片代替人像连续帧。",
+    "keywords": "卡片 柱镜 照片 光栅 倾斜 彩虹 变图 lenticular photo card tilt holographic",
+    "previewHeight": 420,
+    "href": "./single-web/components/card/lenticular-card-studio/index.html"
+  },
+  {
     "id": "price-switch-studio",
     "section": "components",
     "category": "input",

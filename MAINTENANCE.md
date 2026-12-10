@@ -28,6 +28,8 @@
 
 ## 新增项目
 
+柱镜照片卡片专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/lenticular-card.browser.cjs`。覆盖双索引卡片分类、搜索与 hover 筛选，封面真实移动及回正，正常弹簧与三图换帧，键盘、触屏取消、减少动态效果、参数与主题重置、固定底栏、离线代码文档与双实例销毁。Windows 原生文件粘贴另运行 `node scripts/lenticular-card-clipboard.browser.cjs`。结果位于 `output/lenticular-card/`。
+
 价格切换专项：构建并启动或复用 `npm run preview` 后，运行 `node scripts/price-switch.browser.cjs`，验证双索引的输入分类、搜索及 press 筛选，封面真实悬停及回位，Free／Monthly／Annual 三态和正常弹簧的展开、滑动、结束与复位，连续反转、键盘、触屏取消和减少动态效果，当前参数文档及提示词、静态下载、离线双实例及销毁、宽窄屏与固定底栏。Windows 原生文件粘贴另运行 `node scripts/price-switch-clipboard.browser.cjs`。结果位于 `output/price-switch/`。
 
 滚动链接专项：构建并启动或复用 `npm run preview` 后，运行 `node scripts/roll-links.browser.cjs`。覆盖双索引的分类、搜索、封面真实交互和跳转；正常弹簧的逐字错峰、结束与回滚；键盘、触屏取消、减少动态效果、参数与三种交付、离线示例、窄屏长菜单及双实例销毁。报告与截图位于 `output/roll-links/`。
