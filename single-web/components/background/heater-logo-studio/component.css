@@ -1,0 +1,4 @@
+.library-heater-logo{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-height:260px;aspect-ratio:3/2;touch-action:pan-y;cursor:crosshair;background:#080302}
+.library-heater-logo>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.library-heater-logo:focus-visible{outline:2px solid #ff8a50;outline-offset:-5px}
+.library-heater-logo>.heater-fallback{display:block;padding:24px;color:#888;font:14px/1.6 system-ui}

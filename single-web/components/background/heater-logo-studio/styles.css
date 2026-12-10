@@ -1,0 +1,6 @@
+@import './component.css';
+.heater-controls{display:grid;gap:8px;margin-top:4px}
+.heater-controls label{display:flex;justify-content:space-between;gap:12px}
+.settings-state{font-size:12px;font-weight:400;color:var(--library-text-tertiary)}
+.workspace .field{height:100%;width:100%}
+html[data-cover] .library-heater-logo{min-height:0;aspect-ratio:3/2}

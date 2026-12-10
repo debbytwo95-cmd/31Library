@@ -1,0 +1,63 @@
+{
+  "checks": [
+    "index.html: search/category/filter, light cover real hover and reset, both navigation targets, return and refresh",
+    "single-web/components/index.html: search/category/filter, light cover real hover and reset, both navigation targets, return and refresh",
+    "GPU pixels: widths decrease and gaps increase top-to-bottom; entry lights individual rows progressively, completes once, replays and cancels",
+    "normal motion: initial idle, rising heat, time evolution, cooling and identical final frame",
+    "keyboard focus remains idle, Enter holds/release cools, reset cancels Space",
+    "edited parameters incl zero, themes, 10px fixed footer, current prompt and embedded code, reset preserves theme/tab",
+    "reduced motion skips sequential entry, uses static brightness feedback and no animation loop",
+    "390px layout without horizontal overflow; real touch hold and cancellation cool to idle",
+    "delivered code runs offline in an existing page; two independent instances, destroy and remount",
+    "static repository subpath downloads a complete Markdown document",
+    "no console/page errors or failing resources"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "profile": {
+    "upper": [
+      {
+        "width": 11,
+        "gap": 2.607608695652175,
+        "red": 250
+      },
+      {
+        "width": 11,
+        "gap": 2.607608695652175,
+        "red": 252
+      },
+      {
+        "width": 10,
+        "gap": 3.607608695652175,
+        "red": 254
+      },
+      {
+        "width": 9,
+        "gap": 4.607608695652175,
+        "red": 250
+      }
+    ],
+    "lower": [
+      {
+        "width": 5,
+        "gap": 8.607608695652175,
+        "red": 170
+      },
+      {
+        "width": 6,
+        "gap": 7.607608695652175,
+        "red": 164
+      },
+      {
+        "width": 5,
+        "gap": 8.607608695652175,
+        "red": 156
+      },
+      {
+        "width": 5,
+        "gap": 8.607608695652175,
+        "red": 150
+      }
+    ]
+  }
+}

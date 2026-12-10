@@ -5,6 +5,8 @@
     "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
     "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
+    "heater-logo-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "hanging-carousel-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "lenticular-card-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "price-switch-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "shader-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
@@ -61,6 +63,16 @@
   "errors": [],
   "badResponses": [],
   "downloads": [
+    {
+      "id": "heater-logo-studio",
+      "filename": "heater-logo-component.md",
+      "bytes": 17702
+    },
+    {
+      "id": "hanging-carousel-studio",
+      "filename": "hanging-carousel-component.md",
+      "bytes": 770700
+    },
     {
       "id": "lenticular-card-studio",
       "filename": "lenticular-card-component.md",
@@ -294,7 +306,7 @@
     {
       "id": "fluid-glow",
       "filename": "fluid-glow-component.md",
-      "bytes": 13882
+      "bytes": 13872
     }
   ]
 }

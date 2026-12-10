@@ -1,6 +1,28 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "heater-logo-studio",
+    "section": "components",
+    "category": "background",
+    "title": "Heater Logo · 热光标志",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "WebGL",
+      "GLSL",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "从上到下逐渐变细、间隙逐渐扩大的横向灯丝，逐节点亮入场，叠加橙红热光、柔光、颗粒与重影。",
+    "source": "Aryna Livadari（@aryna）的 Unicorn Studio Scene / Animated logo as heater effect：https://www.unicorn.studio/dashboard/remix/5ci97b6SheXbBBMWLBh1。依据可见画面及用户补充的渐细灯丝、渐宽间距和逐节入场独立实现，未取得原工程参数；使用用户确认的 assets/icons/site-logo.png，详情入场一次，封面真实移入触发，无闲置循环。",
+    "keywords": "背景 标志 加热 热光 灯丝 光栅 光晕 橙红 heater logo glow thermal scanlines unicorn",
+    "previewHeight": 340,
+    "href": "./single-web/components/background/heater-logo-studio/index.html"
+  },
+  {
     "id": "hanging-carousel-studio",
     "section": "components",
     "category": "gallery",

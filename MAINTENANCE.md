@@ -1,5 +1,7 @@
 # 新增与维护清单
 
+热光标志专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/heater-logo.browser.cjs`。覆盖双索引背景分类、搜索、筛选、浅色封面真实移入逐节入场与复位、实际像素采样的灯丝渐细与间隙渐宽、详情逐节入场早中末、重播及取消、正常升温波动和冷却回到相同画面、键盘与触屏取消、减少动态效果、参数与主题、固定底栏、当前参数代码文档与提示词、静态下载、离线双实例及销毁重挂载。Windows 原生附件粘贴另运行 `node scripts/heater-logo-clipboard.browser.cjs`；报告与截图位于 `output/heater-logo/`。
+
 液态渐变按钮专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/shader-button.browser.cjs`。覆盖双索引搜索、分类和交互筛选、封面默认持续流动及真实悬停，WebGL 2 正常动态画面、收暗过渡、移出不重置、暂停与恢复，键盘和触屏取消、参数与主题重置、代码文档下载与提示词、离线 HTML、双实例与销毁、减少动态效果及窄屏布局。Windows 附件粘贴另运行 `node scripts/shader-button-clipboard.browser.cjs`。报告与截图位于 `output/shader-button/`。
 
 战术按钮专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/tactical-button.browser.cjs`。覆盖双索引搜索、分类筛选、封面真实悬停与复位、四角错峰运动、底板内收与解码结束、键盘及触屏取消、参数与主题重置、代码文档和提示词、离线示例、双实例与销毁、减少动态效果及窄屏布局。Windows 原生附件粘贴另运行 `node scripts/tactical-button-clipboard.browser.cjs`。报告与截图位于 `output/tactical-button/`。
