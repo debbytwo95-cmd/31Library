@@ -27,7 +27,22 @@ export function useStudioRuntime(scripts) {
   let destroyColorPickers;
   function report() {
     if (button) stage.style.setProperty('--cover-component-height', button.offsetHeight + 'px');
-    parent.postMessage({ type: 'library:cover-size', height: stage.offsetHeight }, location.origin);
+    // The effect surface can differ from the workbench theme (e.g. a dark canvas).
+    let tone = stage.dataset.coverTone || stage.dataset.theme || 'light';
+    if (!stage.dataset.coverTone) {
+      // A button's own fill is foreground; its caption sits on the cover stage.
+      const surface = site.category === 'button' ? stage : stage.querySelector('.field > *');
+      const configured = surface?.libraryComponent?.getConfig?.().background;
+      const background = getComputedStyle(surface || stage).backgroundColor;
+      const channels = /^#[\da-f]{6}$/i.test(configured)
+        ? configured.slice(1).match(/../g).map(channel => parseInt(channel, 16))
+        : background.match(/[\d.]+/g)?.map(Number);
+      if (channels?.length >= 3 && (channels.length === 3 || channels[3] === 1)) {
+        const brightness = channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+        tone = brightness < 128 ? 'dark' : 'light';
+      }
+    }
+    parent.postMessage({ type: 'library:cover-size', height: stage.offsetHeight, tone }, location.origin);
   }
   function open(event) {
     if (event.target.closest('button')) parent.postMessage({ type: 'library:cover-open' }, location.origin);

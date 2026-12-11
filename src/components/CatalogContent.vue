@@ -69,9 +69,9 @@ const emit = defineEmits(['filter', 'navigate']);
 
 .chip:hover:not(.active):not(:disabled) { background: var(--library-bg-subtle); }
 .chip:disabled { opacity: .45; cursor: not-allowed; }
-.grid { width: 100%; columns: 3; column-gap: var(--library-space-3); }
+.grid { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--library-space-3); }
 .empty {
-    column-span: all;
+    grid-column: 1 / -1;
     padding: 90px 24px;
     border-radius: var(--library-radius-lg);
     background: var(--library-bg-surface);
@@ -93,7 +93,7 @@ const emit = defineEmits(['filter', 'navigate']);
 
 @media (max-width: 1100px) {
     .catalog-content { --catalog-content-space-top: var(--library-space-10); }
-    .grid { column-count: 2; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 700px) {
@@ -101,6 +101,6 @@ const emit = defineEmits(['filter', 'navigate']);
     .title h1 { font-size: 26px; }
 }
 
-@media (max-width: 600px) { .grid { column-count: 1; } }
+@media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
 </style>

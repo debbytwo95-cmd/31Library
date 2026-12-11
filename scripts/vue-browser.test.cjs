@@ -154,6 +154,26 @@ async function main() {
     await cover.locator('body[data-library-ready="true"]').waitFor();
     assert.equal(await cover.locator('.library-header').isVisible(), false);
     assert.equal(await cover.locator('.stage-top').isVisible(), false);
+    const info = card.locator('.card-info');
+    await page.mouse.move(0, 0);
+    assert.equal(await info.evaluate(node => getComputedStyle(node).opacity), '0', entry + ': card title and attributes start hidden');
+    const cardHeight = await card.evaluate(node => node.getBoundingClientRect().height);
+    const overlay = await card.evaluate(node => {
+      const card = node.getBoundingClientRect(), frame = node.querySelector('iframe').getBoundingClientRect();
+      const info = node.querySelector('.card-info').getBoundingClientRect();
+      return { extraHeight: card.height - frame.height, left: info.left - card.left, bottom: card.bottom - info.bottom,
+        position: getComputedStyle(node.querySelector('.card-info')).position };
+    });
+    assert.ok(Math.abs(overlay.extraHeight) < 1, entry + ': no separate metadata area below the cover');
+    assert.equal(overlay.position, 'absolute');
+    assert.equal(overlay.left, 16); assert.equal(overlay.bottom, 16);
+    await card.locator('iframe').hover();
+    assert.equal(await info.evaluate(node => getComputedStyle(node).opacity), '1', entry + ': hovering the interactive cover reveals metadata');
+    await page.mouse.move(0, 0);
+    assert.equal(await info.evaluate(node => getComputedStyle(node).opacity), '0', entry + ': leaving hides metadata');
+    await info.focus();
+    assert.equal(await info.evaluate(node => getComputedStyle(node).opacity), '1', entry + ': keyboard focus reveals metadata');
+    assert.equal(await card.evaluate(node => node.getBoundingClientRect().height), cardHeight, entry + ': metadata visibility does not shift the grid');
     await card.locator('.card-info').click();
     await page.locator('body[data-library-ready="true"]').waitFor();
     await page.locator('.breadcrumbs a').first().click();
@@ -173,6 +193,45 @@ async function main() {
     assert.equal(await page.locator('h1').textContent(), '按钮');
     pass(entry + ': categories, search, filters, cover, detail/return, keyboard and sections');
   }
+  for (const entry of ['index.html', 'single-web/components/index.html']) {
+    for (const [width, columns] of [[1440, 3], [900, 2], [390, 1]]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await ready(base + entry);
+      const layout = await page.locator('#grid').evaluate(node => ({
+        columns: getComputedStyle(node).gridTemplateColumns.split(' ').length,
+        cards: [...node.querySelectorAll('.card')].map(node => {
+          const card = node.getBoundingClientRect(), frame = node.querySelector('iframe').getBoundingClientRect();
+          return { x: card.x, y: card.y, width: card.width, height: card.height, frameWidth: frame.width, frameHeight: frame.height };
+        })
+      }));
+      assert.equal(layout.columns, columns, entry + ': responsive column count at ' + width);
+      layout.cards.forEach((card, index) => {
+        assert.ok(Math.abs(card.height - card.width * .75) < 1, entry + ': every card is 4:3');
+        assert.ok(Math.abs(card.frameWidth - card.width) < 1 && Math.abs(card.frameHeight - card.height) < 1, entry + ': live frame fills the cover');
+        if (index % columns) assert.ok(Math.abs(card.y - layout.cards[index - 1].y) < 1, entry + ': row tops align');
+        if (index >= columns) {
+          const above = layout.cards[index - columns];
+          assert.ok(Math.abs(card.x - above.x) < 1 && Math.abs(card.y - above.y - above.height - 12) < 1, entry + ': row-major placement with 12px gutters');
+        }
+      });
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  pass('both indexes: fixed 4:3 live covers, aligned row-major grids and 3/2/1 responsive columns');
+  for (const [id, tone] of entries.filter(item => item.category === 'button').map(item => [item.id, ['shader-button-studio', 'pixel-button-studio'].includes(item.id) ? 'dark' : 'light'])) {
+    // Search by the registered title so the assertion covers both component and lab catalogs.
+    const item = entries.find(item => item.id === id);
+    await ready(base + 'index.html?section=' + item.section + '&category=' + (item.category || 'all') + '&q=' + encodeURIComponent(item.title));
+    const card = page.locator('.card[data-project="' + id + '"]');
+    await card.frameLocator('iframe').locator('body[data-library-ready="true"]').waitFor();
+    if (['shader-button-studio', 'pixel-button-studio'].includes(id)) {
+      assert.equal(await card.frameLocator('iframe').locator('#preview-panel').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(23, 23, 23)', id + ': requested dark cover background');
+    }
+    await page.waitForFunction(({ id, tone }) => document.querySelector('.card[data-project="' + id + '"]')?.dataset.coverTone === tone, { id, tone });
+    const colors = await card.locator('.card-info').evaluate(node => [node, node.querySelector('p')].filter(Boolean).map(node => getComputedStyle(node).color));
+    assert.ok(colors.every(color => color === (tone === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(24, 24, 28)')), id + ': title and attributes use the surface contrast color');
+  }
+  pass('overlay metadata: no bottom region, 16px insets and primary/white text for actual light/dark cover surfaces');
   await checkCatalogScrolling();
   await ready(base);
   await page.evaluate(() => document.fonts.ready);
@@ -339,6 +398,21 @@ async function main() {
   await page.screenshot({ path: path.join(output, 'catalog-mobile.png'), fullPage: true });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'mobile catalog has no horizontal overflow');
   pass('desktop/mobile layouts and shared alignment');
+  const touchContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    const touchPage = await touchContext.newPage();
+    for (const entry of ['index.html', 'single-web/components/index.html']) {
+      await touchPage.goto(base + entry);
+      await touchPage.locator('body[data-library-ready="true"]').waitFor();
+      assert.equal(await touchPage.evaluate(() => matchMedia('(hover: none)').matches), true);
+      const touchInfo = touchPage.locator('.card-info').first();
+      assert.equal(await touchInfo.evaluate(node => getComputedStyle(node).opacity), '1', entry + ': touch metadata remains readable');
+      await touchInfo.tap();
+      await touchPage.locator('.main-shell').waitFor();
+      await touchPage.locator('body[data-library-ready="true"]').waitFor();
+    }
+  } finally { await touchContext.close(); }
+  pass('both indexes: touch users see titles/attributes and open details with one tap');
   // Relative build URLs also work under an unrelated repository name.
   const otherBase = origin + prefixes[1];
   await ready(otherBase + 'single-web/components/index.html');

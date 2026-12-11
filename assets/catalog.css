@@ -1,6 +1,6 @@
 @import url("site.css");
 
-/* Shared index surfaces; covers size themselves from their actual content. */
+/* Shared index surfaces; every live cover uses the same 4:3 viewport. */
 * {
     box-sizing: border-box;
 }
@@ -47,35 +47,61 @@ a:focus-visible {
 }
 
 .card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    break-inside: avoid;
     width: 100%;
-    margin: 0 0 var(--library-space-3);
+    min-width: 0;
     overflow: hidden;
     border-radius: var(--library-radius-lg);
     background: var(--library-bg-surface);
-    vertical-align: top;
 }
 
 .preview {
+    position: relative;
     width: 100%;
+    aspect-ratio: 4 / 3;
     background: var(--library-bg-surface);
 }
 
 .cover-frame {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
+    height: 100%;
     border: 0;
     background: var(--library-bg-surface);
 }
 
 .card-info {
+    position: absolute;
+    z-index: 1;
+    inset: auto var(--library-space-4) var(--library-space-4);
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: var(--library-space-1);
-    padding: var(--library-space-3) var(--library-space-4) var(--library-space-4);
+    color: var(--library-text-primary);
+    opacity: 0;
+    transition: opacity var(--library-duration-fast) var(--library-ease-page);
+}
+
+.card[data-cover-tone="dark"] .card-info {
+    color: var(--library-text-on-inverse);
+}
+
+.card:is(:hover, :focus-within) .card-info {
+    opacity: 1;
+}
+
+/* Touch users can read and open the same information without a hover gesture. */
+@media (hover: none) {
+    .card-info { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-info { transition: none; }
 }
 
 .card-info h2 {
@@ -88,7 +114,7 @@ a:focus-visible {
 
 .card-info p {
     margin: 0;
-    color: var(--library-text-secondary);
+    color: inherit;
     font-size: var(--library-text-xs);
     line-height: var(--library-leading-xs);
 }
