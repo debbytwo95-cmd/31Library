@@ -1,23 +1,26 @@
 # Data Mosaic · 数据马赛克
 
-Components / background，入口 index.html，Vue3 + Vite 工作台，独立 WebGL1 + Canvas2D 运行时。
+Components / background。入口为 index.html，使用 Vue3 + Vite 工作台和独立的 WebGL2 运行时（effect.js）。
 
-参考与原编辑器实读参数、独立计算公式、近似边界见 [REFERENCE.md](./REFERENCE.md)。已移除上一版的扫描亮带，改为底层双层 Perlin 噪声向右漂移、共享边界的母格分区、独立蓝噪抖色和真实的第二次 GPU 轮廓处理。依据81个录屏样本测量漂移和成熟阶段亮度。
+按 Unicorn Studio「Automations」模板的七个图层顺序重建，每层做一次全屏绘制，下一层读取上一层的结果：Noise Fill → Circle → Mondrian → Dither → Vignette → Blob Tracking（遮罩、峰值、槽位、标记四个通道）→ Outline。图层参数、算法和时间推进的依据见 [REFERENCE.md](./REFERENCE.md)。
 
-| 参数 | 范围 / 默认值 | 含义 |
+| 参数 | 范围 / 默认值 | 对应原图层 |
 | --- | --- | --- |
-| flow | 0–100 / 27 | 底层噪声漂移速度 |
-| noiseSpeed | 0–100 / 10 | 噪声梯度相位演化 |
-| partitionSpeed | 0–100 / 17 | 共享边界变化与分区输送 |
-| dither | 0–100 / 39 | 蓝噪阈值与原亮度的混合 |
-| ditherSpeed | 0–100 / 50 | 蓝噪阈值相位更新速度 |
-| tracking | 0–24 / 8 | GPU测得的活跃网格目标上限，标签表示信号覆盖率的线性尺度 |
-| gradient | 0–100 / 90 | 块内渐变 |
-| connectionBrightness | 0–200 / 130 | 连线亮度，0不隐藏节点 |
-| entranceDuration | 0–3000 / 1500ms | 入场时长，0关闭 |
+| speed | 0–200 / 100% | 所有图层的时钟倍率 |
+| noiseScale · noiseDrift · noiseSpeed · threshold | 534 · 27 · 10 · 90% | Noise Fill：Scale / Drift / Speed / Threshold |
+| mondrianAmount · mondrianCurve · mondrianSpeed | 82 · 98 · 17% | Mondrian：Amount / Curve / Speed |
+| ditherMix · ditherSpeed | 39 · 50% | Dither：Mix / Speed |
+| glowRadius · glowMix | 18.6 · 27% | Circle：Radius / Mix |
+| bandPosition · bandRadius | 32 · 38.4% | Vignette：Position Y（距顶部）/ Radius |
+| blobCount · blobThreshold · connectionDistance | 8 · 55 · 50% | Blob Tracking：Max blobs / Threshold / Max distance（0 个时关闭追踪） |
+| outlineThickness · outlineOpacity | 39 · 67% | Outline：Thickness / Opacity |
+| connections · labels | 开 · 开 | Connectors Loop straight 或 None；Labels Size 或 None |
+| background · color · glow · highlight · outline | #000000 · #48c9fb · #05a6ec · #ddd3ff · #00a7da | 暗角、Color A、光晕、追踪、轮廓颜色 |
 
-其余速度、尺寸、散点、噪声细节、颜色、指针反馈、主题、重置保持可调。详情及独立交付默认连续运动；封面使用同一黑底运行时，真实移入运动、移出静止复位。触屏按住或 Enter/空格按住探测光晕，取消与失焦正常释放。减少动态效果、页面隐藏和离开视口暂停时钟。
+详情页和独立交付默认持续运动。封面使用同一运行时，autoplay=false：真实鼠标移入时运动，移出后回到首帧。光晕跟随鼠标、触点或笔，每帧移动剩余距离的 1/8；离开后停在最后位置。触屏按住时跟随，抬起、取消或窗口失焦后释放，仍允许纵向滚动。减少动态效果时冻结时钟，只保留光晕跟随；页面隐藏或离开视口时暂停。
 
-实例由 mountDataMosaic(root, config) 创建，提供 update/getConfig/reset/replay/play/pause/destroy 与只读 getRegions/getTrackingCells/getTrackers。reset暂停完整初始画面；replay重新入场；重挂载清理旧实例。destroy释放事件、观察器、RAF、缓冲、中间帧缓冲与纹理，支持WebGL上下文恢复。
+实例由 mountDataMosaic(root, config) 创建，提供 update / getConfig / reset / replay / play / pause / destroy，以及只读的 getTrackers（读取 16 个槽位中有效的追踪点）和 getScene。reset 清空时钟、追踪纹理和指针并暂停，replay 从首帧重新播放。destroy 释放事件、观察器、RAF、帧缓冲、纹理、程序和 WebGL 上下文。WebGL 上下文丢失后可以恢复。
 
-预览与交付使用同一实现，代码文档内嵌Inter字体及许可；无外部图片或网络依赖，可离线运行。运行 node scripts/data-mosaic.browser.cjs 验证双索引、真实运动、固定分块内的右向纹理相关性、蓝噪独立变化与完全冻结、渐变、指针、连线、参数、离线双实例和手机触控；原生文件粘贴另用 scripts/data-mosaic-clipboard.browser.cjs。
+蓝噪阈值纹理（64×64 环面 void-and-cluster）和数字距离场字库在本地生成，同一页面的多个实例共用；不依赖外部图片或网络。追踪层需要 EXT_color_buffer_float，不支持时只省略追踪标记，状态栏显示“WebGL2 · 无追踪”。代码文档内嵌 Inter 字体及许可。
+
+验证：构建并运行 `npm run preview`，然后执行 `node scripts/data-mosaic.browser.cjs`，覆盖双索引封面、真实移入移出、右向漂移速度、亮度分布、追踪槽位、光晕跟随、参数、主题、提示词、代码文档、离线双实例和手机触控。原生文件粘贴另用 `node scripts/data-mosaic-clipboard.browser.cjs` 验证。

@@ -1,6 +1,26 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "tag-input-studio",
+    "section": "components",
+    "category": "input",
+    "title": "Tag Input · 标签输入",
+    "interactions": [
+      "input",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "文字飞入胶囊标签，增删与折行以无回弹弹簧衔接；支持批量粘贴、键盘选择移除和重复轻推。",
+    "source": "用户提供的 uibrik Tag Input React 源码及公开实时预览：https://uibrik.com/components/tag-input。已核对真实输入、标签显示与两步 Backspace 删除，依据源码适配 Vue 工作台及原生 DOM/Web Animations API，保留镜像文字转移、无回弹布局、160ms 缩小退出与300ms 重复轻推。字体采用 Inter 400/600，关闭图标使用 assets/icons/x-close.svg；无自动输入或演示。",
+    "keywords": "标签 输入 胶囊 粘贴 键盘 去重 tag input chips paste uibrik",
+    "previewHeight": 232,
+    "href": "./single-web/components/input/tag-input-studio/index.html"
+  },
+  {
     "id": "combobox-studio",
     "section": "components",
     "category": "input",
@@ -78,9 +98,9 @@ window.LibraryCatalog = [
       "JavaScript",
       "CSS"
     ],
-    "description": "黑底青蓝数据场，大小方块共享边界并横向重组，块内噪声流动、蓝噪抖色及 GPU 轮廓叠加间歇数据连线与鼠标光晕。",
-    "source": "Unicorn Studio Automations (Remix)：https://www.unicorn.studio/edit/o6gBpTC5eliilDPkuj2v?template=true。已逐层查看原编辑器及实时预览，抽样81个录屏帧，依据成熟阶段横移匹配和亮度统计重新校准。WebGL 双阶段绘制、共享边界分区、蓝噪阈值、数据追踪为独立实现；原场景JSON/GLSL未取得，不保证逐帧一致。用户要求持续运动，封面保留真实移入运动、移出静止，省略营销文字。",
-    "keywords": "背景 数据 马赛克 像素 矩形 噪点 抖色 追踪 蓝色 青色 data mosaic dither mondrian blob tracking automations unicorn",
+    "description": "青蓝 Perlin 噪声被 16 层像素网格切成方块并向右流动，叠加蓝噪抖色、运动追踪方点与连线、Sobel 轮廓和跟随指针的光晕。",
+    "source": "Unicorn Studio Automations (Remix)：https://www.unicorn.studio/edit/o6gBpTC5eliilDPkuj2v?template=true。按原模板七个图层（Noise Fill、Circle、Mondrian、Dither、Vignette、Blob Tracking、Outline）的顺序和面板参数重建为 WebGL2 多通道绘制；各层算法与时间推进参照编辑器公开前端脚本中的效果实现，蓝噪纹理和数字字库在本地生成。成熟画面亮度分布与此前录屏的测量结果吻合。用户要求持续运动；封面只在真实移入时运动、移出后回到首帧；省略营销文字。",
+    "keywords": "背景 数据 马赛克 像素 矩形 噪点 抖色 追踪 轮廓 光晕 蓝色 青色 data mosaic noise fill perlin dither mondrian blob tracking outline vignette automations unicorn webgl2",
     "previewHeight": 340,
     "href": "./single-web/components/background/data-mosaic-studio/index.html"
   },

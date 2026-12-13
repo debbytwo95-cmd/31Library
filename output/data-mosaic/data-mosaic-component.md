@@ -11,14 +11,14 @@
 ## 当前参数与行为
 
 ```text
-实现 Data Mosaic · 数据马赛克，使用 Vue3 + Vite 工作台、独立 WebGL1/GLSL 和 Canvas2D 运行时。参考 https://www.unicorn.studio/edit/o6gBpTC5eliilDPkuj2v 。已在原编辑器依次查看 Noise Fill、Circle、Mondrian、Dither、Vignette、Blob Tracking、Outline，另核对用户的10秒录屏；未取得原始项目 JSON 或着色器源码，不保证逐像素一致。原图层实读：Noise Fill=Perlin，Scale534%、Skew79%、Angle90°、Threshold90%、Speed10%、Drift27%、ColorA#48c9fb、ColorB#000000；Mondrian=Amount82%、Curve98%、Angle0°、Speed17%；Dither=Blue Noise、Threshold100%、Mix39%、Speed50%；Circle=#05a6ec、Radius18.6%、Falloff109%、Mix27%、Add、TrackMouse100%、Momentum100%；Vignette=黑色、Position51%/32%、Radius38.4%、Falloff100%、Skew0；Blob Tracking=MaxBlobs8、Smoothing18%、Threshold55%、Persistence100%、SquarePoint、Color#ddd3ff、Labels Size、LoopStraight、MaxDistance50%；Outline=Thickness39%、Threshold100%、Softness0、Intensity100%、Color#00a7da、Opacity67%、Overlay。按这些层的关系独立重建，时间和采样换算属于推算，不宣称是原公式。黑底。录屏抽取81帧，成熟阶段68帧的蓝通道统计及横移匹配见REFERENCE.md，原1152px宽画面约每0.48秒向右32px。底层两层梯度Perlin坐标向右漂移，参考尺寸下噪声坐标尺度6.0×5.6；112×69逻辑母格（宽度按行变化）使用一个纵切点、左右两个横切点构造四个共享边界的叶区，非均匀切点、独立阈值演化与行错位随时间变化，横向输送混合30%连续与70%平滑阶跃，按行有±12%差异；相邻亮叶自然拼接为L形及细条。保留局部渐变及暗区灰蓝颗粒。不要增加独立周期扫光。使用32×32环面 void-and-cluster 生成的蓝噪阈值纹理，按亮度做 step 阈值，并以 dither/100 混合原亮度，ditherSpeed 控制阈值相位更新，形成动态抖色而非随机逐帧白噪声。第一遍WebGL绘制合成噪声、分区、抖色和暗角并写入尺寸匹配的中间纹理；第二遍采样相邻像素差分，以67%混合深蓝与青色轮廓，暗色主题按成熟阶段实测蓝通道分位数拟合单调亮度响应曲线，同时按亮度校准暗灰蓝到浅青高亮的RGB色度。保留块内明暗渐变和L形边界。当前参数 {"background":"#000000","color":"#48c9fb","highlight":"#ddd3ff","speed":60,"flow":27,"noiseSpeed":10,"partitionSpeed":17,"dither":39,"ditherSpeed":50,"scale":155,"density":70,"grain":80,"gradient":89,"height":66,"tracking":5,"connections":false,"connectionBrightness":131,"response":35,"autoplay":true,"entranceDuration":1500}。flow/noiseSpeed/partitionSpeed/dither/ditherSpeed分别为底层漂移、噪声演化、分块变化、蓝噪混合、抖色速度百分比，默认27/10/17/39/50；speed60表示每秒推进1个总时间单位；scale100基准1100×650；density/grain/gradient/height/response为散点、噪声细节、块内渐变、光带高度、指针响应百分比；tracking为目标上限0–24，默认8；connectionBrightness0–200默认130，0只隐藏连接；entranceDuration0–3000ms默认1500。第一遍绘制在中间纹理alpha保留抖色前信号；独立64×24追踪分析纹理每约0.105个时间单位采样中央8列3行，统计单元亮度、覆盖、峰值及帧差，保留上一轮活跃目标分数优势并优先覆盖不同列；节点缓动至格内实际亮度和帧差加权重心，标签0.06+0.42*sqrt(coverage)，按行列顺序连接、限制距离并加入异相脉冲和微小端点抖动。约1.5秒中心暗颗粒显现，replay重新入场，reset暂停完整初始画面。用户明确要求持续运动，详情及交付autoplay=true；索引封面autoplay=false且entranceDuration=0，仅真实鼠标进入时运动、移出回到初始静止帧。鼠标经过、触屏按住、Enter或空格按住触发小范围柔光；支持取消、失焦、隐藏、离开视口暂停与恢复、减少动态效果。减少动态效果冻结全部时钟，不进行抖色刷新，保留直接指针反馈。预览、封面、交付共用同一运行时，控制参数实时生效；独立代码只包含.library-data-mosaic容器、隔离CSS及初始化，不含工作台，不依赖外部图片、图标、网络或框架。内嵌Inter600字体及许可。mountDataMosaic(root,config)提供update/getConfig/reset/replay/play/pause/destroy/getRegions/getTrackingCells/getTrackers；实例独立，重挂载销毁旧实例，清理RAF、事件、观察器、WebGL缓冲、帧缓冲、中间纹理、追踪分析纹理和蓝噪纹理，支持上下文恢复。验证真实几何运动、底层向右漂移、静止分块内的抖色、渐变、光晕、连线、复位和离线双实例。
+实现 Data Mosaic · 数据马赛克：使用 Vue3 + Vite 工作台和独立的 WebGL2（GLSL ES 3.00）运行时，复刻 Unicorn Studio「Automations」模板 https://www.unicorn.studio/edit/o6gBpTC5eliilDPkuj2v?template=true 的背景动效，不含模板中的营销文字。按原模板由下至上的七个图层，每层做一次全屏绘制，并读取上一层的结果：1) Noise Fill：Perlin 三维梯度噪声（hash33 梯度，三次平滑插值），Position 50%/50%，Scale 534%（uScale=5.34，scale=mix(1,14,uScale)），Amplitude 100%（noise=mix(.5,n*.5+.5,3.2)），Skew 79%（采样乘 vec2(.79,.21)），Angle 90°，Phase 0，Threshold 90%（noise=smoothstep(noise-.5,noise+.5,.9)），Chroma 50%，Color A #48c9fb，Color B #000000。颜色为 mid+amp*cos(TAU*t)，加上 chroma 正交波纹后经 1/(1+exp(-4c+.25)*7.5) 压缩。Speed 10%，z 相位为 time*.03；Drift 27%：坐标减去 vec2(0,drift*time*.0125*scale)，旋转后表现为向右流动，原 1152px 宽画面约 69px/s。2) Circle：#05a6ec，Radius 18.6%，Falloff 109%，Skew 50%，Angle 14°，Mix 27%，Add 混合；Track mouse 100%，Momentum 100%，每帧移动剩余距离的 1/8；指针移动前位于中心。3) Mondrian（UV 扭曲）：Amount 82%，Curve 98%，Angle 0，Strength 和 Opacity 100%，Speed 17%。16 层像素网格，第 i 层权重 exp(-i/3)，curve=exp(-(15-i)/3)^mix(0,-.5,curve)，像素尺寸 mix(1+amount*50,1,curve)/1000×短边，网格偏移按 15 组固定向量乘 mix(.35,0,curve)，并沿垂直方向以 sin(time*.035+i*1.618)*|strength|*.18 摆动；对各层像素中心 UV 加权平均后采样下层。4) Dither：Blue noise（每个噪声像素对应 2 个画面像素），Threshold 100%（一级量化 floor(c+noise)），Mix 39%，Speed 50%；阈值相位为 floor(time)/TAU 的旋转。蓝噪纹理在本地用 64×64 环面 void-and-cluster 生成。5) Vignette：#000000（浅色主题为 #f7f7f8），Position 51%/32%（距顶部），Radius 38.4%，Falloff 100%，Skew 0（只按纵向距离），Mix 100%。6) Blob Tracking：在四分之一分辨率下计算前后帧亮度运动掩码（Threshold 55%，Persistence 100%，上升 .6，衰减 .85）→ 峰值场 → 16×1 浮点槽位纹理，用 8×8 网格加权重心分配 Max blobs 8 个槽位（Smoothing 18%，Size 50%，最小间距 .07，跟踪半径 .05）。绘制 Square point 方点（半径 .005，Fill 46%，Line width 20%），颜色 #ddd3ff；Connectors 为 Loop straight、Dotted，Max distance 50%；Labels 为 Size，Scale 20%，显示 0.xxxx 格式的数字，字形来自本地生成的距离场字库，以 0.7 作为边缘。7) Outline：Sobel 亮度边缘，Thickness 39%（按画面像素偏移 thickness*4），Threshold 100%，Softness 0，Intensity 100%，颜色 #00a7da，Overlay 混合，Opacity 67%。各层 uTime 每帧加上该层的 speed，按 60fps 计算，首帧即为 1×speed；渲染限制在 60fps。当前参数 {"background":"#000000","color":"#48c9fb","glow":"#05a6ec","highlight":"#ddd3ff","outline":"#00a7da","speed":100,"noiseScale":535,"noiseDrift":27,"noiseSpeed":10,"threshold":90,"mondrianAmount":82,"mondrianCurve":98,"mondrianSpeed":17,"ditherMix":38,"ditherSpeed":50,"glowRadius":18.6,"glowMix":27,"bandPosition":32,"bandRadius":38.4,"blobCount":5,"blobThreshold":55,"connectionDistance":50,"outlineThickness":39,"outlineOpacity":68,"connections":false,"labels":true,"autoplay":true}。speed 为整体时钟百分比；noiseScale、noiseDrift、noiseSpeed、threshold、mondrianAmount、mondrianCurve、mondrianSpeed、ditherMix、ditherSpeed、glowRadius、glowMix、bandPosition、bandRadius、blobThreshold、connectionDistance、outlineThickness、outlineOpacity 与原面板百分比一一对应；blobCount 为 0–16，设为 0 时关闭追踪；connections 控制 Loop straight 与 None；labels 控制 Size 与 None。用户要求持续运动：详情和交付中 autoplay=true；索引封面 autoplay=false，只在真实鼠标移入时运动，移出后回到首帧。不加入自动演示或虚拟光标。reset 清空时钟、追踪纹理与指针并暂停，replay 从首帧重新播放。支持触屏按住、取消、页面隐藏、离开视口时暂停，以及减少动态效果（冻结时钟，只保留光晕跟随）。mountDataMosaic(root,config) 提供 update、getConfig、reset、replay、play、pause、getTrackers、destroy；多个实例互不影响，销毁时释放 RAF、事件、观察器、帧缓冲、纹理与程序。独立代码只包含 .library-data-mosaic 容器、隔离 CSS 和初始化，内嵌 Inter 字体及许可，不依赖外部图片或网络。
 ```
 
 ## 组件代码
 
 ```html
 <!-- HTML：放入目标页面；每个实例保持完整容器 -->
-<div class="library-data-mosaic" role="group" aria-label="数据马赛克：方块持续运动，鼠标经过浮现光晕；触屏按住或键盘按住 Enter 或空格探测"></div>
+<div class="library-data-mosaic" role="group" aria-label="数据马赛克：噪声分块持续向右流动，光晕跟随鼠标或触点"></div>
 
 <!-- CSS：引入一次 -->
 <style>
@@ -130,452 +130,525 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 (() => {
 const mountDataMosaic = function mountDataMosaic(root, options = {}) {
   root.libraryComponent?.destroy();
-  const defaults = { background:'#000000', color:'#48c9fb', highlight:'#ddd3ff', speed:60, flow:27, noiseSpeed:10, partitionSpeed:17, dither:39, ditherSpeed:50, scale:100, density:70, grain:80, gradient:90, height:66, tracking:8, connections:true, connectionBrightness:130, response:35, autoplay:true, entranceDuration:1500 };
-  const limits = { speed:[0,150], flow:[0,100], noiseSpeed:[0,100], partitionSpeed:[0,100], dither:[0,100], ditherSpeed:[0,100], scale:[50,200], density:[0,100], grain:[0,100], gradient:[0,100], height:[20,100], tracking:[0,24], connectionBrightness:[0,200], response:[0,100], entranceDuration:[0,3000] };
-  let config = {...defaults}, disposed=false, lost=false, raf=0, clock=0, last=0, strength=0, active=false, keyDown=false, touchId=null;
-  let px=.5, py=.5, tx=.5, ty=.5, frame=0;
-  let paused=false, visible=true, age=0, lastRegions=[],lastTrackers=[],trackingCells=[],analysisKey='',analysisTime=-1,analysisPrevious=null,selectedCells=[];
-  const originalTab=root.getAttribute('tabindex'); root.tabIndex=0;
-  const media=matchMedia('(prefers-reduced-motion: reduce)'), listeners=[];
-  const canvas=document.createElement('canvas'), overlay=document.createElement('canvas');
-  canvas.setAttribute('aria-hidden','true'); overlay.setAttribute('aria-hidden','true'); root.append(canvas,overlay);
-  const ctx=overlay.getContext('2d');
-  let gl, program, outlineProgram, analysisProgram, buffer, noiseTexture, signalTexture, signalBuffer, analysisTexture,analysisBuffer,targetWidth=0,targetHeight=0,shaders=[], uniforms={},outlineUniforms={};
-  const analysisPixels=new Uint8Array(64*24*4);
-  const vertex=`attribute vec2 position;void main(){gl_Position=vec4(position,0.,1.);}`;
-  const fragment=`
-#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-uniform vec2 res, pointer;
-uniform float time, flow, noiseSpeed, partitionSpeed, dither, ditherSpeed, scale, density, grain, gradient, bandHeight, strength, response, dpr, intro;
-uniform sampler2D blueNoise;
-uniform vec3 background, ink, highlight;
-float hash(vec2 p){vec2 q=fract(p*vec2(.1031,.11369));return fract((q.x+q.y+.37)*(q.x*17.17+q.y*11.13+.13));}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-vec2 grad(vec2 p,float phase){float a=hash(p)*6.2831853+phase;return vec2(cos(a),sin(a));}
-float perlin(vec2 p,float phase){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);return .5+.7*mix(mix(dot(grad(i,phase),f),dot(grad(i+vec2(1,0),phase),f-vec2(1,0)),u.x),mix(dot(grad(i+vec2(0,1),phase),f-vec2(0,1)),dot(grad(i+1.,phase),f-1.),u.x),u.y);}
-float source(vec2 p,float s){
-  vec2 q=(p-vec2(time*230.*s*flow,0.))/vec2(6.0*s,5.6*s);
-  return clamp(.73*perlin(q,time*noiseSpeed*2.2)+.27*perlin(q*1.85+vec2(19.,41.),time*noiseSpeed*2.2+.7),0.,1.);
-}
-vec3 splitState(vec2 id,float k){vec2 p=id+vec2(k*3.17,k*7.13);vec3 r=vec3(hash(p+13.),hash(p+37.),hash(p+51.))-.5;return .5+sign(r)*.455*pow(abs(r)*2.,vec3(.72));}
+  const defaults = {
+    background:'#000000', color:'#48c9fb', glow:'#05a6ec', highlight:'#ddd3ff', outline:'#00a7da',
+    speed:100, noiseScale:534, noiseDrift:27, noiseSpeed:10, threshold:90,
+    mondrianAmount:82, mondrianCurve:98, mondrianSpeed:17, ditherMix:39, ditherSpeed:50,
+    glowRadius:18.6, glowMix:27, bandPosition:32, bandRadius:38.4,
+    blobCount:8, blobThreshold:55, connectionDistance:50, outlineThickness:39, outlineOpacity:67,
+    connections:true, labels:true, autoplay:true
+  };
+  const limits = {
+    speed:[0,200], noiseScale:[0,800], noiseDrift:[0,100], noiseSpeed:[0,100], threshold:[0,100],
+    mondrianAmount:[0,100], mondrianCurve:[0,100], mondrianSpeed:[0,100], ditherMix:[0,100], ditherSpeed:[0,100],
+    glowRadius:[0,100], glowMix:[0,100], bandPosition:[0,100], bandRadius:[0,100],
+    blobCount:[0,16], blobThreshold:[0,100], connectionDistance:[10,150], outlineThickness:[0,100], outlineOpacity:[0,100]
+  };
+  const colorKeys = ['background','color','glow','highlight','outline'], flagKeys = ['connections','labels','autoplay'];
+  // Layer values read from the template's Design panel that are not exposed as workbench controls.
+  const scene = {
+    noise:{amplitude:1, skew:.79, angle:.25, phase:0, chroma:.5, pos:[.5,.5]},
+    circle:{falloff:1.09, skew:.5, angle:14/360, momentum:1},
+    mondrian:{angle:0, strength:1, pos:[.5,.5]},
+    dither:{threshold:1},
+    vignette:{falloff:1, skew:0, mix:1},
+    blob:{smoothing:.18, persistence:1, size:.5, fill:.46, lineWidth:.2, labelScale:.2, lineStyle:2},
+    outline:{threshold:1, softness:0, intensity:1}
+  };
+  let config = {...defaults}, disposed=false, lost=false, raf=0, clock=0, last=0, lastRender=0, frame=0;
+  let paused=false, visible=true, active=false, touchId=null, moved=false, tracking=false;
+  let mouse=[.5,.5], target=[.5,.5];
+  const originalTab = root.getAttribute('tabindex'); root.tabIndex = 0;
+  const media = matchMedia('(prefers-reduced-motion: reduce)'), listeners = [];
+  const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden','true'); root.append(canvas);
+  let gl, buffer, vao, programs = {}, textures = {}, targets = {}, sizeKey = '', floatTargets = false, stateIndex = 0, maskIndex = 0;
+
+  const vertex = `#version 300 es
+in vec2 position;out vec2 vUv;
+void main(){vUv=position*.5+.5;gl_Position=vec4(position,0.,1.);}`;
+  const head = `#version 300 es
+precision highp float;precision highp int;
+in vec2 vUv;out vec4 fragColor;
+uniform vec2 uResolution;
+const float PI=3.14159265359;const float TAU=6.28318530718;
+uvec2 pcg2d(uvec2 v){v=v*1664525u+1013904223u;v.x+=v.y*v.y*1664525u+1013904223u;v.y+=v.x*v.x*1664525u+1013904223u;v^=v>>16;v.x+=v.y*v.y*1664525u+1013904223u;v.y+=v.x*v.x*1664525u+1013904223u;return v;}
+float randFibo(vec2 p){uvec2 v=pcg2d(floatBitsToUint(p));return float(v.x^v.y)/float(0xffffffffu);}
+float deband(){return (randFibo(gl_FragCoord.xy)-.5)/255.;}
+float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
+mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
+vec4 layerMix(vec4 color,vec4 bg,float amount){color.rgb=mix(bg.rgb,color.rgb,amount);color.a=max(bg.a,amount);return color;}
+`;
+  const shaders = {
+    // Noise Fill · Perlin. Drift moves the skewed sampling space; the 90° angle turns it into rightward travel.
+    noise: head+`
+uniform vec3 uBackground,uColor1,uColor2;uniform vec2 uPos;
+uniform float uTime,uScale,uDrift,uDirection,uAngle,uThreshold,uTurbulence,uChroma,uPhase;
+vec3 hash33(vec3 p){p=fract(p*vec3(.1031,.11369,.13787));p+=dot(p,p.yxz+19.19);return -1.+2.*fract(vec3((p.x+p.y)*p.z,(p.x+p.z)*p.y,(p.y+p.z)*p.x));}
+float perlin(vec3 p){vec3 i=floor(p),f=p-i,w=f*f*(3.-2.*f);
+  float a=dot(f,hash33(i)),b=dot(f-vec3(1,0,0),hash33(i+vec3(1,0,0))),c=dot(f-vec3(0,1,0),hash33(i+vec3(0,1,0))),d=dot(f-vec3(1,1,0),hash33(i+vec3(1,1,0)));
+  float e=dot(f-vec3(0,0,1),hash33(i+vec3(0,0,1))),g=dot(f-vec3(1,0,1),hash33(i+vec3(1,0,1))),h=dot(f-vec3(0,1,1),hash33(i+vec3(0,1,1))),k=dot(f-vec3(1),hash33(i+vec3(1)));
+  return mix(mix(mix(a,b,w.x),mix(c,d,w.x),w.y),mix(mix(e,g,w.x),mix(h,k,w.x),w.y),w.z);}
+vec3 noiseColor(float t,vec3 a,vec3 b,float chroma){
+  vec3 mid=.5*(a+b),amp=.5*(b-a),base=mid+amp*cos(TAU*t);
+  vec3 axis=length(amp)>.0001?normalize(amp):vec3(1,0,0),ref=abs(axis.x)>.9?vec3(0,1,0):vec3(1,0,0);
+  vec3 t1=normalize(cross(axis,ref)),t2=normalize(cross(axis,t1));
+  vec3 col=base+(.24*length(amp)+.02)*chroma*(t1*sin(TAU*(t*2.+.123))+t2*sin(TAU*(t*2.+.437)));
+  col=1./(1.+exp(-clamp(col,-10.,10.)*4.+.25)*7.5);return clamp(col,0.,1.);}
 void main(){
-  vec2 uv=vec2(gl_FragCoord.x/res.x,1.-gl_FragCoord.y/res.y);
-  vec2 size=res/dpr,p=uv*size;
-  float s=max(.42,min(size.x/1100.,size.y/650.)*scale);
-  float halfBand=min(size.y*.5,size.x*.156)*bandHeight/.66;
-  float bandDistance=abs(p.y-size.y*.5);
-  float band=(1.-smoothstep(halfBand*.48,halfBand,bandDistance))*(.87+.13*smoothstep(0.,halfBand*.43,bandDistance));
-  float row=floor(p.y/(69.*s)+.27),motion=partitionSpeed/.17;
-  vec2 tile=vec2(112.*(.84+.36*hash(vec2(row,42.))),69.)*s,g=(p+vec2(0.,tile.y*.27))/tile;
-  float transport=time*motion*2.2+hash(vec2(row,29.));
-  float phaseStep=(floor(transport)+smoothstep(.86,1.,fract(transport)))/2.2;
-  float travel=mix(time*motion,phaseStep,.70);
-  float shift=hash(vec2(row,9.))*2.+sin(time*.32*motion+row*1.73)*.08-travel*(59.4*s/tile.x)*(.88+.24*hash(vec2(row,21.)));
-  vec2 id=vec2(floor(g.x+shift),row),local=vec2(fract(g.x+shift),fract(g.y));
-  float seed=hash(id),cycle=time*(1.08+seed*.48)*motion+seed*3.;
-  float epoch=floor(cycle),blend=smoothstep(.28,.69,fract(cycle));
-  vec3 cuts=mix(splitState(id,epoch),splitState(id,epoch+1.),blend);
-  float side=step(cuts.x,local.x),cutY=mix(cuts.y,cuts.z,side),bottom=step(cutY,local.y);
-  vec2 lo=vec2(side*cuts.x,bottom*cutY),hi=vec2(mix(cuts.x,1.,side),mix(cutY,1.,bottom));
-  vec2 blockUV=clamp((local-lo)/(hi-lo),0.,1.);
-  vec2 leaf=id*2.+vec2(side,bottom);
-  float gateSeed=hash(leaf+11.),gateCycle=time*(1.42+gateSeed*.63)*motion+gateSeed*9.;
-  float gateEpoch=floor(gateCycle),gateBlend=smoothstep(.27,.68,fract(gateCycle));
-  float gate=mix(hash(leaf+vec2(gateEpoch*2.9,17.)),hash(leaf+vec2((gateEpoch+1.)*2.9,17.)),gateBlend);
-  float cell=smoothstep(.67,.87,gate);
-  float vertical=mix(blockUV.y,1.-blockUV.y,step(.5,hash(leaf+91.)));
-  float horizontal=mix(blockUV.x,1.-blockUV.x,step(.5,hash(leaf+103.)));
-  float ramp=mix(vertical,horizontal,step(.78,hash(leaf+51.)));
-  float material=mix(1.,.15+1.4*pow(ramp,.64),gradient);
-  float edge=1.-smoothstep(.15,1.1,min(min((local.x-lo.x)*tile.x,(hi.x-local.x)*tile.x),min((local.y-lo.y)*tile.y,(hi.y-local.y)*tile.y))/s);
-  vec2 dots=p/(4.8*s),di=floor(dots),df=fract(dots);
-  float n=hash(di),n2=hash(di+17.);
-  vec2 offset=vec2((n-.5)*.42,(n2-.5)*.42);
-  float dotShape=1.-smoothstep(.20,.40,length(df-.5-offset));
-  float tex=source(p,s);
-  float scattered=dotShape*step(1.-density*.82,n2)*(.073+tex*.158);
-  float base=density*(.008+.255*pow(tex,1.4))+scattered;
-  // Adjacent leaves share boundaries; fine gradient noise rides inside them.
-  float ridge=1.-smoothstep(.022,.085,abs(tex-.50));
-  float textured=clamp(.67+1.48*(tex-.5)-.46*ridge,.10,.98);
-  float fill=cell*material*mix(.68,textured,grain);
-  float value=base+fill*1.40+edge*cell*(.38+.27*material);
-  float phase=floor(time*ditherSpeed*30.);
-  vec2 rankUV=(floor(p/max(1.,1.8*s))+vec2(phase*17.,phase*11.)+.5)/32.;
-  float threshold=texture2D(blueNoise,rankUV).r*.996+.002;
-  float luminance=clamp(value,0.,1.);
-  float quantized=step(threshold,luminance);
-  value=mix(luminance,quantized,dither*mix(.10,1.,smoothstep(.16,.42,luminance)))*band;
-  vec2 delta=(uv-pointer)*vec2(size.x/size.y,1.);
-  float probe=exp(-dot(delta,delta)/.005)*strength*response;
-  value=clamp(value*(1.+probe*.55),0.,1.);
-  vec3 color=mix(ink,min(vec3(1.),ink*vec3(.17,1.18,1.06)),smoothstep(.25,.88,value)*.63);
-  color=mix(mix(ink,vec3(dot(ink,vec3(.2126,.7152,.0722))),.84)*.72,color,smoothstep(.14,.40,luminance));
-  vec3 blockColor=mix(ink*vec3(.15,.34,.82),color,smoothstep(.02,.85,ramp));
-  color=mix(color,blockColor,gradient*cell*.55);
-  vec3 result=mix(background,color,value);
-  // A small, soft halo also exists in the black spaces between the pixels.
-  result=mix(result,mix(ink,highlight,.35),probe*.15);
-  float reveal=smoothstep(.36,.96,intro);
-  vec2 startUV=(uv-vec2(.5))*vec2(size.x/size.y,1.);
-  float startCloud=exp(-dot(startUV,startUV)/.018)*(.035+noise(p*.18)*.055);
-  result=mix(background,result,reveal)+ink*startCloud*(1.-reveal);
-  // Preserve pre-dither signal in the off-screen alpha channel for tracking.
-  // This is never displayed as canvas transparency.
-  gl_FragColor=vec4(result,clamp(luminance*(1.+probe*.55)*band*reveal,0.,1.));
-}`;
-  const analysisFragment=`precision mediump float;
-uniform sampler2D signal;
-uniform float span;
+  vec2 aspect=vec2(uResolution.x/uResolution.y,1.);float scale=mix(1.,14.,uScale);
+  vec2 st=(vUv-uPos)*aspect*scale*rot(uAngle*TAU);
+  vec2 drift=vec2(0.,uDrift*uTime*.0125)*scale;
+  float n=perlin(vec3(st*vec2(uDirection,1.-uDirection)-drift,uPhase+uTime*.03));
+  float noise=mix(.5,n*.5+.5,uTurbulence*3.2);
+  if(uThreshold!=.5)noise=smoothstep(noise-.5,noise+.5,uThreshold);
+  vec4 color=vec4(noiseColor(noise,uColor1,uColor2,uChroma)+deband()*.5,1.);
+  fragColor=layerMix(clamp(color,0.,1.),vec4(uBackground,1.),1.);
+}`,
+    // Circle · additive glow that follows the pointer with momentum.
+    circle: head+`
+uniform sampler2D uTexture;uniform vec3 uColor;uniform vec2 uPos,uMousePos;
+uniform float uRadius,uFalloff,uMix,uSkew,uAngle,uTrackMouse;
 void main(){
-  vec2 uv=vec2(gl_FragCoord.x/64.,.5+(gl_FragCoord.y/24.-.5)*span);
-  vec2 stepUV=vec2(1./64.,span/24.)*.32;
-  float sum=0.;float high=0.;
-  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
-    float v=texture2D(signal,uv+vec2(float(x),float(y))*stepUV).a;
-    sum+=v;high=max(high,v);
+  vec4 bg=texture(uTexture,vUv);vec2 aspect=vec2(uResolution.x/uResolution.y,1.);
+  vec2 skew=vec2(max(uSkew,.001),max(1.-uSkew,.001));
+  float half_=uRadius*.5,f=max(uFalloff,.001),inner=half_-f*half_*.5,outer=half_+f*half_*.5;
+  vec2 pos=uPos+(uMousePos-.5)*uTrackMouse;mat2 r=rot(uAngle*TAU);
+  float d=distance(vUv*aspect*r*skew,pos*aspect*r*skew);
+  float amount=(1.-smoothstep(inner,outer,d))*uMix;
+  fragColor=layerMix(vec4(uColor+bg.rgb,1.),bg,amount);
+}`,
+    // Mondrian · 16 weighted pixelation grids of different sizes averaged into one UV.
+    mondrian: head+`
+uniform sampler2D uTexture;uniform vec2 uArtboard,uPos;
+uniform float uAmount,uFalloff,uAngle,uTime,uStrength;
+vec2 gridOffset(int i){
+  const vec2 o[15]=vec2[15](vec2(-.22,-.18),vec2(.18,-.24),vec2(-.14,.20),vec2(.24,.12),vec2(-.30,.02),vec2(.08,-.32),vec2(.30,-.06),vec2(-.06,.30),vec2(.12,.26),vec2(-.26,-.08),vec2(.28,.22),vec2(-.18,.28),vec2(.04,-.20),vec2(-.32,.14),vec2(.22,-.14));
+  return i<15?o[i]:vec2(0.);}
+vec2 around(vec2 p,vec2 c,mat2 r,float ar){vec2 t=p-c;t.x*=ar;t=r*t;t.x/=ar;return t+c;}
+vec2 pixelate(vec2 uv,vec2 anchor,float px,vec2 offset){
+  vec2 art=max(min(uResolution,uArtboard),vec2(1.));float short_=max(min(art.x,art.y),.0001);vec2 scale=art/short_;
+  float size=px/1000.;vec2 a=anchor*scale;
+  vec2 cell=floor(((uv*scale-a)/size)+offset)*size;
+  return (cell+(vec2(.5)-offset)*size+a)/scale;}
+void main(){
+  vec2 uv=vUv;
+  if(uAmount>.0001){
+    float ar=uResolution.x/uResolution.y,maxPixel=1.+uAmount*50.,power=mix(0.,-.5,uFalloff);
+    vec2 sum=vec2(0.);float total=0.;vec2 turned=around(uv,uPos,rot(-uAngle*TAU),ar);
+    for(int i=0;i<16;i++){
+      float weight=exp(-float(i)/3.),curve=pow(exp(-float(15-i)/3.),power);
+      float px=mix(maxPixel,1.,curve),strength=mix(.35,0.,curve);
+      vec2 base=gridOffset(i)*strength,sway=normalize(vec2(-base.y,base.x)+vec2(.00001,0.));
+      float amount=uTime>0.?sin(uTime*.035+float(i)*1.6180339)*abs(strength)*.18:1.;
+      sum+=pixelate(turned,uPos,px,base+sway*amount)*weight;total+=weight;
+    }
+    uv=mix(uv,around(sum/max(total,.0001),uPos,rot(uAngle*TAU),ar),uStrength);
   }
-  gl_FragColor=vec4(sum/9.,high,0.,1.);
-}`;
-  // Outline is a separate image-space pass: it sees the composed, dithered
-  // image, including the contours of individual noise patches and cells.
-  const outlineFragment=`precision mediump float;
-uniform sampler2D signal;
-uniform vec2 resolution;
-uniform float pixel,detail;
-uniform vec3 background,ink;
-// Monotone response fitted to the mature clip's blue-channel percentiles.
-// Mixed in only when the texture/dither are enabled to retain control utility.
-float signalCurve(float x){
-  float v=x*255.;
-  if(v<8.)return v*.75/255.;
-  if(v<11.)return mix(6.,12.,(v-8.)/3.)/255.;
-  if(v<39.)return mix(12.,33.,(v-11.)/28.)/255.;
-  if(v<173.)return mix(33.,118.,(v-39.)/134.)/255.;
-  if(v<238.)return mix(118.,195.,(v-173.)/65.)/255.;
-  return mix(195.,255.,clamp((v-238.)/14.,0.,1.))/255.;
-}
-// Reference palette estimated from the supplied video's RGB samples, indexed
-// by blue intensity. Custom user tints gradually disengage this correction.
-vec2 referenceChroma(float b){
-  float v=b*255.;
-  if(v<23.)return mix(vec2(.51,.84),vec2(.42,.81),clamp((v-9.)/14.,0.,1.));
-  if(v<48.)return mix(vec2(.42,.81),vec2(.25,.73),(v-23.)/25.);
-  if(v<100.)return mix(vec2(.25,.73),vec2(.16,.68),(v-48.)/52.);
-  if(v<171.)return mix(vec2(.16,.68),vec2(.19,.77),(v-100.)/71.);
-  return mix(vec2(.19,.77),vec2(.35,.88),clamp((v-171.)/61.,0.,1.));
-}
+  fragColor=texture(uTexture,uv);
+}`,
+    // Dither · blue-noise threshold, one-level quantisation mixed back with the source.
+    dither: head+`
+uniform sampler2D uTexture,uBlueNoise;uniform vec2 uArtboard;uniform float uAmount,uDither,uTime;
+float blueNoise(vec2 st,float delta,float size){
+  vec2 art=max(min(uResolution,uArtboard),vec2(1.));ivec2 ts=textureSize(uBlueNoise,0);
+  vec4 b=texelFetch(uBlueNoise,ivec2(fract(st*(art/size)/vec2(ts))*vec2(ts))%ts,0);
+  return mod((b.r-.5)*TAU+delta*(1./TAU),TAU)/TAU-.005;}
 void main(){
-  vec2 uv=gl_FragCoord.xy/resolution,stepUV=vec2(max(1.,pixel))/resolution;
-  vec3 c=texture2D(signal,uv).rgb;
-  vec3 l=texture2D(signal,uv-vec2(stepUV.x,0.)).rgb,r=texture2D(signal,uv+vec2(stepUV.x,0.)).rgb;
-  vec3 u=texture2D(signal,uv+vec2(0.,stepUV.y)).rgb,d=texture2D(signal,uv-vec2(0.,stepUV.y)).rgb;
-  vec3 diff=abs(l-r)+abs(u-d);
-  float edge=smoothstep(.035,.48,max(max(diff.r,diff.g),diff.b));
-  float signalLevel=length(c-background);
-  vec3 cyan=mix(ink,vec3(0.,.77,.98),.56);
-  vec3 traced=mix(c*vec3(.30,.52,.72),cyan,smoothstep(.60,1.1,signalLevel));
-  float opacity=.67*edge*mix(.30,1.,detail)*mix(.55,1.,smoothstep(.08,.35,signalLevel));
-  vec3 result=mix(c,traced,opacity);
-  if(dot(background,vec3(.2126,.7152,.0722))<.2){
-    vec3 signal=result-background;float peak=max(max(abs(signal.r),abs(signal.g)),abs(signal.b));
-    float level=mix(peak,signalCurve(peak),detail);
-    result=background+signal*(level/max(.0001,peak));
-    float affinity=(1.-smoothstep(.025,.32,length(ink-vec3(.28235,.78824,.98431))))*(1.-smoothstep(.02,.22,length(background)));
-    float b=clamp(result.b-background.b,0.,1.);vec2 chroma=referenceChroma(b);
-    result=mix(result,background+vec3(chroma*b,b),detail*affinity*.83);
+  vec4 color=texture(uTexture,vUv);float levels=1./max(.0001,uDither);
+  vec3 quantised=floor(color.rgb*levels+blueNoise(vUv,floor(uTime),2.))/levels;
+  color.rgb=mix(color.rgb,quantised,uAmount);fragColor=color;
+}`,
+    // Vignette · skew 0 makes it a horizontal band that only depends on y.
+    vignette: head+`
+uniform sampler2D uTexture;uniform vec3 uColor;uniform vec2 uPos;uniform float uRadius,uFalloff,uMix,uSkew;
+void main(){
+  vec4 color=texture(uTexture,vUv);vec2 aspect=vec2(uResolution.x/uResolution.y,1.),skew=vec2(uSkew,1.-uSkew);
+  float half_=uRadius*.5,inner=half_-uFalloff*half_*.5,outer=half_+uFalloff*half_*.5;
+  float falloff=smoothstep(inner,outer,distance(vUv*aspect*skew,uPos*aspect*skew));
+  fragColor=layerMix(vec4(uColor,1.),color,falloff*uMix);
+}`,
+    // Blob Tracking 1/4 · frame-to-frame luminance motion with rise/fall persistence.
+    mask: head+`
+uniform sampler2D uTexture,uPrevious;uniform float uThresholdMin,uPersistence;
+void main(){
+  vec4 current=texture(uTexture,vUv);float l=luma(current.rgb);
+  if(current.a<.005&&l<.005){fragColor=vec4(0.);return;}
+  vec4 prev=texture(uPrevious,vUv);
+  if(all(equal(prev,vec4(0.)))){fragColor=vec4(0.,l,0.,1.);return;}
+  float threshold=uThresholdMin*.2,motion=smoothstep(threshold,threshold+.15,abs(l-prev.g));
+  float detected=smoothstep(.05,.4,motion),before=prev.r;
+  detected=detected>before?mix(before,detected,.6):before*mix(.5,.85,uPersistence);
+  fragColor=vec4(detected,l,0.,1.);
+}`,
+    // Blob Tracking 2/4 · fill and peak field around active motion.
+    peak: head+`
+uniform sampler2D uTexture;
+void main(){
+  vec2 texel=1./uResolution,uv=vUv;const float ACTIVE=.02;const float FILL=6.;
+  float center=texture(uTexture,uv).r,quick=center;
+  quick=max(quick,texture(uTexture,uv+vec2(4,0)*texel).r);quick=max(quick,texture(uTexture,uv-vec2(4,0)*texel).r);
+  quick=max(quick,texture(uTexture,uv+vec2(0,4)*texel).r);quick=max(quick,texture(uTexture,uv-vec2(0,4)*texel).r);
+  if(quick<ACTIVE*.5){fragColor=vec4(0.,.5,.5,0.);return;}
+  float nearest=center>ACTIVE?0.:FILL+1.,maxValue=center;vec2 gradient=vec2(0.);
+  for(int i=0;i<8;i++){vec2 dir=vec2(cos(float(i)*.7853981634),sin(float(i)*.7853981634));
+    for(float d=2.;d<=FILL;d+=2.){float v=texture(uTexture,uv+dir*d*texel).r;
+      if(v>ACTIVE)nearest=min(nearest,d);maxValue=max(maxValue,v);if(v>.01)gradient+=dir*d*v;}}
+  float result=0.;
+  if(nearest<=FILL){result=(1.-smoothstep(FILL*.5,FILL,nearest))*mix(.7,1.,smoothstep(0.,.1,maxValue));}
+  float g=length(gradient);vec2 dir=g>.001?gradient/g:vec2(0.);
+  fragColor=vec4(result,dir*.5+.5,(maxValue>ACTIVE&&result>.02)?clamp(maxValue/.2,0.,1.):0.);
+}`,
+    // Blob Tracking 3/4 · persistent slots (one texel each): xy position, size, confidence.
+    slots: head+`
+uniform sampler2D uTexture,uPrevious;uniform float uMaxBlobSize,uPersistence,uSmoothing,uBlobCount;
+bool alive(vec4 s){return s.z>.01&&s.w>.05&&s.x>=0.;}
+bool collides(vec2 p,int slot,vec2 aspect,bool lower,bool higher){
+  for(int j=0;j<16;j++){if(j>=int(uBlobCount))break;if(j==slot)continue;if(j<slot&&!lower)continue;if(j>slot&&!higher)continue;
+    vec4 s=texelFetch(uPrevious,ivec2(j,0),0);if(!alive(s))continue;vec2 d=(p-s.xy)*aspect;if(dot(d,d)<.0049)return true;}
+  return false;}
+void main(){
+  int slot=int(gl_FragCoord.x);
+  if(slot>=int(uBlobCount)){fragColor=vec4(0.);return;}
+  vec4 prev=texelFetch(uPrevious,ivec2(slot,0),0);bool was=alive(prev);
+  vec2 bestPos=vec2(-1.);float bestSize=0.,bestScore=0.;
+  float cols=ceil(sqrt(uBlobCount)),rows=ceil(uBlobCount/cols);
+  vec2 slotCenter=vec2((mod(float(slot),cols)+.5)/cols,(floor(float(slot)/cols)+.5)/rows);float slotRadius=.5/max(cols,rows);
+  vec2 aspect=vec2(max(uResolution.x/max(uResolution.y,1.),.0001),1.);
+  for(int cell=0;cell<64;cell++){
+    vec2 cellCenter=(vec2(float(cell%8),float(cell/8))+.5)/8.;
+    float sumW=0.,bestPeak=0.;vec2 sumPos=vec2(0.),sumPos2=vec2(0.),peakPos=vec2(0.);
+    for(int s=0;s<25;s++){
+      vec2 p=cellCenter+(vec2(float(s%5),float(s/5))/4.-.5)/8.;
+      if(p.x<0.||p.x>1.||p.y<0.||p.y>1.)continue;
+      vec4 data=texture(uTexture,p);
+      if(data.r>.01){float w=data.r*(1.+data.a*.3);sumW+=w;sumPos+=p*w;sumPos2+=p*p*w;
+        float score=data.r*(.5+data.a);if(score>bestPeak){bestPeak=score;peakPos=p;}}
+    }
+    if(sumW<.015)continue;
+    vec2 c=sumPos/sumW;if(bestPeak>.2)c=mix(c,peakPos,.05);
+    vec2 variance=max(sumPos2/sumW-c*c,vec2(0.));float activity=clamp(sumW/.25,0.,1.);
+    if(activity<(was?.12:.2))continue;
+    float size=sqrt(max(variance.x,variance.y))*mix(1.5,3.5,activity)*mix(.2,1.2,uMaxBlobSize);
+    vec2 self=(c-prev.xy)*aspect;float selfSq=dot(self,self);
+    if(collides(c,slot,aspect,true,false))continue;
+    if(was&&selfSq>.0025)continue;
+    if(!was&&collides(c,slot,aspect,false,true))continue;
+    vec2 toSlot=(c-slotCenter)*aspect;float bonus=exp(-dot(toSlot,toSlot)/(slotRadius*slotRadius*2.));
+    float score=sumW*activity;
+    if(was)score*=exp(-sqrt(selfSq)*2.)*(.5+.5*bonus);else score*=.8+.2*bonus;
+    if(score>bestScore){bestScore=score;bestPos=c;bestSize=size;}
   }
-  gl_FragColor=vec4(clamp(result,0.,1.),1.);
-}`;
+  float accept=was?mix(.06,.02,uPersistence):mix(.12,.05,uPersistence),peakAtBest=0.;vec2 texel=1./uResolution;
+  for(int p=0;p<25;p++)peakAtBest=max(peakAtBest,texture(uTexture,bestPos+vec2(float(p%5)-2.,float(p/5)-2.)*texel*2.).r);
+  if(bestScore>accept&&peakAtBest>.02){
+    vec2 pos=was?mix(prev.xy,bestPos,mix(1.,.05,uSmoothing)):bestPos;
+    fragColor=vec4(pos,was?prev.z:bestSize,clamp(max(prev.w*.8,clamp(bestScore*8.,0.,1.)),0.,1.));
+  }else fragColor=vec4(-1.,-1.,0.,0.);
+}`,
+    // Blob Tracking 4/4 · square points, dotted loop connectors and size labels over the scene.
+    marks: head+`
+uniform sampler2D uTexture,uBackground,uFontAtlas;uniform vec3 uColor;
+uniform float uBlobCount,uLineWidth,uFill,uMaxDistance,uLabelSize;uniform int uLineType,uLineStyle,uLabelStyle;
+bool activeState(vec4 s){return s.x>=0.&&s.z>=.01&&s.w>=.1;}
+float boxSDF(vec2 p,vec2 c,vec2 h){vec2 d=abs(p-c)-h;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+float lineSDF(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;float l=dot(ba,ba);if(l<.0000001)return length(pa);return length(pa-ba*clamp(dot(pa,ba)/l,0.,1.));}
+float dashedSDF(vec2 p,vec2 a,vec2 b,float dash,float gap){
+  vec2 pa=p-a,ba=b-a;float l=dot(ba,ba);if(l<.0000001)return length(pa);
+  float h=clamp(dot(pa,ba)/l,0.,1.);if(mod(h*sqrt(l),dash+gap)>dash)return 1.;return length(pa-ba*h);}
+float strokeSDF(vec2 p,vec2 a,vec2 b){
+  if(uLineStyle==1)return dashedSDF(p,a,b,.015,.01);if(uLineStyle==2)return dashedSDF(p,a,b,.004,.008);return lineSDF(p,a,b);}
+float glyph(vec2 uv,vec2 pos,vec2 size,int code,float edge){
+  vec2 l=(uv-pos)/size;if(l.x<0.||l.x>1.||l.y<0.||l.y>1.)return 0.;
+  int index=code-32;float col=mod(float(index),8.),row=floor(float(index)/8.);
+  float sdf=textureLod(uFontAtlas,vec2((col+l.x)/8.,1.-(row+1.-l.y)/8.),0.).r;
+  return smoothstep(edge-.05,edge+.05,sdf);}
+float label(vec2 uv,vec2 pos,vec2 size,float value){
+  float spacing=size.x*.35,x=pos.x-spacing*2.5;int digits=int(clamp(value,0.,.9999)*10000.);
+  float r=glyph(uv,vec2(x,pos.y),size,48,.7);r=max(r,glyph(uv,vec2(x+spacing,pos.y),size,46,.6));
+  r=max(r,glyph(uv,vec2(x+spacing*2.,pos.y),size,48+digits/1000,.7));r=max(r,glyph(uv,vec2(x+spacing*3.,pos.y),size,48+(digits/100)%10,.7));
+  r=max(r,glyph(uv,vec2(x+spacing*4.,pos.y),size,48+(digits/10)%10,.7));return max(r,glyph(uv,vec2(x+spacing*5.,pos.y),size,48+digits%10,.7));}
+void main(){
+  vec4 background=texture(uBackground,vUv);float ar=uResolution.x/uResolution.y;
+  vec2 uv=vec2(vUv.x*ar,vUv.y),positions[16];int count=0;
+  float point=1.,fill=1.,line=1.,text=0.,width=uLineWidth*.005,charHeight=mix(.015,.05,uLabelSize);vec2 charSize=vec2(charHeight);
+  for(int i=0;i<16;i++){
+    if(i>=int(uBlobCount))break;vec4 s=texelFetch(uTexture,ivec2(i,0),0);if(!activeState(s))continue;
+    vec2 c=vec2(s.x*ar,s.y);positions[count++]=c;
+    float d=boxSDF(uv,c,vec2(.005));point=min(point,abs(d));fill=min(fill,d);
+    if(uLabelStyle==3){float half_=s.z*.5;vec2 at=vec2(c.x-half_+charSize.x*.4+charSize.x,c.y-half_+charSize.y*.4);text=max(text,label(uv,at,charSize,clamp(half_*4.,0.,1.)));}
+  }
+  if(count==0){fragColor=background;return;}
+  if(uLineType==4&&count>1){
+    float pad=max(width*1.5,.001);
+    for(int i=0;i<16;i++){if(i>=count)break;vec2 a=positions[i],b=positions[(i+1)%count],d=a-b;
+      if(dot(d,d)>uMaxDistance*uMaxDistance)continue;
+      if(any(lessThan(uv,min(a,b)-pad))||any(greaterThan(uv,max(a,b)+pad)))continue;
+      line=min(line,strokeSDF(uv,a,b));}
+  }
+  float result=max(max(1.-smoothstep(width*.5,width*1.5,point),uLineType!=2?1.-smoothstep(width*.5,width*1.5,line):0.),max(fill<0.?uFill:0.,text));
+  fragColor=vec4(mix(background.rgb,uColor,result),background.a);
+}`,
+    // Outline · Sobel edges on luminance, overlay-blended back at 67%.
+    outline: head+`
+uniform sampler2D uTexture;uniform vec2 uArtboard;uniform vec3 uColor;uniform float uThickness,uThreshold,uSoftness,uIntensity,uMix;
+float ign(vec2 st){return fract(52.9829189*fract(dot(st,vec2(.06711056,.00583715))));}
+float lumaAt(vec2 uv){return luma(texture(uTexture,uv).rgb);}
+vec3 overlay(vec3 s,vec3 d){return vec3(d.x<=.5?2.*s.x*d.x:1.-2.*(1.-d.x)*(1.-s.x),d.y<=.5?2.*s.y*d.y:1.-2.*(1.-d.y)*(1.-s.y),d.z<=.5?2.*s.z*d.z:1.-2.*(1.-d.z)*(1.-s.z));}
+void main(){
+  vec2 uv=vUv,art=max(min(uResolution,uArtboard),vec2(1.)),px=(1./art)*max(uThickness*4.,.001)*mix(1.,ign(gl_FragCoord.xy),.1);
+  float tl=lumaAt(uv+px*vec2(-1,-1)),t=lumaAt(uv+px*vec2(0,-1)),tr=lumaAt(uv+px*vec2(1,-1)),l=lumaAt(uv+px*vec2(-1,0));
+  float r=lumaAt(uv+px*vec2(1,0)),bl=lumaAt(uv+px*vec2(-1,1)),b=lumaAt(uv+px*vec2(0,1)),br=lumaAt(uv+px*vec2(1,1));
+  float edge=length(vec2(-tl-2.*l-bl+tr+2.*r+br,-tl-2.*t-tr+bl+2.*b+br)),soft=max(uSoftness*.5,.001);
+  edge=smoothstep(uThreshold-soft,uThreshold+soft,edge)*uIntensity*2.;
+  vec4 sceneColor=texture(uTexture,uv);
+  fragColor=layerMix(vec4(overlay(uColor*edge,sceneColor.rgb),1.),sceneColor,uMix);
+}`
+  };
+
+  // Locally generated assets replace the editor's remote blue-noise PNG and font atlas.
+  function assets(){
+    const cache = window.__libraryDataMosaicAssets;
+    if (cache) return cache;
+    // Toroidal void-and-cluster ranks, 64×64, deterministic seed.
+    const size = 64, n = size*size, sigma = 1.9, reach = 7, kernel = [];
+    for (let dy=-reach; dy<=reach; dy++) for (let dx=-reach; dx<=reach; dx++) kernel.push(dx, dy, Math.exp(-(dx*dx+dy*dy)/(2*sigma*sigma)));
+    const energy = new Float64Array(n), on = new Uint8Array(n), rank = new Int32Array(n);
+    const splat = (i, s) => { const x=i%size, y=(i/size)|0; for (let k=0; k<kernel.length; k+=3) energy[((y+kernel[k+1]+size)%size)*size+(x+kernel[k]+size)%size] += s*kernel[k+2]; };
+    const pick = (state, sign) => { let best=-1, value=Infinity; for (let i=0; i<n; i++) if (on[i]===state && sign*energy[i]<value) { value=sign*energy[i]; best=i; } return best; };
+    let seed = 0x31ab, ones = 0;
+    const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+    while (ones < n*.1) { const i = Math.floor(random()*n); if (!on[i]) { on[i]=1; splat(i,1); ones++; } }
+    for (let guard=0; guard<n; guard++) { const tight=pick(1,-1); on[tight]=0; splat(tight,-1); const empty=pick(0,1); on[empty]=1; splat(empty,1); if (empty===tight) break; }
+    const pattern = on.slice(), patternEnergy = energy.slice();
+    for (let r=ones-1; r>=0; r--) { const tight=pick(1,-1); on[tight]=0; splat(tight,-1); rank[tight]=r; }
+    on.set(pattern); energy.set(patternEnergy);
+    for (let r=ones; r<n; r++) { const empty=pick(0,1); on[empty]=1; splat(empty,1); rank[empty]=r; }
+    const blueNoise = Uint8Array.from(rank, value => Math.floor(value*256/n));
+    // Signed-distance digits in the editor's 8×8 ASCII(32–95) layout; 0.7 sits on the glyph edge.
+    const cell = 64, side = cell*8, glyphs = document.createElement('canvas'); glyphs.width = glyphs.height = side;
+    const g = glyphs.getContext('2d', {willReadFrequently:true});
+    g.fillStyle = '#000'; g.fillRect(0,0,side,side); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '600 36px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
+    const chars = '0123456789,.', atlas = new Uint8Array(side*side);
+    chars.split('').forEach(ch => { const i=ch.charCodeAt(0)-32; g.fillText(ch, (i%8)*cell+cell/2, (i>>3)*cell+cell/2+2); });
+    const drawn = g.getImageData(0,0,side,side).data, spread = 8;
+    chars.split('').forEach(ch => {
+      const i = ch.charCodeAt(0)-32, ox = (i%8)*cell, oy = (i>>3)*cell, inside = (x,y) => drawn[((oy+y)*side+ox+x)*4] > 127;
+      for (let y=0; y<cell; y++) for (let x=0; x<cell; x++) {
+        const self = inside(x,y); let nearest = spread;
+        for (let dy=-spread; dy<=spread; dy++) for (let dx=-spread; dx<=spread; dx++) {
+          const sx=x+dx, sy=y+dy; if (sx<0||sy<0||sx>=cell||sy>=cell) { if (self) nearest=Math.min(nearest,Math.hypot(dx,dy)); continue; }
+          if (inside(sx,sy)!==self) nearest = Math.min(nearest, Math.hypot(dx,dy));
+        }
+        const distance = (nearest-.5)*(self?1:-1);
+        atlas[(oy+y)*side+ox+x] = Math.round(Math.max(0,Math.min(1,.7+distance*.0125))*255);
+      }
+    });
+    return window.__libraryDataMosaicAssets = {blueNoise, noiseSize:size, atlas, atlasSize:side};
+  }
+
   function listen(target,type,handler,opts){ target.addEventListener(type,handler,opts); listeners.push(()=>target.removeEventListener(type,handler,opts)); }
-  function release(){
-    if(!gl)return;
-    if(noiseTexture)gl.deleteTexture(noiseTexture);noiseTexture=null;
-    if(signalTexture)gl.deleteTexture(signalTexture);signalTexture=null;
-    if(signalBuffer)gl.deleteFramebuffer(signalBuffer);signalBuffer=null;
-    if(analysisTexture)gl.deleteTexture(analysisTexture);analysisTexture=null;
-    if(analysisBuffer)gl.deleteFramebuffer(analysisBuffer);analysisBuffer=null;
-    if(analysisProgram)gl.deleteProgram(analysisProgram);analysisProgram=null;
-    clearTracking();
-    if(outlineProgram)gl.deleteProgram(outlineProgram);outlineProgram=null;targetWidth=targetHeight=0;
-    if(buffer)gl.deleteBuffer(buffer); if(program)gl.deleteProgram(program);
-    shaders.forEach(shader=>gl.deleteShader(shader)); shaders=[]; program=buffer=null; uniforms={};outlineUniforms={};
-  }
   function fallback(message){
     root.dataset.renderer='unavailable';
     let node=root.querySelector('.mosaic-fallback');
     if(!node){node=document.createElement('p');node.className='mosaic-fallback';node.setAttribute('role','status');root.append(node);}
     node.textContent=message;
   }
+  function texture(width,height,format,type,internal,filter,data=null){
+    const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texImage2D(gl.TEXTURE_2D,0,internal,width,height,0,format,type,data);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    return t;
+  }
+  function renderTarget(width,height,kind){
+    const float=kind!=='color'&&floatTargets;
+    const tex=float?texture(width,height,gl.RGBA,gl.FLOAT,kind==='state'?gl.RGBA32F:gl.RGBA16F,kind==='state'?gl.NEAREST:gl.LINEAR)
+      :texture(width,height,gl.RGBA,gl.UNSIGNED_BYTE,gl.RGBA8,kind==='state'?gl.NEAREST:gl.LINEAR);
+    const fbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    return {tex,fbo,width,height};
+  }
+  function dropTargets(){
+    Object.values(targets).flat().forEach(t=>{if(t){gl.deleteFramebuffer(t.fbo);gl.deleteTexture(t.tex);}});targets={};sizeKey='';
+  }
+  function release(){
+    if(!gl)return;dropTargets();
+    Object.values(textures).forEach(t=>gl.deleteTexture(t));textures={};
+    Object.values(programs).forEach(p=>gl.deleteProgram(p.program));programs={};
+    if(buffer)gl.deleteBuffer(buffer);if(vao)gl.deleteVertexArray(vao);buffer=vao=null;
+  }
   function setup(){
-    gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true});
-    if(!gl){fallback('当前浏览器不支持 WebGL，无法显示数据马赛克。');return;}
+    gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true,premultipliedAlpha:false});
+    if(!gl){fallback('当前浏览器不支持 WebGL2，无法显示数据马赛克。');return;}
     try{
-      function compile(type,source){
-        const shader=gl.createShader(type); shaders.push(shader);gl.shaderSource(shader,source);gl.compileShader(shader);
-        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));
-        return shader;
-      }
+      floatTargets=!!gl.getExtension('EXT_color_buffer_float');
+      const compile=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const log=gl.getShaderInfoLog(s);gl.deleteShader(s);throw new Error(log);}return s;};
       const vs=compile(gl.VERTEX_SHADER,vertex);
-      function link(source){const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,compile(gl.FRAGMENT_SHADER,source));gl.bindAttribLocation(p,0,'position');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){const reason=gl.getProgramInfoLog(p);gl.deleteProgram(p);throw new Error(reason);}return p;}
-      program=link(fragment);outlineProgram=link(outlineFragment);analysisProgram=link(analysisFragment);
-      gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-      noiseTexture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,noiseTexture);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,32,32,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,blueNoiseRanks());
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
-      gl.uniform1i(gl.getUniformLocation(program,'blueNoise'),0);
-      signalTexture=gl.createTexture();signalBuffer=gl.createFramebuffer();
-      analysisTexture=gl.createTexture();analysisBuffer=gl.createFramebuffer();
-      gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,analysisTexture);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,64,24,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-      gl.bindFramebuffer(gl.FRAMEBUFFER,analysisBuffer);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,analysisTexture,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-      const pos=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
-      root.querySelector('.mosaic-fallback')?.remove();root.dataset.renderer='WebGL';
-    }catch(error){release();fallback('WebGL 着色器初始化失败。');console.error('Data Mosaic:',error);}
+      Object.entries(shaders).forEach(([name,source])=>{
+        const fs=compile(gl.FRAGMENT_SHADER,source),program=gl.createProgram();
+        gl.attachShader(program,vs);gl.attachShader(program,fs);gl.bindAttribLocation(program,0,'position');gl.linkProgram(program);gl.deleteShader(fs);
+        if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(name+': '+gl.getProgramInfoLog(program));
+        programs[name]={program,uniforms:{}};
+      });
+      gl.deleteShader(vs);
+      vao=gl.createVertexArray();gl.bindVertexArray(vao);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+      const a=assets();gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+      textures.blueNoise=texture(a.noiseSize,a.noiseSize,gl.RED,gl.UNSIGNED_BYTE,gl.R8,gl.NEAREST,a.blueNoise);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+      textures.font=texture(a.atlasSize,a.atlasSize,gl.RED,gl.UNSIGNED_BYTE,gl.R8,gl.LINEAR,a.atlas);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+      tracking=floatTargets;root.querySelector('.mosaic-fallback')?.remove();root.dataset.renderer='WebGL';root.dataset.tracking=String(tracking);
+    }catch(error){release();gl=null;fallback('WebGL 着色器初始化失败。');console.error('Data Mosaic:',error);}
+  }
+  function ensureTargets(w,h,cssW,cssH){
+    const qw=Math.max(1,Math.round(cssW*.25)),qh=Math.max(1,Math.round(cssH*.25)),key=[w,h,qw,qh].join();
+    if(key===sizeKey)return;dropTargets();sizeKey=key;
+    targets.layers=[renderTarget(w,h,'color'),renderTarget(w,h,'color')];
+    if(tracking){targets.mask=[renderTarget(qw,qh,'field'),renderTarget(qw,qh,'field')];targets.peak=[renderTarget(qw,qh,'field')];targets.state=[renderTarget(16,1,'state'),renderTarget(16,1,'state')];}
+  }
+  function clearTracking(){
+    if(!gl||!tracking||!targets.mask)return;
+    [...targets.mask,...targets.state].forEach(t=>{gl.bindFramebuffer(gl.FRAMEBUFFER,t.fbo);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);});
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  }
+  function pass(name,output,values,inputs={}){
+    const p=programs[name],loc=key=>key in p.uniforms?p.uniforms[key]:(p.uniforms[key]=gl.getUniformLocation(p.program,key));
+    gl.useProgram(p.program);gl.bindFramebuffer(gl.FRAMEBUFFER,output?output.fbo:null);
+    gl.viewport(0,0,output?output.width:canvas.width,output?output.height:canvas.height);
+    Object.entries(inputs).forEach(([key,tex],unit)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(loc(key),unit);});
+    Object.entries(values).forEach(([key,value])=>{
+      const l=loc(key);if(l===null)return;
+      if(typeof value==='number')gl.uniform1f(l,value);
+      else if(value.int!==undefined)gl.uniform1i(l,value.int);
+      else if(value.length===2)gl.uniform2fv(l,value);else gl.uniform3fv(l,value);
+    });
+    gl.drawArrays(gl.TRIANGLES,0,3);
   }
   const rgb=value=>[1,3,5].map(i=>parseInt(value.slice(i,i+2),16)/255);
-  const fract=n=>n-Math.floor(n),mix=(a,b,t)=>a+(b-a)*t;
-  const hash2=(x,y)=>{const a=fract(x*.1031),b=fract(y*.11369);return fract((a+b+.37)*(a*17.17+b*11.13+.13));};
-  const hash=n=>hash2(n,1);
-  const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
-  // Deterministic toroidal void-and-cluster rank mask, generated once per mount.
-  // Gaussian energy is updated locally; no external bitmap is required.
-  function blueNoiseRanks(){
-    const side=32,total=side*side,occupied=new Uint8Array(total),energy=new Float64Array(total),ranks=new Uint16Array(total),kernel=[];
-    for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)kernel.push([x,y,Math.exp(-(x*x+y*y)/4.5)]);
-    const change=(index,sign)=>{const x=index%side,y=Math.floor(index/side);occupied[index]=sign>0?1:0;for(const [dx,dy,w]of kernel)energy[((y+dy+side)%side)*side+(x+dx+side)%side]+=sign*w;};
-    const extreme=(on,max)=>{let pick=-1,best=max?-Infinity:Infinity;for(let i=0;i<total;i++)if(occupied[i]===on&&(max?energy[i]>best:energy[i]<best)){best=energy[i];pick=i;}return pick;};
-    const indices=Array.from({length:total},(_,i)=>i).sort((a,b)=>hash2(a,71)-hash2(b,71)),initial=103;
-    for(let i=0;i<initial;i++)change(indices[i],1);
-    for(let i=0;i<total*2;i++){const cluster=extreme(1,true);change(cluster,-1);const hole=extreme(0,false);change(hole,1);if(hole===cluster)break;}
-    const seed=occupied.slice(),seedEnergy=energy.slice();
-    for(let rank=initial-1;rank>=0;rank--){const i=extreme(1,true);ranks[i]=rank;change(i,-1);}
-    occupied.set(seed);energy.set(seedEnergy);
-    for(let rank=initial;rank<total/2;rank++){const i=extreme(0,false);ranks[i]=rank;change(i,1);}
-    const half=occupied.slice();occupied.fill(0);energy.fill(0);for(let i=0;i<total;i++)if(!half[i])change(i,1);
-    for(let rank=total/2;rank<total;rank++){const i=extreme(1,true);ranks[i]=rank;change(i,-1);}
-    return Uint8Array.from(ranks,rank=>Math.round((rank+.5)/total*255));
-  }
-  const entry=()=>media.matches||config.entranceDuration===0?1:Math.min(1,age/(config.entranceDuration/1000));
-  function splitState(x,y,k){const a=x+k*3.17,b=y+k*7.13;return [13,37,51].map(offset=>{const r=hash2(a+offset,b+offset)-.5;return .5+Math.sign(r)*.455*Math.pow(Math.abs(r)*2,.72);});}
-  function regions(width,height){
-    const s=Math.max(.42,Math.min(width/1100,height/650)*config.scale/100),ch=69*s,items=[],motion=config.partitionSpeed/17;
-    for(let row=0;row<Math.ceil(height/ch+.27);row++){
-      const cw=112*s*(.84+.36*hash2(row,42)),transport=clock*motion*2.2+hash2(row,29),phaseStep=(Math.floor(transport)+smooth(.86,1,fract(transport)))/2.2,travel=mix(clock*motion,phaseStep,.70);
-      const shift=hash2(row,9)*2+Math.sin(clock*.32*motion+row*1.73)*.08-travel*(59.4*s/cw)*(.88+.24*hash2(row,21));
-      for(let col=Math.floor(shift);col<Math.ceil(width/cw+shift);col++){
-        const seed=hash2(col,row),cycle=clock*(1.08+seed*.48)*motion+seed*3,k=Math.floor(cycle),t=smooth(.28,.69,fract(cycle));
-        const a=splitState(col,row,k),b=splitState(col,row,k+1),cuts=a.map((v,i)=>mix(v,b[i],t));
-        for(let side=0;side<2;side++)for(let bottom=0;bottom<2;bottom++){
-          const cutY=cuts[side+1],lx=side*cuts[0],ly=bottom*cutY,hx=side?1:cuts[0],hy=bottom?1:cutY;
-          const x=(col-shift+lx)*cw,y=(row+ly-.27)*ch,w=(hx-lx)*cw,h=(hy-ly)*ch,cx=x+w/2,cy=y+h/2;
-          const leafx=col*2+side,leafy=row*2+bottom,gateSeed=hash2(leafx+11,leafy+11),gateCycle=clock*(1.42+gateSeed*.63)*motion+gateSeed*9,gk=Math.floor(gateCycle),gt=smooth(.27,.68,fract(gateCycle));
-          const gate=mix(hash2(leafx+gk*2.9,leafy+17),hash2(leafx+(gk+1)*2.9,leafy+17),gt),power=smooth(.67,.87,gate);
-          const halfBand=Math.min(height*.5,width*.156)*config.height/66,distance=Math.abs(cy-height*.5),band=(1-smooth(halfBand*.48,halfBand,distance))*(.87+.13*smooth(0,halfBand*.43,distance));
-          if(power*band<.27||cx<6||cx>width-6||w*h<70*s*s)continue;
-          items.push({id:row+':'+col+':'+side+':'+bottom,x,y,width:w,height:h,cx,cy,size:Math.sqrt(w*h/(cw*ch))*.5,score:power*band*(.4+Math.sqrt(w*h/(cw*ch)))});
-        }
-      }
-    }return items;
-  }
-  function clearTracking(){analysisKey='';analysisTime=-1;analysisPrevious=null;trackingCells=[];selectedCells=[];lastTrackers=[];}
-  function analyzeSignal(width,height){
-    const count=Math.round(config.tracking);
-    if(!count||width<1||height<1){clearTracking();return;}
-    const halfBand=Math.min(height*.5,width*.156)*config.height/66;
-    const rowHeight=Math.min(width*.078125,height/4,halfBand*.68);
-    const key=[width,height,config.scale,config.height,config.gradient,config.density,config.grain,config.dither,config.flow,config.noiseSpeed,config.partitionSpeed,count,Math.floor(entry()*12)].join(':');
-    if(key===analysisKey&&Math.abs(clock-analysisTime)<.105&&!(clock===0&&analysisTime!==0))return;
-    const continued=key===analysisKey&&clock>=analysisTime&&analysisTime>=0;
-    const prior=continued?new Map(lastTrackers.map(p=>[p.id,p])):new Map();
-    if(!continued){analysisPrevious=null;selectedCells=[];}
-    analysisKey=key;analysisTime=clock;
-    // Small 64x24 GPU reduction of the actual pre-dither signal. This reads
-    // 6 KiB roughly ten times per second, not the full scene every frame.
-    gl.bindFramebuffer(gl.FRAMEBUFFER,analysisBuffer);gl.viewport(0,0,64,24);gl.useProgram(analysisProgram);
-    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,signalTexture);
-    gl.uniform1i(gl.getUniformLocation(analysisProgram,'signal'),1);gl.uniform1f(gl.getUniformLocation(analysisProgram,'span'),rowHeight*3/height);
-    gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,64,24,gl.RGBA,gl.UNSIGNED_BYTE,analysisPixels);
-    const cells=[],columnWidth=width/8,old=new Set(selectedCells.map(p=>p.id));
-    for(let row=0;row<3;row++)for(let col=0;col<8;col++){
-      let mean=0,motion=0,coverage=0,peak=0,weight=0,weightedX=0,weightedY=0;
-      for(let y=0;y<8;y++)for(let x=0;x<8;x++){
-        const index=(((2-row)*8+y)*64+col*8+x)*4,v=analysisPixels[index]/255;
-        mean+=v;coverage+=smooth(.12,.46,v);peak=Math.max(peak,analysisPixels[index+1]/255);
-        const delta=analysisPrevious?Math.abs(v-analysisPrevious[index]/255):0;
-        motion+=delta;
-        const interest=smooth(.10,.50,v)*.35+delta*1.3;
-        weight+=interest;weightedX+=interest*((x+.5)/8-.5);weightedY+=interest*(.5-(y+.5)/8);
-      }
-      mean/=64;coverage/=64;motion/=64;
-      const id=row+':'+col,score=mean*.9+coverage*.38+motion*.86+(old.has(id)?.055:0);
-      const x=col*columnWidth,y=height*.5+(row-1.5)*rowHeight;
-      const cx=x+columnWidth*.5,cy=y+rowHeight*.5;
-      // Grid anchors constrain positions, but actual moving texture pulls each
-      // point toward its local signal centroid, as seen in the reference clip.
-      const tx=cx+weightedX/Math.max(.001,weight)*columnWidth*.68,ty=cy+weightedY/Math.max(.001,weight)*rowHeight*.58;
-      const previous=prior.get(id),fromX=previous?.x??cx,fromY=previous?.y??cy;
-      cells.push({id,row,col,x,y,width:columnWidth,height:rowHeight,cx,cy,targetX:mix(fromX,tx,.82),targetY:mix(fromY,ty,.82),fromX,fromY,mean,coverage,motion,peak,score,size:.06+Math.sqrt(coverage)*.42});
-    }
-    analysisPrevious=analysisPixels.slice();trackingCells=cells;
-    const candidates=cells.filter(p=>p.peak>.075&&p.mean>.024).sort((a,b)=>b.score-a.score),chosen=[];
-    // The source's markers sit on an eight-column sampling lattice. Prefer
-    // spatially distributed cells, keeping a short score bonus for existing ones.
-    for(const p of candidates){if(chosen.length>=count)break;if(!chosen.some(q=>q.col===p.col))chosen.push(p);}
-    for(const p of candidates){if(chosen.length>=count)break;if(!chosen.includes(p))chosen.push(p);}
-    selectedCells=chosen.sort((a,b)=>a.row-b.row||a.col-b.col);
-  }
-  function tracking(width,height,dpr){
-    if(!ctx)return;
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
-    const unit=Math.max(.65,Math.min(width/1000,height/600)),reveal=smooth(.36,.96,entry());
-    lastRegions=regions(width,height);
-    const points=selectedCells.map(region=>{
-      const jitter=(hash(Math.floor(clock*20)+region.col*13.2+region.row*7.3)-.5)*2.1*unit;
-      const progress=clock===0?0:smooth(0,.095,Math.max(0,clock-analysisTime));
-      return {id:region.id,x:mix(region.fromX,region.targetX,progress)+jitter,y:mix(region.fromY,region.targetY,progress)+jitter*.5,size:region.size,motion:region.motion,mean:region.mean,box:{x:region.x,y:region.y,width:region.width,height:region.height}};
-    });
-    lastTrackers=points;
-    const background=rgb(config.background),darkSurface=background[0]*.2126+background[1]*.7152+background[2]*.0722<.5;
-    const signalColor=darkSurface?'rgb('+rgb(config.highlight).map((channel,i)=>Math.round(mix(channel,rgb(config.color)[i],.22)*255)).join(',')+')':config.color;
-    ctx.lineWidth=Math.max(1.3,1.55*unit);ctx.lineCap='round';ctx.strokeStyle=signalColor;ctx.fillStyle=signalColor;
-    ctx.shadowColor=config.color;ctx.shadowBlur=2.1*unit;
-    let links=0,energy=0;
-    if(config.connections){
-      points.forEach((p,i)=>{
-        const q=points[(i+1)%points.length];
-        const offset=hash2(p.box.x/width*8,q.box.x/width*8+p.box.y/height*4);
-        const cycle=clock*(.8+offset*.45)+offset*2.7,part=fract(cycle);
-        if(part>.76||points.length<2||config.connectionBrightness===0)return;
-        const alpha=Math.min(1,part/.055)*(1-Math.max(0,(part-.56)/.20));
-        if(Math.hypot(q.x-p.x,q.y-p.y)>Math.max(width,height)*.5)return;
-        ctx.globalAlpha=reveal*Math.min(1,alpha*config.connectionBrightness/100);ctx.setLineDash([1.5*unit,4.7*unit]);ctx.lineDashOffset=-Math.floor(clock*15)*.35*unit;
-        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
-        links++;energy+=alpha;
-      });
-    }
-    root.dataset.links=String(links);root.dataset.linkEnergy=energy.toFixed(4);
-    ctx.shadowBlur=1.4*unit;ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.font=`600 ${Math.max(7,7.8*unit)}px monospace`;ctx.textBaseline='top';
-    points.forEach((p,i)=>{
-      const side=6.4*unit;ctx.globalAlpha=.95*reveal;ctx.strokeRect(p.x-side/2,p.y-side/2,side,side);
-      ctx.globalAlpha=.55*reveal;ctx.fillRect(p.x-1,p.y-1,2,2);
-      const text=p.size.toFixed(4);
-      const textWidth=ctx.measureText(text).width;
-      const x=Math.max(2,Math.min(width-textWidth-2,p.x-textWidth-5*unit));
-      ctx.globalAlpha=.9*reveal;ctx.fillText(text,x,p.y+29*unit);
-    });
-    ctx.globalAlpha=1;
-  }
   function draw(){
-    if(disposed||lost||!program)return;
-    const rect=root.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
-    const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
-    if(canvas.width!==w||canvas.height!==h){canvas.width=overlay.width=w;canvas.height=overlay.height=h;}
-    if(targetWidth!==w||targetHeight!==h){
-      targetWidth=w;targetHeight=h;gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,signalTexture);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-      gl.bindFramebuffer(gl.FRAMEBUFFER,signalBuffer);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,signalTexture,0);
+    if(disposed||lost||!gl||!programs.noise)return;
+    const rect=root.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+    const cssW=Math.max(1,rect.width),cssH=Math.max(1,rect.height),w=Math.max(1,Math.round(cssW*dpr)),h=Math.max(1,Math.round(cssH*dpr));
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+    ensureTargets(w,h,cssW,cssH);
+    // Unicorn Studio advances each layer's uTime by its speed once per 60fps frame; the first frame is already 1×speed.
+    const frames=1+clock*60,res=[cssW,cssH],art=[cssW,cssH],[A,B]=targets.layers,c=config,n=scene.noise;
+    pass('noise',A,{uResolution:res,uBackground:rgb(c.background),uColor1:rgb(c.color),uColor2:[0,0,0],uPos:n.pos,
+      uTime:frames*c.noiseSpeed/100,uScale:c.noiseScale/100,uDrift:c.noiseDrift/100,uDirection:n.skew,uAngle:n.angle,
+      uThreshold:c.threshold/100,uTurbulence:n.amplitude,uChroma:n.chroma,uPhase:n.phase});
+    pass('circle',B,{uResolution:res,uColor:rgb(c.glow),uPos:[.5,.5],uMousePos:mouse,uRadius:c.glowRadius/100,uFalloff:scene.circle.falloff,
+      uMix:c.glowMix/100,uSkew:scene.circle.skew,uAngle:scene.circle.angle,uTrackMouse:1},{uTexture:A.tex});
+    pass('mondrian',A,{uResolution:res,uArtboard:art,uPos:scene.mondrian.pos,uAmount:c.mondrianAmount/100,uFalloff:c.mondrianCurve/100,
+      uAngle:scene.mondrian.angle,uTime:frames*c.mondrianSpeed/100,uStrength:scene.mondrian.strength},{uTexture:B.tex});
+    pass('dither',B,{uResolution:res,uArtboard:art,uAmount:c.ditherMix/100,uDither:scene.dither.threshold,uTime:frames*c.ditherSpeed/100},{uTexture:A.tex,uBlueNoise:textures.blueNoise});
+    pass('vignette',A,{uResolution:res,uColor:rgb(c.background),uPos:[.51,1-c.bandPosition/100],uRadius:c.bandRadius/100,
+      uFalloff:scene.vignette.falloff,uMix:scene.vignette.mix,uSkew:scene.vignette.skew},{uTexture:B.tex});
+    let finalLayer=A;
+    if(tracking&&c.blobCount>0){
+      const b=scene.blob,prevMask=targets.mask[maskIndex],mask=targets.mask[1-maskIndex],prevState=targets.state[stateIndex],state=targets.state[1-stateIndex];
+      pass('mask',mask,{uResolution:res,uThresholdMin:c.blobThreshold/100,uPersistence:b.persistence},{uTexture:A.tex,uPrevious:prevMask.tex});
+      pass('peak',targets.peak[0],{uResolution:res},{uTexture:mask.tex});
+      pass('slots',state,{uResolution:res,uMaxBlobSize:b.size,uPersistence:b.persistence,uSmoothing:b.smoothing,uBlobCount:c.blobCount},{uTexture:targets.peak[0].tex,uPrevious:prevState.tex});
+      pass('marks',B,{uResolution:res,uColor:rgb(c.highlight),uBlobCount:c.blobCount,uLineWidth:b.lineWidth,uFill:b.fill,uMaxDistance:c.connectionDistance/100,
+        uLabelSize:b.labelScale,uLineType:{int:c.connections?4:2},uLineStyle:{int:b.lineStyle},uLabelStyle:{int:c.labels?3:0}},{uTexture:state.tex,uBackground:A.tex,uFontAtlas:textures.font});
+      maskIndex=1-maskIndex;stateIndex=1-stateIndex;finalLayer=B;
     }
-    gl.bindFramebuffer(gl.FRAMEBUFFER,signalBuffer);
-    gl.viewport(0,0,w,h);gl.useProgram(program);
-    const loc=name=>uniforms[name]??(uniforms[name]=gl.getUniformLocation(program,name));
-    gl.uniform2f(loc('res'),w,h);gl.uniform2f(loc('pointer'),px,py);
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,noiseTexture);
-    const values={time:clock,flow:config.flow/100,noiseSpeed:config.noiseSpeed/100,partitionSpeed:config.partitionSpeed/100,dither:config.dither/100,ditherSpeed:config.ditherSpeed/100,scale:config.scale/100,density:config.density/100,grain:config.grain/100,gradient:config.gradient/100,bandHeight:config.height/100,strength,response:config.response/100,dpr,intro:entry()};
-    Object.entries(values).forEach(([name,value])=>gl.uniform1f(loc(name),value));
-    for(const [name,key]of [['background','background'],['ink','color'],['highlight','highlight']])gl.uniform3fv(loc(name),rgb(config[key]));
-    gl.drawArrays(gl.TRIANGLES,0,3);
-    analyzeSignal(rect.width,rect.height);
-    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.useProgram(outlineProgram);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,signalTexture);
-    const out=name=>outlineUniforms[name]??(outlineUniforms[name]=gl.getUniformLocation(outlineProgram,name));
-    gl.uniform1i(out('signal'),1);gl.uniform2f(out('resolution'),w,h);
-    gl.uniform1f(out('pixel'),Math.max(1,dpr*Math.max(.42,Math.min(rect.width/1100,rect.height/650)*config.scale/100)*1.5));gl.uniform1f(out('detail'),Math.max(config.grain,config.dither)/100);
-    gl.uniform3fv(out('background'),rgb(config.background));gl.uniform3fv(out('ink'),rgb(config.color));
-    gl.drawArrays(gl.TRIANGLES,0,3);tracking(rect.width,rect.height,dpr);
-    const running=!paused&&(config.autoplay||entry()<1)&&visible&&!document.hidden&&!media.matches&&(config.speed>0||entry()<1);
-    root.dataset.motion=active?(media.matches?'reduced':'active'):(running?'running':(raf?'settling':'idle'));
-    root.dataset.running=String(running);
-    root.dataset.paused=String(paused);root.dataset.visible=String(visible);root.dataset.reduced=String(media.matches);
-    root.dataset.time=clock.toFixed(4);root.dataset.strength=strength.toFixed(4);root.dataset.frame=String(++frame);root.dataset.entrance=entry().toFixed(4);root.dataset.trackedRegions=String(lastTrackers.length);
+    const o=scene.outline;
+    pass('outline',null,{uResolution:res,uArtboard:art,uColor:rgb(c.outline),uThickness:c.outlineThickness/100,uThreshold:o.threshold,
+      uSoftness:o.softness,uIntensity:o.intensity,uMix:c.outlineOpacity/100},{uTexture:finalLayer.tex});
+    const running=isRunning();
+    root.dataset.motion=active?(media.matches?'reduced':'active'):(running?'running':'idle');
+    root.dataset.running=String(running);root.dataset.paused=String(paused);root.dataset.visible=String(visible);root.dataset.reduced=String(media.matches);
+    root.dataset.time=clock.toFixed(4);root.dataset.frame=String(++frame);
+  }
+  const isRunning=()=>!paused&&config.autoplay&&visible&&!document.hidden&&!media.matches&&config.speed>0;
+  function follow(){
+    // Circle "Track mouse 100%, Momentum 100%": two halvings per frame → 1/8 of the remaining distance.
+    if(!moved)return false;const dx=target[0]-mouse[0],dy=target[1]-mouse[1];
+    if(Math.abs(dx)<.0005&&Math.abs(dy)<.0005){mouse=[...target];return false;}
+    mouse=[mouse[0]+dx/8,mouse[1]+dy/8];return true;
   }
   function tick(now){
-    raf=0;if(disposed||lost||!program||document.hidden||!visible)return;
-    const dt=Math.min(.05,(now-last)/1000);last=now;const k=1-Math.exp(-dt*10);
-    px+=(tx-px)*k;py+=(ty-py)*k;strength+=((active?1:0)-strength)*k;
-    const running=!paused&&(config.autoplay||entry()<1);
-    if(running||active){clock+=dt*config.speed/60;age+=dt;}
-    else clock*=Math.exp(-dt*12);
-    const moving=(running&&(config.speed>0||entry()<1))||active||strength>.001||(!running&&clock>.001);
-    if(moving)raf=requestAnimationFrame(tick);else{strength=0;if(!running)clock=0;px=py=tx=ty=.5;}
-    draw();
+    raf=0;if(disposed||lost||!gl||document.hidden||!visible)return;
+    if(now-lastRender<15.5){raf=requestAnimationFrame(tick);return;}
+    const dt=Math.min(.05,(now-last)/1000);last=lastRender=now;
+    const running=isRunning(),animate=running||(active&&!media.matches&&config.speed>0);
+    if(animate)clock+=dt*config.speed/100;
+    const following=follow();
+    if(animate||following){draw();raf=requestAnimationFrame(tick);}
   }
   function wake(){
     visible=onScreen();
-    if(disposed||lost||!program||document.hidden||!visible)return;
-    if(media.matches){cancelAnimationFrame(raf);raf=0;clock=0;strength=active?1:0;px=tx;py=ty;draw();return;}
-    if(!raf){last=performance.now();raf=requestAnimationFrame(tick);}
+    if(disposed||lost||!gl||document.hidden||!visible)return;
+    if(media.matches){cancelAnimationFrame(raf);raf=0;mouse=[...target];draw();return;}
+    if(!raf){last=performance.now();lastRender=0;raf=requestAnimationFrame(tick);}
   }
   function onScreen(){
     const rect=root.getBoundingClientRect();
     return root.isConnected&&rect.width>0&&rect.height>0&&rect.bottom>0&&rect.right>0&&rect.top<innerHeight&&rect.left<innerWidth;
   }
   function point(event){
-    const rect=root.getBoundingClientRect();tx=Math.max(0,Math.min(1,(event.clientX-rect.left)/Math.max(1,rect.width)));ty=Math.max(0,Math.min(1,(event.clientY-rect.top)/Math.max(1,rect.height)));
-    active=true;keyDown=false;if(config.autoplay)paused=false;wake();
+    const rect=root.getBoundingClientRect();
+    target=[Math.max(0,Math.min(1,(event.clientX-rect.left)/Math.max(1,rect.width))),Math.max(0,Math.min(1,1-(event.clientY-rect.top)/Math.max(1,rect.height)))];
+    if(!moved){moved=true;mouse=[...target];}
+    if(config.autoplay)paused=false;active=true;wake();
   }
-  function leave(){active=keyDown=false;wake();}
+  function restoreInitial(){clock=0;moved=false;mouse=[.5,.5];target=[.5,.5];clearTracking();}
+  function leave(){
+    active=false;
+    // Hover-only mode (cover, or 持续运动 off): leaving returns to the exact first frame.
+    if(!config.autoplay||paused){cancelAnimationFrame(raf);raf=0;restoreInitial();draw();return;}
+    wake();
+  }
   function releaseTouch(){const id=touchId;touchId=null;if(id!==null&&root.hasPointerCapture(id))root.releasePointerCapture(id);}
-  function clearInteraction(){releaseTouch();active=keyDown=false;tx=ty=.5;}
-  function reset(){clearInteraction();clearTracking();paused=true;cancelAnimationFrame(raf);raf=0;clock=strength=0;age=config.entranceDuration/1000;px=py=.5;draw();}
-  function replay(){if(disposed)return;clearInteraction();clearTracking();clock=strength=age=0;paused=false;draw();wake();}
+  function reset(){releaseTouch();active=false;paused=true;cancelAnimationFrame(raf);raf=0;restoreInitial();draw();}
+  function replay(){if(disposed)return;releaseTouch();active=false;restoreInitial();paused=false;draw();wake();}
   function play(){if(disposed)return;paused=false;wake();}
-  function pause(){if(disposed)return;paused=true;clearInteraction();cancelAnimationFrame(raf);raf=0;strength=0;draw();}
+  function pause(){if(disposed)return;paused=true;cancelAnimationFrame(raf);raf=0;draw();}
   function update(patch={}){
     if(disposed)return;
     Object.entries(patch).forEach(([key,value])=>{
       if(limits[key]&&Number.isFinite(value))config[key]=Math.max(limits[key][0],Math.min(limits[key][1],value));
-      else if(['background','color','highlight'].includes(key)&&/^#[\da-f]{6}$/i.test(value))config[key]=value;
-      else if(['connections','autoplay'].includes(key)&&typeof value==='boolean')config[key]=value;
+      else if(colorKeys.includes(key)&&/^#[\da-f]{6}$/i.test(value))config[key]=value.toLowerCase();
+      else if(flagKeys.includes(key)&&typeof value==='boolean')config[key]=value;
     });
     if(typeof patch.autoplay==='boolean')paused=!patch.autoplay;
-    root.style.setProperty('--mosaic-background',config.background);clearInteraction();strength=0;px=py=.5;draw();wake();
+    root.style.setProperty('--mosaic-background',config.background);draw();wake();
+  }
+  function trackers(){
+    if(!gl||!tracking||!targets.state)return [];
+    const data=new Float32Array(64),rect=root.getBoundingClientRect();
+    gl.bindFramebuffer(gl.FRAMEBUFFER,targets.state[stateIndex].fbo);gl.readPixels(0,0,16,1,gl.RGBA,gl.FLOAT,data);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    const list=[];for(let i=0;i<Math.min(16,config.blobCount);i++){const [x,y,size,confidence]=data.slice(i*4,i*4+4);
+      if(x>=0&&size>=.01&&confidence>=.1)list.push({id:i,x:x*rect.width,y:(1-y)*rect.height,u:x,v:y,size,label:Math.min(.9999,size*2),confidence});}
+    return list;
   }
   listen(root,'pointerenter',event=>{if(event.pointerType==='mouse')point(event);});
   listen(root,'pointermove',event=>{if(event.pointerType==='mouse'||event.pointerId===touchId)point(event);});
   listen(root,'pointerdown',event=>{if(event.button!==0)return;if(event.pointerType!=='mouse'){touchId=event.pointerId;root.setPointerCapture(touchId);}point(event);});
   listen(root,'pointerleave',()=>{if(touchId===null)leave();});
   listen(root,'pointerup',event=>{if(event.pointerId===touchId){releaseTouch();leave();}});
-  listen(root,'pointercancel',()=>{clearInteraction();leave();});listen(root,'lostpointercapture',()=>{if(touchId!==null){touchId=null;leave();}});
-  listen(root,'keydown',event=>{if(!['Enter',' '].includes(event.key))return;event.preventDefault();if(event.repeat)return;keyDown=active=true;if(config.autoplay)paused=false;tx=ty=.5;wake();});
-  listen(root,'keyup',event=>{if(keyDown&&['Enter',' '].includes(event.key)){event.preventDefault();leave();}});
-  listen(root,'blur',()=>{clearInteraction();leave();});listen(window,'blur',()=>{clearInteraction();leave();});listen(window,'pagehide',pause);
-  listen(media,'change',()=>{cancelAnimationFrame(raf);raf=0;clearInteraction();strength=clock=0;draw();wake();});
-  listen(document,'visibilitychange',()=>{clearInteraction();strength=0;cancelAnimationFrame(raf);raf=0;if(!document.hidden){draw();wake();}});
-  listen(canvas,'webglcontextlost',event=>{event.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0;fallback('WebGL 上下文已丢失，等待恢复。');});
-  listen(canvas,'webglcontextrestored',()=>{if(disposed)return;lost=false;release();setup();clearInteraction();strength=0;draw();wake();});
+  listen(root,'pointercancel',()=>{releaseTouch();leave();});listen(root,'lostpointercapture',()=>{if(touchId!==null){touchId=null;leave();}});
+  listen(window,'blur',()=>{if(active)leave();});listen(window,'pagehide',pause);
+  listen(media,'change',()=>{cancelAnimationFrame(raf);raf=0;draw();wake();});
+  listen(document,'visibilitychange',()=>{cancelAnimationFrame(raf);raf=0;if(!document.hidden){draw();wake();}});
+  listen(canvas,'webglcontextlost',event=>{event.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0;programs={};textures={};targets={};sizeKey='';fallback('WebGL 上下文已丢失，等待恢复。');});
+  listen(canvas,'webglcontextrestored',()=>{if(disposed)return;lost=false;setup();restoreInitial();draw();wake();});
   const resize=new ResizeObserver(()=>{draw();wake();});resize.observe(root);
-  // Observer deliveries can describe an earlier layout after resize or a rapid
-  // scroll/restore. Recheck the live bounds before parking a visible canvas.
-  const viewport=new IntersectionObserver(()=>{visible=onScreen();if(visible){draw();wake();}else{clearInteraction();strength=0;cancelAnimationFrame(raf);raf=0;}});viewport.observe(root);
+  const viewport=new IntersectionObserver(()=>{visible=onScreen();if(visible){draw();wake();}else{cancelAnimationFrame(raf);raf=0;}});viewport.observe(root);
   function destroy(){
-    if(disposed)return;reset();disposed=true;resize.disconnect();viewport.disconnect();listeners.splice(0).forEach(remove=>remove());release();canvas.remove();overlay.remove();root.querySelector('.mosaic-fallback')?.remove();
+    if(disposed)return;cancelAnimationFrame(raf);raf=0;releaseTouch();disposed=true;resize.disconnect();viewport.disconnect();listeners.splice(0).forEach(remove=>remove());
+    release();gl?.getExtension('WEBGL_lose_context')?.loseContext();gl=null;canvas.remove();root.querySelector('.mosaic-fallback')?.remove();
     if(originalTab===null)root.removeAttribute('tabindex');else root.setAttribute('tabindex',originalTab);
     root.dataset.motion='destroyed';if(root.libraryComponent===api)delete root.libraryComponent;
   }
-  const api={update,reset,replay,play,pause,destroy,getConfig:()=>({...config}),getRegions:()=>lastRegions.map(p=>({...p})),getTrackingCells:()=>trackingCells.map(p=>({...p})),getTrackers:()=>lastTrackers.map(p=>({...p,box:{...p.box}}))};setup();update(options);root.libraryComponent=api;
-  document.fonts?.ready.then(()=>{if(!disposed)draw();});return api;
+  const api={update,reset,replay,play,pause,destroy,getConfig:()=>({...config}),getTrackers:trackers,getScene:()=>JSON.parse(JSON.stringify(scene))};
+  setup();update(options);root.libraryComponent=api;
+  return api;
 };
-document.querySelectorAll(".library-data-mosaic").forEach(root => mountDataMosaic(root,{"background":"#000000","color":"#48c9fb","highlight":"#ddd3ff","speed":60,"flow":27,"noiseSpeed":10,"partitionSpeed":17,"dither":39,"ditherSpeed":50,"scale":155,"density":70,"grain":80,"gradient":89,"height":66,"tracking":5,"connections":false,"connectionBrightness":131,"response":35,"autoplay":true,"entranceDuration":1500}));
+document.querySelectorAll(".library-data-mosaic").forEach(root => mountDataMosaic(root,{"background":"#000000","color":"#48c9fb","glow":"#05a6ec","highlight":"#ddd3ff","outline":"#00a7da","speed":100,"noiseScale":535,"noiseDrift":27,"noiseSpeed":10,"threshold":90,"mondrianAmount":82,"mondrianCurve":98,"mondrianSpeed":17,"ditherMix":38,"ditherSpeed":50,"glowRadius":18.6,"glowMix":27,"bandPosition":32,"bandRadius":38.4,"blobCount":5,"blobThreshold":55,"connectionDistance":50,"outlineThickness":39,"outlineOpacity":68,"connections":false,"labels":true,"autoplay":true}));
 })();
 </script>
 ```

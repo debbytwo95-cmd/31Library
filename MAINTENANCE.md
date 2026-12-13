@@ -1,5 +1,7 @@
 # 新增与维护清单
 
+标签输入专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/tag-input.browser.cjs`，覆盖双索引输入分类、搜索与筛选、封面真实输入和移出复位，正常动效下的镜像文字转移、标签底色生长、退出缩小模糊、布局补位、重复轻推、折行高度及结束；另测键盘选择删除、真实列表粘贴、IME、禁用与减少动态效果，当前标签／参数／主题交付、静态下载、独立离线双实例、受控值／transform、动画中销毁与重挂载、宽窄屏和触屏取消。Windows 附件粘贴另运行 `node scripts/tag-input-clipboard.browser.cjs`。报告和截图位于 `output/tag-input/`。
+
 通知铃铛专项：构建并启动或复用 `npm run preview` 后，运行 `node scripts/notification-bell.browser.cjs`，检查双索引的按钮分类、搜索与筛选、封面真实移入及复位、正常摆铃／铃舌／声波／数字上卷、清零吞入和静止结束、连续反转、键盘与触屏取消、主题与参数重置、固定底栏、当前代码文档及实际提示词、静态下载、独立双实例与销毁重挂载、减少动态效果及资源请求。图标使用用户提供的 `assets/icons/bell-ringing-02.svg`，专项核对预览与独立交付使用相同路径和 1.5 描边。Windows 原生附件另运行 `node scripts/notification-bell-clipboard.browser.cjs`；报告与截图位于 `output/notification-bell/`。
 
 渐变区块转场专项：构建并启动或复用 `npm run preview` 后，运行 `node scripts/gradient-section.browser.cjs`。覆盖双索引区块导航与区块转场分组、搜索和筛选、封面真实移入及复位、正常滚动转场的初态／中间态／末态和反向回溯、键盘与触屏、参数主题重置、当前参数代码文档和实际提示词、静态下载、离线双实例隔离与销毁、减少动态效果、宽窄屏和固定底栏。Windows 原生 Ctrl+V 附件另运行 `node scripts/gradient-section-clipboard.browser.cjs`。结果位于 `output/gradient-section/`。并行制作时可用 `npm run build -- --outDir output/gradient-section/site` 建立独立构建，按实际预览端口运行 `node scripts/gradient-section.browser.cjs <HTTP根地址> output/gradient-section/site`，全站复核可运行 `npm run test:browser -- output/gradient-section/site`。
@@ -121,6 +123,4 @@ Windows 文件剪贴板由 `scripts/file-clipboard.mjs` 接入 Vite 开发与预
 
 像素流光按钮专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/pixel-button.browser.cjs`，验证双索引搜索、分类与筛选，真实封面交互及复位，悬停前后持续循环的描边及 72° / 288° 亮弧范围、偏底部与两端的 8px 外扩裁切内光晕、On Hover / Always 两种像素模式及切换、径向显现、闪烁、点击涟漪与收敛，Get Started 默认文字、键盘与 390px 触屏取消，当前参数代码文档与提示词、离线双实例与销毁、减少动态效果和资源加载。Windows 原生附件粘贴另运行 `node scripts/pixel-button-clipboard.browser.cjs`。报告与截图位于 `output/pixel-button/`。
 
-数据马赛克专项：构建并启动或复用 npm run preview 后运行 node scripts/data-mosaic.browser.cjs，覆盖双索引分类、搜索与筛选、黑色封面真实交互与跳转、关闭噪点后的真实几何边界位移、固定分块内部 Perlin 纹理的向右相关性、蓝噪抖色独立变化与关闭全部时钟后的完全冻结、真实GPU采样网格的帧差、目标保持与重新选择及格内信号重心缓动、方块内部渐变的独立像素剖面、黑色间隙上的独立柔光、明亮间歇数据连线的独立像素测量与暂停复位、键盘和手机触屏取消、参数与主题、固定底栏、当前代码文档及提示词、离线双实例与销毁重挂载、减少动态效果和资源请求。录屏68帧成熟阶段的亮度、颗粒、尺寸及帧间位移校准见组件 REFERENCE.md。Windows 原生文件附件粘贴运行 node scripts/data-mosaic-clipboard.browser.cjs；报告与截图位于 output/data-mosaic/。
-
-数据马赛克录屏入场与亮区注册：专项脚本同时验证约 1.5s 中心颗粒显现与重播、锚定分区的实际边界变化、getTrackers 与 getRegions 的区域绑定，以及节点附近真实 GPU 亮度；原视频观察时间点与推断边界见该项目 REFERENCE.md。
+数据马赛克专项：构建并启动或复用 npm run preview 后运行 node scripts/data-mosaic.browser.cjs，覆盖双索引分类、搜索与筛选、黑色封面真实移入运动与移出后回到首帧、两种跳转、WebGL2 七层输出、按 60fps 时钟推进的右向漂移速度、录屏亮度分布对照、追踪槽位与方点连线、光晕跟随指针、参数与主题、固定底栏、当前代码文档及提示词、重置与重播、离线双实例与销毁重挂载、减少动态效果、离开视口暂停和手机触控。图层依据与统计对照见组件 REFERENCE.md。Windows 原生文件附件粘贴运行 node scripts/data-mosaic-clipboard.browser.cjs；报告与截图位于 output/data-mosaic/。
