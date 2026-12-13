@@ -33,11 +33,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>GOO MORPH · 液态文字变形</span><span class="tag">自动轮换</span></div>
-        <div class="title-row"><h1>Goo Morph<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让文字，融成下一个想法。<span>旧词模糊散开，新词凝聚成形，在同一个中心液态交融。</span></p>
-      </section>
       <section class="workspace" aria-label="液态文字变形工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -54,6 +49,11 @@ useStudioRuntime([
           <CodePanel filename="goo-morph.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="液态文字变形参数">
+          <section class="intro">
+            <div class="eyebrow"><span>GOO MORPH · 液态文字变形</span><span class="tag">自动轮换</span></div>
+            <div class="title-row"><h1>Goo Morph<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让文字，融成下一个想法。<span>旧词模糊散开，新词凝聚成形，在同一个中心液态交融。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">词组自动循环变形，无需点击；可调节停留时间与变形节奏。</p>
           <div class="range-control"><label for="words">轮换词组（逗号分隔）</label><input id="words" type="text" value="Ideas, Sketches, Designs, Products" maxlength="500" aria-describedby="words-help"></div>

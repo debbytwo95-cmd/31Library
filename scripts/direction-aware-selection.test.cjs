@@ -32,7 +32,7 @@ test('idle instances stay still; real selection travels, settles and resets inde
     const env=environment(),a=new Element(),b=new Element(),first=env.api.mount(a),second=env.api.mount(b);
     const words=a.querySelectorAll('.das-word'),other=b.querySelectorAll('.das-word');
     assert.deepEqual(words.map(word=>word.querySelector('.das-label').textContent),['Evelyn Gao','31Library']);assert.equal(env.frames.size,0);
-    assert.equal(words[1].querySelector('.das-project-icon').src,'../../../../assets/icons/site-logo.png');assert.equal(a.querySelectorAll('.das-break').length,1);
+    assert.equal(words[1].querySelector('.das-project-icon').src,'../../../../assets/icons/31logo.png');assert.equal(a.querySelectorAll('.das-break').length,1);
     assert.equal(words[0].querySelector('.das-hint-text').textContent,'hover here');assert.equal(a.querySelectorAll('.das-fill').length,0);
     over(a,words[0]);assert.equal(words[0].dataset.entry,'left');assert.equal(other[0].dataset.selected,'false');
     words[1].rect={left:90,top:0,width:45,height:51,right:135,bottom:51};over(a,words[1],136,25);

@@ -30,11 +30,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>WEIGHT WAVE · 字重波浪</span><span class="tag">指针跟随</span></div>
-        <div class="title-row"><h1>Weight Wave<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让文字，感知你的靠近。<span>指针附近的字母变粗、变亮，弹簧带动波峰轻轻流过。</span></p>
-      </section>
       <section class="workspace" aria-label="字重波浪工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -45,6 +40,11 @@ useStudioRuntime([
           <CodePanel filename="weight-wave.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="Inter Variable · 原生 JavaScript" />
         </div>
         <SettingsPanel aria-label="字重波浪参数">
+          <section class="intro">
+            <div class="eyebrow"><span>WEIGHT WAVE · 字重波浪</span><span class="tag">指针跟随</span></div>
+            <div class="title-row"><h1>Weight Wave<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让文字，感知你的靠近。<span>指针附近的字母变粗、变亮，弹簧带动波峰轻轻流过。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">闲置时自动左右扫动，鼠标经过时跟随指针，移开后继续播放。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" value="Feel the weight" maxlength="80"></div>

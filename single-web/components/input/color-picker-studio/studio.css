@@ -15,6 +15,7 @@ html:not([data-cover]) .main-shell .workspace .stage > .field { display:grid;pla
 html[data-cover] .stage { --cover-component-height:400px; }
 html[data-cover] .field { display:grid;place-items:center; }
 html[data-cover] .cp-float { filter:none; }
+html[data-cover] .picker-seat { width:304px;height:460px;zoom:var(--cover-picker-scale,1); }
 @media(max-width:759px) {
     .title-row { height:auto;padding:19px 0 16px; }
     .intro h1 { white-space:normal;font-size:clamp(34px,8vw,64px); }

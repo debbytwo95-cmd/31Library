@@ -8,6 +8,7 @@
 .settings-intro { margin:0 0 18px; }
 .principles { height:auto;min-height:230px; }
 html[data-cover] .stage { --cover-component-height:255px; }
+html[data-cover] .field { padding:16px 12px; }
 @media(max-width:600px) {
     .intro h1 { font-size:36px;letter-spacing:-1.6px; }
     .field { padding:54px 12px; }

@@ -8,13 +8,13 @@ export function useSite() {
 }
 
 export function createSite(root, entry, initialSection = 'components') {
-  const category = entry.startsWith('single-web/components/') ? entry.split('/')[2] : null;
-  const section = entry.includes('/motion-lab/') ? 'lab' : initialSection;
+  const category = /^single-web\/(components|blocks)\//.test(entry) && !entry.endsWith('/components/index.html') ? entry.split('/')[2] : null;
+  const section = entry.includes('/motion-lab/') ? 'lab' : entry.startsWith('single-web/blocks/') ? 'blocks' : initialSection;
   const href = relative => new URL(relative, root).href;
   const sectionHref = (name, restore = false) => {
     const url = new URL(name === 'components' ? 'single-web/components/index.html' : 'index.html', root);
     url.searchParams.set('section', name);
-    if (name === 'components' && category) url.searchParams.set('category', category);
+    if (name === section && category) url.searchParams.set('category', category);
     if (restore && typeof sessionStorage !== 'undefined') {
       try {
         const saved = JSON.parse(sessionStorage.getItem('31library:catalog:' + root.pathname));

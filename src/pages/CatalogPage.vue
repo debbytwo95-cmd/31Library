@@ -19,7 +19,12 @@ let saved;
 try { saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch { /* Optional storage. */ }
 const lab = computed(() => site.section.value === 'lab');
 const sectionItems = computed(() => entries.filter(item => item.section === site.section.value));
-const categories = computed(() => site.section.value === 'components' && componentCategories.length ? componentCategories : [{ id: 'all', label: lab.value ? '全部实验' : '全部区块' }]);
+const categories = computed(() => {
+  if (site.section.value === 'components' && componentCategories.length) return componentCategories;
+  const all = { id: 'all', label: lab.value ? '全部实验' : '全部区块' };
+  if (lab.value) return [all];
+  return [all, ...new Map(sectionItems.value.filter(item => item.category).map(item => [item.category, { id: item.category, label: item.categoryLabel || item.category }])).values()];
+});
 const heading = computed(() => categories.value.find(item => item.id === category.value)?.label || categories.value[0].label);
 const filters = computed(() => lab.value ? [...new Set(sectionItems.value.flatMap(item => item.technologies))].map(id => [id, id]) : Object.entries(interactions));
 const items = computed(() => {

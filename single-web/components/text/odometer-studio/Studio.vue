@@ -21,11 +21,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Odometer" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>ODOMETER · 里程表数字</span><span class="tag">逐位弹簧</span></div>
-        <div class="title-row"><h1>Odometer<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">每一次变化，都有自己的节奏。<span>数字沿浅鼓面滚动，进位依次向左传递，位宽随数值轻轻舒展。</span></p>
-      </section>
       <section class="workspace" aria-label="里程表数字工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -36,6 +31,11 @@ useStudioRuntime([
           <CodePanel filename="odometer.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="逐位弹簧 · 原生运行时" />
         </div>
         <SettingsPanel aria-label="里程表数字参数">
+          <section class="intro">
+            <div class="eyebrow"><span>ODOMETER · 里程表数字</span><span class="tag">逐位弹簧</span></div>
+            <div class="title-row"><h1>Odometer<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">每一次变化，都有自己的节奏。<span>数字沿浅鼓面滚动，进位依次向左传递，位宽随数值轻轻舒展。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">点击数字增加一次。修改参数后静止显示初始值，等待下一次操作。</p>
           <div class="range-control"><label for="startValue">初始数值</label><input id="startValue" type="number" min="0" max="999999" step="1" value="48210"></div>

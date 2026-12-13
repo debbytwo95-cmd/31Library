@@ -18,11 +18,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Shader Button" category="按钮" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="intro">
-          <div class="eyebrow"><span>SHADER BUTTON · 液态渐变按钮</span><span class="tag">液态流动 · hover / press</span></div>
-          <div class="title-row"><h1>Shader Button<span class="title-period">.</span></h1></div>
-          <p class="intro-copy">把流动的光，封进一枚按钮。<span>黄绿色带持续流动，悬停时柔和收暗。</span></p>
-        </section>
         <section class="workspace" aria-label="液态渐变按钮工作台">
           <div class="demo-column">
             <StudioToolbar />
@@ -40,6 +35,11 @@ useStudioRuntime([
             <CodePanel filename="shader-button.html" technology="HTML · CSS · WebGL 2" note="组件代码同步当前参数" detail="GLSL · JavaScript" />
           </div>
           <SettingsPanel aria-label="液态渐变按钮参数">
+            <section class="intro">
+              <div class="eyebrow"><span>SHADER BUTTON · 液态渐变按钮</span><span class="tag">液态流动 · hover / press</span></div>
+              <div class="title-row"><h1>Shader Button<span class="title-period">.</span></h1></div>
+              <p class="intro-copy">把流动的光，封进一枚按钮。<span>黄绿色带持续流动，悬停时柔和收暗。</span></p>
+            </section>
             <SettingsHeading />
             <p class="settings-intro">原始 Liquid Gradient 参数，实时渲染。</p>
             <label for="label">按钮文字</label><input id="label" type="text" maxlength="80" value="Shader Button">

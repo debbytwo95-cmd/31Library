@@ -20,11 +20,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Price Switch" category="输入" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="intro">
-          <div class="eyebrow"><span>PRICE SWITCH · 价格切换</span><span class="tag">点击交互 · press</span></div>
-          <div class="title-row"><h1>Price Switch<span class="title-period">.</span></h1></div>
-          <p class="intro-copy">一滑之间，选好你的方案。<span>免费、月付与年付，在双层胶囊中轻盈切换。</span></p>
-        </section>
         <section class="workspace" aria-label="价格切换工作台">
           <div class="demo-column">
             <StudioToolbar />
@@ -35,6 +30,11 @@ useStudioRuntime([
             <CodePanel filename="price-switch.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
           </div>
           <SettingsPanel aria-label="价格切换参数">
+            <section class="intro">
+              <div class="eyebrow"><span>PRICE SWITCH · 价格切换</span><span class="tag">点击交互 · press</span></div>
+              <div class="title-row"><h1>Price Switch<span class="title-period">.</span></h1></div>
+              <p class="intro-copy">一滑之间，选好你的方案。<span>免费、月付与年付，在双层胶囊中轻盈切换。</span></p>
+            </section>
             <SettingsHeading title="调试你的参数" />
             <p class="settings-intro">点击方案切换，调整文案、尺寸与弹簧节奏。</p>
             <div class="text-control"><label for="freeLabel">免费方案<input id="freeLabel" type="text" maxlength="24" value="Free"></label></div>

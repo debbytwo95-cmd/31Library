@@ -1,0 +1,39 @@
+.library-gradient-section {
+    --gs-paper: #f0f1eb;
+    --gs-ink: #121312;
+    --gs-height: 520px;
+    position: relative;
+    width: 100%;
+    height: var(--gs-height);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #a6aa9e transparent;
+    background: var(--gs-paper);
+    color: var(--gs-ink);
+    font-family: Inter, sans-serif;
+    isolation: isolate;
+    touch-action: pan-y;
+    border-radius: 12px;
+}
+.library-gradient-section:focus-visible { outline: 2px solid #64775a; outline-offset: -4px; }
+.library-gradient-section .gs-track { position: relative; height: 300%; }
+.library-gradient-section .gs-viewport { position: sticky; top: 0; height: var(--gs-height); overflow: hidden; }
+.library-gradient-section .gs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.library-gradient-section .gs-chapter { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 4vw, 42px); }
+.library-gradient-section .gs-title { margin: 0; font: 400 clamp(26px, 3vw, 40px)/.95 Georgia, 'Times New Roman', serif; letter-spacing: -.055em; }
+.library-gradient-section .gs-title span { display: block; opacity: .43; }
+.library-gradient-section .gs-bottom { display: flex; align-items: end; justify-content: space-between; gap: 22px; }
+.library-gradient-section .gs-caption { max-width: 170px; margin: 0; font: 400 11px/1.5 Inter, sans-serif; letter-spacing: -.02em; }
+.library-gradient-section .gs-next { border: 0; border-radius: 999px; padding: 13px 18px; background: var(--gs-ink); color: var(--gs-paper); font: 500 11px/1 Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+.library-gradient-section .gs-next:focus-visible { outline: 2px solid #64775a; outline-offset: 4px; }
+.library-gradient-section .gs-next:hover { opacity: .8; }
+.library-gradient-section .gs-second { justify-content: end; }
+.library-gradient-section .gs-first .gs-bottom { margin-top: auto; }
+@media (max-width: 500px) {
+    .library-gradient-section .gs-chapter { padding: 24px; }
+    .library-gradient-section .gs-bottom { flex-wrap: wrap; }
+    .library-gradient-section .gs-title { font-size: 28px; }
+    .library-gradient-section .gs-caption { max-width: 130px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .library-gradient-section { scroll-behavior: auto; } }

@@ -30,11 +30,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>BLUR REVEAL · 模糊显现</span><span class="tag">自动 / 悬停 / 点击</span></div>
-        <div class="title-row"><h1>Blur Reveal<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让想法，慢慢清晰。<span>一束柔焦从左向右掠过，文字逐字显现，轻盈落定。</span></p>
-      </section>
       <section class="workspace" aria-label="模糊显现工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -49,6 +44,11 @@ useStudioRuntime([
           <CodePanel filename="blur-reveal.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="模糊显现参数">
+          <section class="intro">
+            <div class="eyebrow"><span>BLUR REVEAL · 模糊显现</span><span class="tag">自动 / 悬停 / 点击</span></div>
+            <div class="title-row"><h1>Blur Reveal<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让想法，慢慢清晰。<span>一束柔焦从左向右掠过，文字逐字显现，轻盈落定。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">无需点击，文字自动循环显现；悬停、点击或键盘可立即重播。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" value="Coming into focus" maxlength="160"></div>

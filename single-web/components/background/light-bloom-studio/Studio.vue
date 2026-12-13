@@ -25,7 +25,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Light Bloom" category="背景" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span>LIGHT BLOOM · 边缘光晕</span><span class="tag">悬停 / 按压</span></div><div class="title-row"><h1>Light Bloom</h1></div><p class="intro-copy">让光，从边缘升起。<span>柔和紫色光晕与细腻光束，随真实指针呼吸、漂移。</span></p></section>
       <section class="workspace lab-workspace" data-category="background" aria-label="边缘光晕工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -36,6 +35,7 @@ useStudioRuntime([
           <CodePanel filename="light-bloom.html" technology="HTML · CSS · JavaScript · WebGL" note="当前参数与配色同步交付" detail="无需第三方运行库" />
         </div>
         <SettingsPanel aria-label="边缘光晕参数">
+          <section class="intro"><div class="eyebrow"><span>LIGHT BLOOM · 边缘光晕</span><span class="tag">悬停 / 按压</span></div><div class="title-row"><h1>Light Bloom</h1></div><p class="intro-copy">让光，从边缘升起。<span>柔和紫色光晕与细腻光束，随真实指针呼吸、漂移。</span></p></section>
           <SettingsHeading title="调试你的参数"><span class="settings-state" id="state">WebGL</span></SettingsHeading>
           <div class="bloom-controls">
             <div class="bloom-control"><label for="variant">光照模式</label><select id="variant"><option value="shafts">光束 Shafts</option><option value="bloom">柔光 Bloom</option></select></div>

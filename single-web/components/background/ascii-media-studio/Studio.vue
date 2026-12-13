@@ -19,7 +19,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="ASCII Media" category="背景" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span>ASCII MEDIA · 字符影像</span><span class="tag">悬停</span></div><div class="title-row"><h1>ASCII Media</h1></div><p class="intro-copy">把一张照片或一段视频印成一行行字符。<span>换素材，主体依然清楚。</span></p></section>
       <section class="workspace lab-workspace" data-category="background" aria-label="字符影像工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -29,6 +28,7 @@ useStudioRuntime([
           <CodePanel filename="ascii-media.html" technology="HTML · CSS · JavaScript · Canvas 2D" note="当前参数与画面同步交付" detail="无需第三方运行库" />
         </div>
         <SettingsPanel aria-label="字符影像参数">
+          <section class="intro"><div class="eyebrow"><span>ASCII MEDIA · 字符影像</span><span class="tag">悬停</span></div><div class="title-row"><h1>ASCII Media</h1></div><p class="intro-copy">把一张照片或一段视频印成一行行字符。<span>换素材，主体依然清楚。</span></p></section>
           <SettingsHeading title="调试你的参数"><span class="settings-state" id="state">Canvas 2D</span></SettingsHeading>
           <div class="lab-actions" role="group" aria-label="素材"><button id="upload" type="button" aria-describedby="media-name">上传图片或视频</button><button id="restore" type="button">恢复示例图片</button><input id="media-file" class="ascii-media-upload" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" tabindex="-1" aria-hidden="true"></div>
           <p class="ascii-media-file" id="media-name" role="status">素材：示例图片 · 橙色人影与白鸽</p>

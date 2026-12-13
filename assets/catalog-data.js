@@ -22,6 +22,92 @@ window.LibraryCatalog = [
     "href": "./single-web/components/input/combobox-studio/index.html"
   },
   {
+    "id": "amount-pad-studio",
+    "section": "components",
+    "category": "input",
+    "title": "Amount Pad · 金额输入",
+    "interactions": [
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "数字逐位落定、千分位平滑滑动，金额自动缩放适应宽度，超限数字变红并弹离。",
+    "source": "用户提供的 uibrik Amount Pad React 源码：https://uibrik.com/components/amount-pad。按附件的布局、字形标识与运动阶段适配 Vue 工作台及原生 DOM 弹簧；原站不可访问，未宣称核对实时预览。默认空金额，无自动输入或演示。",
+    "keywords": "金额 输入 数字 千分位 小数 限额 弹簧 amount pad money currency uibrik",
+    "previewHeight": 232,
+    "href": "./single-web/components/input/amount-pad-studio/index.html"
+  },
+  {
+    "id": "notification-bell-studio",
+    "section": "components",
+    "category": "button",
+    "title": "Notification Bell · 通知铃铛",
+    "interactions": [
+      "hover",
+      "press",
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "新增通知时铃身衰减摆动、铃舌滞后，角标轻跳并逐位上卷；读完后角标缩小落入铃中。",
+    "source": "用户提供的 uibrik Notification Bell React 源码：https://uibrik.com/components/notification-bell。以源码为依据适配 Vue 工作台及独立 DOM 动效运行时；原站未能访问，未宣称比对实时预览。数字改为原生逐位滚动，角标按用户后续要求缩小为 Inter 11px/600，默认按钮区域为 46px、图标放大为 28px；保留 650ms 摆动、40ms 铃舌延迟、声波及清零吞入阶段，无自动演示。使用用户补充的 assets/icons/bell-ringing-02.svg，按用户要求转回中心线描边并设为 1.5，声波裁切揭示、铃身轮廓微光适配原图标。",
+    "keywords": "通知 铃铛 未读 数字 角标 摆动 已读 notification bell badge uibrik",
+    "previewHeight": 232,
+    "href": "./single-web/components/button/notification-bell-studio/index.html"
+  },
+  {
+    "id": "data-mosaic-studio",
+    "section": "components",
+    "category": "background",
+    "title": "Data Mosaic · 数据马赛克",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "WebGL",
+      "GLSL",
+      "Canvas",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "黑底青蓝数据场，大小方块共享边界并横向重组，块内噪声流动、蓝噪抖色及 GPU 轮廓叠加间歇数据连线与鼠标光晕。",
+    "source": "Unicorn Studio Automations (Remix)：https://www.unicorn.studio/edit/o6gBpTC5eliilDPkuj2v?template=true。已逐层查看原编辑器及实时预览，抽样81个录屏帧，依据成熟阶段横移匹配和亮度统计重新校准。WebGL 双阶段绘制、共享边界分区、蓝噪阈值、数据追踪为独立实现；原场景JSON/GLSL未取得，不保证逐帧一致。用户要求持续运动，封面保留真实移入运动、移出静止，省略营销文字。",
+    "keywords": "背景 数据 马赛克 像素 矩形 噪点 抖色 追踪 蓝色 青色 data mosaic dither mondrian blob tracking automations unicorn",
+    "previewHeight": 340,
+    "href": "./single-web/components/background/data-mosaic-studio/index.html"
+  },
+  {
+    "id": "gradient-section-studio",
+    "section": "blocks",
+    "category": "section-transition",
+    "categoryLabel": "区块转场",
+    "title": "Gradient Section · 渐变区块转场",
+    "interactions": [
+      "hover",
+      "press",
+      "scroll"
+    ],
+    "technologies": [
+      "Vue",
+      "Canvas",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "滚动时苔绿曲面的中间与两侧错位拉伸，末段长弧独立回收、展平后退出；支持惯性跟随、反向回溯、键盘和触屏。",
+    "source": "Julian Fella 的 Gradient Section Transition：https://visualexplorer.app/p/one-of-my-favorite-animations-from-our-new-annnima-6c7ef6；原帖 https://x.com/juli_fella/status/2123482530040971658。根据可见循环视频独立实现明暗曲面与苔绿光晕，未取得原始源码，原始触发方式无法确认；采用真实滚动驱动，封面移入展开、移出复位，无闲置循环。",
+    "keywords": "区块 转场 渐变 柔边 曲面 苔绿 光晕 滚动 惯性 阻尼 gradient section transition inertia annnimate julian fella",
+    "previewHeight": 340,
+    "href": "./single-web/blocks/section-transition/gradient-section-studio/index.html"
+  },
+  {
     "id": "heater-logo-studio",
     "section": "components",
     "category": "background",
@@ -38,7 +124,7 @@ window.LibraryCatalog = [
       "CSS"
     ],
     "description": "从上到下逐渐变细、间隙逐渐扩大的横向灯丝，逐节点亮入场，叠加橙红热光、柔光、颗粒与重影。",
-    "source": "Aryna Livadari（@aryna）的 Unicorn Studio Scene / Animated logo as heater effect：https://www.unicorn.studio/dashboard/remix/5ci97b6SheXbBBMWLBh1。已核对 Electric Heater Mark 控制值及 GLSL：20 行、基准粗细 78%、渐变 77%、2.56s 入场、62.53ms 行错峰、细丝点燃并长粗后持续升温。使用用户确认的 assets/icons/site-logo.png；WebGL 1 适配的随机点火样本不保证逐帧相同，详情入场一次，封面真实移入触发，无闲置循环。",
+    "source": "Aryna Livadari（@aryna）的 Unicorn Studio Scene / Animated logo as heater effect：https://www.unicorn.studio/dashboard/remix/5ci97b6SheXbBBMWLBh1。已核对 Electric Heater Mark 控制值及 GLSL：20 行、基准粗细 78%、渐变 77%、2.56s 入场、62.53ms 行错峰、细丝点燃并长粗后持续升温。使用用户确认的 assets/icons/31logo.png；WebGL 1 适配的随机点火样本不保证逐帧相同，详情入场一次，封面真实移入触发，无闲置循环。",
     "keywords": "背景 标志 加热 热光 灯丝 光栅 光晕 橙红 heater logo glow thermal scanlines unicorn",
     "previewHeight": 340,
     "href": "./single-web/components/background/heater-logo-studio/index.html"
@@ -950,7 +1036,7 @@ window.LibraryCatalog = [
       "JavaScript"
     ],
     "description": "光从中央标志背后放射，印成等宽字符点阵并拖出光隙阴影；指针划过字符闪烁，点击发出字符涟漪。",
-    "source": "仓库内实现：原生 WebGL 1 两遍着色器，标志使用 assets/icons/site-logo.png",
+    "source": "仓库内实现：原生 WebGL 1 两遍着色器，标志使用 assets/icons/31logo.png",
     "keywords": "字符 ascii 光束 光冕 日冕 标志 阴影 点阵 涟漪 等宽 glyph corona light rays logo shader",
     "previewHeight": 180
   },

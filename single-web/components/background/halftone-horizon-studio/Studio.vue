@@ -29,13 +29,14 @@ useStudioRuntime([
 <div class="main-shell">
 <header class="topbar"><StudioBreadcrumbs title="Halftone Horizon" category="背景" /></header>
 <main><div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span class="tag">鼠标交互 · hover / press</span></div><div class="title-row"><h1>Halftone Horizon</h1></div><p class="intro-copy">让网点，融进一道地平线。深色、暖橙与微光之间，每一次经过都留下涟漪。</p></section>
 <section class="workspace lab-workspace" data-category="background" aria-label="Halftone Horizon 工作台">
 <div class="demo-column"><StudioToolbar><button id="replay-intro" class="horizon-replay" type="button"><img class="library-icon design-icon" data-library-icon="reset" src="../../../../assets/icons/reset.svg" width="13" height="13" alt="">重播入场</button></StudioToolbar>
 <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab"><div class="field"><div class="library-halftone-horizon" id="horizon" aria-label="半调地平线，移动指针查看透镜，点击发出涟漪"><canvas aria-hidden="true"></canvas></div></div></div>
 <CodePanel filename="halftone-horizon.html" technology="HTML · CSS · JavaScript" note="代码同步当前参数 · 无第三方依赖" detail="" />
 </div>
-<SettingsPanel aria-label="半调地平线参数"><SettingsHeading title="调试你的参数"><span id="state" class="settings-state">入场 2.4 s · WebGL</span></SettingsHeading>
+<SettingsPanel aria-label="半调地平线参数">
+  <section class="intro"><div class="eyebrow"><span class="tag">鼠标交互 · hover / press</span></div><div class="title-row"><h1>Halftone Horizon</h1></div><p class="intro-copy">让网点，融进一道地平线。深色、暖橙与微光之间，每一次经过都留下涟漪。</p></section>
+  <SettingsHeading title="调试你的参数"><span id="state" class="settings-state">入场 2.4 s · WebGL</span></SettingsHeading>
 <div class="horizon-controls"><label for="multicolor">多色渐变</label><input id="multicolor" type="checkbox"><label for="color" id="color-label">主色</label><input id="color" type="color" value="#f0602a">
 <label for="direction">暗部方向</label><select id="direction"><option value="top">顶部 top</option><option value="right">右侧 right</option><option value="bottom">底部 bottom</option><option value="left">左侧 left</option></select>
 <div class="horizon-palette" id="palette" hidden><label for="palette-0">色板 1 · 暗部</label><input id="palette-0" data-palette="0" type="color" value="#07060f"><label for="palette-1">色板 2</label><input id="palette-1" data-palette="1" type="color" value="#231a5c"><label for="palette-2">色板 3</label><input id="palette-2" data-palette="2" type="color" value="#6b3fc4"><label for="palette-3">色板 4</label><input id="palette-3" data-palette="3" type="color" value="#e2609a"><label for="palette-4">色板 5</label><input id="palette-4" data-palette="4" type="color" value="#ffc9a3"><label for="palette-5">色板 6 · 亮部</label><input id="palette-5" data-palette="5" type="color" value="#fff8ef"></div>

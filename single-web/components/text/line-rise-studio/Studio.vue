@@ -20,11 +20,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Line-by-line Rise" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>LINE-BY-LINE RISE · 逐行上升</span><span class="tag">悬停 / 点击</span></div>
-        <div class="title-row"><h1>Line-by-line Rise<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让每一行，依次抵达。<span>自然换行的文字，从各自的裁切窗口中逐行升起。</span></p>
-      </section>
       <section class="workspace" aria-label="逐行上升工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -39,6 +34,11 @@ useStudioRuntime([
           <CodePanel filename="line-rise.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生排版 · Web Animations API" />
         </div>
         <SettingsPanel aria-label="逐行上升参数">
+          <section class="intro">
+            <div class="eyebrow"><span>LINE-BY-LINE RISE · 逐行上升</span><span class="tag">悬停 / 点击</span></div>
+            <div class="title-row"><h1>Line-by-line Rise<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让每一行，依次抵达。<span>自然换行的文字，从各自的裁切窗口中逐行升起。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">悬停或点击文字重播；调整参数后保持静止，等待下一次操作。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" value="Good interfaces reveal themselves one line at a time." maxlength="400"></div>

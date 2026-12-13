@@ -20,11 +20,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Smoky Text" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>SMOKY TEXT · 烟雾文字</span><span class="tag">自动播放 / 悬停</span></div>
-        <div class="title-row"><h1>Smoky Text<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让文字，从烟里聚拢。<span>每个字母像一团散开的烟斜着飘来，在写字的过程中收成清晰的字形。</span></p>
-      </section>
       <section class="workspace" aria-label="烟雾文字工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -41,6 +36,11 @@ useStudioRuntime([
           <CodePanel filename="smoky-text.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="CSS 关键帧 · 原生 JavaScript" />
         </div>
         <SettingsPanel aria-label="烟雾文字参数">
+          <section class="intro">
+            <div class="eyebrow"><span>SMOKY TEXT · 烟雾文字</span><span class="tag">自动播放 / 悬停</span></div>
+            <div class="title-row"><h1>Smoky Text<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让文字，从烟里聚拢。<span>每个字母像一团散开的烟斜着飘来，在写字的过程中收成清晰的字形。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">打开页面自动播放一次；悬停或点击文字可再次播放，调整参数后保持静止。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" maxlength="300" value="SMOKY TEXT"></div>

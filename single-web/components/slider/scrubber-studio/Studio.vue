@@ -30,14 +30,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>SCRUBBER · 数值拖动滑块</span><span class="tag">指针与键盘 · hover / press / drag / input</span>
-        </div>
-        <div class="title-row">
-          <h1>Scrubber<span class="title-period">.</span></h1>
-        </div>
-        <p class="intro-copy">把数值，放在指尖。<span>刻度轻轻铺开，手柄随真实操作弹性显现。</span></p>
-      </section>
       <section class="workspace" aria-label="数值拖动滑块工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -59,6 +51,14 @@ useStudioRuntime([
           <CodePanel filename="scrubber.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="滑块参数">
+          <section class="intro">
+            <div class="eyebrow"><span>SCRUBBER · 数值拖动滑块</span><span class="tag">指针与键盘 · hover / press / drag / input</span>
+            </div>
+            <div class="title-row">
+              <h1>Scrubber<span class="title-period">.</span></h1>
+            </div>
+            <p class="intro-copy">把数值，放在指尖。<span>刻度轻轻铺开，手柄随真实操作弹性显现。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">范围决定边界，步长决定精度；小数位只影响显示，刻度只提供视觉参考。</p>
           <div class="range-control"><label for="label">控件名称</label><input id="label" type="text" maxlength="32"

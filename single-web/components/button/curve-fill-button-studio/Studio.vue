@@ -33,13 +33,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>CURVE FILL BUTTON · 曲线填充按钮</span><span class="tag">鼠标交互 · hover / press</span></div>
-        <div class="title-row">
-          <h1>Curve Fill Button<span class="title-period">.</span></h1>
-        </div>
-        <p class="intro-copy">从你经过的方向，填入一抹颜色。<span>弧线顺势推进，离开时沿指针方向退场。</span></p>
-      </section>
       <section id="playground" class="workspace" aria-label="曲线填充按钮工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -54,6 +47,13 @@ useStudioRuntime([
           <CodePanel filename="curve-fill-button.html" technology="HTML · CSS · JavaScript" note="参数与下方设置实时同步" detail="GSAP 3.15 · 字体内嵌" />
         </div>
         <SettingsPanel aria-label="动效参数">
+          <section class="intro">
+            <div class="eyebrow"><span>CURVE FILL BUTTON · 曲线填充按钮</span><span class="tag">鼠标交互 · hover / press</span></div>
+            <div class="title-row">
+              <h1>Curve Fill Button<span class="title-period">.</span></h1>
+            </div>
+            <p class="intro-copy">从你经过的方向，填入一抹颜色。<span>弧线顺势推进，离开时沿指针方向退场。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">保留弧线的柔软，调出合适的节奏。</p>
           <div class="preset-group" role="group" aria-label="动效预设"><button data-preset="default" class="selected"

@@ -45,13 +45,12 @@
   $('reset').addEventListener('click', () => { effect.reset(); sync(); });
   // Embed only graphics that exist, so exported code never points at a missing file.
   async function embeddedLogos() {
-    const logos = {};
-    await Promise.all([...root.querySelectorAll('.brand-signal[data-logo]')].map(async card => {
+    const logos = await Promise.all([...root.querySelectorAll('.brand-signal[data-logo]')].map(async card => {
       const url = card.dataset.logo, bytes = new Uint8Array(await LibraryDelivery.read(url, true));
       let binary = ''; bytes.forEach(byte => { binary += String.fromCharCode(byte); });
-      logos[card.dataset.brand] = 'data:' + (/\.png(?:$|\?)/i.test(url) ? 'image/png' : 'image/svg+xml') + ';base64,' + btoa(binary);
+      return [card.dataset.brand, 'data:' + (/\.png(?:$|\?)/i.test(url) ? 'image/png' : 'image/svg+xml') + ';base64,' + btoa(binary)];
     }));
-    return logos;
+    return Object.fromEntries(logos);
   }
   delivery = mountLabWorkbench({
     id: 'brand-signals', title: 'Brand Signals · 品牌信号', clear: () => effect.clear(),

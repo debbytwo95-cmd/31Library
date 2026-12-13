@@ -1,0 +1,16 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("gradient-section.css");
+.stage .field { position: absolute; inset: 56px 20px 20px; padding: 0; min-height: 0; }
+.stage .library-gradient-section { height: 100%; }
+.stage[data-theme=light] { --stage-bg: #fff; }
+.stage[data-theme=dark] { --stage-bg: #171717; }
+.settings-intro { margin: 6px 0 20px; }
+.principles { height: auto; }
+html[data-cover] .field { padding: 0; }
+html[data-cover] .library-gradient-section { border-radius: 0; scrollbar-width: none; }
+html[data-cover] .library-gradient-section .gs-chapter { padding: 22px; }
+html[data-cover] .library-gradient-section .gs-title { font-size: clamp(22px, 6vw, 38px); }
+html[data-cover] .library-gradient-section .gs-caption { font-size: 8px; max-width: 110px; }
+html[data-cover] .library-gradient-section .gs-next { font-size: 9px; padding: 10px 12px; }
+@media(max-width:1023px) { html:not([data-cover]) .stage .library-gradient-section { height: 420px; } }
+@media(max-width:600px) { .principle-grid { grid-template-columns: 1fr; gap: 20px; } }

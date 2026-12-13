@@ -30,11 +30,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Fan Gallery" category="画廊" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>FAN GALLERY · 扇形画廊</span><span class="tag">悬停 / 弹性让位</span></div>
-        <div class="title-row"><h1>Fan Gallery<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">把每一张，展开来看。<span>图片沿曲线铺陈，指尖经过，轻盈抬起。</span></p>
-      </section>
       <section class="workspace" aria-label="扇形画廊工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -45,6 +40,11 @@ useStudioRuntime([
           <CodePanel filename="fan-gallery.html" technology="React · CSS · Spring" note="组件代码同步当前参数" detail="React 与图片已内嵌" />
         </div>
         <SettingsPanel id="controls" aria-label="扇形画廊参数">
+          <section class="intro">
+            <div class="eyebrow"><span>FAN GALLERY · 扇形画廊</span><span class="tag">悬停 / 弹性让位</span></div>
+            <div class="title-row"><h1>Fan Gallery<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">把每一张，展开来看。<span>图片沿曲线铺陈，指尖经过，轻盈抬起。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">拖动滑块或直接输入数值。预设保留卡宽，可搭配任意入场；选择预设或入场方式后重播。</p>
           <fieldset class="fan-control-group">

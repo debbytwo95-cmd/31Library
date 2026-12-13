@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id), cover = document.documentElement.hasAttribute('data-cover');
   const names = { logo: '标志', wordmark: '字标', trio: '三形', orb: '球体', rings: '环纹', photo: '花影照片' };
-  const assets = { logo: new URL('../../../assets/icons/site-logo.png', location.href).href, photo: new URL('../../../assets/images/white-flower-motion-blur.jpg', location.href).href };
+  const assets = { logo: new URL('../../../assets/icons/31logo.png', location.href).href, photo: new URL('../../../assets/images/white-flower-motion-blur.jpg', location.href).href };
   const root = $('sand-gather');
   if (cover) root.dataset.cover = 'true';
   const effect = mountSandGather(root, { theme: 'dark', logo: assets.logo, photo: assets.photo });

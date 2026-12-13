@@ -19,7 +19,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Data Pixel Arc" category="背景" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span>DATA PIXEL ARC · 数据像素弧</span><span class="tag">悬停 / 按压</span></div><div class="title-row"><h1>Data Pixel Arc</h1></div><p class="intro-copy">把光，留在像素之间。<span>固定方格组成的数据光带，随真实指针探测而明亮。</span></p></section>
       <section class="workspace lab-workspace" data-category="background" aria-label="数据像素弧工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -29,6 +28,7 @@ useStudioRuntime([
           <CodePanel filename="data-pixel-arc.html" technology="HTML · CSS · JavaScript · WebGL" note="当前参数与配色同步交付" detail="无需第三方运行库" />
         </div>
         <SettingsPanel aria-label="数据像素弧参数">
+          <section class="intro"><div class="eyebrow"><span>DATA PIXEL ARC · 数据像素弧</span><span class="tag">悬停 / 按压</span></div><div class="title-row"><h1>Data Pixel Arc</h1></div><p class="intro-copy">把光，留在像素之间。<span>固定方格组成的数据光带，随真实指针探测而明亮。</span></p></section>
           <SettingsHeading title="调试你的参数"><span class="settings-state" id="state">WebGL</span></SettingsHeading>
           <div class="lab-actions" role="group" aria-label="光带构图"><button type="button" data-preset="band" aria-pressed="true">底部光带</button><button type="button" data-preset="arc" aria-pressed="false">弧形光带</button></div>
           <div class="pixel-controls">

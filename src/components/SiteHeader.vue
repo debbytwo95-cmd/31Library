@@ -35,7 +35,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', shortcut));
 <template>
   <header id="top" class="library-header">
     <div class="library-header-left">
-      <a class="library-logo" :href="site.href('index.html')" aria-label="31Library 首页">31Library</a>
+      <a class="library-logo" :href="site.href('index.html')" aria-label="31Library 首页"><img :src="site.href('assets/icons/31logo.svg')" alt="" width="32" height="32"></a>
       <nav class="library-nav" aria-label="资源板块">
         <a v-for="[id, label] in sections" :key="id" class="library-nav-item" :class="{ active: site.section.value === id }" :href="site.sectionHref(id, !site.catalog)" :aria-current="site.section.value === id ? 'page' : undefined" @click="select($event, id)">{{ label }}</a>
       </nav>

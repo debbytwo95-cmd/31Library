@@ -9,6 +9,7 @@ __pycache__/
 node_modules/
 /.cache/
 /dist/
+/output/gradient-section/site/
 
 # 临时文件与个人传输记录（可能含令牌，不要提交）
 temp-favicon-transfer/

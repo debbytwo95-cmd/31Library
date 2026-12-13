@@ -28,11 +28,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Magnetic Button" category="按钮" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>INTERACTION STUDY — 001</span><span class="tag">鼠标交互 · hover / press</span></div>
-        <div class="title-row"><h1>Magnetic Button<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">一点引力，让交互更有吸引力。<span>靠近、跟随、轻轻回弹，探索一个有触感的按钮。</span></p>
-      </section>
       <section id="playground" class="workspace" aria-label="磁吸按钮交互工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -43,6 +38,11 @@ useStudioRuntime([
           <CodePanel filename="magnetic-button.html" technology="HTML · CSS · JavaScript" note="参数与下方设置实时同步" detail="原生实现 · 字体内嵌" />
         </div>
         <SettingsPanel aria-label="交互参数">
+          <section class="intro">
+            <div class="eyebrow"><span>INTERACTION STUDY — 001</span><span class="tag">鼠标交互 · hover / press</span></div>
+            <div class="title-row"><h1>Magnetic Button<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">一点引力，让交互更有吸引力。<span>靠近、跟随、轻轻回弹，探索一个有触感的按钮。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">每一点变化，都有不同的手感。</p>
           <div class="preset-group" role="group" aria-label="弹簧预设"><button data-preset="default" class="selected" aria-pressed="true">默认</button><button data-preset="soft" aria-pressed="false">轻盈</button><button data-preset="snappy" aria-pressed="false">紧致</button></div>

@@ -33,7 +33,6 @@ const shapes = [['logo', '标志'], ['wordmark', '字标'], ['trio', '三形'], 
     <header class="topbar"><StudioBreadcrumbs title="Sand Gather" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · WebGL</span></div><div class="title-row"><h1>Sand Gather</h1></div><p class="intro-copy">标志与图形化作数万颗沙点，爆散后聚成下一幅画面，风过处沙粒飘散。</p></section>
       <section class="workspace lab-workspace" aria-label="Sand Gather 工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -44,6 +43,7 @@ const shapes = [['logo', '标志'], ['wordmark', '字标'], ['trio', '三形'], 
           <CodePanel filename="Sand Gather" technology="HTML · CSS · JavaScript" note="代码同步当前参数与图片" detail="" />
         </div>
         <SettingsPanel aria-label="聚沙成像参数">
+          <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · WebGL</span></div><div class="title-row"><h1>Sand Gather</h1></div><p class="intro-copy">标志与图形化作数万颗沙点，爆散后聚成下一幅画面，风过处沙粒飘散。</p></section>
           <SettingsHeading title="调试你的参数" />
           <p id="state" role="status">第 1 幅 · 标志</p>
           <div class="lab-actions"><button id="next" type="button">下一幅</button><button id="upload" type="button" aria-describedby="logo-name">上传标志</button><input id="logo-file" class="sand-upload" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" tabindex="-1" aria-hidden="true"></div>

@@ -21,11 +21,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Color Picker" category="输入" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>COLOR PICKER · 颜色选择器</span><span class="tag">按压 · 拖拽 · 输入</span></div>
-        <div class="title-row"><h1>Color Picker<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">从一枚色块，展开色彩的可能。<span>拖动取色，切换表达，留下你的配色。</span></p>
-      </section>
       <section class="workspace" aria-label="颜色选择器工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -36,6 +31,11 @@ useStudioRuntime([
           <CodePanel filename="color-picker.html" technology="HTML · CSS · JavaScript" note="颜色、色板、主题与参数同步交付" detail="原生颜色数学与弹簧动画" />
         </div>
         <SettingsPanel aria-label="颜色选择器参数">
+          <section class="intro">
+            <div class="eyebrow"><span>COLOR PICKER · 颜色选择器</span><span class="tag">按压 · 拖拽 · 输入</span></div>
+            <div class="title-row"><h1>Color Picker<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">从一枚色块，展开色彩的可能。<span>拖动取色，切换表达，留下你的配色。</span></p>
+          </section>
           <SettingsHeading />
           <p class="settings-intro">设置起始颜色、对比背景与展开节奏；预览内的选色和色板也会同步到交付。</p>
           <div class="text-control"><label for="pickerLabel">色块标签</label><input id="pickerLabel" type="text" value="Accent" maxlength="24"></div>

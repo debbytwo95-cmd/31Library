@@ -30,14 +30,15 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Fluid Glow" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · Canvas 2D</span></div><div class="title-row"><h1>Fluid Glow</h1></div><p class="intro-copy">弧线骨架、相位波动与三层辉光，调节属于你的流体光带。</p></section>
       <section class="workspace lab-workspace" aria-label="Fluid Glow 工作台">
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab"><div class="field"><div class="library-fluid-preview"><canvas id="light" aria-label="弧形光带，点击播放后开始运动"></canvas></div></div></div>
           <CodePanel filename="Fluid Glow" technology="HTML · CSS · JavaScript" note="代码同步当前参数" detail="" />
         </div>
-        <SettingsPanel aria-label="光效参数"><SettingsHeading title="调试你的参数" /><p id="state">已暂停 · Canvas 2D</p><div class="lab-actions"><button id="play" aria-pressed="false">播放光效</button><button id="layers" aria-pressed="false">拆解光轨</button></div>
+        <SettingsPanel aria-label="光效参数">
+          <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · Canvas 2D</span></div><div class="title-row"><h1>Fluid Glow</h1></div><p class="intro-copy">弧线骨架、相位波动与三层辉光，调节属于你的流体光带。</p></section>
+          <SettingsHeading title="调试你的参数" /><p id="state">已暂停 · Canvas 2D</p><div class="lab-actions"><button id="play" aria-pressed="false">播放光效</button><button id="layers" aria-pressed="false">拆解光轨</button></div>
 <label for="speed">流速<output id="speed-value" for="speed"></output><input id="speed" type="range" min="0.1" max="2.5" step="0.05" value="1"></label>
 <label for="weave">交织<output id="weave-value" for="weave"></output><input id="weave" type="range" min="0" max="1" step="0.01" value="0.65"></label>
 <label for="glow">辉光<output id="glow-value" for="glow"></output><input id="glow" type="range" min="0" max="1.7" step="0.01" value="1"></label>

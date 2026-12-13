@@ -39,7 +39,8 @@ function environment(reduced = false) {
 
 test('detail instances float on their own, pause off focus, gather on press and release resources', () => {
   const env = environment(), a = env.root(), b = env.root();
-  const first = env.mount(a), second = env.mount(b);
+  const pictures = ['trio', 'orb', 'rings', 'wordmark'];
+  const first = env.mount(a, { pictures }), second = env.mount(b, { pictures });
   assert.equal(env.frames.size, 2, 'each detail instance breathes without a pointer (requested idle float)');
   first.update({ depth: 1.6, float: 1.4, theme: 'light', count: 20000 });
   assert.equal(first.getConfig().depth, 1.6); assert.equal(second.getConfig().depth, 1);
@@ -75,7 +76,7 @@ test('wheel zooms within limits, releases page scroll at the edge and resets', (
 
 test('covers rest until hovered; cancellation, reduced motion and invalid values leave nothing running', () => {
   const env = environment(), root = env.root(true); root.dataset.cover = 'true';
-  const effect = env.mount(root);
+  const effect = env.mount(root, { pictures: ['trio', 'orb', 'rings', 'wordmark'] });
   assert.equal(env.frames.size, 0, 'a cover starts still');
   root.emit('pointerenter', { pointerType: 'touch' }); assert.equal(env.frames.size, 0, 'touch does not hover');
   root.emit('pointerenter'); assert.equal(env.frames.size, 1, 'hover wakes the float');

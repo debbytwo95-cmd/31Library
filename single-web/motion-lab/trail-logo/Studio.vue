@@ -30,7 +30,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Trail Logo" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · WebGL2</span></div><div class="title-row"><h1>Trail Logo</h1></div><p class="intro-copy">让标志拖出一道流光。字标沿流动路径挤出缎面拖尾，分区标注随之跳动。</p></section>
       <section class="workspace lab-workspace" aria-label="Trail Logo 工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -38,6 +37,7 @@ useStudioRuntime([
           <CodePanel filename="trail-logo.html" technology="HTML · CSS · JavaScript" note="代码同步当前参数 · 原生 WebGL2，无第三方依赖" detail="" />
         </div>
         <SettingsPanel aria-label="拖尾标志参数">
+          <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · WebGL2</span></div><div class="title-row"><h1>Trail Logo</h1></div><p class="intro-copy">让标志拖出一道流光。字标沿流动路径挤出缎面拖尾，分区标注随之跳动。</p></section>
           <SettingsHeading title="调试你的参数"><span id="state" class="settings-state">已暂停 · WebGL2</span></SettingsHeading>
           <div class="lab-actions"><button id="play" type="button" aria-pressed="false">播放流动</button></div>
           <div class="trail-controls">

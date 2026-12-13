@@ -220,6 +220,109 @@
     color: var(--library-text-primary);
 }
 
+/* Style the native picker in the top layer without replacing its input behavior. */
+@supports (appearance: base-select) {
+    .main-shell .settings .library-property[data-kind=select] {
+        anchor-scope: --library-property-select;
+    }
+    .main-shell .settings .library-property select {
+        anchor-name: --library-property-select;
+    }
+    .main-shell .settings .library-property select:not([multiple]):not([size]),
+    .main-shell .settings .library-property select:not([multiple]):not([size])::picker(select) {
+        appearance: base-select;
+    }
+    .main-shell .settings .library-property select::picker-icon {
+        display: none;
+    }
+    .main-shell .settings .library-property select::picker(select) {
+        /* Color Picker's progress spring: stiffness 400, damping ratio .93. */
+        --library-picker-spring: linear(0, .0818, .227, .3827, .5245, .6434, .738, .8107, .8651, .9051, .9339, .9545, .9689, .9789, .9858, .9906, .9938, .9959, .9973, .9983, .9989, .9993, .9996, .9997, .9998, .9999, .9999, 1, 1, 1, 1);
+        box-sizing: border-box;
+        position-anchor: --library-property-select;
+        position-area: none;
+        inset: auto;
+        top: calc(anchor(bottom) + 8px);
+        left: anchor(left);
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+        position-try-order: normal;
+        min-width: 160px;
+        max-width: calc(100vw - 32px);
+        max-height: min(320px, 60dvh);
+        margin: 0;
+        padding: var(--library-space-1);
+        border: 0;
+        border-radius: var(--library-radius-sm);
+        outline: none;
+        background: var(--library-bg-page);
+        color: var(--library-text-primary);
+        box-shadow: var(--library-shadow-md);
+        overflow: auto;
+        opacity: 0;
+        clip-path: inset(0 calc(100% - 64px) calc(100% - 16px) 0 round var(--library-radius-sm));
+        pointer-events: none;
+        transition: clip-path 600ms var(--library-picker-spring), opacity 120ms ease-out,
+            display 600ms allow-discrete, overlay 600ms allow-discrete;
+    }
+    .main-shell .settings .library-property select:open::picker(select) {
+        opacity: 1;
+        clip-path: inset(-32px round var(--library-radius-sm));
+        pointer-events: auto;
+    }
+    @starting-style {
+        .main-shell .settings .library-property select:open::picker(select) {
+            opacity: 0;
+            clip-path: inset(0 calc(100% - 64px) calc(100% - 16px) 0 round var(--library-radius-sm));
+        }
+    }
+    .main-shell .settings .library-property select option {
+        min-height: var(--library-control-sm);
+        padding: var(--library-space-2) var(--library-space-3);
+        border: 0;
+        border-radius: var(--library-radius-xs);
+        outline: none;
+        background: transparent;
+        color: var(--library-text-primary);
+        font: 400 var(--library-text-xs)/var(--library-leading-xs) var(--library-font);
+        text-align: left;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 180ms ease-out, transform 320ms var(--library-ease-out);
+    }
+    .main-shell .settings .library-property select:open option {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 60ms;
+    }
+    .main-shell .settings .library-property select option::checkmark { display: none; }
+    .main-shell .settings .library-property select option:checked {
+        background: var(--library-bg-surface);
+        font-weight: 500;
+    }
+    .main-shell .settings .library-property select option:is(:hover, :focus-visible) {
+        background: var(--library-bg-subtle);
+    }
+    .main-shell .settings .library-property select option:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .main-shell .settings .library-property select::picker(select),
+        .main-shell .settings .library-property select:open::picker(select) {
+            clip-path: none;
+            transition: opacity 120ms ease-out, display 120ms allow-discrete, overlay 120ms allow-discrete;
+        }
+        .main-shell .settings .library-property select option {
+            transform: none;
+            transition: none;
+        }
+        @starting-style {
+            .main-shell .settings .library-property select:open::picker(select) { clip-path: none; }
+        }
+    }
+}
+
 .main-shell .settings .library-property input[type=checkbox] {
     appearance: none;
     position: relative;

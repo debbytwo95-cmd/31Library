@@ -1,7 +1,8 @@
 <script setup>
 import LibraryIcon from './LibraryIcon.vue';
 import PromptCopyButton from './PromptCopyButton.vue';
-defineProps({ prompt: Boolean });
+import CodeDocumentButton from './CodeDocumentButton.vue';
+defineProps({ prompt: Boolean, replay: Boolean });
 </script>
 
 <template>
@@ -12,7 +13,8 @@ defineProps({ prompt: Boolean });
     </div>
     <slot />
     <PromptCopyButton v-if="prompt" />
-    <button id="copy-code" class="toolbar-copy" type="button" title="下载 Markdown 文档，作为附件上传给 Agent"><LibraryIcon name="download" /><span>下载代码文档</span></button>
+    <CodeDocumentButton v-if="prompt" />
+    <button v-if="replay" id="replay-animation" class="studio-replay" type="button" aria-label="重新播放当前动画" title="按当前参数重新播放动画"><LibraryIcon name="preview" width="14" /></button>
     <p v-if="prompt" id="delivery-status" class="delivery-status" role="status"></p>
   </div>
 </template>

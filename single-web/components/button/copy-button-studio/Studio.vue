@@ -30,11 +30,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>COPY BUTTON · 复制按钮</span><span class="tag">按压交互 · press</span></div>
-        <div class="title-row"><h1>Copy Button<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让复制，有一个清晰的回应。<span>文字向上滚动，勾选轻轻弹出，按钮随内容舒展。</span></p>
-      </section>
       <section class="workspace" aria-label="复制按钮工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -53,6 +48,11 @@ useStudioRuntime([
           <CodePanel filename="copy-button.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="复制按钮参数">
+          <section class="intro">
+            <div class="eyebrow"><span>COPY BUTTON · 复制按钮</span><span class="tag">按压交互 · press</span></div>
+            <div class="title-row"><h1>Copy Button<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让复制，有一个清晰的回应。<span>文字向上滚动，勾选轻轻弹出，按钮随内容舒展。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">调整完成态停留时间与文字的回弹节奏。</p>
           <div class="range-control"><label for="doneMs">完成态停留<output id="doneMs-output" for="doneMs">1800<span>ms</span></output></label><input id="doneMs" type="range" min="500" max="4000" step="100" value="1800"></div>

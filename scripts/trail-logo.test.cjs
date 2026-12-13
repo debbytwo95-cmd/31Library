@@ -41,7 +41,9 @@ function environment(reduce = false) {
     const window = new NodeStub(), document = new NodeStub(), media = new NodeStub(), frames = new Map();
     let now = 0, next = 0;
     media.matches = reduce; document.hidden = false; document.createElement = canvasStub; window.devicePixelRatio = 1;
-    const context = vm.createContext({ window, document, matchMedia: () => media, AbortController, console, setTimeout, clearTimeout,
+    class Image { set src(value) { this.source = value; queueMicrotask(() => this.onload?.()); } }
+    const context = vm.createContext({ window, document, matchMedia: () => media, AbortController, console, setTimeout, clearTimeout, Image, URL,
+        location: { href: 'http://localhost/single-web/motion-lab/trail-logo/index.html' }, btoa: value => Buffer.from(value, 'binary').toString('base64'),
         performance: { now: () => now }, ResizeObserver: class { observe() {} disconnect() {} }, IntersectionObserver: class { observe() {} disconnect() {} },
         requestAnimationFrame: fn => { frames.set(++next, fn); return next; }, cancelAnimationFrame: id => frames.delete(id) });
     vm.runInContext(fs.readFileSync(directory + 'effect.js', 'utf8'), context);
@@ -104,7 +106,10 @@ test('workbench delivery carries the edited parameters and excludes the site she
     }
     let options;
     Object.assign(env.document, { documentElement: { hasAttribute: () => false }, activeElement: null, getElementById: id => { assert.ok(ids.has(id), 'Missing real HTML control ' + id); return ids.get(id); } });
-    Object.assign(env.context, { mountLabWorkbench: value => { options = value; return { refresh() {} }; }, LibraryDelivery: { fontCSS: async () => '@font-face{font-family:LibraryButtonInter}' } });
+    Object.assign(env.context, { mountLabWorkbench: value => { options = value; return { refresh() {} }; }, LibraryDelivery: {
+        fontCSS: async () => '@font-face{font-family:LibraryButtonInter}',
+        read: async source => { assert.match(source, /assets\/icons\/31logo\.png$/); return fs.readFileSync('assets/icons/31logo.png'); }
+    } });
     vm.runInContext(fs.readFileSync(directory + 'app.js', 'utf8'), env.context);
     await settle();
     assert.equal(ids.get('state').textContent, '静态回退 · Canvas 2D');
@@ -114,6 +119,8 @@ test('workbench delivery carries the edited parameters and excludes the site she
     const bundle = await options.bundle();
     assert.match(bundle.js, /"speed":1.75/); assert.match(bundle.js, /"color":"#ff5c37"/); assert.match(bundle.js, /"text":"Northwind"/);
     assert.match(bundle.js, /LibraryTrailLogoInter/); assert.match(bundle.css, /font-family:LibraryTrailLogoInter/);
+    assert.match(bundle.js, /data:image\/png;base64/, 'standalone delivery embeds the supplied logo');
+    assert.equal(ids.get('trail-logo').dataset.logoAsset, 'ready');
     assert.match(options.prompt(), /"speed":1.75/); assert.match(options.prompt(), /#ff5c37/);
     assert.doesNotMatch(bundle.html, /main-shell|settings|library-header|id="/);
     new vm.Script(bundle.js);

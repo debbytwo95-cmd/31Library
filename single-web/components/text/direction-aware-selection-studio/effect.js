@@ -1,7 +1,7 @@
 /* Independent implementation of the visible Aceternity interaction. No framework required. */
 (() => {
     'use strict';
-    const projectIcon = '../../../../assets/icons/site-logo.png';
+    const projectIcon = '../../../../assets/icons/31logo.png';
     const defaults = Object.freeze({ text:"Hi, I'm Evelyn Gao. I build 31Library for developers and designers.",name:'Evelyn Gao',project:'31Library',hint:'hover here',fontSize:32,color:'#3074fe',duration:320,bounce:.15,padding:10,showSize:true });
     const instances = new WeakMap();
     function entryEdge(rect, x, y) {

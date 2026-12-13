@@ -1,0 +1,242 @@
+{
+  "checks": [
+    "index.html: category/input filter/search, real cover typing/exit reset, cover/title link, return and refresh",
+    "single-web/components/index.html: category/input filter/search, real cover typing/exit reset, cover/title link, return and refresh",
+    "normal spring landing, stable comma sliding, red refusal/end, decimal slots/precision, backspace and staggered clear",
+    "12 digit bound, actual shrink and restore, real clipboard paste, blur/cancel, synthetic edit ignored",
+    "live parameters, theme, fixed footer/10px gap, actual prompt clipboard and code document, reset preserves tab/theme, refresh",
+    "offline exported code, isolated two-instance real input, destroy/inert old API/remount",
+    "exported snippet mounted twice on existing catalog page, independent real input, host style isolation and cleanup",
+    "reduced motion immediate layout and opacity-only rejection",
+    "390px touch focus, real input, cancellation, numeric keyboard and stacked layout",
+    "static host Markdown download",
+    "no page errors or failed resource requests"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": [
+    {
+      "phase": "landing",
+      "value": "1",
+      "amount": 1,
+      "moving": true,
+      "scale": 1,
+      "targetScale": 1,
+      "refused": false,
+      "limit": false,
+      "glyphs": [
+        {
+          "key": "currency",
+          "ch": "$",
+          "x": -41.64,
+          "target": -41.64,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "empty",
+          "ch": "0",
+          "x": -1.3599999999999994,
+          "target": -1.3599999999999994,
+          "progress": 1,
+          "exiting": true
+        },
+        {
+          "key": "caret",
+          "ch": "",
+          "x": 37.64,
+          "target": 37.64,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d0",
+          "ch": "1",
+          "x": -1.3599999999999994,
+          "target": -1.3599999999999994,
+          "progress": 0.5523371304969702,
+          "exiting": false
+        }
+      ],
+      "config": {
+        "currency": "$",
+        "decimals": 2,
+        "max": 100000,
+        "size": 64,
+        "width": 420,
+        "label": "Amount",
+        "defaultValue": ""
+      }
+    },
+    {
+      "phase": "comma-sliding",
+      "value": "12345",
+      "amount": 12345,
+      "moving": true,
+      "scale": 1,
+      "targetScale": 1,
+      "refused": false,
+      "limit": false,
+      "glyphs": [
+        {
+          "key": "currency",
+          "ch": "$",
+          "x": -112.87280181480921,
+          "target": -125.22,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "caret",
+          "ch": "",
+          "x": 108.87280181480921,
+          "target": 121.22,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d0",
+          "ch": "1",
+          "x": -72.5928018148092,
+          "target": -84.94,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d1",
+          "ch": "2",
+          "x": -26.526405314976973,
+          "target": -45.94,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d2",
+          "ch": "3",
+          "x": 16.56719818519077,
+          "target": 4.220000000000002,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "g1",
+          "ch": ",",
+          "x": -21.20719818519077,
+          "target": -8.859999999999998,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d3",
+          "ch": "4",
+          "x": 55.56719818519077,
+          "target": 43.22,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d4",
+          "ch": "5",
+          "x": 82.22,
+          "target": 82.22,
+          "progress": 0.5513049143321256,
+          "exiting": false
+        }
+      ],
+      "config": {
+        "currency": "$",
+        "decimals": 2,
+        "max": 100000,
+        "size": 64,
+        "width": 420,
+        "label": "Amount",
+        "defaultValue": ""
+      }
+    },
+    {
+      "phase": "refused",
+      "value": "12345",
+      "amount": 12345,
+      "moving": true,
+      "scale": 1,
+      "targetScale": 1,
+      "refused": true,
+      "limit": true,
+      "glyphs": [
+        {
+          "key": "currency",
+          "ch": "$",
+          "x": -125.22,
+          "target": -125.22,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "caret",
+          "ch": "",
+          "x": 121.22,
+          "target": 121.22,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d0",
+          "ch": "1",
+          "x": -84.94,
+          "target": -84.94,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d1",
+          "ch": "2",
+          "x": -45.94,
+          "target": -45.94,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d2",
+          "ch": "3",
+          "x": 4.220000000000002,
+          "target": 4.220000000000002,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "g1",
+          "ch": ",",
+          "x": -8.859999999999998,
+          "target": -8.859999999999998,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d3",
+          "ch": "4",
+          "x": 43.22,
+          "target": 43.22,
+          "progress": 1,
+          "exiting": false
+        },
+        {
+          "key": "d4",
+          "ch": "5",
+          "x": 82.22,
+          "target": 82.22,
+          "progress": 1,
+          "exiting": false
+        }
+      ],
+      "config": {
+        "currency": "$",
+        "decimals": 2,
+        "max": 100000,
+        "size": 64,
+        "width": 420,
+        "label": "Amount",
+        "defaultValue": ""
+      }
+    }
+  ]
+}

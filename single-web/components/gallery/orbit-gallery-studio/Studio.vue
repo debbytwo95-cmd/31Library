@@ -30,11 +30,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>ORBIT GALLERY · 环绕画廊</span><span class="tag">悬停 / 点击 / 拖拽 / 滚动</span></div>
-        <div class="title-row"><h1>Orbit Gallery<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让作品，拥有自己的空间。<span>图像散布成球，随指尖转向，点击后成为视线的中心。</span></p>
-      </section>
       <section class="workspace" aria-label="环绕画廊工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -45,6 +40,11 @@ useStudioRuntime([
           <CodePanel filename="orbit-gallery.html" technology="HTML · CSS · JavaScript" note="代码同步当前参数" detail="图片与字体内嵌，可离线使用" />
         </div>
         <SettingsPanel aria-label="环绕画廊参数">
+          <section class="intro">
+            <div class="eyebrow"><span>ORBIT GALLERY · 环绕画廊</span><span class="tag">悬停 / 点击 / 拖拽 / 滚动</span></div>
+            <div class="title-row"><h1>Orbit Gallery<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让作品，拥有自己的空间。<span>图像散布成球，随指尖转向，点击后成为视线的中心。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">调整空间密度、作品尺寸与纵深。画廊初始静止，操作后平滑停驻。</p>
           <div class="range-control"><label for="count">作品数量<output id="count-output" for="count">18<span>张</span></output></label><input id="count" type="range" min="6" max="24" value="18" step="1"></div>

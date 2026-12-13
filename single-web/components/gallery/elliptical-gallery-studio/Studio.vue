@@ -30,11 +30,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>ELLIPTICAL GALLERY · 椭圆环绕画廊</span><span class="tag">自动 / 悬停 / 拖拽</span></div>
-        <div class="title-row"><h1>Elliptical Gallery<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让图片，环绕而行。<span>沿椭圆穿过前景与后景，每一张图片始终朝向你。</span></p>
-      </section>
       <section class="workspace" aria-label="椭圆环绕画廊工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -45,6 +40,11 @@ useStudioRuntime([
           <CodePanel filename="elliptical-gallery.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="椭圆环绕画廊参数">
+          <section class="intro">
+            <div class="eyebrow"><span>ELLIPTICAL GALLERY · 椭圆环绕画廊</span><span class="tag">自动 / 悬停 / 拖拽</span></div>
+            <div class="title-row"><h1>Elliptical Gallery<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让图片，环绕而行。<span>沿椭圆穿过前景与后景，每一张图片始终朝向你。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">默认自动环绕，悬停减速放大，拖动松手后惯性滑行。纵向半径与图片宽度以画布高度为基准。重置后保持暂停。</p>
           <div class="range-control"><label for="count">图片数量<output id="count-output" for="count">17<span>张</span></output></label><input id="count" type="range" min="6" max="24" step="1" value="17"></div>

@@ -1,6 +1,6 @@
 # 参考校准记录
 
-来源：[Aryna Livadari · Animated logo as heater effect](https://www.unicorn.studio/dashboard/remix/5ci97b6SheXbBBMWLBh1)。2026-12-10 在其可编辑副本中只读核对 Electric Heater Mark 的控制值与片元着色器；未修改原作。标志继续使用用户确认的 `assets/icons/site-logo.png`。
+来源：[Aryna Livadari · Animated logo as heater effect](https://www.unicorn.studio/dashboard/remix/5ci97b6SheXbBBMWLBh1)。2026-12-10 在其可编辑副本中只读核对 Electric Heater Mark 的控制值与片元着色器；未修改原作。标志继续使用用户确认的 `assets/icons/31logo.png`。
 
 ## 已核对的几何
 

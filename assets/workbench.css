@@ -27,6 +27,26 @@ html:not([data-cover]) .main-shell .studio-viewport > .intro > .intro-copy {
 }
 
 /* Narrow workbenches stack; desktop previews stay beside scrollable settings. */
+.main-shell .demo-toolbar .studio-replay {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--library-control-md);
+    height: var(--library-control-md);
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--library-radius-sm);
+    background: transparent;
+    color: var(--library-text-secondary);
+    cursor: pointer;
+}
+.main-shell .demo-toolbar .studio-replay:hover { background: var(--library-bg-subtle); }
+html:not([data-cover]) .main-shell .studio-viewport > .workspace:has(> .settings) {
+    margin-top: 0;
+    padding-top: 0;
+}
 html:not([data-cover]) .main-shell .workspace {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -171,6 +191,41 @@ html:not([data-cover]) .main-shell .workspace .settings {
 }
 .main-shell .settings-scroll::-webkit-scrollbar { display: none; }
 .main-shell .settings-scroll > :not(.library-property) { grid-column: 1 / -1; }
+/* Keep the page introduction with its controls, freeing the full preview height. */
+html:not([data-cover]) .main-shell .settings-scroll > .intro {
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: var(--library-space-5) 0 0;
+}
+html:not([data-cover]) .main-shell .settings-scroll > .intro > .eyebrow {
+    height: auto;
+    min-height: 22px;
+    flex-wrap: wrap;
+    gap: var(--library-space-2);
+}
+html:not([data-cover]) .main-shell .settings-scroll > .intro > .title-row {
+    height: auto;
+    margin: 0;
+    padding: var(--library-space-3) 0;
+}
+html:not([data-cover]) .main-shell .settings-scroll > .intro h1 {
+    min-width: 0;
+    margin: 0;
+    font: 600 var(--library-text-3xl)/1.2 var(--library-font);
+    letter-spacing: -.8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+html:not([data-cover]) .main-shell .settings-scroll > .intro > .intro-copy {
+    margin: 0;
+    font: 400 var(--library-text-sm)/var(--library-leading-sm) var(--library-font);
+    letter-spacing: .1px;
+}
+html:not([data-cover]) .main-shell .settings-scroll > .intro > .intro-copy > span {
+    display: inline;
+    margin-left: 7px;
+}
 .main-shell .settings-scroll > .settings-heading {
     position: sticky;
     top: 0;
@@ -210,15 +265,25 @@ html:not([data-cover]) .main-shell .workspace .settings {
     border-top: 1px solid var(--library-border-divider);
     background: var(--library-bg-surface);
 }
-.main-shell .settings-footer .delivery-secondary {
+.main-shell .settings-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--library-space-2);
+}
+.main-shell .settings-actions > button {
     width: 100%;
+    min-width: 0;
     min-height: var(--library-control-md);
+    padding-inline: var(--library-space-2);
     justify-content: center;
+    white-space: nowrap;
+}
+.main-shell .settings-footer #copy-prompt {
     background: var(--library-bg-inverse);
     border-color: var(--library-bg-inverse);
     color: var(--library-text-on-inverse);
 }
-.main-shell .settings-footer button.delivery-secondary:hover:not(:disabled) {
+.main-shell .settings-footer #copy-prompt:hover:not(:disabled) {
     background: var(--library-bg-inverse-hover);
     border-color: var(--library-bg-inverse-hover);
 }
@@ -266,6 +331,10 @@ html:not([data-cover]) .main-shell .workspace .settings .preset-group { width: m
         padding-block: var(--library-space-8) var(--library-space-5);
     }
     html:not([data-cover]) .main-shell .studio-viewport > .intro { height: auto; min-height: 0; flex: none; }
+    html:not([data-cover]) .main-shell .studio-viewport:has(> .workspace > .settings) {
+        gap: 0;
+        padding-block: var(--library-space-5);
+    }
     html:not([data-cover]) .main-shell .studio-viewport > .workspace {
         --library-workbench-height: 100%;
         flex: 1 1 0;

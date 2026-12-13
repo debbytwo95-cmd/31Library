@@ -20,11 +20,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Lenticular Card" category="卡片" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="intro">
-          <div class="eyebrow"><span>LENTICULAR CARD · 柱镜照片卡片</span><span class="tag">悬停交互 · hover</span></div>
-          <div class="title-row"><h1>Lenticular Card<span class="title-period">.</span></h1></div>
-          <p class="intro-copy">换个角度，看到另一面。<span>花影在细密棱纹间切换，彩虹反光随视角掠过。</span></p>
-        </section>
         <section class="workspace" aria-label="柱镜照片卡片工作台">
           <div class="demo-column">
             <StudioToolbar />
@@ -35,6 +30,11 @@ useStudioRuntime([
             <CodePanel filename="lenticular-card.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数与图片" detail="CSS 柱镜分层 · 原生弹簧" />
           </div>
           <SettingsPanel aria-label="柱镜卡片参数">
+            <section class="intro">
+              <div class="eyebrow"><span>LENTICULAR CARD · 柱镜照片卡片</span><span class="tag">悬停交互 · hover</span></div>
+              <div class="title-row"><h1>Lenticular Card<span class="title-period">.</span></h1></div>
+              <p class="intro-copy">换个角度，看到另一面。<span>花影在细密棱纹间切换，彩虹反光随视角掠过。</span></p>
+            </section>
             <SettingsHeading title="调试你的参数" />
             <div class="select-control"><label for="imageSet">图片组合<select id="imageSet"><option value="flowers">花卉与蓝天</option><option value="blur">柔焦花影</option></select></label></div>
             <div class="range-control"><label for="width">卡片宽度<output id="width-output" for="width">280<span>px</span></output></label><input id="width" type="range" min="160" max="420" step="4" value="280"></div>

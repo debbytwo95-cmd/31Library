@@ -20,11 +20,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Fade In Left to Right" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>FADE IN LEFT TO RIGHT · 从左向右渐显</span><span class="tag">悬停 / 点击</span></div>
-        <div class="title-row"><h1>Fade In Left to Right<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让文字，顺着光出现。<span>柔和的遮罩边缘由左向右掠过，让整行文字渐渐显现。</span></p>
-      </section>
       <section class="workspace" aria-label="从左向右渐显工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -39,6 +34,11 @@ useStudioRuntime([
           <CodePanel filename="fade-left-to-right.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="从左向右渐显参数">
+          <section class="intro">
+            <div class="eyebrow"><span>FADE IN LEFT TO RIGHT · 从左向右渐显</span><span class="tag">悬停 / 点击</span></div>
+            <div class="title-row"><h1>Fade In Left to Right<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让文字，顺着光出现。<span>柔和的遮罩边缘由左向右掠过，让整行文字渐渐显现。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">悬停或点击文字重播；调整参数后保持静止，等待下一次操作。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" value="Revealed with a soft edge" maxlength="160"></div>

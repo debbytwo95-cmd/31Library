@@ -1,0 +1,21 @@
+[
+  {
+    "name": "components",
+    "hiddenAtRest": true,
+    "revealsOnCoverHover": true,
+    "stableHeight": true,
+    "keyboardOpen": true
+  },
+  {
+    "name": "lab",
+    "hiddenAtRest": true,
+    "revealsOnCoverHover": true,
+    "stableHeight": true,
+    "keyboardOpen": true
+  },
+  {
+    "touch": true,
+    "metadataVisible": true,
+    "singleTapOpen": true
+  }
+]

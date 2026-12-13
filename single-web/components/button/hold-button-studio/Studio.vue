@@ -31,11 +31,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>HOLD BUTTON · 长按确认按钮</span><span class="tag">按压交互 · press</span></div>
-        <div class="title-row"><h1>Hold Button<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">把一次重要操作，变成一个明确的决定。<span>按住填充，松开回弹，完成后以勾选确认。</span></p>
-      </section>
       <section class="workspace" aria-label="长按确认按钮工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -58,6 +53,11 @@ useStudioRuntime([
           <CodePanel filename="hold-button.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="按钮参数">
+          <section class="intro">
+            <div class="eyebrow"><span>HOLD BUTTON · 长按确认按钮</span><span class="tag">按压交互 · press</span></div>
+            <div class="title-row"><h1>Hold Button<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">把一次重要操作，变成一个明确的决定。<span>按住填充，松开回弹，完成后以勾选确认。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">调整停留时间与回弹节奏，观察按钮的反馈。</p>
           <div class="range-control"><label for="holdMs">长按确认时长<output id="holdMs-output" for="holdMs">1200<span>ms</span></output></label><input id="holdMs" type="range" min="500" max="3000" step="100" value="1200"></div>

@@ -4,9 +4,17 @@
     "index.html: categories, search, filters, cover, detail/return, keyboard and sections",
     "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
+    "both indexes: fixed 4:3 live covers, aligned row-major grids and 3/2/1 responsive columns",
+    "overlay metadata: no bottom region, 16px insets and primary/white text for actual light/dark cover surfaces",
     "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
+    "combobox-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "amount-pad-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "notification-bell-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "data-mosaic-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "gradient-section-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "heater-logo-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "hanging-carousel-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "parameter dropdown: Color Picker expansion and placement, borderless panel, reduced motion, pointer/keyboard selection, reset and Escape",
     "lenticular-card-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "price-switch-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "shader-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
@@ -58,15 +66,41 @@
     "desktop workbenches: shared height, independent parameter scrolling, sticky heading and laptop viewport",
     "mobile catalog: independently adjustable index/display top and bottom spacing",
     "desktop/mobile layouts and shared alignment",
+    "both indexes: touch users see titles/attributes and open details with one tap",
     "portable repository subpath without root-relative assets or SPA fallback"
   ],
   "errors": [],
   "badResponses": [],
   "downloads": [
     {
+      "id": "combobox-studio",
+      "filename": "combobox-component.md",
+      "bytes": 165773
+    },
+    {
+      "id": "amount-pad-studio",
+      "filename": "amount-pad-component.md",
+      "bytes": 69042
+    },
+    {
+      "id": "notification-bell-studio",
+      "filename": "notification-bell-component.md",
+      "bytes": 66794
+    },
+    {
+      "id": "data-mosaic-studio",
+      "filename": "data-mosaic-component.md",
+      "bytes": 90151
+    },
+    {
+      "id": "gradient-section-studio",
+      "filename": "gradient-section-component.md",
+      "bytes": 72464
+    },
+    {
       "id": "heater-logo-studio",
       "filename": "heater-logo-component.md",
-      "bytes": 21086
+      "bytes": 105716
     },
     {
       "id": "hanging-carousel-studio",
@@ -206,7 +240,7 @@
     {
       "id": "trail-logo",
       "filename": "trail-logo-component.md",
-      "bytes": 87854
+      "bytes": 173831
     },
     {
       "id": "spectral-logo",
@@ -216,12 +250,12 @@
     {
       "id": "sand-gather",
       "filename": "sand-gather-component.md",
-      "bytes": 48202
+      "bytes": 132379
     },
     {
       "id": "direction-aware-selection-studio",
       "filename": "direction-aware-selection-component.md",
-      "bytes": 654988
+      "bytes": 739464
     },
     {
       "id": "blur-reveal-studio",
@@ -296,7 +330,7 @@
     {
       "id": "glyph-corona-studio",
       "filename": "glyph-corona-component.md",
-      "bytes": 37039
+      "bytes": 121503
     },
     {
       "id": "ascii-media-studio",
@@ -306,7 +340,7 @@
     {
       "id": "fluid-glow",
       "filename": "fluid-glow-component.md",
-      "bytes": 13880
+      "bytes": 13874
     }
   ]
 }

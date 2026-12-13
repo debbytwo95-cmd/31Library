@@ -20,11 +20,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Dot Button" category="按钮" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>DOT BUTTON · 圆点扩展按钮</span><span class="tag">鼠标交互 · hover / press</span></div>
-        <div class="title-row"><h1>Dot Button<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">从一个圆点，铺开整个按钮。<span>轻轻经过，底色舒展，文字反色。</span></p>
-      </section>
       <section class="workspace" aria-label="圆点扩展按钮工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -37,6 +32,11 @@ useStudioRuntime([
           <CodePanel filename="dot-button.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="圆点扩展按钮参数">
+          <section class="intro">
+            <div class="eyebrow"><span>DOT BUTTON · 圆点扩展按钮</span><span class="tag">鼠标交互 · hover / press</span></div>
+            <div class="title-row"><h1>Dot Button<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">从一个圆点，铺开整个按钮。<span>轻轻经过，底色舒展，文字反色。</span></p>
+          </section>
           <SettingsHeading />
           <p class="settings-intro">调整圆点尺寸、展开节奏与按钮配色。</p>
           <label for="label">按钮文字</label><input id="label" type="text" maxlength="80" value="Button">

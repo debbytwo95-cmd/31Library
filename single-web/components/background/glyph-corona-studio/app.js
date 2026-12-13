@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const root = $('corona');
   const cover = document.documentElement.hasAttribute('data-cover');
-  const logo = new URL('../../../../assets/icons/site-logo.png', location.href).href;
+  const logo = new URL('../../../../assets/icons/31logo.png', location.href).href;
   // Covers stay still until a real pointer enters; the detail page flows by default.
   const effect = mountGlyphCorona(root, cover ? { image:logo, animate:false } : { image:logo });
   const initial = effect.getConfig();

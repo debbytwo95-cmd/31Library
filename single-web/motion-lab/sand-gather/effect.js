@@ -49,8 +49,7 @@ function mountSandGather(root, initial = {}) {
       box = { left: Math.ceil((S - w) / 2) + 1, top: Math.ceil((S - h) / 2) + 1, right: Math.floor((S + w) / 2) - 2, bottom: Math.floor((S + h) / 2) - 2 };
       ctx.clearRect(0, 0, S, S); ctx.imageSmoothingQuality = "high"; ctx.drawImage(image, (S - w) / 2, (S - h) / 2, w, h);
     } else if (key === 'logo') {
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(48, 48, 160, 160, 34) : ctx.rect(48, 48, 160, 160); ctx.fill();
-      ctx.fillStyle = '#000'; ctx.font = '700 96px Inter, "Helvetica Neue", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('31', S / 2, S / 2 + 4);
+      return null;
     } else if (key === 'wordmark') {
       ctx.font = '700 80px Inter, "Helvetica Neue", Arial, sans-serif'; const width = ctx.measureText(config.text).width || 1;
       ctx.font = '700 ' + Math.min(96, 80 * S * .94 / width) + 'px Inter, "Helvetica Neue", Arial, sans-serif';

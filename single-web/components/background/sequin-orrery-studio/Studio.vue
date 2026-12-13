@@ -37,17 +37,17 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Sequin Orrery" category="背景" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span>SEQUIN ORRERY · 光珠星环</span><span class="tag">悬停 / 按压</span></div><div class="title-row"><h1>Sequin Orrery</h1></div><p class="intro-copy">沿着光，拨动轨道。<span>透视光珠环带、柔焦散景与指针下的扭转透镜。</span></p></section>
       <section class="workspace lab-workspace" data-category="background" aria-label="光珠星环工作台">
         <div class="demo-column">
           <StudioToolbar />
-          <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
+          <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light" data-cover-tone="dark">
             <StageThemes />
             <div class="field"><div id="sequin-orrery" class="library-sequin-orrery" role="group" aria-label="光珠星环：移动指针扭转光链，点击扩散冲击波；触屏按住移动，键盘按住 Enter 或空格"><canvas aria-hidden="true"></canvas></div></div>
           </div>
           <CodePanel filename="sequin-orrery.html" technology="HTML · CSS · JavaScript · WebGL2" note="当前参数与配色同步交付" detail="无需第三方运行库" />
         </div>
         <SettingsPanel aria-label="光珠星环参数">
+          <section class="intro"><div class="eyebrow"><span>SEQUIN ORRERY · 光珠星环</span><span class="tag">悬停 / 按压</span></div><div class="title-row"><h1>Sequin Orrery</h1></div><p class="intro-copy">沿着光，拨动轨道。<span>透视光珠环带、柔焦散景与指针下的扭转透镜。</span></p></section>
           <SettingsHeading title="调试你的参数"><span class="settings-state" id="state">WebGL2</span></SettingsHeading>
           <div class="orrery-controls">
             <div v-for="[key,label,min,max,step,value,unit] in ranges" :key="key" class="orrery-control"><label :for="key">{{ label }}<output :id="key+'-value'" :for="key" :data-unit="unit">{{ value }} {{ unit }}</output><input :id="key" type="range" :min="min" :max="max" :step="step" :value="value"></label></div>

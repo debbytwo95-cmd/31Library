@@ -21,11 +21,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Plucked Underline" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>PLUCKED UNDERLINE · 拨弦下划线</span><span class="tag">悬停交互</span></div>
-        <div class="title-row"><h1>Plucked Underline<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">轻轻经过，拨动一根弦。<span>短链接清脆，长链接低缓；文字不动，弦线余振。</span></p>
-      </section>
       <section class="workspace" aria-label="拨弦下划线工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -36,6 +31,11 @@ useStudioRuntime([
           <CodePanel filename="plucked-underline.html" technology="HTML · CSS · JavaScript · SVG" note="组件代码同步当前参数" detail="CSS linear() · 宽度决定振动时长" />
         </div>
         <SettingsPanel aria-label="拨弦下划线参数">
+          <section class="intro">
+            <div class="eyebrow"><span>PLUCKED UNDERLINE · 拨弦下划线</span><span class="tag">悬停交互</span></div>
+            <div class="title-row"><h1>Plucked Underline<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">轻轻经过，拨动一根弦。<span>短链接清脆，长链接低缓；文字不动，弦线余振。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <div class="range-control"><label for="words">链接文字（逗号分隔）</label><input id="words" type="text" value="Bio, Work, Notes, Archive, Projects, Get in touch" maxlength="500" aria-describedby="links-help"></div>
           <div class="range-control"><label for="hrefs">链接地址（逗号分隔）</label><input id="hrefs" type="text" value="#bio, #work, #notes, #archive, #projects, #contact" maxlength="2400" aria-describedby="links-help"></div>

@@ -1,6 +1,6 @@
 /* Trail Logo: a WebGL2 sweep of the logo's distance field along a flowing path, with a section HUD. */
 function mountTrailLogo(root, options = {}) {
-  const defaults = { text: '31Library', icon: true, speed: 1, length: 1, sway: 1, spread: 1, depth: 1, color: '#5990df', gloss: 1, glow: 1, grain: .08, focus: 1, pointer: 1, hud: true, fontFamily: 'Inter, "Noto Sans SC", system-ui, sans-serif' };
+  const defaults = { text: '31Library', icon: true, image: '', speed: 1, length: 1, sway: 1, spread: 1, depth: 1, color: '#5990df', gloss: 1, glow: 1, grain: .08, focus: 1, pointer: 1, hud: true, fontFamily: 'Inter, "Noto Sans SC", system-ui, sans-serif' };
   const limits = { speed: [.1, 2.5], length: [.2, 2], sway: [0, 2], spread: [0, 2], depth: [.3, 3], gloss: [0, 2], glow: [0, 2], grain: [0, .2], focus: [0, 2], pointer: [0, 2] };
   const REST = 1.6, HISTORY = 96, STEP = 1 / 60, FIELD = 96, TABLE = 256;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -22,6 +22,16 @@ function mountTrailLogo(root, options = {}) {
   let gl = null, program = null, buffer = null, texture = null, flat = null, lost = false, destroyed = false;
   let width = 1, height = 1, ratio = 1, quality = 1, frame = 0, previous = 0, visible = true, slow = 0;
   let logo = null, build = 0, playing = false, phase = REST;
+  let markImage = null, markSource = '', markReady = Promise.resolve(null);
+  function loadMark(source) {
+    if (source === markSource) return markReady;
+    markSource = source;
+    markReady = source ? new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(image); image.onerror = () => resolve(null); image.src = source;
+    }) : Promise.resolve(null);
+    return markReady;
+  }
   // Pointer displacement history, newest first, in mask pixels.
   const history = new Float32Array(HISTORY * 2);
   // Row 0: the flow path sampled along its phase; row 1: the pointer history.
@@ -63,14 +73,15 @@ function mountTrailLogo(root, options = {}) {
     const scratch = document.createElement('canvas').getContext('2d');
     scratch.font = `600 ${font}px ${config.fontFamily}`;
     const cap = scratch.measureText('H').actualBoundingBoxAscent || font * .727;
-    const iconSize = config.icon ? cap * 1.3 : 0, gap = config.icon && config.text ? cap * .44 : 0;
+    const hasIcon = config.icon && Boolean(markImage);
+    const iconSize = hasIcon ? cap * 1.3 : 0, gap = hasIcon && config.text ? cap * .44 : 0;
     const iconTop = -cap / 2 - iconSize / 2;
     if ('letterSpacing' in scratch) scratch.letterSpacing = '-0.02em';
     const words = config.text ? measure(scratch, config.text) : { glyphs: [], width: 0 };
     const textX = iconSize + gap;
     const glyphs = words.glyphs.map(g => ({ x0: g.x0 + textX, x1: g.x1 + textX, y0: g.y0, y1: g.y1 }));
     const parts = [...glyphs];
-    if (config.icon) parts.unshift({ x0: 0, x1: iconSize, y0: iconTop, y1: iconTop + iconSize, icon: true });
+    if (hasIcon) parts.unshift({ x0: 0, x1: iconSize, y0: iconTop, y1: iconTop + iconSize, icon: true });
     if (!parts.length) return null;
     const bounds = parts.reduce((b, g) => ({ x0: Math.min(b.x0, g.x0), y0: Math.min(b.y0, g.y0), x1: Math.max(b.x1, g.x1), y1: Math.max(b.y1, g.y1) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
     const ox = Math.floor(bounds.x0 - FIELD), oy = Math.floor(bounds.y0 - FIELD);
@@ -80,17 +91,7 @@ function mountTrailLogo(root, options = {}) {
     const mask = document.createElement('canvas'); mask.width = w; mask.height = h;
     const context = mask.getContext('2d', { willReadFrequently: true });
     context.translate(-ox, -oy); context.fillStyle = '#fff';
-    if (config.icon) {
-      context.beginPath();
-      if (context.roundRect) context.roundRect(0, iconTop, iconSize, iconSize, iconSize * .22); else context.rect(0, iconTop, iconSize, iconSize);
-      context.fill();
-      context.globalCompositeOperation = 'destination-out';
-      context.font = `600 ${iconSize * .56}px ${config.fontFamily}`; context.textAlign = 'center';
-      if ('letterSpacing' in context) context.letterSpacing = '-0.03em';
-      const mark = context.measureText('31');
-      context.fillText('31', iconSize / 2, iconTop + iconSize / 2 + (mark.actualBoundingBoxAscent - mark.actualBoundingBoxDescent) / 2);
-      context.globalCompositeOperation = 'source-over'; context.textAlign = 'left';
-    }
+    if (hasIcon) context.drawImage(markImage, 0, iconTop, iconSize, iconSize);
     if (config.text) {
       context.font = `600 ${font}px ${config.fontFamily}`;
       if ('letterSpacing' in context) context.letterSpacing = '-0.02em';
@@ -107,7 +108,7 @@ function mountTrailLogo(root, options = {}) {
     transform(outer, w, h); transform(inner, w, h);
     const field = new Float32Array(w * h);
     for (let i = 0; i < w * h; i++) field[i] = clamp(Math.sqrt(outer[i]) - Math.sqrt(inner[i]), -FIELD, FIELD);
-    return { cap, glyphs, icon: config.icon ? parts[0] : null, bounds, origin: [ox, oy], size: [w, h], field, mask };
+    return { cap, glyphs, icon: hasIcon ? parts[0] : null, bounds, origin: [ox, oy], size: [w, h], field, mask };
   }
 
   // The flow moves like a body whose heading turns smoothly; the trail is its recent path.
@@ -485,8 +486,10 @@ void main(){
   function rebuild() {
     const current = ++build, family = `600 100px ${config.fontFamily}`;
     const fonts = document.fonts ? Promise.all([document.fonts.load(family, config.text || 'H'), document.fonts.load('700 10px Cousine').catch(() => {})]).catch(() => {}) : Promise.resolve();
-    return fonts.then(() => {
+    return Promise.all([fonts, loadMark(config.image)]).then(([, image]) => {
       if (destroyed || current !== build) return;
+      markImage = image;
+      root.dataset.logoAsset = image ? 'ready' : 'empty';
       logo = createLogo(); upload(); render();
       root.dataset.ready = 'true';
     });
@@ -514,7 +517,7 @@ void main(){
     getConfig: () => ({ ...config }),
     update(next) {
       const before = config; config = sanitize({ ...config, ...next });
-      if (config.text !== before.text || config.icon !== before.icon || config.fontFamily !== before.fontFamily) rebuild();
+      if (config.text !== before.text || config.icon !== before.icon || config.fontFamily !== before.fontFamily || config.image !== before.image) rebuild();
       if (config.pointer === 0) { releaseCapture(); pointer = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, active: false, primed: false, id: null }; fill(0, 0); }
       render();
     },

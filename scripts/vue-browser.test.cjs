@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const readCodeDocument = require('./read-code-document.cjs');
 
 const root = path.resolve(__dirname, '..');
-const dist = path.join(root, 'dist');
+const dist = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, 'dist');
 const output = path.join(root, 'output/vue-migration');
 const report = { checks: [], errors: [], badResponses: [], downloads: [] };
 const pass = value => { report.checks.push(value); console.log('PASS:', value); };
@@ -49,6 +49,9 @@ async function main() {
     assert.equal(await page.locator('body[data-library-error]').count(), 0, url);
     assert.equal(await page.locator('.library-header').count(), 1, url);
     assert.equal(await page.locator('.library-footer').count(), 1, url);
+    await page.waitForFunction(() => { const logo = document.querySelector('.library-logo img'); return logo?.complete && logo.naturalWidth === 800; });
+    assert.match(await page.locator('.library-logo img').getAttribute('src'), /assets\/icons\/31logo\.svg$/);
+    assert.match(await page.locator('link[rel="icon"]').getAttribute('href'), /31logo.*\.svg$/);
   }
   async function checkCatalogSpacing(entry) {
     const result = await page.evaluate(() => {
@@ -188,7 +191,8 @@ async function main() {
     await page.locator('.library-nav-item').filter({ hasText: '实验室' }).click();
     assert.equal(await page.locator('.card').count(), entries.filter(item => item.section === 'lab').length);
     await page.locator('.library-nav-item').filter({ hasText: '区块' }).click();
-    assert.equal(await page.locator('.empty').count(), 1);
+    assert.equal(await page.locator('.card').count(), entries.filter(item => item.section === 'blocks').length);
+    assert.equal(await page.locator('.empty').count(), entries.some(item => item.section === 'blocks') ? 0 : 1);
     await page.locator('.library-nav-item').filter({ hasText: '组件' }).click();
     assert.equal(await page.locator('h1').textContent(), '按钮');
     pass(entry + ': categories, search, filters, cover, detail/return, keyboard and sections');
@@ -218,7 +222,7 @@ async function main() {
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
   pass('both indexes: fixed 4:3 live covers, aligned row-major grids and 3/2/1 responsive columns');
-  for (const [id, tone] of entries.filter(item => item.category === 'button').map(item => [item.id, ['shader-button-studio', 'pixel-button-studio'].includes(item.id) ? 'dark' : 'light'])) {
+  for (const [id, tone] of [...entries.filter(item => item.category === 'button').map(item => [item.id, ['shader-button-studio', 'pixel-button-studio'].includes(item.id) ? 'dark' : 'light']), ['heater-logo-studio', 'dark'], ['ascii-field', 'light'], ['light-bloom-studio', 'dark'], ['sequin-orrery-studio', 'dark'], ['trail-logo', 'dark'], ['fluid-glow', 'dark']]) {
     // Search by the registered title so the assertion covers both component and lab catalogs.
     const item = entries.find(item => item.id === id);
     await ready(base + 'index.html?section=' + item.section + '&category=' + (item.category || 'all') + '&q=' + encodeURIComponent(item.title));
@@ -241,16 +245,31 @@ async function main() {
     await page.locator('#preview-panel').waitFor({ state: 'visible' });
     assert.equal(await page.locator('.guide, #download').count(), 0, item.id + ': download example module removed');
     assert.equal(await page.locator('#copy-prompt').count(), 1, item.id + ': one prompt copy action');
-    const introSpacing = await page.locator('.studio-viewport > .intro').evaluate(node => {
+    const hasSettings = await page.locator('.workspace > .settings').count();
+    assert.equal(await page.locator('#copy-code').count(), 1, item.id + ': one code document action');
+    assert.equal(await page.locator('.demo-toolbar #copy-code').count(), hasSettings ? 0 : 1, item.id + ': code delivery uses the parameter footer when available');
+    assert.equal(await page.locator('.intro').count(), 1, item.id + ': one page introduction');
+    const introSpacing = await page.locator('.intro').evaluate(node => {
       const title = node.querySelector('.title-row > h1').getBoundingClientRect();
       const eyebrow = node.querySelector('.eyebrow').getBoundingClientRect();
       const copy = node.querySelector('.intro-copy').getBoundingClientRect();
       return { titleGap: title.top - eyebrow.bottom, copyGap: copy.top - title.bottom,
-        workspaceGap: document.querySelector('.workspace').getBoundingClientRect().top - node.getBoundingClientRect().bottom };
+        workspaceGap: document.querySelector('.workspace').getBoundingClientRect().top - node.getBoundingClientRect().bottom,
+        inSettings: Boolean(node.closest('.settings-scroll')),
+        beforeHeading: node.getBoundingClientRect().bottom <= (document.querySelector('.settings-heading')?.getBoundingClientRect().top ?? Infinity),
+        fontSize: getComputedStyle(node.querySelector('h1')).fontSize };
     });
-    assert.ok(Math.abs(introSpacing.titleGap - 19) < 1 && Math.abs(introSpacing.copyGap - 16) < 1 && Math.abs(introSpacing.workspaceGap - 32) < 1, item.id + ': introduction spacing follows Glyph Corona');
+    if (hasSettings) {
+      assert.ok(introSpacing.inSettings && introSpacing.beforeHeading, item.id + ': introduction is above the parameter heading in the scroll area');
+      assert.equal(introSpacing.fontSize, '28px', item.id + ': compact sidebar page title');
+      assert.ok(Math.abs(introSpacing.titleGap - 12) < 1 && Math.abs(introSpacing.copyGap - 12) < 1, item.id + ': shared sidebar introduction spacing');
+      const topGap = await page.evaluate(() => document.querySelector('.workspace').getBoundingClientRect().top - document.querySelector('.main-shell > .topbar').getBoundingClientRect().bottom);
+      assert.ok(Math.abs(topGap - 20) < 1, item.id + ': workspace starts 20px below breadcrumbs');
+    } else {
+      assert.ok(Math.abs(introSpacing.titleGap - 19) < 1 && Math.abs(introSpacing.copyGap - 16) < 1 && Math.abs(introSpacing.workspaceGap - 32) < 1, item.id + ': parameter-free page retains its introduction');
+    }
     const firstScreenBottom = await page.locator('.studio-viewport > .workspace').evaluate(node => node.getBoundingClientRect().bottom);
-    assert.ok(Math.abs(firstScreenBottom - 980) < 2, item.id + ': title and workspace fill the first viewport with a 20px bottom gutter');
+    assert.ok(Math.abs(firstScreenBottom - 980) < 2, item.id + ': workspace fills the first viewport with a 20px bottom gutter');
     if (await page.locator('.workspace > .settings').count()) {
       const layout = await page.evaluate(() => {
         const demo = document.querySelector('.workspace > .demo-column');
@@ -260,6 +279,8 @@ async function main() {
         const title = settings.querySelector('.settings-heading h2');
         const reset = settings.querySelector('#reset').getBoundingClientRect();
         const firstControl = [...settings.querySelectorAll('.library-property')].find(control => control.getClientRects().length)?.getBoundingClientRect();
+        const codeButton = settings.querySelector('#copy-code').getBoundingClientRect();
+        const promptButton = settings.querySelector('#copy-prompt').getBoundingClientRect();
         return { sideBySide: d.right <= s.left, aligned: Math.abs(d.top - s.top) < 1,
           equalHeight: Math.abs(d.height - s.height) < 1, height: s.height,
           headingText: title.textContent, headingHeight: heading.height,
@@ -269,6 +290,9 @@ async function main() {
           scrollbar: getComputedStyle(settings.querySelector('.settings-scroll')).scrollbarWidth,
           promptGap: settings.querySelector('.settings-foot').getBoundingClientRect().top - settings.querySelector('#copy-prompt').getBoundingClientRect().bottom,
           footerBottom: settings.querySelector('.settings-footer').getBoundingClientRect().bottom,
+          actionsAligned: Math.abs(codeButton.top - promptButton.top) < 1 && Math.abs(codeButton.height - promptButton.height) < 1,
+          actionsGap: promptButton.left - codeButton.right,
+          actionsWidthDifference: Math.abs(codeButton.width - promptButton.width),
           panelBottom: s.bottom };
       });
       assert.ok(layout.sideBySide && layout.aligned && layout.equalHeight, item.id + ': aligned desktop columns');
@@ -279,6 +303,48 @@ async function main() {
       assert.ok(Math.abs(layout.headingHeight - 64) < 1 && Math.abs(layout.resetTop - 20) < 1 && Math.abs(layout.resetBottom - 12) < 1, item.id + ': shared heading spacing contains the reset button');
       assert.equal(layout.scrollbar, 'none', item.id + ': parameter scrollbar is visually hidden');
       assert.ok(Math.abs(layout.promptGap - 10) < 1 && Math.abs(layout.footerBottom - layout.panelBottom) < 1, item.id + ': fixed bottom prompt action and 10px note');
+      assert.ok(layout.actionsAligned && Math.abs(layout.actionsGap - 8) < 1 && layout.actionsWidthDifference < 1, item.id + ': code and prompt actions share the fixed footer row');
+    }
+    if (item.id === 'lenticular-card-studio' && await page.evaluate(() => CSS.supports('appearance', 'base-select'))) {
+      const select = page.getByRole('combobox', { name: '图片组合', exact: true });
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await select.click();
+      assert.equal(await select.evaluate(node => node.matches(':open')), true, 'parameter picker opens in the top layer');
+      const openingClip = await select.evaluate(node => getComputedStyle(node, '::picker(select)').clipPath);
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('#imageSet'), '::picker(select)').clipPath === 'inset(-32px round 8px)');
+      assert.notEqual(openingClip, 'inset(-32px round 8px)', 'parameter menu visibly expands with the Color Picker spring');
+      assert.ok(await select.evaluate(node => {
+        const anchor = node.getBoundingClientRect(), option = node.options[0].getBoundingClientRect();
+        return Math.abs(option.top - anchor.bottom - 12) < 1 && Math.abs(option.left - anchor.left - 4) < 1;
+      }), 'expanded menu is positioned below its current control with an 8px gap');
+      const picker = await select.evaluate(node => {
+        const style = getComputedStyle(node, '::picker(select)');
+        return { border: style.borderWidth, outline: style.outlineStyle, radius: style.borderRadius };
+      });
+      assert.deepEqual(picker, { border: '0px', outline: 'none', radius: '8px' }, 'expanded picker has no border and shares the 8px radius');
+      await page.getByRole('option', { name: '柔焦花影', exact: true }).click();
+      assert.equal(await select.inputValue(), 'blur');
+      await page.locator('#reset').click();
+      assert.equal(await select.inputValue(), 'flowers', 'reset keeps the native select and its original events');
+      await select.press('Space');
+      await page.keyboard.press('End');
+      await page.keyboard.press('Enter');
+      assert.equal(await select.inputValue(), 'blur', 'expanded picker retains native keyboard selection');
+      await select.click();
+      await page.keyboard.press('Escape');
+      assert.equal(await select.evaluate(node => node.matches(':open')), false, 'Escape dismisses the picker');
+      await page.waitForTimeout(100);
+      assert.ok(await select.evaluate(node => {
+        const style = getComputedStyle(node, '::picker(select)');
+        return style.display !== 'none' && style.clipPath !== 'inset(-32px round 8px)';
+      }), 'closing reverses the panel expansion before removing the top layer');
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('#imageSet'), '::picker(select)').display === 'none');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await select.click();
+      assert.equal(await select.evaluate(node => getComputedStyle(node, '::picker(select)').clipPath), 'none', 'reduced motion uses the Color Picker fade without geometric expansion');
+      await page.keyboard.press('Escape');
+      await page.locator('#reset').click();
+      pass('parameter dropdown: Color Picker expansion and placement, borderless panel, reduced motion, pointer/keyboard selection, reset and Escape');
     }
     const dark = page.locator('[data-stage-theme="dark"]');
     if (await dark.count()) await dark.click();

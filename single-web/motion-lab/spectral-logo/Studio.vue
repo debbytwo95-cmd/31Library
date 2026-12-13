@@ -31,7 +31,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Spectral Logo" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · WebGL</span></div><div class="title-row"><h1>Spectral Logo</h1></div><p class="intro-copy">镂空字标、蓝色光带与细线追踪框，在光的褶皱中流动。</p></section>
       <section class="workspace lab-workspace" aria-label="Spectral Logo 工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -42,6 +41,7 @@ useStudioRuntime([
           <CodePanel filename="Spectral Logo" technology="HTML · CSS · JavaScript" note="代码同步当前参数" detail="" />
         </div>
         <SettingsPanel aria-label="光谱字标参数">
+          <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · WebGL</span></div><div class="title-row"><h1>Spectral Logo</h1></div><p class="intro-copy">镂空字标、蓝色光带与细线追踪框，在光的褶皱中流动。</p></section>
           <SettingsHeading title="调试你的参数" />
           <p id="state" role="status">静止 · 悬停预览，点击锁定播放</p>
           <div class="lab-actions"><button id="play" type="button" aria-pressed="false">播放光效</button></div>

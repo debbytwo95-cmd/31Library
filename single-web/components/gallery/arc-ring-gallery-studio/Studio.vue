@@ -19,11 +19,6 @@ useStudioRuntime([{ "src":"effect.js" },{ "src":"../../../../assets/copy-springs
     <header class="topbar"><StudioBreadcrumbs title="Arc Ring Gallery" category="画廊" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="intro">
-          <div class="eyebrow"><span>ARC RING GALLERY · 弧环画廊</span><span class="tag">悬停 / 拖拽 / 滚动</span></div>
-          <div class="title-row"><h1>Arc Ring Gallery<span class="title-period">.</span></h1></div>
-          <p class="intro-copy">沿着弧线，展开图像。<span>横向图片围成大圆环，自动流转，也由你的操作推动。</span></p>
-        </section>
         <section class="workspace" aria-label="弧环画廊工作台">
           <div class="demo-column">
             <StudioToolbar />
@@ -34,6 +29,11 @@ useStudioRuntime([{ "src":"effect.js" },{ "src":"../../../../assets/copy-springs
             <CodePanel filename="arc-ring-gallery.html" note="代码同步当前参数" detail="纯图片，无运行库依赖，可离线使用" />
           </div>
           <SettingsPanel aria-label="弧环画廊参数">
+            <section class="intro">
+              <div class="eyebrow"><span>ARC RING GALLERY · 弧环画廊</span><span class="tag">悬停 / 拖拽 / 滚动</span></div>
+              <div class="title-row"><h1>Arc Ring Gallery<span class="title-period">.</span></h1></div>
+              <p class="intro-copy">沿着弧线，展开图像。<span>横向图片围成大圆环，自动流转，也由你的操作推动。</span></p>
+            </section>
             <SettingsHeading title="调试你的参数" />
             <p class="settings-intro">拖动或滚轮转动圆环。尺寸以 1280px 宽画面为基准，随容器等比适配。</p>
             <label class="toggle-control" for="autoplay"><span>自动播放</span><input id="autoplay" type="checkbox" checked><span class="toggle-track"></span></label>

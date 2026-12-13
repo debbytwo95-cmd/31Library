@@ -31,13 +31,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>INTERACTION STUDY — 002</span><span class="tag">鼠标交互 · hover / press</span></div>
-        <div class="title-row">
-          <h1>Icon Button<span class="title-period">.</span></h1>
-        </div>
-        <p class="intro-copy">从一个圆，展开一次交互。<span>底色扩散、箭头穿梭，让每一次经过都有回应。</span></p>
-      </section>
       <section id="playground" class="workspace" aria-label="图标按钮交互工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -54,6 +47,13 @@ useStudioRuntime([
           <CodePanel filename="icon-button.html" technology="HTML · CSS · JavaScript" note="参数与下方设置实时同步" detail="原生实现 · 字体内嵌" />
         </div>
         <SettingsPanel aria-label="动效参数">
+          <section class="intro">
+            <div class="eyebrow"><span>INTERACTION STUDY — 002</span><span class="tag">鼠标交互 · hover / press</span></div>
+            <div class="title-row">
+              <h1>Icon Button<span class="title-period">.</span></h1>
+            </div>
+            <p class="intro-copy">从一个圆，展开一次交互。<span>底色扩散、箭头穿梭，让每一次经过都有回应。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">调一调节奏，找到喜欢的回应。</p>
           <div class="preset-group" role="group" aria-label="动效预设"><button data-preset="default" class="selected"

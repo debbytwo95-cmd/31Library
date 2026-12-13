@@ -33,13 +33,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span class="tag">鼠标交互 · hover / press</span></div>
-        <div class="title-row">
-          <h1>ASCII Field</h1>
-        </div>
-        <p class="intro-copy">用字符描绘一片光场：越亮的地方，字形越密。</p>
-      </section>
       <section class="workspace lab-workspace lab-stacked" data-category="background" aria-label="ASCII Field 工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -51,6 +44,13 @@ useStudioRuntime([
           <CodePanel filename="ASCII Field" technology="HTML · CSS · JavaScript" note="代码同步当前参数" detail="" />
         </div>
         <SettingsPanel aria-label="光场参数">
+          <section class="intro">
+            <div class="eyebrow"><span class="tag">鼠标交互 · hover / press</span></div>
+            <div class="title-row">
+              <h1>ASCII Field</h1>
+            </div>
+            <p class="intro-copy">用字符描绘一片光场：越亮的地方，字形越密。</p>
+          </section>
           <SettingsHeading title="调试你的参数"><span id="state" class="settings-state">已暂停 · Canvas 2D</span></SettingsHeading>
           <section class="ascii-image-panel" aria-labelledby="image-heading">
             <div class="ascii-image-heading">

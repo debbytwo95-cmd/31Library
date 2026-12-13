@@ -33,11 +33,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>PIXEL WORD SWAP · 像素换词</span><span class="tag">像素马赛克</span></div>
-        <div class="title-row"><h1>Pixel Word Swap<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">换一个词，句子跟着让位。<span>关键词在像素马赛克中替换，前后文字随词宽平滑移动，落在同一行中心。</span></p>
-      </section>
       <section class="workspace" aria-label="像素换词工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -55,6 +50,11 @@ useStudioRuntime([
           <CodePanel filename="pixel-word-swap.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 Canvas 2D · JavaScript" />
         </div>
         <SettingsPanel aria-label="像素换词参数">
+          <section class="intro">
+            <div class="eyebrow"><span>PIXEL WORD SWAP · 像素换词</span><span class="tag">像素马赛克</span></div>
+            <div class="title-row"><h1>Pixel Word Swap<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">换一个词，句子跟着让位。<span>关键词在像素马赛克中替换，前后文字随词宽平滑移动，落在同一行中心。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">默认自动轮换，每个词停留后经像素马赛克换到下一个；悬停标题、点击、轻触或 Enter／空格立即换词。</p>
           <div class="range-control"><label for="prefix">前缀</label><input id="prefix" type="text" value="Create any" maxlength="60"></div>

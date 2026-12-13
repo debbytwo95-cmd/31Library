@@ -49,6 +49,13 @@
         setTab(code); $(code ? 'code-tab' : 'preview-tab').focus();
     });
     if (cover) {
+        // Keep the complete expanded panel inside the fixed-ratio cover.
+        const fit = new ResizeObserver(() => {
+            stage.style.setProperty('--cover-picker-scale', Math.max(.1, Math.min(1, (stage.clientWidth - 32) / 304, (stage.clientHeight - 32) / 460)));
+        });
+        fit.observe(stage);
+        const destroy = runtime.destroy;
+        runtime.destroy = () => { fit.disconnect(); destroy(); };
         root.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') runtime.open(false); });
         document.addEventListener('pointerleave', () => runtime.reset());
     } else {

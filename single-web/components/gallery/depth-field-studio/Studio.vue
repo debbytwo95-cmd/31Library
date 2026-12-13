@@ -28,11 +28,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Depth Field" category="画廊" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>DEPTH FIELD · 纵深图场</span><span class="tag">滚动 / 连续纵深</span></div>
-        <div class="title-row"><h1>Depth Field<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">循着好奇，向前穿行。<span>图片从画面中心浮现，在旋转中由远及近。</span></p>
-      </section>
       <section class="workspace" aria-label="纵深图场工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -43,6 +38,11 @@ useStudioRuntime([
           <CodePanel filename="depth-field.html" technology="React · DOM · CSS 3D" note="组件代码同步当前参数" detail="本地 React 运行时已内嵌" />
         </div>
         <SettingsPanel id="controls" aria-label="纵深图场参数">
+          <section class="intro">
+            <div class="eyebrow"><span>DEPTH FIELD · 纵深图场</span><span class="tag">滚动 / 连续纵深</span></div>
+            <div class="title-row"><h1>Depth Field<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">循着好奇，向前穿行。<span>图片从画面中心浮现，在旋转中由远及近。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">默认连续穿行，滚动页面平滑加速。重置恢复默认参数并暂停；点击重新入场从空场开始。</p>
           <div class="settings-actions"><button id="replay" class="library-button" data-variant="secondary" type="button">重新入场</button><button id="pause" class="library-button" data-variant="ghost" type="button" aria-pressed="false">暂停</button></div>

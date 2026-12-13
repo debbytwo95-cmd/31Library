@@ -30,11 +30,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>LANYARD BADGE · 挂绳工牌</span><span class="tag">悬停 / 拖拽</span></div>
-        <div class="title-row"><h1>Lanyard Badge<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">把身份，挂在指尖。<span>拉起工牌，挂绳随之摆荡；松手后，它会自己找回平衡。</span></p>
-      </section>
       <section class="workspace" aria-label="挂绳工牌工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -45,6 +40,11 @@ useStudioRuntime([
           <CodePanel filename="lanyard-badge.html" technology="HTML · CSS · JavaScript · three.js" note="代码同步当前参数" detail="three.js 与卡面图片内嵌，可离线使用" />
         </div>
         <SettingsPanel aria-label="挂绳工牌参数">
+          <section class="intro">
+            <div class="eyebrow"><span>LANYARD BADGE · 挂绳工牌</span><span class="tag">悬停 / 拖拽</span></div>
+            <div class="title-row"><h1>Lanyard Badge<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">把身份，挂在指尖。<span>拉起工牌，挂绳随之摆荡；松手后，它会自己找回平衡。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">工牌初始静止，只响应真实的拖拽、悬停与方向键。</p>
           <div class="lanyard-controls">

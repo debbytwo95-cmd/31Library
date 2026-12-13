@@ -33,11 +33,6 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>WORD ROLL · 单词滚动</span><span class="tag">自动轮换</span></div>
-        <div class="title-row"><h1>Word Roll<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让一句话，有更多可能。<span>单词逐字向上滚动，宽度轻轻舒展，落在同一条基线上。</span></p>
-      </section>
       <section class="workspace" aria-label="单词滚动工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -55,6 +50,11 @@ useStudioRuntime([
           <CodePanel filename="word-roll.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="单词滚动参数">
+          <section class="intro">
+            <div class="eyebrow"><span>WORD ROLL · 单词滚动</span><span class="tag">自动轮换</span></div>
+            <div class="title-row"><h1>Word Roll<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让一句话，有更多可能。<span>单词逐字向上滚动，宽度轻轻舒展，落在同一条基线上。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">词组自动循环轮换，点击可立即切换；可调整间隔与逐字弹簧节奏。</p>
           <div class="range-control"><label for="prefix">固定前缀</label><input id="prefix" type="text" value="Built for" maxlength="40"></div>

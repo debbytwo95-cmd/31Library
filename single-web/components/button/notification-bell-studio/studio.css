@@ -1,0 +1,15 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("button.css");
+.field { display:grid;place-items:center;min-width:0; }
+.stage[data-theme=light] { --stage-bg:#fff; }
+.stage[data-theme=dark] { --stage-bg:#171717;--stage-muted:#9a9a9a;--stage-inverse:#fff; }
+.title-row { height:auto;padding:18px 0 0; }
+.settings-intro { margin:0 0 18px; }
+.bell-actions { display:flex;gap:8px;margin-bottom:16px; }
+.bell-actions button { flex:1;min-height:36px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font:inherit;font-size:12px;cursor:pointer; }
+.bell-actions button:hover { background:#eeeef0; }
+.bell-actions button:focus-visible { outline:2px solid #18181c;outline-offset:2px; }
+.principles { height:auto;min-height:230px; }
+html[data-cover] .library-notification-bell { margin:auto; }
+html[data-cover] .stage { --cover-component-height:46px; }
+@media(max-width:600px) { .principle-grid { display:grid;grid-template-columns:1fr;gap:20px; } }

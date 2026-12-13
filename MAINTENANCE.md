@@ -1,5 +1,9 @@
 # 新增与维护清单
 
+通知铃铛专项：构建并启动或复用 `npm run preview` 后，运行 `node scripts/notification-bell.browser.cjs`，检查双索引的按钮分类、搜索与筛选、封面真实移入及复位、正常摆铃／铃舌／声波／数字上卷、清零吞入和静止结束、连续反转、键盘与触屏取消、主题与参数重置、固定底栏、当前代码文档及实际提示词、静态下载、独立双实例与销毁重挂载、减少动态效果及资源请求。图标使用用户提供的 `assets/icons/bell-ringing-02.svg`，专项核对预览与独立交付使用相同路径和 1.5 描边。Windows 原生附件另运行 `node scripts/notification-bell-clipboard.browser.cjs`；报告与截图位于 `output/notification-bell/`。
+
+渐变区块转场专项：构建并启动或复用 `npm run preview` 后，运行 `node scripts/gradient-section.browser.cjs`。覆盖双索引区块导航与区块转场分组、搜索和筛选、封面真实移入及复位、正常滚动转场的初态／中间态／末态和反向回溯、键盘与触屏、参数主题重置、当前参数代码文档和实际提示词、静态下载、离线双实例隔离与销毁、减少动态效果、宽窄屏和固定底栏。Windows 原生 Ctrl+V 附件另运行 `node scripts/gradient-section-clipboard.browser.cjs`。结果位于 `output/gradient-section/`。并行制作时可用 `npm run build -- --outDir output/gradient-section/site` 建立独立构建，按实际预览端口运行 `node scripts/gradient-section.browser.cjs <HTTP根地址> output/gradient-section/site`，全站复核可运行 `npm run test:browser -- output/gradient-section/site`。
+
 热光标志专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/heater-logo.browser.cjs`。覆盖双索引背景分类、搜索、筛选、封面真实移入与复位；按原参考 20 行、78% 基准粗细、77% 渐变校验真实 GPU 像素，并隔离验证轮廓辉光、横向拖光长度与暗红环境投光；验证 62.53ms 错峰、暗红细丝点火与长粗、全部长齐后继续升温、2.56s 结束、重播及取消，以及键盘、触屏取消、减少动态效果、参数与主题、固定底栏、当前参数交付、静态下载、离线双实例及销毁重挂载。原参考控制值与公式见项目内 `REFERENCE.md`。Windows 原生附件粘贴另运行 `node scripts/heater-logo-clipboard.browser.cjs`；报告与截图位于 `output/heater-logo/`。
 
 液态渐变按钮专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/shader-button.browser.cjs`。覆盖双索引搜索、分类和交互筛选、封面默认持续流动及真实悬停，WebGL 2 正常动态画面、收暗过渡、移出不重置、暂停与恢复，键盘和触屏取消、参数与主题重置、代码文档下载与提示词、离线 HTML、双实例与销毁、减少动态效果及窄屏布局。Windows 附件粘贴另运行 `node scripts/shader-button-clipboard.browser.cjs`。报告与截图位于 `output/shader-button/`。
@@ -29,6 +33,8 @@
 每次让 AI 复刻效果时，可复制[效果复刻指令模板](./REPLICATION.md)，其中包含登记、同步索引、双入口跳转及仓库子路径验证要求。
 
 ## 新增项目
+
+金额输入专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/amount-pad.browser.cjs`，覆盖双索引输入分类、搜索与 input 筛选、封面真实键入和移出复位、数字落入及逗号滑动的正常弹簧中间帧、超限红字和提示结束、小数精度、退格与错峰清空、12 位限制、缩放与恢复、实际粘贴、失焦及取消、减少动态效果、参数与主题、固定底栏及 10px 间距、当前参数提示词和代码文档、静态下载、离线双实例与销毁重挂载，以及 390px 触屏与布局。Windows 原生文档附件粘贴运行 `node scripts/amount-pad-clipboard.browser.cjs`；截图与报告位于 `output/amount-pad/`。
 
 组合搜索框专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/combobox.browser.cjs`，覆盖双索引输入分类、搜索与 input 筛选、封面真实移入展开、点击选择和移出复位，正常动态效果下面板弹出、高亮滑动落位、箭头旋转与淡出关闭的中间帧，行内补全与 Tab 接受、Enter 选择、键盘导航与 Escape 恢复、新建选项、多选标签与勾选描边、Backspace 及移除按钮、异步防抖骨架与淡化旧结果、上方展开、宽度、深色主题、禁用、固定底栏、当前参数提示词和代码文档、离线双实例与销毁重挂载、减少动态效果，以及 390px 触屏与布局。截图与报告位于 `output/combobox/`。
 
@@ -114,3 +120,7 @@ Windows 文件剪贴板由 `scripts/file-clipboard.mjs` 接入 Vite 开发与预
 共用参数颜色面板在构建后运行 `node scripts/property-color-pickers.browser.cjs`。检查所有含颜色参数的工作台、面板真实展开与拖动、格式和 Hex 双向同步、无效草稿、六位色值、重置与焦点恢复、手机视口定位、禁用与卸载，以及独立 Color Picker 的透明度和面板 ID。截图与报告位于 `output/property-color-pickers/`。
 
 像素流光按钮专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/pixel-button.browser.cjs`，验证双索引搜索、分类与筛选，真实封面交互及复位，悬停前后持续循环的描边及 72° / 288° 亮弧范围、偏底部与两端的 8px 外扩裁切内光晕、On Hover / Always 两种像素模式及切换、径向显现、闪烁、点击涟漪与收敛，Get Started 默认文字、键盘与 390px 触屏取消，当前参数代码文档与提示词、离线双实例与销毁、减少动态效果和资源加载。Windows 原生附件粘贴另运行 `node scripts/pixel-button-clipboard.browser.cjs`。报告与截图位于 `output/pixel-button/`。
+
+数据马赛克专项：构建并启动或复用 npm run preview 后运行 node scripts/data-mosaic.browser.cjs，覆盖双索引分类、搜索与筛选、黑色封面真实交互与跳转、关闭噪点后的真实几何边界位移、固定分块内部 Perlin 纹理的向右相关性、蓝噪抖色独立变化与关闭全部时钟后的完全冻结、真实GPU采样网格的帧差、目标保持与重新选择及格内信号重心缓动、方块内部渐变的独立像素剖面、黑色间隙上的独立柔光、明亮间歇数据连线的独立像素测量与暂停复位、键盘和手机触屏取消、参数与主题、固定底栏、当前代码文档及提示词、离线双实例与销毁重挂载、减少动态效果和资源请求。录屏68帧成熟阶段的亮度、颗粒、尺寸及帧间位移校准见组件 REFERENCE.md。Windows 原生文件附件粘贴运行 node scripts/data-mosaic-clipboard.browser.cjs；报告与截图位于 output/data-mosaic/。
+
+数据马赛克录屏入场与亮区注册：专项脚本同时验证约 1.5s 中心颗粒显现与重播、锚定分区的实际边界变化、getTrackers 与 getRegions 的区域绑定，以及节点附近真实 GPU 亮度；原视频观察时间点与推断边界见该项目 REFERENCE.md。

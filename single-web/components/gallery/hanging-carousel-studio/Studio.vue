@@ -28,11 +28,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Hanging Carousel" category="画廊" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="intro">
-          <div class="eyebrow"><span>HANGING CAROUSEL · 悬挂轮播</span><span class="tag">悬停 / 滚动 / 点击</span></div>
-          <div class="title-row"><h1>Hanging Carousel<span class="title-period">.</span></h1></div>
-          <p class="intro-copy">让作品，挂在一根线上。<span>悬停项目或滚动切换，卡片带着弹簧回弹，像钟摆一样摆动后静止。</span></p>
-        </section>
         <section class="workspace" aria-label="悬挂轮播工作台">
           <div class="demo-column">
             <StudioToolbar />
@@ -43,6 +38,11 @@ useStudioRuntime([
             <CodePanel filename="hanging-carousel.html" note="代码同步当前参数" detail="图片与字体内嵌，可离线使用" />
           </div>
           <SettingsPanel aria-label="悬挂轮播参数">
+            <section class="intro">
+              <div class="eyebrow"><span>HANGING CAROUSEL · 悬挂轮播</span><span class="tag">悬停 / 滚动 / 点击</span></div>
+              <div class="title-row"><h1>Hanging Carousel<span class="title-period">.</span></h1></div>
+              <p class="intro-copy">让作品，挂在一根线上。<span>悬停项目或滚动切换，卡片带着弹簧回弹，像钟摆一样摆动后静止。</span></p>
+            </section>
             <SettingsHeading title="调试你的参数" />
             <p class="settings-intro">尺寸以 760px 高的演示区为基准，按容器等比缩放；刚度与阻尼作用于整条挂链的切换弹簧。</p>
             <div class="select-control"><label for="aspect">卡片比例</label><select id="aspect"><option value="3:2">3:2</option><option value="4:3">4:3</option><option value="1:1">1:1</option><option value="4:5">4:5</option></select></div>

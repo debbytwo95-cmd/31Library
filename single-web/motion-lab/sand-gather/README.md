@@ -10,7 +10,7 @@
 - 这是用户明确要求的例外：详情页与独立交付在无指针时持续浮动；页面隐藏、窗口失焦、切到代码或离开视口时暂停（IntersectionObserver）。封面使用深色演示区，仍初始静止，悬停时浮动，移出立即复位。不自动切换画面。点击、轻触或 Enter／空格切换下一幅；拖动旋转，松开回弹；滚轮在 0.6–3 倍之间平滑缩放，到达极限时放行页面滚动，封面不缩放，`reset()` 恢复 1 倍。减少动态效果时保持静止、直接切换画面。
 - 叠加层可分别开关（参考站点 DRAW / TRACKERS 区）：追踪框（切换画面时先跳动“寻找”再依次锁定并闪烁，框大小随纵深变化；另有跟随被吹走沙粒的框）、追踪连线（三维距离阈值，越远越淡）、深度扫描（每 8 秒一个平面由前至后扫过，被扫沙粒变亮放大）、吹散拖尾（离开的沙粒画出 0.26 秒内的短线，单独一次 LINES 绘制）、标尺读数（画面平面四周的刻度框与四角读数，随旋转缩放）；追踪数量分稀疏 8+3 与密集 24+6，密集时只读出纵深。封面只显示追踪框与连线，不显示文字与标尺。
 - 参数：浮动幅度 `float`（0 不呼吸摇摆）、吹散力度 `blow`（0 无沙粒离开）、吹散线位置 `line` 与角度 `angle`，以及爆散、聚合、纵深、数量、大小、颜色、迁移方式和追踪显示。
-- 四个画面槽可选标志、字标、三形、球体、环纹、花影照片或不使用。默认标志为 `assets/icons/site-logo.png`，“上传标志”接受 PNG、JPG、WebP、SVG，缩放到 512px 后以 data URI 保存；透明底按形状成沙，实底图片自动判断主体深浅，可用“图片反相”纠正。照片来自 `assets/images/white-flower-motion-blur.jpg`。
+- 四个画面槽可选标志、字标、三形、球体、环纹、花影照片或不使用。默认标志为 `assets/icons/31logo.png`，“上传标志”接受 PNG、JPG、WebP、SVG，缩放到 512px 后以 data URI 保存；透明底按形状成沙，实底图片自动判断主体深浅，可用“图片反相”纠正。照片来自 `assets/images/white-flower-motion-blur.jpg`。
 - 复制代码、下载单文件 HTML、复制提示词同步当前参数；所用标志与照片以 data URI 内嵌，可离线打开。
 - `mountSandGather(root, config)` 返回 `getConfig()`、`update(config)`、`next()`、`show(index)`、`clear()`、`reset()`、`destroy()`，同时挂载到 `root.libraryComponent`；状态通过 `gatherstate` 事件发出。每个容器包含 `.gather-points` 与 `.gather-marks` 两个 canvas。
 - `reset()` 恢复默认画面与参数、保留主题；`destroy()` 移除监听、ResizeObserver、动画与 WebGL 缓冲。WebGL 不可用时以 Canvas 2D 绘制静态沙点，上下文恢复后重建资源。

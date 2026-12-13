@@ -21,11 +21,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Roll Links" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>ROLL LINKS · 滚动链接</span><span class="tag">悬停交互</span></div>
-        <div class="title-row"><h1>Roll Links<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让每一个字母，依次翻过。<span>逐字弹簧上滚，当前行清晰，其余行轻轻退后。</span></p>
-      </section>
       <section class="workspace" aria-label="滚动链接工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -36,6 +31,11 @@ useStudioRuntime([
           <CodePanel filename="roll-links.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生弹簧 · 无运行库依赖" />
         </div>
         <SettingsPanel aria-label="滚动链接参数">
+          <section class="intro">
+            <div class="eyebrow"><span>ROLL LINKS · 滚动链接</span><span class="tag">悬停交互</span></div>
+            <div class="title-row"><h1>Roll Links<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让每一个字母，依次翻过。<span>逐字弹簧上滚，当前行清晰，其余行轻轻退后。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <div class="range-control"><label for="words">菜单文字（逗号分隔）</label><input id="words" type="text" value="Work, Studio, Journal, Contact" maxlength="500" aria-describedby="words-help"></div>
           <p id="words-help">最多 12 行，每行 40 个字符；留空时保留上次内容。</p>

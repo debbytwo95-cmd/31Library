@@ -42,7 +42,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Brand Signals" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · Canvas 2D</span></div><div class="title-row"><h1>Brand Signals</h1></div><p class="intro-copy">规则短竖线组成品牌图形，指针进入时，一道噪声信号自上而下流过；检测框框住附近的高亮区域，并放大当前画面。</p></section>
       <section class="workspace lab-workspace" aria-label="Brand Signals 工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -63,6 +62,7 @@ useStudioRuntime([
           <CodePanel filename="Brand Signals" technology="HTML · CSS · JavaScript" note="代码同步当前参数 · Canvas 2D，无第三方依赖" detail="" />
         </div>
         <SettingsPanel aria-label="品牌信号参数">
+          <section class="intro"><div class="eyebrow"><span class="tag">技术实现 · Canvas 2D</span></div><div class="title-row"><h1>Brand Signals</h1></div><p class="intro-copy">规则短竖线组成品牌图形，指针进入时，一道噪声信号自上而下流过；检测框框住附近的高亮区域，并放大当前画面。</p></section>
           <SettingsHeading title="调试你的参数" />
           <p id="logo-status" class="brand-signals-status" role="status">正在读取品牌图形…</p>
           <label for="duration">流动时长<output id="duration-value" for="duration"></output><input id="duration" type="range" min="0.6" max="2.4" step="0.05" value="1.15"></label>

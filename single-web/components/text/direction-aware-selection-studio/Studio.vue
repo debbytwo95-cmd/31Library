@@ -28,11 +28,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Direction Aware Selection" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="intro">
-        <div class="eyebrow"><span>DIRECTION AWARE SELECTION · 方向感知选择</span><span class="tag">悬停 / 按压</span></div>
-        <div class="title-row"><h1>Direction Aware Selection<span class="title-period">.</span></h1></div>
-        <p class="intro-copy">让文字，成为可选择的图层。<span>手写提示轻轻指向姓名，透明选框随真实操作弹性舒展。</span></p>
-      </section>
       <section class="workspace" aria-label="方向感知选择工作台">
         <div class="demo-column">
           <StudioToolbar />
@@ -43,6 +38,11 @@ useStudioRuntime([
           <CodePanel filename="direction-aware-selection.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
         </div>
         <SettingsPanel aria-label="方向感知选择参数">
+          <section class="intro">
+            <div class="eyebrow"><span>DIRECTION AWARE SELECTION · 方向感知选择</span><span class="tag">悬停 / 按压</span></div>
+            <div class="title-row"><h1>Direction Aware Selection<span class="title-period">.</span></h1></div>
+            <p class="intro-copy">让文字，成为可选择的图层。<span>手写提示轻轻指向姓名，透明选框随真实操作弹性舒展。</span></p>
+          </section>
           <SettingsHeading title="调试你的参数" />
           <p class="settings-intro">经过姓名或项目名称，唤起透明弹性选框。姓名上方显示手写提示与箭头。</p>
           <div class="range-control"><label for="text">展示文字</label><input id="text" type="text" value="Hi, I'm Evelyn Gao. I build 31Library for developers and designers." maxlength="120"></div>

@@ -20,11 +20,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Tactical Button" category="按钮" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="intro">
-          <div class="eyebrow"><span>TACTICAL BUTTON · 战术按钮</span><span class="tag">悬停解码 · hover / press</span></div>
-          <div class="title-row"><h1>Tactical Button<span class="title-period">.</span></h1></div>
-          <p class="intro-copy">四角展开，文字解码。<span>靠近时释放边界，离开后归于静止。</span></p>
-        </section>
         <section class="workspace" aria-label="战术按钮工作台">
           <div class="demo-column">
             <StudioToolbar />
@@ -44,6 +39,11 @@ useStudioRuntime([
             <CodePanel filename="tactical-button.html" technology="HTML · CSS · JavaScript" note="组件代码同步当前参数" detail="原生 CSS · JavaScript" />
           </div>
           <SettingsPanel aria-label="战术按钮参数">
+            <section class="intro">
+              <div class="eyebrow"><span>TACTICAL BUTTON · 战术按钮</span><span class="tag">悬停解码 · hover / press</span></div>
+              <div class="title-row"><h1>Tactical Button<span class="title-period">.</span></h1></div>
+              <p class="intro-copy">四角展开，文字解码。<span>靠近时释放边界，离开后归于静止。</span></p>
+            </section>
             <SettingsHeading />
             <p class="settings-intro">调整边角展开、文字解码与配色。</p>
             <label for="label">按钮文字</label><input id="label" type="text" maxlength="80" value="Button">

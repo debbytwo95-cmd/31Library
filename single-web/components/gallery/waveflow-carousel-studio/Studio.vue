@@ -27,11 +27,6 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Waveflow Carousel" category="画廊" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="intro">
-          <div class="eyebrow"><span>WAVEFLOW CAROUSEL · 波浪轮播</span><span class="tag">悬停 / 拖拽 / 滑动</span></div>
-          <div class="title-row"><h1>Waveflow Carousel<span class="title-period">.</span></h1></div>
-          <p class="intro-copy">让图像，沿着波浪相遇。<span>纯图片双排自动流动，拖动作品，改变画面的节奏。</span></p>
-        </section>
         <section class="workspace" aria-label="波浪轮播工作台">
           <div class="demo-column">
             <StudioToolbar />
@@ -42,6 +37,11 @@ useStudioRuntime([
             <CodePanel filename="waveflow-carousel.html" note="代码同步当前参数" detail="图片与字体内嵌，可离线使用" />
           </div>
           <SettingsPanel aria-label="波浪轮播参数">
+            <section class="intro">
+              <div class="eyebrow"><span>WAVEFLOW CAROUSEL · 波浪轮播</span><span class="tag">悬停 / 拖拽 / 滑动</span></div>
+              <div class="title-row"><h1>Waveflow Carousel<span class="title-period">.</span></h1></div>
+              <p class="intro-copy">让图像，沿着波浪相遇。<span>纯图片双排自动流动，拖动作品，改变画面的节奏。</span></p>
+            </section>
             <SettingsHeading title="调试你的参数" />
             <p class="settings-intro">双排自动流动，可独立拖拽。尺寸以桌面为基准，小屏与较矮的面板等比适配。</p>
             <label class="toggle-control" for="autoplay"><span>自动播放</span><input id="autoplay" type="checkbox" checked><span class="toggle-track"></span></label>
