@@ -24,7 +24,7 @@
         options:{ label:'Stack', placeholder:'Search stack…', single:'next', multiple:['react','ts'] },
         async:{ label:'Assignee', placeholder:'Search people…', single:null, multiple:[] }
     };
-    const defaults = Object.freeze({ source:'options', multiple:false, autocomplete:true, creatable:true, side:'bottom', disabled:false, debounce:200, latency:420, width:320, emptyText:'No results', icons:Object.freeze({}) });
+    const defaults = Object.freeze({ source:'options', multiple:false, autocomplete:true, creatable:true, trigger:true, side:'bottom', disabled:false, debounce:200, latency:420, width:320, emptyText:'No results', icons:Object.freeze({}) });
     const MAX_HEIGHT = 296, GAP = 6, SUGGESTIONS = 5;
     const fold = text => String(text ?? '').toLocaleLowerCase('en-US');
     function filter(options, query) {
@@ -500,7 +500,7 @@
             config = { ...config, ...next };
             config.source = SOURCES[config.source] ? config.source : defaults.source;
             config.side = config.side === 'top' ? 'top' : 'bottom';
-            for (const key of ['multiple', 'autocomplete', 'creatable', 'disabled']) config[key] = !!config[key];
+            for (const key of ['multiple', 'autocomplete', 'creatable', 'trigger', 'disabled']) config[key] = !!config[key];
             for (const [key, min, max] of [['debounce', 0, 2000], ['latency', 0, 5000], ['width', 200, 640]]) { const n = Number(config[key]); config[key] = Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : defaults[key]; }
             config.emptyText = String(config.emptyText || defaults.emptyText);
             config.icons = { ...(config.icons || {}) };
@@ -514,7 +514,7 @@
             const label = source().label;
             input.setAttribute('aria-label', next.label || label); input.setAttribute('aria-autocomplete', config.autocomplete ? 'both' : 'list');
             input.disabled = config.disabled; root.dataset.disabled = String(config.disabled);
-            root.dataset.source = config.source; root.dataset.multiple = String(config.multiple);
+            root.dataset.source = config.source; root.dataset.multiple = String(config.multiple); root.dataset.trigger = String(config.trigger);
             if (config.disabled && open) closePanel(true);
             if (modeChanged || !open) revert();
             field.querySelectorAll('.combobox-chip').forEach(node => { if (modeChanged) node.remove(); });

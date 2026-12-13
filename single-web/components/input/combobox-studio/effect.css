@@ -48,6 +48,8 @@
 .library-combobox .combobox-ghost-rest { color:color-mix(in srgb,var(--combobox-muted-fg) 70%,transparent); }
 .library-combobox .combobox-indicator { position:absolute;top:50%;right:12px;display:grid;place-items:center;width:16px;height:16px;margin-top:-8px;color:var(--combobox-muted-fg);pointer-events:none; }
 .library-combobox .combobox-indicator svg { width:16px;height:16px;display:block; }
+.library-combobox[data-trigger="false"] .combobox-field { padding-right:12px; }
+.library-combobox[data-trigger="false"] .combobox-indicator { display:none; }
 .library-combobox .combobox-chip {
     display:flex;align-items:center;gap:4px;height:28px;max-width:16ch;padding:0 4px 0 8px;border-radius:8px;background:var(--combobox-muted);
     font-size:13px;font-weight:600;line-height:16px;white-space:nowrap;

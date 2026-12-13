@@ -2,7 +2,7 @@
     'use strict';
     const $ = id => document.getElementById(id), root = $('combobox'), stage = $('preview-panel'), field = root.parentElement;
     const defaults = LibraryCombobox.defaults, config = { ...defaults }, cover = document.documentElement.hasAttribute('data-cover');
-    const keys = ['source', 'multiple', 'autocomplete', 'creatable', 'side', 'disabled', 'debounce', 'width'];
+    const keys = ['source', 'multiple', 'autocomplete', 'creatable', 'trigger', 'side', 'disabled', 'debounce', 'width'];
     const iconFiles = { chevron:'chevron-down.svg', check:'check.svg', plus:'plus-03.svg', close:'x-close.svg' };
     LibraryCombobox.data.stack.forEach(option => { iconFiles[option.icon] = option.icon + '.svg'; });
     const runtime = LibraryCombobox.mount(root, config);
@@ -13,13 +13,13 @@
     const render = ranges([['debounce', 'ms'], ['width', 'px']], config, sync);
     function controls() {
         $('source').value = config.source; $('side').value = config.side;
-        ['multiple', 'autocomplete', 'creatable', 'disabled'].forEach(key => { $(key).checked = config[key]; });
+        ['multiple', 'autocomplete', 'creatable', 'trigger', 'disabled'].forEach(key => { $(key).checked = config[key]; });
         $('debounce-control').hidden = config.source !== 'async';
         field.dataset.side = config.side;
     }
     function sync() { runtime.update({ ...snapshot(), icons }); controls(); render(); refresh(); }
     ['source', 'side'].forEach(key => $(key).addEventListener('change', event => { config[key] = event.target.value; sync(); }));
-    ['multiple', 'autocomplete', 'creatable', 'disabled'].forEach(key => $(key).addEventListener('change', event => { config[key] = event.target.checked; sync(); }));
+    ['multiple', 'autocomplete', 'creatable', 'trigger', 'disabled'].forEach(key => $(key).addEventListener('change', event => { config[key] = event.target.checked; sync(); }));
     $('reset').addEventListener('click', () => { Object.assign(config, defaults); runtime.reset(); sync(); });
     themes(stage, root, refresh);
     const view = tabs(stage, () => { runtime.close(); runtime.settle(); refresh(); });
@@ -53,7 +53,7 @@
             prompt() {
                 return '制作 Combobox · 组合搜索框，参考 uibrik Combobox（Pro）公开实时预览独立实现，原源码未公开。当前参数 ' + JSON.stringify(snapshot()) + '；当前主题 ' + root.dataset.appearance + '。'
                     + 'source 为 options（本地分组选项 Frameworks：React、Next.js、Vue、Svelte、Angular；Languages：TypeScript、JavaScript、Python、Rust、Go、Swift、Kotlin，默认单选 Next.js，多选 React 与 TypeScript）或 async（人员检索，空输入显示前 5 位建议，输入后按 debounce ms 防抖、约 420ms 返回姓名或部门匹配，新请求中止旧请求，首次加载显示 3 行脉动骨架，已有结果时保留并降至 60% 透明度）；'
-                    + 'multiple 为多选，autocomplete 为行内补全，creatable 为无完全匹配时显示分隔线和 Create “query” 行，side 为 bottom/top 首选方向（空间不足翻转），disabled 为禁用，width 为字段宽度 px。'
+                    + 'multiple 为多选，autocomplete 为行内补全，creatable 为无完全匹配时显示分隔线和 Create “query” 行，trigger 为是否显示字段右侧的展开按钮（chevron，关闭时隐藏且右内边距由 36px 收为 12px，点击字段仍可展开），side 为 bottom/top 首选方向（空间不足翻转），disabled 为禁用，width 为字段宽度 px。'
                     + '字段：最小高 40px、圆角 12px、内边距 4px 36px 4px 12px、1px 内描边，聚焦时 #a3a3a3 描边加 3px 18% 光环；Inter 400 14px/20px，强调 Inter 600。右侧 chevron 展开时以弹簧（bounce .22 / .36s）转 180°。'
                     + '面板：距字段 6px，圆角 16px，最高 296px 并受可用空间限制，阴影 0 12px 32px -8px rgba(0,0,0,.18)；打开从 translateY(-6px) scale(.97) 透明弹簧展开（bounce .18 / .34s），关闭 150ms 淡出至 translateY(-4px) scale(.98)；高度随结果弹簧伸缩（bounce 0 / .26s）。'
                     + '选项：最小高 36px、圆角 12px、内边距 6px 8px、间距 10px；分组标题 12px/600 灰色。单块 #f5f5f5 高亮随指针和方向键以无回弹弹簧（.26s）滑动并适配高度；匹配片段加粗，其余灰色；选中项右侧勾选图标以 pathLength 描边 260ms 画出。'

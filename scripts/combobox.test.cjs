@@ -42,7 +42,7 @@ test('highlight splits the first match without changing the label casing', () =>
 test('defaults match the reference preview and stay immutable', () => {
     const { defaults, data } = load();
     assert.equal(defaults.source, 'options'); assert.equal(defaults.multiple, false); assert.equal(defaults.autocomplete, true);
-    assert.equal(defaults.creatable, true); assert.equal(defaults.side, 'bottom'); assert.equal(defaults.debounce, 200); assert.equal(defaults.width, 320);
+    assert.equal(defaults.creatable, true); assert.equal(defaults.trigger, true); assert.equal(defaults.side, 'bottom'); assert.equal(defaults.debounce, 200); assert.equal(defaults.width, 320);
     assert.ok(Object.isFrozen(defaults)); assert.ok(Object.isFrozen(data.stack[0]));
     assert.deepEqual(Array.from(new Set(data.stack.map(option => option.group))), ['Frameworks', 'Languages']);
 });
