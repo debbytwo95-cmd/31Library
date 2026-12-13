@@ -76,12 +76,13 @@
     const segments = text => [...segmenter.segment(text)].map(({segment,index}) => ({char:segment,start:index,end:index+segment.length}));
     function mount(root, options = {}) {
         root.libraryComponent?.destroy();
-        let config = {...defaults,...options}, destroyed = false, composing = false, value = '', records = [], frame = 0, scroll = 0, penEnd = 0;
+        let config = {...defaults,...options}, destroyed = false, composing = false, compositionTrusted = false, value = '', records = [], frame = 0, scroll = 0, penEnd = 0, drag = null;
         const listeners = new AbortController(), media = matchMedia('(prefers-reduced-motion: reduce)'), sparks = [];
         const input = document.createElement('input'); input.type = 'text'; input.className = 'tf-input'; input.autocomplete = 'off'; input.spellcheck = false;
         const display = document.createElement('div'); display.className = 'tf-display'; display.setAttribute('aria-hidden','true');
         const viewport = document.createElement('div'); viewport.className = 'tf-viewport';
         const line = document.createElement('div'); line.className = 'tf-line';
+        const selection = document.createElement('div'); selection.className = 'tf-selection'; line.append(selection);
         const caret = document.createElement('div'); caret.className = 'tf-caret';
         const effects = document.createElement('div'); effects.className = 'tf-effects'; effects.setAttribute('aria-hidden','true');
         viewport.append(line); display.append(viewport); root.replaceChildren(input,display,effects);
@@ -100,9 +101,15 @@
         function mark() { root.dataset.moving = String(moving()); }
         function setCaret() {
             if (destroyed || composing) return;
-            const end = input.selectionEnd ?? value.length, width = Math.max(0,input.clientWidth-32);
-            let x = 0;
-            for (const r of records) { if (r.end <= end) x = r.x+r.width; else if (r.start < end) x = r.x; }
+            const start = input.selectionStart ?? value.length, end = input.selectionEnd ?? value.length, width = Math.max(0,input.clientWidth-32);
+            const position = index => {
+                let x = 0;
+                for (const r of records) { if (r.end <= index) x = r.x+r.width; else if (r.start < index) x = r.x; }
+                return x;
+            };
+            const x = position(input.selectionDirection === 'backward' ? start : end);
+            selection.style.left = position(start)+'px'; selection.style.width = (position(end)-position(start))+'px';
+            selection.hidden = start === end || document.activeElement !== input;
             scroll = Math.max(0,Math.min(scroll,Math.max(0,totalWidth()-width+2)));
             if (x-scroll > width-2) scroll = x-width+2;
             if (x-scroll < 0) scroll = Math.max(0,x);
@@ -158,7 +165,9 @@
         function settle() {
             cancelAnimationFrame(frame); frame = 0; penEnd = 0;
             records.forEach(finish); sparks.splice(0).forEach(s=>s.node.remove());
-            input.style.transform = ''; mark();
+            for (const r of records) r.node.style.transform = `translateX(${r.x}px)`;
+            if (drag && input.hasPointerCapture(drag.id)) input.releasePointerCapture(drag.id);
+            drag = null; mark();
         }
         function animate(r, now, index) {
             if (r.char.trim() === '') return;
@@ -168,8 +177,9 @@
                 const angle = Math.random()*Math.PI*2, distance = 200+Math.random()*Math.min(450,innerHeight*.6);
                 r.motion = {type:'fly',start:now+index*12,duration:config.flyDuration*1000,dx:Math.cos(angle)*distance,dy:Math.sin(angle)*distance,rotate:(Math.random()-.5)*120,fly};
             } else {
-                const length = r.parts.reduce((sum,p)=>sum+p.length,0) || r.width;
-                const duration = Math.max(35,length/config.penSpeed*1000);
+                // Unmapped glyphs (including Hanzi) need a visible writing interval too.
+                const length = r.parts.reduce((sum,p)=>sum+p.length,0) || r.width*4;
+                const duration = Math.max(r.parts.length ? 35 : 160,length/config.penSpeed*1000);
                 r.motion = {type:'write',start:Math.max(now,penEnd),duration,length}; penEnd = r.motion.start+duration;
                 for (const p of r.parts) { p.node.style.strokeDasharray = '1'; p.node.style.strokeDashoffset = '1'; }
                 if (!r.parts.length) r.node.style.clipPath = 'inset(0 100% 0 0)';
@@ -208,6 +218,7 @@
             while (prefix < old.length && prefix < data.length && old[prefix].char === data[prefix].char) prefix++;
             while (suffix < old.length-prefix && suffix < data.length-prefix && old[old.length-1-suffix].char === data[data.length-1-suffix].char) suffix++;
             for (const r of old.slice(prefix,old.length-suffix)) { finish(r); r.node.remove(); }
+            penEnd = Math.max(0,...old.filter(r=>r.node.isConnected && r.motion?.type === 'write').map(r=>r.motion.start+r.motion.duration));
             records = data.map((item,i) => {
                 const r = i < prefix ? old[i] : i >= data.length-suffix ? old[old.length-(data.length-i)] : glyph(item);
                 Object.assign(r,{start:item.start,end:item.end}); return r;
@@ -223,15 +234,43 @@
             config.onChange?.(value);
             root.dispatchEvent(new CustomEvent('type-fighter:change',{bubbles:true,detail:{value}}));
         }
-        function accept(event) {
-            if (composing || event.isComposing) return;
+        function accept(event, animated = event.isTrusted) {
+            if (composing || event.isComposing) { compositionTrusted ||= event.isTrusted; return; }
             const next = input.value;
             if (next === value) return;
-            render(next,event.isTrusted); notify();
+            render(next,animated); notify();
         }
         on(input,'input',accept);
-        on(input,'compositionstart',()=>{ composing = true; settle(); root.classList.add('tf-composing'); });
-        on(input,'compositionend',event=>{ composing = false; root.classList.remove('tf-composing'); accept(event); });
+        on(input,'compositionstart',event=>{ settle(); composing = true; compositionTrusted = event.isTrusted; root.classList.add('tf-composing'); });
+        on(input,'compositionend',event=>{
+            // Some native IME commit paths expose an untrusted compositionend after
+            // trusted composition/input events. Preserve the whole transaction's origin.
+            const animated = compositionTrusted || event.isTrusted;
+            composing = false; compositionTrusted = false; root.classList.remove('tf-composing'); accept(event,animated);
+        });
+        function indexAt(clientX) {
+            const x = clientX-input.getBoundingClientRect().left-16+scroll;
+            for (const r of records) if (x < r.x+r.width/2) return r.start;
+            return value.length;
+        }
+        function selectAt(event) {
+            const index = indexAt(event.clientX), anchor = drag.anchor;
+            input.setSelectionRange(Math.min(anchor,index),Math.max(anchor,index),index < anchor ? 'backward' : 'forward');
+            setCaret();
+        }
+        on(input,'pointerdown',event=>{
+            if (config.mode !== 'cursive' || config.disabled || composing || event.button !== 0) return;
+            event.preventDefault(); input.focus({preventScroll:true});
+            drag = {id:event.pointerId,anchor:event.shiftKey ? input.selectionStart : indexAt(event.clientX)};
+            input.setPointerCapture(event.pointerId); selectAt(event);
+        });
+        on(input,'pointermove',event=>{ if (drag?.id === event.pointerId) selectAt(event); });
+        on(input,'pointerup',event=>{
+            if (drag?.id !== event.pointerId) return;
+            selectAt(event); if (input.hasPointerCapture(event.pointerId)) input.releasePointerCapture(event.pointerId); drag = null;
+        });
+        // The native click would otherwise position a cursive caret using sans-serif advances.
+        on(input,'click',event=>{ if (config.mode === 'cursive' && event.detail) event.preventDefault(); });
         for (const type of ['click','keyup','select','focus']) on(input,type,setCaret);
         on(document,'selectionchange',()=>{ if (document.activeElement === input) setCaret(); });
         for (const type of ['blur','pointercancel']) on(input,type,settle);
@@ -239,7 +278,10 @@
         on(document,'visibilitychange',()=>{ if (document.hidden) settle(); });
         on(media,'change',settle);
         const observer = new ResizeObserver(layout); observer.observe(root);
-        const setValue = next => { if (destroyed) return; settle(); input.value = String(next ?? ''); render(input.value,false); };
+        const setValue = next => {
+            if (destroyed) return; settle(); composing = false; compositionTrusted = false; root.classList.remove('tf-composing');
+            input.value = String(next ?? ''); render(input.value,false);
+        };
         const api = {
             update(patch) {
                 if (destroyed) return;
@@ -253,7 +295,7 @@
             inspect:()=>({value,mode:config.mode,moving:moving(),composing,scroll,width:totalWidth(),flights:records.filter(r=>r.motion?.type==='fly').length,writing:records.filter(r=>r.motion?.type==='write').length,sparks:sparks.length,selection:[input.selectionStart,input.selectionEnd],reducedMotion:media.matches}),
             destroy() {
                 if (destroyed) return; settle(); destroyed = true; listeners.abort(); observer.disconnect();
-                root.replaceChildren(); root.classList.remove('tf-composing'); root.style.removeProperty('--tf-width');
+                root.replaceChildren(); records = []; composing = false; compositionTrusted = false; root.classList.remove('tf-composing'); root.style.removeProperty('--tf-width');
                 for (const key of ['moving','value','mode','disabled']) delete root.dataset[key];
                 if (root.libraryComponent === api) delete root.libraryComponent;
             }

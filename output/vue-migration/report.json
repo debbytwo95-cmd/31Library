@@ -7,6 +7,10 @@
     "both indexes: fixed 4:3 live covers, aligned row-major grids and 3/2/1 responsive columns",
     "overlay metadata: no bottom region, 16px insets and primary/white text for actual light/dark cover surfaces",
     "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
+    "pagination-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "collapsing-breadcrumb-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "type-fighter-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "tag-input-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "combobox-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "amount-pad-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "notification-bell-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
@@ -73,9 +77,29 @@
   "badResponses": [],
   "downloads": [
     {
+      "id": "pagination-studio",
+      "filename": "pagination-component.md",
+      "bytes": 72019
+    },
+    {
+      "id": "collapsing-breadcrumb-studio",
+      "filename": "collapsing-breadcrumb-component.md",
+      "bytes": 114259
+    },
+    {
+      "id": "type-fighter-studio",
+      "filename": "type-fighter-component.md",
+      "bytes": 122858
+    },
+    {
+      "id": "tag-input-studio",
+      "filename": "tag-input-component.md",
+      "bytes": 117254
+    },
+    {
       "id": "combobox-studio",
       "filename": "combobox-component.md",
-      "bytes": 165773
+      "bytes": 166858
     },
     {
       "id": "amount-pad-studio",
@@ -90,7 +114,7 @@
     {
       "id": "data-mosaic-studio",
       "filename": "data-mosaic-component.md",
-      "bytes": 90151
+      "bytes": 93077
     },
     {
       "id": "gradient-section-studio",

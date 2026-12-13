@@ -1,0 +1,4667 @@
+{
+  "checks": [
+    "comet: native IME candidate/commit, visible Chinese motion and end, once per commit, consecutive words, replacement, mixed text, cancel, paste, pointercancel, blur and reduced motion",
+    "cursive: native IME candidate/commit, visible Chinese motion and end, once per commit, consecutive words, replacement, mixed text, cancel, paste, pointercancel, blur and reduced motion",
+    "synthetic composition stays static after native IME; no browser errors"
+  ],
+  "errors": [],
+  "modes": {
+    "comet": {
+      "frames": [
+        {
+          "t": 10.899999976158142,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 2,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [
+            {
+              "text": "你",
+              "transform": "none"
+            },
+            {
+              "text": "好",
+              "transform": "none"
+            }
+          ],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 26.80000001192093,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 2,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [
+            {
+              "text": "你",
+              "transform": "matrix(0.727256, -0.686367, 0.686367, 0.727256, 88.1477, -243.4)"
+            },
+            {
+              "text": "好",
+              "transform": "matrix(0.812759, -0.5826, 0.5826, 0.812759, 216.256, 218.639)"
+            }
+          ],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 43.59999996423721,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 2,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [
+            {
+              "text": "你",
+              "transform": "matrix(0.805273, -0.592904, 0.592904, 0.805273, 73.9528, -204.203)"
+            },
+            {
+              "text": "好",
+              "transform": "matrix(0.854189, -0.519962, 0.519962, 0.854189, 192.068, 192.231)"
+            }
+          ],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 161.89999997615814,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 2,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [
+            {
+              "text": "你",
+              "transform": "matrix(0.86479, -0.502134, 0.502134, 0.86479, 61.2988, -169.262)"
+            },
+            {
+              "text": "好",
+              "transform": "matrix(0.897416, -0.441185, 0.441185, 0.897416, 163.125, 160.631)"
+            }
+          ],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 177.19999998807907,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 2,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [
+            {
+              "text": "你",
+              "transform": "matrix(0.996234, -0.0867064, 0.0867064, 0.996234, 10.116, -27.9331)"
+            },
+            {
+              "text": "好",
+              "transform": "matrix(0.996477, -0.0838647, 0.0838647, 0.996477, 43.0356, 29.5175)"
+            }
+          ],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 472.30000001192093,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 2,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [
+            {
+              "text": "你",
+              "transform": "matrix(0.998214, -0.0597371, 0.0597371, 0.998214, 6.96491, -19.232)"
+            },
+            {
+              "text": "好",
+              "transform": "matrix(0.998223, -0.0595838, 0.0595838, 0.998223, 35.197, 20.9592)"
+            }
+          ],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 474.30000001192093,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 477.0999999642372,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 494.5999999642372,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 510.5,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 527.3000000119209,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 543.8999999761581,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 560.5,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 577.3999999761581,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 594,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 610.8000000119209,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 627.3999999761581,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 644.0999999642372,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 660.8999999761581,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 677.5,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 694.0999999642372,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 28,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 711.3000000119209,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 27,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 727.5999999642372,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 23,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 744.3000000119209,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 22,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 760.8999999761581,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 19,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 777.3999999761581,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 19,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 794.3999999761581,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 15,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 811.3000000119209,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 11,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 827.6999999880791,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 9,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 844.1999999880791,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 3,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 861,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 1,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 877.5,
+          "value": "你好",
+          "mode": "comet",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 1,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 894.5,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 910.8999999761581,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 927.6999999880791,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 944.5999999642372,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 960.8999999761581,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 977.5999999642372,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 994.1999999880791,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1011.0999999642372,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1027.5999999642372,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1044.300000011921,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1061,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1077.699999988079,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1094.300000011921,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1111,
+          "value": "你好",
+          "mode": "comet",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        }
+      ]
+    },
+    "cursive": {
+      "frames": [
+        {
+          "t": 2.800000011920929,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 100% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 20.100000023841858,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 99.9216% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 42.10000002384186,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 89.9656% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 52.30000001192093,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 80.1094% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 69.10000002384186,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 70.1937% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 85.60000002384186,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 60.3375% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 102.5,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 50.4219% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 119.5,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 40.5062% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 135.70000004768372,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 30.5906% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 152.4000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 20.675% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 169.10000002384186,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 10.7594% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 185.80000001192093,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 2,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "inset(0px 0.84375% 0px 0px)"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 100% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 202.4000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 90.9875% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 219.30000001192093,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 81.0719% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 235.80000001192093,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 71.1562% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 252.5,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 61.2406% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 269.10000002384186,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 51.3844% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 285.9000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 41.4688% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 302.60000002384186,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 31.4937% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 319.30000001192093,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 21.6375% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 335.80000001192093,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 11.7219% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 352.5,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": true,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 1,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "inset(0px 1.86563% 0px 0px)"
+            }
+          ]
+        },
+        {
+          "t": 369.2000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 385.9000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 402.60000002384186,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 419.2000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 435.9000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 452.60000002384186,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 469.30000001192093,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 485.9000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 502.60000002384186,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 519.3000000119209,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 536.2000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 552.9000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 569.5,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 586.1000000238419,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 602.7000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 619.7000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 636.2000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 652.8000000119209,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 669.4000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 686.1000000238419,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 702.7000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 719.4000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 736.2000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 752.8000000119209,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 769.5,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 786.4000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 802.9000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 819.6000000238419,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 836.2000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 852.9000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 869.6000000238419,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 886.2000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 902.9000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 919.6000000238419,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 936.3000000119209,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 953,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 969.6000000238419,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 986.3000000119209,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1003.1000000238419,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1019.7000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1036.4000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1053.1000000238419,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1069.7000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1086.4000000357628,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        },
+        {
+          "t": 1103.2000000476837,
+          "value": "你好",
+          "mode": "cursive",
+          "moving": false,
+          "composing": false,
+          "scroll": 0,
+          "width": 32,
+          "flights": 0,
+          "writing": 0,
+          "sparks": 0,
+          "selection": [
+            2,
+            2
+          ],
+          "reducedMotion": false,
+          "flyers": [],
+          "glyphs": [
+            {
+              "text": "你",
+              "clip": "none"
+            },
+            {
+              "text": "好",
+              "clip": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": ""
+    },
+    {
+      "type": "compositionupdate",
+      "data": "ni",
+      "trusted": true,
+      "value": ""
+    },
+    {
+      "type": "beforeinput",
+      "data": "ni",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": ""
+    },
+    {
+      "type": "input",
+      "data": "ni",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "ni"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "nihao",
+      "trusted": true,
+      "value": "ni"
+    },
+    {
+      "type": "beforeinput",
+      "data": "nihao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "ni"
+    },
+    {
+      "type": "input",
+      "data": "nihao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "nihao"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "你好",
+      "trusted": true,
+      "value": "nihao"
+    },
+    {
+      "type": "beforeinput",
+      "data": "你好",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "nihao"
+    },
+    {
+      "type": "input",
+      "data": "你好",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "你好",
+      "trusted": true,
+      "value": "你好"
+    },
+    {
+      "type": "beforeinput",
+      "data": "你好",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好"
+    },
+    {
+      "type": "input",
+      "data": "你好",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好"
+    },
+    {
+      "type": "compositionend",
+      "data": "你好",
+      "trusted": false,
+      "value": "你好"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "你好"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "shijie",
+      "trusted": true,
+      "value": "你好"
+    },
+    {
+      "type": "beforeinput",
+      "data": "shijie",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好"
+    },
+    {
+      "type": "input",
+      "data": "shijie",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好shijie"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "世界",
+      "trusted": true,
+      "value": "你好shijie"
+    },
+    {
+      "type": "beforeinput",
+      "data": "世界",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好shijie"
+    },
+    {
+      "type": "input",
+      "data": "世界",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好世界"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "世界",
+      "trusted": true,
+      "value": "你好世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": "世界",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好世界"
+    },
+    {
+      "type": "input",
+      "data": "世界",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好世界"
+    },
+    {
+      "type": "compositionend",
+      "data": "世界",
+      "trusted": false,
+      "value": "你好世界"
+    },
+    {
+      "type": "compositionstart",
+      "data": "你好",
+      "trusted": true,
+      "value": "你好世界"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "zhongwen",
+      "trusted": true,
+      "value": "你好世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": "zhongwen",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好世界"
+    },
+    {
+      "type": "input",
+      "data": "zhongwen",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "zhongwen世界"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "中文",
+      "trusted": true,
+      "value": "zhongwen世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": "中文",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "zhongwen世界"
+    },
+    {
+      "type": "input",
+      "data": "中文",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "中文",
+      "trusted": true,
+      "value": "中文世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": "中文",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界"
+    },
+    {
+      "type": "input",
+      "data": "中文",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界"
+    },
+    {
+      "type": "compositionend",
+      "data": "中文",
+      "trusted": false,
+      "value": "中文世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": " ",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界"
+    },
+    {
+      "type": "input",
+      "data": " ",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 "
+    },
+    {
+      "type": "beforeinput",
+      "data": "V",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 "
+    },
+    {
+      "type": "input",
+      "data": "V",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 V"
+    },
+    {
+      "type": "beforeinput",
+      "data": "u",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 V"
+    },
+    {
+      "type": "input",
+      "data": "u",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 Vu"
+    },
+    {
+      "type": "beforeinput",
+      "data": "e",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 Vu"
+    },
+    {
+      "type": "input",
+      "data": "e",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 Vue"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "中文世界 Vue"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "shuru",
+      "trusted": true,
+      "value": "中文世界 Vue"
+    },
+    {
+      "type": "beforeinput",
+      "data": "shuru",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue"
+    },
+    {
+      "type": "input",
+      "data": "shuru",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vueshuru"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "输入",
+      "trusted": true,
+      "value": "中文世界 Vueshuru"
+    },
+    {
+      "type": "beforeinput",
+      "data": "输入",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vueshuru"
+    },
+    {
+      "type": "input",
+      "data": "输入",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "输入",
+      "trusted": true,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "beforeinput",
+      "data": "输入",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "input",
+      "data": "输入",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionend",
+      "data": "输入",
+      "trusted": false,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "quxiao",
+      "trusted": true,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "beforeinput",
+      "data": "quxiao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "input",
+      "data": "quxiao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入quxiao"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "",
+      "trusted": true,
+      "value": "中文世界 Vue输入quxiao"
+    },
+    {
+      "type": "beforeinput",
+      "data": "",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入quxiao"
+    },
+    {
+      "type": "input",
+      "data": null,
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionend",
+      "data": "",
+      "trusted": false,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "beforeinput",
+      "data": "粘贴中文",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertFromPaste",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "input",
+      "data": "粘贴中文",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertFromPaste",
+      "value": "粘贴中文"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "粘贴中文"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "huifu",
+      "trusted": true,
+      "value": "粘贴中文"
+    },
+    {
+      "type": "beforeinput",
+      "data": "huifu",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文"
+    },
+    {
+      "type": "input",
+      "data": "huifu",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文huifu"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "恢复",
+      "trusted": true,
+      "value": "粘贴中文huifu"
+    },
+    {
+      "type": "beforeinput",
+      "data": "恢复",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文huifu"
+    },
+    {
+      "type": "input",
+      "data": "恢复",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "恢复",
+      "trusted": true,
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "beforeinput",
+      "data": "恢复",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "input",
+      "data": "恢复",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "compositionend",
+      "data": "恢复",
+      "trusted": false,
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "shijiao",
+      "trusted": true,
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "beforeinput",
+      "data": "shijiao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "input",
+      "data": "shijiao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复shijiao"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "失焦",
+      "trusted": true,
+      "value": "粘贴中文恢复shijiao"
+    },
+    {
+      "type": "beforeinput",
+      "data": "失焦",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复shijiao"
+    },
+    {
+      "type": "input",
+      "data": "失焦",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "失焦",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "beforeinput",
+      "data": "失焦",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "input",
+      "data": "失焦",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "compositionend",
+      "data": "失焦",
+      "trusted": false,
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "jianshao",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "beforeinput",
+      "data": "jianshao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "input",
+      "data": "jianshao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦jianshao"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "减少",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦jianshao"
+    },
+    {
+      "type": "beforeinput",
+      "data": "减少",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦jianshao"
+    },
+    {
+      "type": "input",
+      "data": "减少",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "减少",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "beforeinput",
+      "data": "减少",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "input",
+      "data": "减少",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "compositionend",
+      "data": "减少",
+      "trusted": false,
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": ""
+    },
+    {
+      "type": "compositionupdate",
+      "data": "ni",
+      "trusted": true,
+      "value": ""
+    },
+    {
+      "type": "beforeinput",
+      "data": "ni",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": ""
+    },
+    {
+      "type": "input",
+      "data": "ni",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "ni"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "nihao",
+      "trusted": true,
+      "value": "ni"
+    },
+    {
+      "type": "beforeinput",
+      "data": "nihao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "ni"
+    },
+    {
+      "type": "input",
+      "data": "nihao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "nihao"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "你好",
+      "trusted": true,
+      "value": "nihao"
+    },
+    {
+      "type": "beforeinput",
+      "data": "你好",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "nihao"
+    },
+    {
+      "type": "input",
+      "data": "你好",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "你好",
+      "trusted": true,
+      "value": "你好"
+    },
+    {
+      "type": "beforeinput",
+      "data": "你好",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好"
+    },
+    {
+      "type": "input",
+      "data": "你好",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好"
+    },
+    {
+      "type": "compositionend",
+      "data": "你好",
+      "trusted": false,
+      "value": "你好"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "你好"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "shijie",
+      "trusted": true,
+      "value": "你好"
+    },
+    {
+      "type": "beforeinput",
+      "data": "shijie",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好"
+    },
+    {
+      "type": "input",
+      "data": "shijie",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好shijie"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "世界",
+      "trusted": true,
+      "value": "你好shijie"
+    },
+    {
+      "type": "beforeinput",
+      "data": "世界",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好shijie"
+    },
+    {
+      "type": "input",
+      "data": "世界",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好世界"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "世界",
+      "trusted": true,
+      "value": "你好世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": "世界",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好世界"
+    },
+    {
+      "type": "input",
+      "data": "世界",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好世界"
+    },
+    {
+      "type": "compositionend",
+      "data": "世界",
+      "trusted": false,
+      "value": "你好世界"
+    },
+    {
+      "type": "compositionstart",
+      "data": "你好",
+      "trusted": true,
+      "value": "你好世界"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "zhongwen",
+      "trusted": true,
+      "value": "你好世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": "zhongwen",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "你好世界"
+    },
+    {
+      "type": "input",
+      "data": "zhongwen",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "zhongwen世界"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "中文",
+      "trusted": true,
+      "value": "zhongwen世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": "中文",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "zhongwen世界"
+    },
+    {
+      "type": "input",
+      "data": "中文",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "中文",
+      "trusted": true,
+      "value": "中文世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": "中文",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界"
+    },
+    {
+      "type": "input",
+      "data": "中文",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界"
+    },
+    {
+      "type": "compositionend",
+      "data": "中文",
+      "trusted": false,
+      "value": "中文世界"
+    },
+    {
+      "type": "beforeinput",
+      "data": " ",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界"
+    },
+    {
+      "type": "input",
+      "data": " ",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 "
+    },
+    {
+      "type": "beforeinput",
+      "data": "V",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 "
+    },
+    {
+      "type": "input",
+      "data": "V",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 V"
+    },
+    {
+      "type": "beforeinput",
+      "data": "u",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 V"
+    },
+    {
+      "type": "input",
+      "data": "u",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 Vu"
+    },
+    {
+      "type": "beforeinput",
+      "data": "e",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 Vu"
+    },
+    {
+      "type": "input",
+      "data": "e",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertText",
+      "value": "中文世界 Vue"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "中文世界 Vue"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "shuru",
+      "trusted": true,
+      "value": "中文世界 Vue"
+    },
+    {
+      "type": "beforeinput",
+      "data": "shuru",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue"
+    },
+    {
+      "type": "input",
+      "data": "shuru",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vueshuru"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "输入",
+      "trusted": true,
+      "value": "中文世界 Vueshuru"
+    },
+    {
+      "type": "beforeinput",
+      "data": "输入",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vueshuru"
+    },
+    {
+      "type": "input",
+      "data": "输入",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "输入",
+      "trusted": true,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "beforeinput",
+      "data": "输入",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "input",
+      "data": "输入",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionend",
+      "data": "输入",
+      "trusted": false,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "quxiao",
+      "trusted": true,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "beforeinput",
+      "data": "quxiao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "input",
+      "data": "quxiao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入quxiao"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "",
+      "trusted": true,
+      "value": "中文世界 Vue输入quxiao"
+    },
+    {
+      "type": "beforeinput",
+      "data": "",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入quxiao"
+    },
+    {
+      "type": "input",
+      "data": null,
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "compositionend",
+      "data": "",
+      "trusted": false,
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "beforeinput",
+      "data": "粘贴中文",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertFromPaste",
+      "value": "中文世界 Vue输入"
+    },
+    {
+      "type": "input",
+      "data": "粘贴中文",
+      "trusted": true,
+      "isComposing": false,
+      "inputType": "insertFromPaste",
+      "value": "粘贴中文"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "粘贴中文"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "huifu",
+      "trusted": true,
+      "value": "粘贴中文"
+    },
+    {
+      "type": "beforeinput",
+      "data": "huifu",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文"
+    },
+    {
+      "type": "input",
+      "data": "huifu",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文huifu"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "恢复",
+      "trusted": true,
+      "value": "粘贴中文huifu"
+    },
+    {
+      "type": "beforeinput",
+      "data": "恢复",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文huifu"
+    },
+    {
+      "type": "input",
+      "data": "恢复",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "恢复",
+      "trusted": true,
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "beforeinput",
+      "data": "恢复",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "input",
+      "data": "恢复",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "compositionend",
+      "data": "恢复",
+      "trusted": false,
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "shijiao",
+      "trusted": true,
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "beforeinput",
+      "data": "shijiao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复"
+    },
+    {
+      "type": "input",
+      "data": "shijiao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复shijiao"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "失焦",
+      "trusted": true,
+      "value": "粘贴中文恢复shijiao"
+    },
+    {
+      "type": "beforeinput",
+      "data": "失焦",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复shijiao"
+    },
+    {
+      "type": "input",
+      "data": "失焦",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "失焦",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "beforeinput",
+      "data": "失焦",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "input",
+      "data": "失焦",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "compositionend",
+      "data": "失焦",
+      "trusted": false,
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "jianshao",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "beforeinput",
+      "data": "jianshao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦"
+    },
+    {
+      "type": "input",
+      "data": "jianshao",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦jianshao"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "减少",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦jianshao"
+    },
+    {
+      "type": "beforeinput",
+      "data": "减少",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦jianshao"
+    },
+    {
+      "type": "input",
+      "data": "减少",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "compositionupdate",
+      "data": "减少",
+      "trusted": true,
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "beforeinput",
+      "data": "减少",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "input",
+      "data": "减少",
+      "trusted": true,
+      "isComposing": true,
+      "inputType": "insertCompositionText",
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "compositionend",
+      "data": "减少",
+      "trusted": false,
+      "value": "粘贴中文恢复失焦减少"
+    },
+    {
+      "type": "compositionstart",
+      "data": "",
+      "trusted": false,
+      "value": ""
+    },
+    {
+      "type": "input",
+      "data": "合成事件",
+      "trusted": false,
+      "isComposing": true,
+      "inputType": "",
+      "value": "合成事件"
+    },
+    {
+      "type": "compositionend",
+      "data": "合成事件",
+      "trusted": false,
+      "value": "合成事件"
+    }
+  ],
+  "untrustedCommitEnds": 17
+}

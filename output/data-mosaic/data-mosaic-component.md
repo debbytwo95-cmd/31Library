@@ -424,14 +424,17 @@ void main(){
     on.set(pattern); energy.set(patternEnergy);
     for (let r=ones; r<n; r++) { const empty=pick(0,1); on[empty]=1; splat(empty,1); rank[empty]=r; }
     const blueNoise = Uint8Array.from(rank, value => Math.floor(value*256/n));
-    // Signed-distance digits in the editor's 8×8 ASCII(32–95) layout; 0.7 sits on the glyph edge.
+    // Signed-distance digits in the editor's 8×8 ASCII(32–95) layout: 0.5 on the glyph edge, 0 → 1 across ±4 atlas px,
+    // so the shader's 0.7 (digits) / 0.6 (punctuation) thresholds only thin the strokes and empty space stays dark.
     const cell = 64, side = cell*8, glyphs = document.createElement('canvas'); glyphs.width = glyphs.height = side;
     const g = glyphs.getContext('2d', {willReadFrequently:true});
     g.fillStyle = '#000'; g.fillRect(0,0,side,side); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '600 36px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
+    g.font = '700 34px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
     const chars = '0123456789,.', atlas = new Uint8Array(side*side);
-    chars.split('').forEach(ch => { const i=ch.charCodeAt(0)-32; g.fillText(ch, (i%8)*cell+cell/2, (i>>3)*cell+cell/2+2); });
-    const drawn = g.getImageData(0,0,side,side).data, spread = 8;
+    // A 3px outline keeps strokes legible after the 0.7 threshold thins them; each glyph stays within the 0.35-cell advance.
+    g.strokeStyle = '#fff'; g.lineWidth = 3; g.lineJoin = 'round';
+    chars.split('').forEach(ch => { const i=ch.charCodeAt(0)-32, x=(i%8)*cell+cell/2, y=(i>>3)*cell+cell/2+2; g.fillText(ch, x, y); g.strokeText(ch, x, y); });
+    const drawn = g.getImageData(0,0,side,side).data, range = 4, spread = range+1;
     chars.split('').forEach(ch => {
       const i = ch.charCodeAt(0)-32, ox = (i%8)*cell, oy = (i>>3)*cell, inside = (x,y) => drawn[((oy+y)*side+ox+x)*4] > 127;
       for (let y=0; y<cell; y++) for (let x=0; x<cell; x++) {
@@ -441,7 +444,7 @@ void main(){
           if (inside(sx,sy)!==self) nearest = Math.min(nearest, Math.hypot(dx,dy));
         }
         const distance = (nearest-.5)*(self?1:-1);
-        atlas[(oy+y)*side+ox+x] = Math.round(Math.max(0,Math.min(1,.7+distance*.0125))*255);
+        atlas[(oy+y)*side+ox+x] = Math.round(Math.max(0,Math.min(1,.5+distance/(2*range)))*255);
       }
     });
     return window.__libraryDataMosaicAssets = {blueNoise, noiseSize:size, atlas, atlasSize:side};

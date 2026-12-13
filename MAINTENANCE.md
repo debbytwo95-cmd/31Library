@@ -1,5 +1,11 @@
 # 新增与维护清单
 
+滚动分页专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/pagination.browser.cjs`，验证双索引导航分类、搜索与筛选、封面真实悬停及复位、标题和封面跳转；正常动态效果下的胶囊滑动、双向按位数字滚动、固定宽度与末端换槽、跳页框展开／提交／取消、边界禁用、键盘与真实触屏、减少动态效果、参数主题重置及固定底栏、当前状态交付、静态下载、离线双实例和受控模式、动画中销毁重挂载。Windows 原生 Ctrl+V 附件运行 `node scripts/pagination-clipboard.browser.cjs`。报告和截图位于 `output/pagination/`；省略号图标缺失时保留可操作空位与可访问名称。
+
+折叠面包屑专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/collapsing-breadcrumb.browser.cjs`，覆盖双索引导航分类、搜索和筛选、封面真实悬停及复位、封面与标题跳转；正常弹簧展开中间帧、逐项错峰、落定与反向收拢、自然宽度测量、边缘渐隐、键盘焦点与 Escape、原生触屏横向滚动及取消、减少动态效果、参数主题重置、固定底栏、当前参数交付、静态文档下载、离线双实例及销毁重挂载。Windows 原生 Ctrl+V 附件运行 `node scripts/collapsing-breadcrumb-clipboard.browser.cjs`，报告与截图位于 `output/collapsing-breadcrumb/`。省略号图标缺失时按规范保留可操作空位，不绘制替代图形。
+
+飞入手写输入专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/type-fighter.browser.cjs`，覆盖双索引分类、搜索与筛选，封面真实输入与移出复位，正常动态效果下的并发字符飞入、模糊衰减、落点火花、轻弹及静止结束，手写路径逐笔进度与结束，原生选区编辑、撤销重做、中文／表情粘贴、IME 事件序列、手写选区定位、长文本滚动、模式切换、取消与减少动态效果；检查当前参数／内容／主题提示词与代码文档、静态下载、离线双实例及动画中销毁重挂载、固定底栏、390px 触屏与布局。另运行 `node scripts/type-fighter-ime.browser.cjs`，用浏览器原生 IME 协议验证中文候选变化不播放、确认后两种模式均播放、非可信结束事件的兼容、连续词组、中英混输、选区替换、取消与减少动态效果；不能只用合成 DOM 事件证明中文输入有效。Windows 原生附件运行 `node scripts/type-fighter-clipboard.browser.cjs`。报告与截图位于 `output/type-fighter/`。手写笔画按公开预览独立近似重绘，未获取 Pro 源码；中文保留原字逐字揭示，每字至少 160ms，不声称真实笔画书写。
+
 标签输入专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/tag-input.browser.cjs`，覆盖双索引输入分类、搜索与筛选、封面真实输入和移出复位，正常动效下的镜像文字转移、标签底色生长、退出缩小模糊、布局补位、重复轻推、折行高度及结束；另测键盘选择删除、真实列表粘贴、IME、禁用与减少动态效果，当前标签／参数／主题交付、静态下载、独立离线双实例、受控值／transform、动画中销毁与重挂载、宽窄屏和触屏取消。Windows 附件粘贴另运行 `node scripts/tag-input-clipboard.browser.cjs`。报告和截图位于 `output/tag-input/`。
 
 通知铃铛专项：构建并启动或复用 `npm run preview` 后，运行 `node scripts/notification-bell.browser.cjs`，检查双索引的按钮分类、搜索与筛选、封面真实移入及复位、正常摆铃／铃舌／声波／数字上卷、清零吞入和静止结束、连续反转、键盘与触屏取消、主题与参数重置、固定底栏、当前代码文档及实际提示词、静态下载、独立双实例与销毁重挂载、减少动态效果及资源请求。图标使用用户提供的 `assets/icons/bell-ringing-02.svg`，专项核对预览与独立交付使用相同路径和 1.5 描边。Windows 原生附件另运行 `node scripts/notification-bell-clipboard.browser.cjs`；报告与截图位于 `output/notification-bell/`。

@@ -1,0 +1,131 @@
+{
+  "checks": [
+    "index.html: navigation category/search/press filter, real cover hover/reset, title/cover jump, return and refresh",
+    "single-web/components/index.html: navigation category/search/press filter, real cover hover/reset, title/cover jump, return and refresh",
+    "normal motion: forward/up and backward/down digit rolls, pill slide, still end state, fixed widths across boundaries and 99→100",
+    "jump field width/focus, Enter/blur commit, Escape cancel/focus, numeric filter/clamp, disabled jump, keyboard and cancellation",
+    "fixed 360px sidebar/footer and 10px note, edited current state/parameters/theme in actual prompt and code document, reset retains theme/tab",
+    "document code runs offline; existing page style isolation, two independent instances, active destroy/remount/stale API, controlled callbacks, total=1 and dense layout",
+    "compact responsive state, reduced motion full/compact, 390px real touch tap/cancel and no horizontal overflow",
+    "static hosting downloads complete Markdown"
+  ],
+  "motion": [
+    {
+      "phase": "forward-roll",
+      "state": {
+        "page": 7,
+        "slots": [
+          6,
+          7,
+          8,
+          "end-gap",
+          24
+        ],
+        "direction": 1,
+        "editing": null,
+        "compact": false,
+        "moving": true,
+        "pill": [
+          40,
+          36,
+          36
+        ],
+        "target": [
+          40,
+          36,
+          36
+        ],
+        "animations": 8,
+        "controlled": false
+      },
+      "digits": [
+        {
+          "old": false,
+          "transform": "matrix(1, 0, 0, 1, 0, 9.50576)",
+          "text": "6"
+        },
+        {
+          "old": true,
+          "transform": "matrix(1, 0, 0, 1, 0, -7.99424)",
+          "text": "5"
+        },
+        {
+          "old": false,
+          "transform": "matrix(1, 0, 0, 1, 0, 9.50576)",
+          "text": "7"
+        },
+        {
+          "old": true,
+          "transform": "matrix(1, 0, 0, 1, 0, -7.99424)",
+          "text": "6"
+        },
+        {
+          "old": false,
+          "transform": "matrix(1, 0, 0, 1, 0, 9.50576)",
+          "text": "8"
+        },
+        {
+          "old": true,
+          "transform": "matrix(1, 0, 0, 1, 0, -7.99424)",
+          "text": "7"
+        }
+      ]
+    },
+    {
+      "phase": "pill-slide",
+      "page": 2,
+      "slots": [
+        1,
+        2,
+        3,
+        "end-gap",
+        24
+      ],
+      "direction": 1,
+      "editing": null,
+      "compact": false,
+      "moving": true,
+      "pill": [
+        26.63367298665451,
+        36,
+        36
+      ],
+      "target": [
+        40,
+        36,
+        36
+      ],
+      "animations": 2,
+      "controlled": false
+    },
+    {
+      "phase": "jump-opening",
+      "page": 6,
+      "slots": [
+        5,
+        6,
+        7,
+        "end-gap",
+        24
+      ],
+      "direction": -1,
+      "editing": "end-gap",
+      "compact": false,
+      "moving": true,
+      "pill": [
+        40,
+        36,
+        51.33110512793881
+      ],
+      "target": [
+        40,
+        36,
+        63
+      ],
+      "animations": 1,
+      "controlled": false
+    }
+  ],
+  "errors": [],
+  "badResponses": []
+}

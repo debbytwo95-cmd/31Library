@@ -1,0 +1,115 @@
+{
+  "checks": [
+    "index.html: navigation category/search/hover filter, real cover hover/reset, cover/title link, return and refresh",
+    "single-web/components/index.html: navigation category/search/hover filter, real cover hover/reset, cover/title link, return and refresh",
+    "normal spring initial/intermediate/end/reverse, 30ms stagger, overflow masks, early leave cancels and rapid reversal settles",
+    "click mode, real Enter/Space, focus follows hidden link, Escape focus restoration, outside click, focusout and blur",
+    "adaptive width and maxVisible, edited trail/parameters/theme in code document and actual copied prompt, reset retains theme/tab, desktop footer and mobile bounds",
+    "document code runs offline; existing page styles preserved; two instances, external close, update, short/empty trails, stale instance, remount and destroy",
+    "real touch tap, native sideways scroll with pointer cancellation, cancelled tap, reduced motion mouse/touch",
+    "static hosting code document downloads complete Markdown"
+  ],
+  "motion": [
+    {
+      "phase": "unfolding",
+      "open": true,
+      "hidden": 3,
+      "widths": [
+        48,
+        105,
+        84,
+        128,
+        115,
+        114
+      ],
+      "room": 440,
+      "moving": true,
+      "positions": [
+        48,
+        62.42619817902644,
+        32.29559053522234,
+        18.44181174922528,
+        115,
+        0,
+        16.313415221195637
+      ],
+      "targets": [
+        48,
+        105,
+        84,
+        128,
+        115,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "open",
+      "open": true,
+      "hidden": 3,
+      "widths": [
+        48,
+        105,
+        84,
+        128,
+        115,
+        114
+      ],
+      "room": 440,
+      "moving": false,
+      "positions": [
+        48,
+        105,
+        84,
+        128,
+        115,
+        0,
+        0
+      ],
+      "targets": [
+        48,
+        105,
+        84,
+        128,
+        115,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "folding",
+      "open": false,
+      "hidden": 3,
+      "widths": [
+        48,
+        105,
+        84,
+        128,
+        115,
+        114
+      ],
+      "room": 440,
+      "moving": true,
+      "positions": [
+        48,
+        64.48292210154247,
+        51.586337681233985,
+        78.60775265711844,
+        115,
+        0,
+        19.293846618313104
+      ],
+      "targets": [
+        48,
+        0,
+        0,
+        0,
+        115,
+        0,
+        50
+      ]
+    }
+  ],
+  "errors": [],
+  "badResponses": []
+}

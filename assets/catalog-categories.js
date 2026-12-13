@@ -21,6 +21,10 @@ window.LibraryCategories = [
     "label": "输入"
   },
   {
+    "id": "navigation",
+    "label": "导航"
+  },
+  {
     "id": "slider",
     "label": "滑块"
   },

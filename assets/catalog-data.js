@@ -1,6 +1,66 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "pagination-studio",
+    "section": "components",
+    "category": "navigation",
+    "href": "./single-web/components/navigation/pagination-studio/index.html",
+    "title": "Pagination · 滚动分页",
+    "interactions": [
+      "press",
+      "input",
+      "hover"
+    ],
+    "technologies": [
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "胶囊在固定槽位间滑动，页码按方向滚动，展开跳页框直达目标。",
+    "source": "https://uibrik.com/components/pagination（用户提供的 Pagination 源码）",
+    "keywords": "分页 页码 导航 滚动 跳页 pagination odometer navigation spring",
+    "previewHeight": 180
+  },
+  {
+    "id": "collapsing-breadcrumb-studio",
+    "section": "components",
+    "category": "navigation",
+    "href": "./single-web/components/navigation/collapsing-breadcrumb-studio/index.html",
+    "title": "Collapsing Breadcrumb · 折叠面包屑",
+    "interactions": [
+      "hover",
+      "press",
+      "scroll"
+    ],
+    "technologies": [
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "空间不足时收起中间路径，悬停或轻触后沿自然宽度逐项展开。",
+    "source": "https://uibrik.com/components/collapsing-breadcrumb",
+    "keywords": "面包屑 导航 折叠 路径 breadcrumb collapsing navigation spring",
+    "previewHeight": 180
+  },
+  {
+    "id": "type-fighter-studio",
+    "section": "components",
+    "category": "input",
+    "title": "Type Fighter · 飞入手写输入",
+    "interactions": [
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "description": "字符从框外飞入并散出落点火花，或按路径逐笔手写；支持原生选区编辑、中文合成与粘贴。",
+    "source": "uibrik Type Fighter（Pro）公开实时预览与参数说明：https://uibrik.com/components/type-fighter。已观察彗星字符从框外飞入、落定及逐笔手写显现；未获取 Pro 源码，使用原生 DOM/SVG/requestAnimationFrame 独立实现并接入 Vue 3 工作台。默认 flyDuration=0.3s、sparkCount=14、penSpeed=380px/s，420×48px 输入框；手写笔画独立近似重绘，中文与未覆盖字形采用原字揭示。字体使用仓库 Inter，封面只聚焦真实输入，移出复位；无自动输入或演示。",
+    "keywords": "输入 彗星 飞入 手写 笔画 火花 中文 选区 type fighter comet cursive input typing uibrik",
+    "previewHeight": 232,
+    "href": "./single-web/components/input/type-fighter-studio/index.html"
+  },
+  {
     "id": "tag-input-studio",
     "section": "components",
     "category": "input",
