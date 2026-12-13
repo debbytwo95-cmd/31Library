@@ -1,0 +1,107 @@
+.library-combobox {
+    --combobox-bg:#ffffff;
+    --combobox-fg:#171717;
+    --combobox-muted:#f5f5f5;
+    --combobox-muted-fg:#737373;
+    --combobox-border:#e5e5e5;
+    --combobox-ring:#a3a3a3;
+    --combobox-shadow:0 12px 32px -8px rgb(0 0 0 / .18),0 2px 6px rgb(0 0 0 / .06);
+    position:relative;
+    width:var(--combobox-width,320px);
+    max-width:100%;
+    min-width:0;
+    color:var(--combobox-fg);
+    font:400 14px/20px Inter,"Noto Sans SC",Arial,sans-serif;
+    letter-spacing:0;
+    text-align:left;
+    -webkit-tap-highlight-color:transparent;
+}
+.library-combobox[data-appearance=dark] {
+    --combobox-bg:#0a0a0a;
+    --combobox-fg:#fafafa;
+    --combobox-muted:#262626;
+    --combobox-muted-fg:#a1a1a1;
+    --combobox-border:#2e2e2e;
+    --combobox-ring:#737373;
+    --combobox-shadow:0 12px 32px -8px rgb(0 0 0 / .6);
+}
+.library-combobox * { box-sizing:border-box; }
+.library-combobox strong { font-weight:600; }
+.library-combobox .combobox-field {
+    position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:100%;min-width:0;min-height:40px;
+    padding:4px 36px 4px 12px;border-radius:12px;background:var(--combobox-bg);cursor:text;
+    box-shadow:inset 0 0 0 1px var(--combobox-border);transition:box-shadow .15s,background-color .15s,opacity .15s;
+}
+.library-combobox .combobox-field.has-chips { padding-left:4px; }
+.library-combobox .combobox-field:has(input:focus) { box-shadow:inset 0 0 0 1px var(--combobox-ring),0 0 0 3px color-mix(in srgb,var(--combobox-ring) 18%,transparent); }
+.library-combobox[data-disabled=true] .combobox-field { opacity:.5;cursor:not-allowed; }
+.library-combobox .combobox-control { position:relative;display:flex;flex:1;align-items:center;min-width:8ch;height:32px; }
+.library-combobox input {
+    position:relative;width:100%;height:100%;min-width:0;margin:0;padding:0;border:0;border-radius:0;outline:none;background:transparent;
+    color:var(--combobox-fg);font:inherit;letter-spacing:inherit;
+}
+.library-combobox input::placeholder { color:var(--combobox-muted-fg);opacity:1; }
+.library-combobox input:disabled { cursor:not-allowed;-webkit-text-fill-color:var(--combobox-fg); }
+.library-combobox .combobox-ghost { position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;white-space:pre;pointer-events:none;font:inherit; }
+.library-combobox .combobox-ghost[hidden] { display:none; }
+.library-combobox .combobox-ghost-typed { visibility:hidden; }
+.library-combobox .combobox-ghost-rest { color:color-mix(in srgb,var(--combobox-muted-fg) 70%,transparent); }
+.library-combobox .combobox-indicator { position:absolute;top:50%;right:12px;display:grid;place-items:center;width:16px;height:16px;margin-top:-8px;color:var(--combobox-muted-fg);pointer-events:none; }
+.library-combobox .combobox-indicator svg { width:16px;height:16px;display:block; }
+.library-combobox .combobox-chip {
+    display:flex;align-items:center;gap:4px;height:28px;max-width:16ch;padding:0 4px 0 8px;border-radius:8px;background:var(--combobox-muted);
+    font-size:13px;font-weight:600;line-height:16px;white-space:nowrap;
+}
+.library-combobox .combobox-chip-label { min-width:0;overflow:hidden;text-overflow:ellipsis; }
+.library-combobox .combobox-chip-remove {
+    display:grid;place-items:center;flex:none;width:20px;height:20px;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:inherit;
+    opacity:.6;cursor:pointer;transition:opacity .15s,background-color .15s;
+}
+.library-combobox .combobox-chip-remove:hover { opacity:1;background:color-mix(in srgb,var(--combobox-fg) 8%,transparent); }
+.library-combobox .combobox-chip.is-entering { animation:library-combobox-chip-in .22s cubic-bezier(.2,.9,.3,1.15) both; }
+.library-combobox .combobox-chip.is-leaving { overflow:hidden;animation:library-combobox-chip-out .18s ease-in forwards;pointer-events:none; }
+.library-combobox .combobox-panel {
+    position:absolute;z-index:50;left:0;right:0;top:calc(100% + 6px);overflow:hidden;border-radius:16px;background:var(--combobox-bg);color:var(--combobox-fg);
+    box-shadow:inset 0 0 0 1px var(--combobox-border),var(--combobox-shadow);transform-origin:50% 0;will-change:transform,opacity;
+}
+.library-combobox .combobox-panel[data-side=top] { top:auto;bottom:calc(100% + 6px);transform-origin:50% 100%; }
+.library-combobox .combobox-panel[hidden] { display:none; }
+.library-combobox .combobox-scroll { overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none; }
+.library-combobox .combobox-scroll::-webkit-scrollbar { display:none; }
+.library-combobox .combobox-listbox { position:relative;padding:4px;transition:opacity .15s; }
+.library-combobox .combobox-listbox[data-pending=true] { opacity:.6; }
+.library-combobox .combobox-highlight { position:absolute;top:0;left:4px;right:4px;height:36px;border-radius:12px;background:var(--combobox-muted);pointer-events:none; }
+.library-combobox .combobox-group-label { padding:8px 8px 4px;color:var(--combobox-muted-fg);font-size:12px;line-height:16px;font-weight:600; }
+.library-combobox .combobox-option {
+    position:relative;display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 8px;border-radius:12px;cursor:default;user-select:none;
+}
+.library-combobox .combobox-option-icon { display:grid;place-items:center;flex:none;width:16px;height:16px;color:var(--combobox-muted-fg); }
+.library-combobox .combobox-option-icon svg,.library-combobox .combobox-create-icon svg { width:16px;height:16px;display:block; }
+.library-combobox .combobox-option-text { display:flex;flex:1;flex-direction:column;min-width:0; }
+.library-combobox .combobox-option-label,.library-combobox .combobox-option-description,.library-combobox .combobox-create .combobox-option-text { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.library-combobox .combobox-create .combobox-option-text { display:block; }
+.library-combobox .combobox-option-description { color:var(--combobox-muted-fg);font-size:12px;line-height:16px; }
+.library-combobox .combobox-muted { color:var(--combobox-muted-fg); }
+.library-combobox .combobox-check { display:grid;place-items:center;flex:none;width:16px;height:16px; }
+.library-combobox .combobox-check svg { width:16px;height:16px;display:block;opacity:0;transition:opacity .12s; }
+.library-combobox .combobox-check .combobox-check-path { stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .26s cubic-bezier(.3,.7,.2,1); }
+.library-combobox .combobox-option.is-selected .combobox-check svg { opacity:1; }
+.library-combobox .combobox-option.is-selected .combobox-check .combobox-check-path { stroke-dashoffset:0; }
+.library-combobox .combobox-create-icon { display:grid;place-items:center;flex:none;width:16px;height:16px;color:var(--combobox-muted-fg); }
+.library-combobox .combobox-separator { height:1px;margin:4px 8px;background:var(--combobox-border); }
+.library-combobox .combobox-empty { padding:16px 8px;color:var(--combobox-muted-fg);text-align:center;font-size:13px; }
+.library-combobox .combobox-skeleton { display:flex;flex-direction:column;gap:4px;padding:4px; }
+.library-combobox .combobox-skeleton div { display:flex;align-items:center;height:32px;padding:0 8px; }
+.library-combobox .combobox-skeleton span { height:10px;border-radius:999px;background:var(--combobox-muted);animation:library-combobox-pulse 1.6s ease-in-out infinite; }
+.library-combobox .combobox-status { position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+@keyframes library-combobox-chip-in { from { opacity:0;transform:scale(.82); } to { opacity:1;transform:none; } }
+@keyframes library-combobox-chip-out { from { opacity:1;transform:none; } to { opacity:0;transform:scale(.82);width:0;padding:0;margin-right:-4px; } }
+@keyframes library-combobox-pulse { 0%,100% { opacity:1; } 50% { opacity:.5; } }
+@media (pointer:coarse) {
+    .library-combobox .combobox-option { min-height:44px; }
+    .library-combobox .combobox-chip-remove { width:24px;height:24px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .library-combobox .combobox-chip.is-entering,.library-combobox .combobox-chip.is-leaving,.library-combobox .combobox-skeleton span { animation:none; }
+    .library-combobox .combobox-check svg,.library-combobox .combobox-check .combobox-check-path,.library-combobox .combobox-listbox,.library-combobox .combobox-field { transition:none; }
+}

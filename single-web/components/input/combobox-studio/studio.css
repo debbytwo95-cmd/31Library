@@ -1,0 +1,15 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("effect.css");
+.field { display:flex;align-items:flex-start;justify-content:center;min-width:0;padding:clamp(40px,14%,104px) 24px 24px; }
+.field[data-side=top] { align-items:flex-end;padding:24px 24px clamp(40px,14%,104px); }
+.stage[data-theme=light] { --stage-bg:#fff; }
+.stage[data-theme=dark] { --stage-bg:#171717; }
+.settings-intro { margin:0 0 18px; }
+.range-control { margin-bottom:20px; }
+.range-control[hidden] { display:none; }
+html[data-cover] .field { padding:28px 20px 0; }
+@media(max-width:759px) {
+    .field { padding:32px 16px 16px; }
+    .field[data-side=top] { padding:16px 16px 32px; }
+    .principle-grid { display:grid;grid-template-columns:1fr;gap:20px; }
+}

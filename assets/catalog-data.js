@@ -1,6 +1,27 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "combobox-studio",
+    "section": "components",
+    "category": "input",
+    "title": "Combobox · 组合搜索框",
+    "interactions": [
+      "hover",
+      "press",
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "输入时行内补全最佳匹配，高亮块随指针与方向键弹簧滑动；支持多选标签、即时新建与防抖异步搜索。",
+    "source": "uibrik Combobox（Pro）公开实时预览：https://uibrik.com/components/combobox。源码未公开，依据实际交互、DOM 结构与逐帧取样的面板、高亮及箭头运动独立实现，适配 Vue 工作台与原生 DOM 弹簧；品牌图标与关闭图标缺失，位置留空。默认无自动展开或演示。",
+    "keywords": "组合框 搜索 下拉 选择 自动补全 多选 标签 新建 异步 combobox autocomplete select search multiselect creatable async uibrik",
+    "previewHeight": 340,
+    "href": "./single-web/components/input/combobox-studio/index.html"
+  },
+  {
     "id": "heater-logo-studio",
     "section": "components",
     "category": "background",

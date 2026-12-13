@@ -30,6 +30,8 @@
 
 ## 新增项目
 
+组合搜索框专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/combobox.browser.cjs`，覆盖双索引输入分类、搜索与 input 筛选、封面真实移入展开、点击选择和移出复位，正常动态效果下面板弹出、高亮滑动落位、箭头旋转与淡出关闭的中间帧，行内补全与 Tab 接受、Enter 选择、键盘导航与 Escape 恢复、新建选项、多选标签与勾选描边、Backspace 及移除按钮、异步防抖骨架与淡化旧结果、上方展开、宽度、深色主题、禁用、固定底栏、当前参数提示词和代码文档、离线双实例与销毁重挂载、减少动态效果，以及 390px 触屏与布局。截图与报告位于 `output/combobox/`。
+
 柱镜照片卡片专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/lenticular-card.browser.cjs`。覆盖双索引卡片分类、搜索与 hover 筛选，封面真实移动及回正，正常弹簧与三图换帧，键盘、触屏取消、减少动态效果、参数与主题重置、固定底栏、离线代码文档与双实例销毁。Windows 原生文件粘贴另运行 `node scripts/lenticular-card-clipboard.browser.cjs`。结果位于 `output/lenticular-card/`。
 
 价格切换专项：构建并启动或复用 `npm run preview` 后，运行 `node scripts/price-switch.browser.cjs`，验证双索引的输入分类、搜索及 press 筛选，封面真实悬停及回位，Free／Monthly／Annual 三态和正常弹簧的展开、滑动、结束与复位，连续反转、键盘、触屏取消和减少动态效果，当前参数文档及提示词、静态下载、离线双实例及销毁、宽窄屏与固定底栏。Windows 原生文件粘贴另运行 `node scripts/price-switch-clipboard.browser.cjs`。结果位于 `output/price-switch/`。
