@@ -56,7 +56,9 @@ async function main(){
     assert.deepEqual(await input.evaluate(n=>[n.selectionStart,n.selectionEnd]),[0,7],'focus selects the chosen label');
     s=await state();assert.equal(s.active,'next');assert.equal(s.items.length,12);assert.equal(Math.round(s.panel.height),296);
     assert.equal(await option('Next.js').getAttribute('aria-selected'),'true');
-    assert.equal(await option('Next.js').locator('svg path').evaluate(n=>getComputedStyle(n).strokeDashoffset),'0px');
+    assert.equal(await option('Next.js').locator('.combobox-check path').evaluate(n=>getComputedStyle(n).strokeDashoffset),'0px');
+    assert.equal(await root.locator('.combobox-option-icon svg').count(),12,'brand icons from assets/icons');
+    assert.deepEqual(await option('React').locator('.combobox-option-icon svg').evaluate(n=>[n.getAttribute('fill'),n.querySelectorAll('title').length,getComputedStyle(n).color===getComputedStyle(n.parentElement).color,Math.round(n.getBoundingClientRect().width)]),['currentColor',0,true,16]);
     await page.locator('#preview-panel').screenshot({path:path.join(output,'open.png')});
     // Highlight glides between options with a critically damped spring.
     await record(page,'#combobox',600);await option('Angular').hover();const glide=await frames(page);report.motion.glide=glide;
@@ -87,11 +89,12 @@ async function main(){
     pass('keyboard navigation, Escape revert, create new option and find it again, blur closes');
     await page.locator('#multiple').check({force:true});s=await state();assert.deepEqual(s.value,['react','ts']);assert.deepEqual(s.chips,['React','TypeScript']);
     await input.click();await settled();await option('Vue').click();await page.waitForTimeout(90);
-    const drawing=await option('Vue').locator('svg path').evaluate(n=>parseFloat(getComputedStyle(n).strokeDashoffset));
+    const drawing=await option('Vue').locator('.combobox-check path').evaluate(n=>parseFloat(getComputedStyle(n).strokeDashoffset));
     assert.ok(drawing>0&&drawing<1,'check mark is drawn along its stroke');
     s=await state();assert.equal(s.open,true);assert.deepEqual(s.value,['react','ts','vue']);assert.deepEqual(s.chips,['React','TypeScript','Vue']);
     await settled();await page.waitForTimeout(250);await page.locator('#preview-panel').screenshot({path:path.join(output,'multiple.png')});
     await page.keyboard.press('Backspace');await settled();assert.deepEqual((await state()).value,['react','ts']);
+    assert.equal(await root.locator('.combobox-chip:not(.is-leaving) .combobox-chip-remove svg').count(),2,'chip close icon from assets/icons');assert.equal(Math.round(await root.locator('.combobox-chip-remove svg').first().evaluate(n=>n.getBoundingClientRect().width)),12);
     await root.locator('.combobox-chip-remove[aria-label="Remove React"]').click();await settled();await page.waitForTimeout(260);
     s=await state();assert.deepEqual(s.value,['ts']);assert.deepEqual(s.chips,['TypeScript']);assert.equal(await root.locator('.combobox-chip').count(),1);
     await page.keyboard.press('Escape');await page.locator('#multiple').uncheck({force:true});assert.equal((await state()).value,'next');
@@ -123,7 +126,7 @@ async function main(){
     assert.match(prompt,/"side":"top"/);assert.match(prompt,/"width":400/);assert.match(prompt,/"disabled":true/);
     const doc=await readDocument(page);await fs.writeFile(path.join(output,doc.filename),doc.markdown);
     assert.match(doc.markdown,/"side":"top"/);assert.match(doc.code,/font-weight:400/);assert.match(doc.code,/LibraryComboboxInter/);assert.match(doc.code,/SIL OPEN FONT LICENSE/);
-    assert.match(doc.code,/m5 12 4 4L19 6/,'check icon embedded from assets/icons');assert.ok(!doc.code.includes('settings-scroll'));
+    assert.match(doc.code,/m5 12 4 4L19 6/,'check icon embedded from assets/icons');assert.match(doc.code,/M18 6 6 18M6 6l12 12/,'close icon embedded');assert.match(doc.code,/brand-kotlin/);assert.ok(!doc.code.includes('settings-scroll'));
     const exported=doc.code.replace(/"disabled":true/,'"disabled":false').replace(/"side":"top"/,'"side":"bottom"');
     await writeExample(path.join(output,'example.html'),exported);
     await writeExample(path.join(output,'two-instances.html'),exported.replace('<style>','<div class="library-combobox" data-appearance="light" style="margin-top:360px"></div><style>'));

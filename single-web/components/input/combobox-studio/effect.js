@@ -79,7 +79,8 @@
             if (!markup) return null;
             const parsed = new DOMParser().parseFromString(String(markup), 'image/svg+xml').documentElement;
             if (parsed.nodeName.toLowerCase() !== 'svg') return null;
-            parsed.querySelectorAll('script,foreignObject').forEach(node => node.remove());
+            parsed.querySelectorAll('script,foreignObject,title,desc').forEach(node => node.remove());
+            if (!parsed.hasAttribute('fill') && !parsed.hasAttribute('stroke')) parsed.setAttribute('fill', 'currentColor');
             [parsed, ...parsed.querySelectorAll('*')].forEach(node => {
                 [...node.attributes].forEach(attr => { if (/^on/i.test(attr.name)) node.removeAttribute(attr.name); });
                 if (node.hasAttribute('stroke') && node.getAttribute('stroke') !== 'none') node.setAttribute('stroke', 'currentColor');
@@ -288,6 +289,7 @@
                     const text = document.createElement('span'); text.className = 'combobox-chip-label'; text.textContent = labelOf(key);
                     const remove = document.createElement('button'); remove.type = 'button'; remove.tabIndex = -1; remove.className = 'combobox-chip-remove';
                     remove.setAttribute('aria-label', 'Remove ' + labelOf(key));
+                    const close = icon('close'); if (close) remove.append(close);
                     node.append(text, remove);
                     node.addEventListener('animationend', () => node.classList.remove('is-entering'), { once:true });
                 }
@@ -517,6 +519,7 @@
             if (modeChanged || !open) revert();
             field.querySelectorAll('.combobox-chip').forEach(node => { if (modeChanged) node.remove(); });
             chips();
+            field.querySelectorAll('.combobox-chip-remove').forEach(button => { const close = icon('close'); button.replaceChildren(...(close ? [close] : [])); });
             root.dataset.value = single() ? selected[0] ?? '' : selected.join(',');
             if (open) { render(true); measure(true); }
             if (iconsChanged && open) render(true);

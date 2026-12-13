@@ -6,7 +6,7 @@
 
 默认：本地选项、单选 Next.js（多选为 React、TypeScript）、行内补全与新建开启、向下展开、宽度 320px、防抖 200ms。异步搜索为演示数据：空输入显示前 5 位建议，防抖后约 420ms 返回姓名或部门匹配；首次加载显示骨架，已有结果时保留并淡化，新请求中止旧请求。没有自动展开或闲置演示；封面由真实移入聚焦展开，真实点击选择，移出复位。
 
-图标：`assets/icons/` 中的 `chevron-down.svg`、`check.svg`、`plus-03.svg`，运行时把描边改为 currentColor 适配明暗，不改轮廓。选项图标位置按 `data-icon`（如 `brand-react`、`brand-typescript`）标注；目录暂无这些品牌图标及标签关闭图标，位置保持空白，关闭按钮保留可访问名称与点击区域。补充对应文件后，在 `app.js` 的 `iconFiles` 中登记即可传入 `icons`。
+图标：`assets/icons/` 中的 `chevron-down.svg`、`check.svg`、`plus-03.svg`、`x-close.svg` 与 12 个品牌图标 `brand-react`、`brand-nextjs`、`brand-vue`、`brand-svelte`、`brand-angular`、`brand-typescript`、`brand-javascript`、`brand-python`、`brand-rust`、`brand-golang`、`brand-swift`、`brand-kotlin`（`.svg`）。运行时移除 SVG 内的 title，把描边与填充改为 currentColor 适配明暗，不改轮廓；品牌图标 16px 灰色置于选项左侧，关闭图标 12px 置于多选标签移除按钮内。品牌图标取自 Simple Icons 16.41.0（CC0-1.0，商标归各自所有者），`x-close.svg` 取自 Untitled UI Icons 0.0.23（MIT，Copyright (c) Untitled UI）。某个图标缺失时位置保持空白，保留可访问名称与点击区域；图标在 `app.js` 的 `iconFiles` 中登记后传入 `icons`。
 
 接入：加载 effect.css、effect.js 后 `LibraryCombobox.mount(root, config)`；容器可设置 `data-appearance="dark"`。config：`source`（options/async）、`multiple`、`autocomplete`、`creatable`、`side`（bottom/top，空间不足翻转）、`disabled`、`debounce`、`width`、`defaultValue`、`emptyText`、`icons`（SVG 文本），以及 `onChange(value)`、`onSearch(query, signal)`、`onCreate(query)`。实例：`update`、`open`、`close`、`setValue`、`getValue`、`reset`、`settle`、`inspect`、`getConfig`、`destroy`；事件 `combobox:change`、`combobox:open`、`combobox:close`。再次挂载会销毁旧实例；destroy 清理监听、请求、ResizeObserver、RAF 及节点。
 

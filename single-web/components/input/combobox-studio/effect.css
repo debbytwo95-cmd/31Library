@@ -57,6 +57,7 @@
     display:grid;place-items:center;flex:none;width:20px;height:20px;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:inherit;
     opacity:.6;cursor:pointer;transition:opacity .15s,background-color .15s;
 }
+.library-combobox .combobox-chip-remove svg { width:12px;height:12px;display:block; }
 .library-combobox .combobox-chip-remove:hover { opacity:1;background:color-mix(in srgb,var(--combobox-fg) 8%,transparent); }
 .library-combobox .combobox-chip.is-entering { animation:library-combobox-chip-in .22s cubic-bezier(.2,.9,.3,1.15) both; }
 .library-combobox .combobox-chip.is-leaving { overflow:hidden;animation:library-combobox-chip-out .18s ease-in forwards;pointer-events:none; }
