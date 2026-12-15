@@ -7,7 +7,7 @@
     const defaults = Object.freeze({
         cardWidth:354, aspect:'3:2', radius:16, stringLength:170, stringWidth:24, tilt:16, depth:28,
         swing:12, sway:25, stiffness:140, damping:16, breeze:50,
-        stringColor:'image', hoverSwitch:true, wheel:true
+        stringColor:'image', showText:false, hoverSwitch:true, wheel:true
     });
     const ranges = [['cardWidth',200,480],['radius',0,40],['stringLength',80,280],['stringWidth',1,40],['tilt',0,30],['depth',0,60],['swing',0,30],['sway',5,60],['stiffness',60,400],['damping',6,40],['breeze',0,100]];
     const aspects = Object.freeze({ '3:2':1.5,'4:3':4 / 3,'1:1':1,'4:5':.8 });
@@ -29,7 +29,7 @@
         }
         if (!(result.aspect in aspects)) result.aspect = defaults.aspect;
         if (!['image','ink'].includes(result.stringColor)) result.stringColor = defaults.stringColor;
-        result.hoverSwitch = Boolean(result.hoverSwitch); result.wheel = Boolean(result.wheel);
+        result.showText = Boolean(result.showText); result.hoverSwitch = Boolean(result.hoverSwitch); result.wheel = Boolean(result.wheel);
         return result;
     }
 
@@ -376,11 +376,20 @@
         listen(media,'change',() => { if (media.matches) { rest(model); showLabels(active(),true); root.dataset.moving = 'false'; } render(); });
         const observer = new ResizeObserver(measure); observer.observe(root);
 
+        // Text off (default): labels and list are hidden, the chain re-centres; the live region still announces each project.
+        function applyText() {
+            const value = config.showText ? 'shown' : 'hidden';
+            if (root.dataset.text === value) return;
+            if (!config.showText && list.contains(document.activeElement)) root.focus();
+            root.dataset.text = value;
+            root.setAttribute('aria-label',config.showText ? '悬挂图片轮播，悬停或点击项目列表、上下方向键或滚轮切换项目' : '悬挂图片轮播，上下方向键或滚轮切换项目，也可点击上下露出的卡片');
+        }
         const api = {
             update(next) {
                 if (disposed) return;
                 const previous = config.aspect;
                 config = normalize({ ...config,...next });
+                applyText();
                 if (config.aspect !== previous) cards.forEach((card,slot) => sample(slot)); else paint();
                 measure(); if (!settled(model)) start();
             },
@@ -405,12 +414,12 @@
                 cleanups.forEach(cleanup => cleanup());
                 root.replaceChildren(); root.removeAttribute('tabindex'); root.removeAttribute('role'); root.removeAttribute('aria-roledescription'); root.removeAttribute('aria-label');
                 for (const name of ['card-width','card-height','radius','perspective','neck-width','neck-height','string-width']) root.style.removeProperty('--hanging-' + name);
-                delete root.dataset.moving; delete root.libraryComponent;
+                delete root.dataset.moving; delete root.dataset.text; delete root.libraryComponent;
             }
         };
         root.libraryComponent = api;
         root.dataset.moving = 'false';
-        highlight(); measure(); showLabels(0,true); paint();
+        applyText(); highlight(); measure(); showLabels(0,true); paint();
         return api;
     }
     window.LibraryHangingCarousel = { defaults,aspects,mount,model:{ create:createModel,step,settled,rest,chainIndex,normalize } };

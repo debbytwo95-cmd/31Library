@@ -18,6 +18,7 @@ test('normalize clamps every range and rejects unknown choices', () => {
     assert.deepEqual([low.cardWidth,low.radius,low.stringLength,low.stringWidth,low.tilt,low.depth,low.swing,low.sway,low.stiffness,low.damping,low.breeze],[200,0,80,1,0,0,0,5,60,6,0]);
     assert.equal(low.aspect,defaults.aspect); assert.equal(low.stringColor,defaults.stringColor);
     assert.equal(low.hoverSwitch,false); assert.equal(low.wheel,false);
+    assert.equal(defaults.showText,false,'text is hidden by default'); assert.equal(model.normalize({ showText:1 }).showText,true); assert.equal(model.normalize({}).showText,false);
     const high = model.normalize({ cardWidth:9e9,stringWidth:99,stiffness:9e9,breeze:500,cardWidth2:1 });
     assert.deepEqual([high.cardWidth,high.stringWidth,high.stiffness,high.breeze],[480,40,400,100]);
     assert.equal(model.normalize({ cardWidth:'abc' }).cardWidth,defaults.cardWidth);
@@ -103,6 +104,8 @@ test('real Vue controls match the runtime ranges and defaults', () => {
     }
     for (const id of ['aspect','stringColor']) assert.ok(page.includes('<select id="' + id + '"'),id);
     assert.ok(/<input id="hoverSwitch" type="checkbox"[^>]*checked/.test(page));
+    const showText = page.match(/<input id="showText" type="checkbox"[^>]*>/)?.[0];
+    assert.ok(showText && !showText.includes('checked'),'the text toggle starts off');
     for (const value of Object.keys(aspects)) assert.ok(page.includes('<option value="' + value + '"'),value);
     assert.ok(page.includes('id="hanging-carousel" class="library-hanging"'));
 });

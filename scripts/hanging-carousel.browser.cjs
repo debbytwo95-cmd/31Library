@@ -27,6 +27,14 @@ const sampleMotion = () => new Promise(resolve => {
     };
     requestAnimationFrame(frame);
 });
+// In-page: a point that really lands on the lower neighbour card (tilted cards leave their bounding box corners empty).
+const lowerCardPoint = node => {
+    const box = node.getBoundingClientRect(), scene = node.querySelector('.hanging-scene').getBoundingClientRect();
+    const card = [...node.querySelectorAll('.hanging-card')].filter(item => item.style.visibility !== 'hidden' && !item.classList.contains('is-active')).sort((a,b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top).find(item => item.getBoundingClientRect().top > box.top + box.height * .5);
+    const rect = card.getBoundingClientRect(), x = rect.x + rect.width / 2;
+    for (let y = Math.min(scene.bottom,box.bottom) - 6; y > rect.top; y -= 3) if (document.elementFromPoint(x,y)?.closest('.hanging-card') === card) return { x,y };
+    throw new Error('lower card not reachable');
+};
 async function main() {
     await fs.mkdir(output,{ recursive:true });
     browser = await chromium.launch({ headless:true,...(process.platform === 'win32' ? { channel:'msedge' } : {}) });
@@ -76,6 +84,19 @@ async function main() {
 
     await page.goto(detail); await ready(); await page.waitForTimeout(700);
     assert.equal(await page.locator('.stage').getByText(/LIVE PLAYGROUND/i).count(),0);
+    // Default: text hidden, only the chain, centred; wheel and keys still switch, the live region announces.
+    const textShown = () => root.evaluate(node => [...node.querySelectorAll('.hanging-meta,.hanging-list')].map(item => getComputedStyle(item).display !== 'none'));
+    assert.equal(await page.locator('#showText').isChecked(),false); assert.deepEqual(await textShown(),[false,false],'text hidden by default');
+    const hiddenLayout = await root.evaluate(node => { const box = node.getBoundingClientRect(), card = node.querySelector('.hanging-card.is-active').getBoundingClientRect(); return { dx:card.x + card.width / 2 - box.x - box.width / 2,dy:card.y + card.height / 2 - box.y - box.height / 2 }; });
+    assert.ok(Math.abs(hiddenLayout.dx) < 2 && Math.abs(hiddenLayout.dy) < 2,'chain centred without text');
+    await page.screenshot({ path:path.join(output,'desktop-text-hidden.png') });
+    const hiddenBox = await root.boundingBox();
+    await page.mouse.move(hiddenBox.x + hiddenBox.width * .12,hiddenBox.y + hiddenBox.height * .5); await page.mouse.wheel(0,120); await still();
+    assert.equal((await state()).active,1); assert.ok((await root.locator('.hanging-sr').textContent()).includes('Petal Study'),'project change announced without visible text');
+    await root.focus(); await page.keyboard.press('Home'); await still(); assert.equal((await state()).active,0);
+    await page.mouse.move(5,5); await page.waitForFunction(() => !document.querySelector('#hanging-carousel').libraryComponent.inspect().animating,null,{ timeout:6000 });
+    pass('default: text hidden, chain centred, wheel and Home switch projects with screen-reader announcements');
+    await page.locator('label[for=showText]').click(); assert.deepEqual(await textShown(),[true,true],'the toggle shows labels and list');
     assert.deepEqual([await label('index'),await label('name'),await label('category'),await label('year')],['01','Afterglow','Photography','2026']);
     assert.equal(await option(0).getAttribute('aria-current'),'true');
     const rest = await state(); assert.equal(rest.moving,false); assert.equal(rest.cards.length,5);
@@ -198,7 +219,7 @@ async function main() {
     await page.keyboard.press('End'); await still(); assert.equal((await state()).active,11); assert.equal(await label('index'),'12');
     await page.keyboard.press('Home'); await still(); assert.equal((await state()).active,0);
     await option(0).focus(); await page.keyboard.press('ArrowDown'); assert.equal(await page.evaluate(() => document.activeElement.dataset.project),'1'); await still();
-    const lower = await root.evaluate(node => { const card = [...node.querySelectorAll('.hanging-card')].find(item => !item.classList.contains('is-active') && item.style.visibility !== 'hidden' && item.getBoundingClientRect().top > node.getBoundingClientRect().top + node.clientHeight * .7); const box = card.getBoundingClientRect(); return { x:box.x + box.width / 2,y:Math.min(box.y + 30,node.getBoundingClientRect().bottom - 10) }; });
+    const lower = await root.evaluate(lowerCardPoint);
     const beforeClick = (await state()).target; await page.mouse.click(lower.x,lower.y);
     assert.equal((await state()).target,beforeClick + 1); await still();
     pass('wheel steps (rate-limited, page not scrolled), arrow/Home/End keys with list focus following, neighbour card click');
@@ -224,16 +245,17 @@ async function main() {
     assert.equal(await root.locator('.hanging-string').first().evaluate(node => getComputedStyle(node).backgroundImage),'none');
     await page.locator('#copy-prompt').click(); await page.waitForFunction(() => document.querySelector('#copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
-    assert.ok(prompt.includes('"cardWidth":396') && prompt.includes('"stringColor":"ink"') && prompt.includes('主题 dark') && prompt.includes('不排队'));
+    assert.ok(prompt.includes('"cardWidth":396') && prompt.includes('"stringColor":"ink"') && prompt.includes('"showText":true') && prompt.includes('主题 dark') && prompt.includes('不排队'));
     await page.locator('#code-tab').click(); await page.waitForFunction(() => document.querySelector('#source-code').textContent.includes('"cardWidth":396'));
     const document = await readCodeDocument(page); await fs.writeFile(path.join(output,document.filename),document.markdown);
     assert.ok(document.code.includes('data:image/jpeg;base64,') && document.code.includes('data:font/ttf;base64,') && document.code.includes('SIL OPEN FONT LICENSE'));
-    assert.ok(document.code.includes('"swing":18') && document.code.includes('data-appearance="dark"') && !document.code.includes('assets/images/'));
+    assert.ok(document.code.includes('"swing":18') && document.code.includes('"showText":true') && document.code.includes('data-appearance="dark"') && !document.code.includes('assets/images/'));
     const example = path.join(output,'hanging-carousel.html'); await writeExample(example,document.code);
     await page.locator('#reset').click(); assert.equal(await page.locator('#code-panel').isVisible(),true);
     assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'),'dark');
     assert.deepEqual(await config(),await page.evaluate(() => ({ ...LibraryHangingCarousel.defaults })));
     assert.equal((await state()).target,0); assert.equal(await page.locator('#cardWidth').inputValue(),'354');
+    assert.equal(await page.locator('#showText').isChecked(),false); assert.deepEqual(await textShown(),[false,false],'reset hides the text again');
     pass('edited parameters/theme in the copied prompt, code document and embedded offline HTML; reset keeps theme/tab and returns to the first project');
 
     const offline = await context.newPage(); observe(offline); await offline.goto(pathToFileURL(example).href);
@@ -269,6 +291,7 @@ async function main() {
 
     // Reduced motion: no travel or swing; scene and labels fade.
     await page.bringToFront(); await page.locator('#preview-tab').click(); await page.locator('[data-stage-theme=light]').click();
+    await page.locator('label[for=showText]').click();
     await page.emulateMedia({ reducedMotion:'reduce' }); await page.waitForTimeout(100);
     await hoverOption(5);
     const reduced = await state(); assert.equal(reduced.reducedMotion,true); assert.equal(reduced.moving,false); assert.equal(reduced.position,5);
@@ -302,6 +325,10 @@ async function main() {
     const phone = await mobile.newPage(); observe(phone); await phone.goto(detail); await phone.locator('body[data-library-ready=true]').waitFor();
     const phoneRoot = phone.locator('#hanging-carousel'); await phoneRoot.scrollIntoViewIfNeeded(); await phone.waitForTimeout(600);
     assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const phoneHidden = await phoneRoot.evaluate(node => { const box = node.getBoundingClientRect(), card = node.querySelector('.hanging-card.is-active').getBoundingClientRect(), scene = node.querySelector('.hanging-scene').getBoundingClientRect(); return { dx:card.x + card.width / 2 - box.x - box.width / 2,full:Math.abs(scene.bottom - box.bottom) < 1,text:[...node.querySelectorAll('.hanging-meta,.hanging-list')].some(item => getComputedStyle(item).display !== 'none') }; });
+    assert.ok(Math.abs(phoneHidden.dx) < 2 && phoneHidden.full && !phoneHidden.text,'narrow and text hidden: centred full-height chain, no caption band');
+    await phone.screenshot({ path:path.join(output,'mobile-text-hidden.png') });
+    await phone.locator('label[for=showText]').tap(); await phoneRoot.scrollIntoViewIfNeeded(); await phone.waitForTimeout(300);
     const layout = await phoneRoot.evaluate(node => {
         const rect = element => element.getBoundingClientRect();
         const list = rect(node.querySelector('.hanging-list')), card = rect(node.querySelector('.hanging-card.is-active')), scene = rect(node.querySelector('.hanging-scene'));
@@ -313,7 +340,7 @@ async function main() {
     await phone.locator('.hanging-option').nth(2).tap();
     assert.equal(await phoneRoot.evaluate(node => node.libraryComponent.inspect().target),2);
     await phone.waitForFunction(() => !document.querySelector('#hanging-carousel').libraryComponent.inspect().moving,null,{ timeout:8000 });
-    const neighbour = await phoneRoot.evaluate(node => { const scene = node.querySelector('.hanging-scene').getBoundingClientRect(), card = [...node.querySelectorAll('.hanging-card')].find(item => item.style.visibility !== 'hidden' && !item.classList.contains('is-active') && item.getBoundingClientRect().top > scene.top + scene.height * .6).getBoundingClientRect(); return { x:card.x + card.width / 2,y:Math.min(card.y + 16,scene.bottom - 6) }; });
+    const neighbour = await phoneRoot.evaluate(lowerCardPoint);
     await phone.touchscreen.tap(neighbour.x,neighbour.y);
     assert.equal(await phoneRoot.evaluate(node => node.libraryComponent.inspect().target),3);
     await phone.waitForFunction(() => !document.querySelector('#hanging-carousel').libraryComponent.inspect().moving,null,{ timeout:8000 });
@@ -323,7 +350,7 @@ async function main() {
     for (let i = 1; i <= 8; i++) await session.send('Input.dispatchTouchEvent',{ type:'touchMove',touchPoints:[{ x,y:y - i * 18 }] });
     await session.send('Input.dispatchTouchEvent',{ type:'touchEnd',touchPoints:[] }); await phone.waitForTimeout(400);
     assert.ok(await phone.evaluate(() => scrollY) > before + 40,'vertical touch scroll passes through the carousel');
-    await mobile.close(); pass('390px: compact layout clear of the list, real taps on list and neighbour card, page touch scroll kept, no horizontal overflow');
+    await mobile.close(); pass('390px: text hidden by default (centred chain), with text: compact layout clear of the list, real taps on list and neighbour card, page touch scroll kept, no horizontal overflow');
     assert.deepEqual(report.errors,[]); assert.deepEqual(report.badResponses,[]); pass('no page errors or failed resources');
 }
 main().catch(error => { report.failure = error.stack; console.error(error); process.exitCode = 1; }).finally(async () => {

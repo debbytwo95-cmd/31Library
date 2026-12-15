@@ -24,6 +24,9 @@
 .library-hanging .hanging-option:hover, .library-hanging .hanging-option[aria-current="true"] { color:var(--hanging-text); }
 .library-hanging .hanging-option:focus-visible { outline:1.5px solid var(--hanging-text); outline-offset:2px; }
 .library-hanging .hanging-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+/* Text hidden (default): no labels or list; the chain stays centred and full height at every size. */
+.library-hanging[data-text="hidden"] :is(.hanging-meta,.hanging-list) { display:none; }
+.library-hanging[data-text="hidden"] .hanging-scene { --hanging-chain-x:.5; bottom:0; overflow:visible; }
 /* Narrow containers: the chain moves left of the list, and the labels get their own caption band below it. */
 @container hanging (max-width: 640px) {
     .library-hanging .hanging-scene { --hanging-chain-x:.4; bottom:44px; overflow:hidden; }
