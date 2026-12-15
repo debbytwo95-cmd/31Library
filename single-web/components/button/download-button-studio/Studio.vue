@@ -20,7 +20,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Download Button" category="按钮" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="下载按钮工作台">
+      <section class="workspace" aria-label="下载按钮工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -42,7 +42,7 @@ useStudioRuntime([
           <div class="select-control"><label for="size">按钮尺寸</label><select id="size"><option value="sm">小 · 32px</option><option value="md" selected>中 · 40px</option><option value="lg">大 · 48px</option></select></div>
           <div class="range-control"><label for="duration">模拟下载时长<output id="duration-output" for="duration">2.8<span>s</span></output></label><input id="duration" type="range" min="0.6" max="8" step="0.1" value="2.8"></div>
           <div class="range-control"><label for="resetAfter">完成态停留<output id="resetAfter-output" for="resetAfter">3<span>s</span></output></label><input id="resetAfter" type="range" min="0" max="10" step="0.5" value="3"></div>
-          <div class="select-control"><label for="successColor">完成颜色</label><input id="successColor" type="color" value="#16a34a"></div>
+          <div class="select-control"><label for="successColor">完成颜色</label><input id="successColor" type="color" value="#067647"></div>
           <div class="toggle-row"><label for="controlled">外部控制进度</label><input id="controlled" type="checkbox"></div>
           <div class="range-control"><label for="progress">受控下载进度<output id="progress-output" for="progress">0<span>%</span></output></label><input id="progress" type="range" min="0" max="100" step="1" value="0" disabled></div>
           <div class="settings-note">停留设为 0 时保持完成态；调整外观参数会回到初态。</div>
@@ -61,7 +61,8 @@ useStudioRuntime([
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>本页仅演示下载状态，不发起文件请求；Open 发出打开事件，不会打开虚构文件。支持鼠标、键盘与触屏，失焦、页面隐藏、取消及销毁会清理当前下载。减少动态效果时关闭滚动、位移和缩放，模拟时长缩短为 0.6 秒。</p>
         <p>放置完整的 <code>.library-download</code> 容器，引入一次样式与脚本，调用 <code>LibraryDownloadButton.mount(root, config)</code>。接入真实下载时设置 <code>progress: 0</code>，在 <code>onDownload</code> 启动任务，通过 <code>update({ progress: 0.5 })</code> 推进，达到 1 后完成；在 <code>onCancel</code> 取消实际请求、<code>onOpen</code> 打开真实文件。组件支持 <code>reset()</code>、<code>destroy()</code> 和多实例，移除容器前请销毁实例。</p>
-        <p>参考 uibrik 的用户提供源码，转为仓库独立运行时；下载与勾选使用共享图标，整枚下载图标下落，勾选采用遮罩揭示。按钮文字按仓库统一为 Inter Semibold 15px。交付内嵌同一图标和字体及字体许可，无外部运行依赖。</p>
+        <p>使用仓库独立运行时；下载与勾选使用共享图标，整枚下载图标下落，勾选采用遮罩揭示。按钮文字统一为 Inter Semibold 15px。交付内嵌同一图标和字体及字体许可，无外部运行依赖。</p>
+        <p hidden data-reference-source>参考 uibrik 的用户提供源码，转为仓库独立运行时；下载与勾选使用共享图标，整枚下载图标下落，勾选采用遮罩揭示。按钮文字按仓库统一为 Inter Semibold 15px。交付内嵌同一图标和字体及字体许可，无外部运行依赖。</p>
       </section>
     </main>
   </div>

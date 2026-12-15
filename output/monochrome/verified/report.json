@@ -1,0 +1,2851 @@
+{
+  "components": [
+    {
+      "id": "slider-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.321277 0.00183596 -0.00646908)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.321277 0.00183596 -0.00646908)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.321277 0.00183596 -0.00646908)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.321277 0.00183596 -0.00646908)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.889505 0.000337027 -0.00103629)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.889505 0.000337027 -0.00103629)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.889505 0.000337027 -0.00103629)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.889505 0.000337027 -0.00103629)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.889505 0.000337027 -0.00103629)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgba(24, 24, 28, 0.07)",
+            "oklab(0.321277 0.00183596 -0.00646908)"
+          ],
+          "issues": []
+        }
+      ],
+      "customColorExport": true
+    },
+    {
+      "id": "radio-group-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "oklab(0.210788 0.00212742 -0.00752546 / 0.05)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(123, 123, 130)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "oklab(0.210788 0.00212742 -0.00752546 / 0.05)",
+            "rgb(238, 238, 240)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(123, 123, 130)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "oklab(0.210788 0.00212742 -0.00752546 / 0.05)",
+            "rgb(238, 238, 240)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(123, 123, 130)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "oklab(0.210788 0.00212742 -0.00752546 / 0.05)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(123, 123, 130)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "oklab(0.999994 0.0000455678 0.0000200868 / 0.05)",
+            "rgb(255, 255, 255)",
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "oklab(0.999994 0.0000455678 0.0000200868 / 0.05)",
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)",
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "oklab(0.999994 0.0000455678 0.0000200868 / 0.05)",
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)",
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "oklab(0.999994 0.0000455678 0.0000200868 / 0.05)",
+            "rgb(255, 255, 255)",
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "oklab(0.999994 0.0000455678 0.0000200868 / 0.05)",
+            "rgb(255, 255, 255)",
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "oklab(0.210788 0.00212742 -0.00752546 / 0.05)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(123, 123, 130)",
+            "rgb(153, 153, 164)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        }
+      ],
+      "customColorExport": true
+    },
+    {
+      "id": "pagination-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(255, 255, 255)",
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(255, 255, 255)",
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "collapsing-breadcrumb-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "type-fighter-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "tag-input-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "combobox-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)",
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "amount-pad-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "color(srgb 0.360784 0.360784 0.4 / 0.3)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "color(srgb 0.360784 0.360784 0.4 / 0.3)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "color(srgb 0.360784 0.360784 0.4 / 0.3)",
+            "color(srgb 0.0941176 0.0941176 0.109804 / 0.7)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "color(srgb 0.360784 0.360784 0.4 / 0.3)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "color(srgb 0.6 0.6 0.643137 / 0.3)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "color(srgb 0.6 0.6 0.643137 / 0.3)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "color(srgb 0.6 0.6 0.643137 / 0.3)",
+            "color(srgb 1 1 1 / 0.7)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "color(srgb 0.6 0.6 0.643137 / 0.3)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "color(srgb 0.6 0.6 0.643137 / 0.3)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "color(srgb 0.360784 0.360784 0.4 / 0.3)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "notification-bell-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(217, 45, 32)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(217, 45, 32)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(217, 45, 32)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(217, 45, 32)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(217, 45, 32)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(217, 45, 32)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(217, 45, 32)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(217, 45, 32)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(217, 45, 32)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(217, 45, 32)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        }
+      ],
+      "customColorExport": true
+    },
+    {
+      "id": "price-switch-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        }
+      ],
+      "customColorExport": true
+    },
+    {
+      "id": "tactical-button-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(226, 226, 230)"
+          ],
+          "issues": []
+        }
+      ],
+      "customColorExport": true
+    },
+    {
+      "id": "plucked-underline-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "roll-links-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "odometer-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "smoky-text-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [],
+          "issues": []
+        }
+      ],
+      "customWhitePreserved": true,
+      "customColorExport": true
+    },
+    {
+      "id": "line-rise-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "fade-left-to-right-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "download-button-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(35, 35, 40)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(35, 35, 40)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(226, 226, 230)",
+            "rgb(255, 255, 255)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        }
+      ],
+      "customColorExport": true
+    },
+    {
+      "id": "dot-button-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(238, 238, 240)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ],
+      "customColorExport": true
+    },
+    {
+      "id": "pixel-word-swap-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "blur-reveal-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "goo-morph-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "weight-wave-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "word-roll-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(153, 153, 164)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "copy-button-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgba(24, 24, 28, 0.07)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgba(24, 24, 28, 0.07)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgba(24, 24, 28, 0.07)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgba(24, 24, 28, 0.07)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgba(255, 255, 255, 0.09)",
+            "rgb(255, 255, 255)",
+            "rgb(60, 224, 133)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgba(255, 255, 255, 0.09)",
+            "rgb(255, 255, 255)",
+            "rgb(60, 224, 133)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgba(255, 255, 255, 0.09)",
+            "rgb(255, 255, 255)",
+            "rgb(60, 224, 133)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgba(255, 255, 255, 0.09)",
+            "rgb(255, 255, 255)",
+            "rgb(60, 224, 133)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgba(255, 255, 255, 0.09)",
+            "rgb(255, 255, 255)",
+            "rgb(60, 224, 133)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgba(24, 24, 28, 0.07)",
+            "rgb(24, 24, 28)",
+            "rgb(6, 118, 71)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "scrubber-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(239, 239, 239)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(239, 239, 239)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(239, 239, 239)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(239, 239, 239)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(239, 239, 239)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "tab-pill-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(238, 238, 240)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(92, 92, 102)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "hold-button-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(35, 35, 40)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "curve-fill-button-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)",
+            "rgb(35, 35, 40)"
+          ],
+          "issues": []
+        }
+      ],
+      "customColorExport": true
+    },
+    {
+      "id": "icon-button-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "magnetic-button-studio",
+      "states": [
+        {
+          "name": "light",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-hover",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-focus",
+          "colors": [
+            "rgb(226, 226, 230)",
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "light-isolated",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-hover",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-focus",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "dark-isolated",
+          "colors": [
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(92, 92, 102)",
+            "rgb(255, 255, 255)",
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "glyph-corona-studio",
+      "states": [
+        {
+          "name": "default",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "default-hover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "default-focus",
+          "colors": [
+            "rgb(24, 24, 28)",
+            "rgb(153, 153, 164)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "default-isolated",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        }
+      ],
+      "canvasPalette": {
+        "ink": "#ffffff",
+        "background": "#18181c"
+      },
+      "customColorExport": true
+    },
+    {
+      "id": "ascii-media-studio",
+      "states": [
+        {
+          "name": "default",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "default-isolated",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "reset",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "cover",
+          "colors": [
+            "rgb(255, 255, 255)"
+          ],
+          "issues": []
+        }
+      ],
+      "canvasPalette": {
+        "ink": "#18181c",
+        "background": "#ffffff"
+      },
+      "customColorExport": true
+    }
+  ],
+  "errors": [],
+  "issues": []
+}

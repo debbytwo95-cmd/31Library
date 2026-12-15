@@ -30,7 +30,7 @@ class Node {
         if (value.includes('<textarea')) this.nodes.textarea = new Node();
     }
 }
-function environment({ reduced = false, write = async () => {} } = {}) {
+function environment({ reduced = false, monochrome = false, write = async () => {} } = {}) {
     const window = new Node(), document = new Node(), media = new Node(), frames = new Map(), timers = new Map(), created = [];
     let now = 0, id = 0, prompt = '当前参数\n' + '保留完整提示词'.repeat(100);
     media.matches = reduced;
@@ -40,7 +40,7 @@ function environment({ reduced = false, write = async () => {} } = {}) {
     document.currentScript = { src: 'http://localhost/31Library/assets/delivery.js' };
     document.documentElement = { hasAttribute: () => false };
     document.getElementById = key => ids.get(key);
-    document.querySelector = () => new Node();
+    document.querySelector = selector => selector === '.workspace[data-monochrome]' ? monochrome ? new Node() : null : new Node();
     document.createElement = () => { const node = new Node(); created.push(node); return node; };
     document.body = { append() {} };
     const context = vm.createContext({ window, document, URL, Blob, TextEncoder, navigator: { clipboard: { writeText: write } }, isSecureContext: true,
@@ -78,6 +78,20 @@ test('prompt copy stays idle until a real click and preserves full, current mult
     assert.equal(env.button.nodes['.delivery-copy-roll'].style.width, '39.00px');
     assert.equal(env.frames.size, 0); assert.equal(env.timers.size, 0);
     assert.equal(environment().button.dataset.copyState, 'idle', 'a fresh page starts in its default state');
+});
+
+test('monochrome prompts include the default palette once while retaining current custom parameters', async () => {
+    const writes = [], env = environment({ monochrome:true, reduced:true, write:async text=>writes.push(text) });
+    env.prompt = '当前颜色 #8b5cf6，宽度 384px';
+    await env.click();
+    assert.ok(writes[0].startsWith(env.prompt));
+    assert.match(writes[0], /#18181C/);
+    assert.match(writes[0], /#FFFFFF/);
+    assert.match(writes[0], /自定义颜色优先/);
+    env.prompt = '当前颜色 #ffffff，宽度 420px';
+    await env.click();
+    assert.ok(writes[1].startsWith(env.prompt));
+    assert.equal(writes[1].split('黑白默认配色').length,2);
 });
 
 test('confirmed feedback persists through cancellation, tab switching and failed retries', async () => {

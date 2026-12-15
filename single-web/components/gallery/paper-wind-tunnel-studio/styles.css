@@ -1,0 +1,7 @@
+@import './component.css';
+.tunnel-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+.tunnel-controls .control-group{margin:12px 0 0;color:var(--library-text-tertiary);font-size:12px;line-height:1.6}
+.tunnel-controls .control-group:first-child{margin-top:0}
+.settings-state{font-size:12px;font-weight:400;color:var(--library-text-tertiary)}
+html[data-cover] .library-paper-tunnel{min-height:0;aspect-ratio:4/3}
+@media(max-width:600px){.library-paper-tunnel{min-height:300px;aspect-ratio:4/5}}

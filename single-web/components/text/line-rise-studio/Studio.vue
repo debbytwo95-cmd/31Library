@@ -20,7 +20,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Line-by-line Rise" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="逐行上升工作台">
+      <section class="workspace" aria-label="逐行上升工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">

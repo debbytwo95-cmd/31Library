@@ -78,7 +78,7 @@
                     html: '<div class="library-download" data-appearance="' + appearance + '"></div>',
                     css: font.replaceAll('LibraryButtonInter', 'LibraryDownloadInter') + '\n' + css,
                     js: effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-download").forEach(root => {\n  root.libraryComponent?.destroy();\n  LibraryDownloadButton.mount(root, config);\n });\n})();',
-                    background: appearance === 'dark' ? '#171717' : '#f7f7f8'
+                    background: appearance === 'dark' ? '#18181c' : '#f7f7f8'
                 };
             },
             prompt() {

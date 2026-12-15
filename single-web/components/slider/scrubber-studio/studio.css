@@ -4,12 +4,12 @@
 .title-row { height: auto; padding: 18px 0 0; }
 .field { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-width: 0; }
 .stage[data-theme=light] { --stage-bg: #fff; }
-.stage[data-theme=dark] { --stage-bg: #171717; --stage-inverse: #fff; --stage-muted: #9a9a9a; }
+.stage[data-theme=dark] { --stage-bg: #18181c; --stage-inverse: #fff; --stage-muted: #9999a4; }
 .stage-themes { width: 67px; height: 37px; }
 .stage-themes button { display: grid; place-items: center; min-width: 0; padding: 0; }
 .settings { height: auto; min-height: 0; }
 .settings-intro { margin: 0 0 18px; }
-.settings-status { margin: 8px 0 0; color: var(--library-status-danger, #b42318); }
+.settings-status { margin: 8px 0 0; color: var(--library-status-danger, #d92d20); }
 .settings-status:empty { display: none; }
 .principles { height: auto; min-height: 230px; }
 html[data-cover] .stage { --cover-component-height: 36px; }

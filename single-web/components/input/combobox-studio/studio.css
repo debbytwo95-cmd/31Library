@@ -3,7 +3,7 @@
 .field { display:flex;align-items:flex-start;justify-content:center;min-width:0;padding:clamp(40px,14%,104px) 24px 24px; }
 .field[data-side=top] { align-items:flex-end;padding:24px 24px clamp(40px,14%,104px); }
 .stage[data-theme=light] { --stage-bg:#fff; }
-.stage[data-theme=dark] { --stage-bg:#171717; }
+.stage[data-theme=dark] { --stage-bg:#18181c; }
 .settings-intro { margin:0 0 18px; }
 .range-control { margin-bottom:20px; }
 .range-control[hidden] { display:none; }

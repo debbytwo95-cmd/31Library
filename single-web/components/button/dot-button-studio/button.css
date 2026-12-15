@@ -2,8 +2,8 @@
     --dot-size: 7px;
     --dot-enter: 400ms;
     --dot-leave: 300ms;
-    --dot-light: #f2f2f2;
-    --dot-dark: #333333;
+    --dot-light: #eeeef0;
+    --dot-dark: #18181c;
     --dot-base: var(--dot-light);
     --dot-ink: var(--dot-dark);
     box-sizing: border-box;

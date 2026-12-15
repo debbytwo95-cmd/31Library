@@ -1,5 +1,5 @@
-.library-pagination { --lp-fg:#171717; --lp-muted:#737373; --lp-active:#171717; --lp-on:#fff; --lp-hover:rgba(0,0,0,.05); --lp-input:#fff; --lp-border:rgba(0,0,0,.15); width:520px; max-width:100%; min-width:0; color:var(--lp-fg); font:600 14px/1.25 Inter,Arial,sans-serif; font-variant-numeric:tabular-nums; }
-.library-pagination[data-appearance=dark] { --lp-fg:#fafafa; --lp-muted:#a3a3a3; --lp-active:#fff; --lp-on:#171717; --lp-hover:rgba(255,255,255,.07); --lp-input:#262626; --lp-border:rgba(255,255,255,.15); color-scheme:dark; }
+.library-pagination { --lp-fg:#18181c; --lp-muted:#5c5c66; --lp-active:#18181c; --lp-on:#fff; --lp-hover:#eeeef0; --lp-input:#fff; --lp-border:#e2e2e6; width:520px; max-width:100%; min-width:0; color:var(--lp-fg); font:600 14px/1.25 Inter,Arial,sans-serif; font-variant-numeric:tabular-nums; }
+.library-pagination[data-appearance=dark] { --lp-fg:#ffffff; --lp-muted:#9999a4; --lp-active:#fff; --lp-on:#18181c; --lp-hover:#232328; --lp-input:#232328; --lp-border:#5c5c66; color-scheme:dark; }
 .library-pagination *, .library-pagination *::before, .library-pagination *::after { box-sizing:border-box; }
 .library-pagination .lp-nav { display:flex; justify-content:center; width:100%; }
 .library-pagination .lp-bar, .library-pagination .lp-row { display:flex; align-items:center; gap:4px; }
@@ -9,9 +9,10 @@
 .library-pagination .lp-button:hover { background:var(--lp-hover); color:var(--lp-fg); }
 .library-pagination .lp-button:active { scale:.94; }
 .library-pagination .lp-button[aria-current=page] { color:var(--lp-on); background:transparent; }
-.library-pagination .lp-button:focus-visible, .library-pagination .lp-input:focus-visible { outline:2px solid #a3a3a3; outline-offset:2px; }
+.library-pagination .lp-button:focus-visible, .library-pagination .lp-input:focus-visible { outline:2px solid var(--lp-fg); outline-offset:2px; }
 .library-pagination .lp-button:disabled { pointer-events:none; opacity:.35; }
 .library-pagination .lp-gap-button:disabled { opacity:1; }
+.library-pagination .lp-dots { display:block; width:calc(var(--lp-icon) - 1px); height:calc(var(--lp-icon) - 1px); background:currentColor; mask-size:contain; mask-position:center; mask-repeat:no-repeat; }
 .library-pagination .lp-arrow img { display:block; width:var(--lp-icon); height:var(--lp-icon); }
 .library-pagination .lp-prev img { transform:rotate(90deg); }
 .library-pagination .lp-next img { transform:rotate(-90deg); }

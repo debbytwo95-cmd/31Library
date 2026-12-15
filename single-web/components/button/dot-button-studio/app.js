@@ -67,7 +67,7 @@
                 html: clone.outerHTML,
                 css: font + '\n' + css.replaceAll('Inter,', 'LibraryButtonInter,Inter,'),
                 js: js + '\n(() => { const config = ' + JSON.stringify(snapshot) + '; document.querySelectorAll(".library-dot-button").forEach(button => LibraryDotButton.mount(button, config)); })();',
-                background: appearance === 'dark' ? '#171717' : '#ffffff'
+                background: appearance === 'dark' ? '#18181c' : '#ffffff'
             };
         },
         prompt() {

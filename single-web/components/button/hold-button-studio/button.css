@@ -29,12 +29,12 @@
     -webkit-font-smoothing: antialiased;
 }
 .library-hold-button[data-appearance="dark"] {
-    --hold-surface: #262626;
+    --hold-surface: #232328;
     --hold-text: #ffffff;
     --hold-fill: #ffffff;
-    --hold-on-fill: #000000;
-    --hold-success: #34d17a;
-    --hold-on-success: #04140a;
+    --hold-on-fill: #18181c;
+    --hold-success: #067647;
+    --hold-on-success: #ffffff;
 }
 .library-hold-button .library-hold-fill {
     position: absolute;
@@ -111,7 +111,7 @@
     clip-path: inset(50%);
     white-space: nowrap;
 }
-.library-hold-button:focus-visible { outline: 2px solid #5c5c66; outline-offset: 5px; }
+.library-hold-button:focus-visible { outline: 2px solid var(--hold-text); outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) {
     .library-hold-button .library-hold-label,
     .library-hold-button .library-hold-check,

@@ -1,0 +1,137 @@
+{
+  "checks": [
+    "index.html: category/search/filter, real cover intent/reset, cover/title navigation, return and refresh",
+    "single-web/components/index.html: category/search/filter, real cover intent/reset, cover/title navigation, return and refresh",
+    "idle, hover intent without selection, real click spring x/width intermediate frame, settle and continuous reversal",
+    "roving Tab, arrows wrap, Home/End, Space/Enter, visible focus, blur and cancel settle",
+    "edited options/accessories/equal widths, safe text, current document and copied prompt, embedded font/license, theme/tab reset and fixed footer",
+    "mobile layout, nonshrinking long labels, horizontal overflow, selected item reveal and directional fade edges",
+    "offline delivered code, two instances on existing page, isolated styles, controlled request rejection/acceptance, intent callback, reset, animated destroy and remount",
+    "real touch tap/cancel and reduced-motion touch/mouse",
+    "static repository subpath downloads Markdown"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": [
+    {
+      "phase": "initial",
+      "value": "Review",
+      "moving": false,
+      "positions": [
+        3,
+        69
+      ],
+      "target": [
+        3,
+        69
+      ],
+      "config": {
+        "label": "Project view",
+        "value": "Review",
+        "fullWidth": false,
+        "width": 360,
+        "height": 32,
+        "padding": 12,
+        "radius": 14,
+        "duration": 300,
+        "options": [
+          {
+            "value": "Review",
+            "label": "Review",
+            "accessory": ""
+          },
+          {
+            "value": "Activity",
+            "label": "Activity",
+            "accessory": ""
+          },
+          {
+            "value": "Files",
+            "label": "Files",
+            "accessory": ""
+          }
+        ]
+      }
+    },
+    {
+      "phase": "in-flight",
+      "value": "Files",
+      "moving": true,
+      "positions": [
+        34.8219328139961,
+        65.51266489709633
+      ],
+      "target": [
+        149,
+        53
+      ],
+      "config": {
+        "label": "Project view",
+        "value": "Files",
+        "fullWidth": false,
+        "width": 360,
+        "height": 32,
+        "padding": 12,
+        "radius": 14,
+        "duration": 300,
+        "options": [
+          {
+            "value": "Review",
+            "label": "Review",
+            "accessory": ""
+          },
+          {
+            "value": "Activity",
+            "label": "Activity",
+            "accessory": ""
+          },
+          {
+            "value": "Files",
+            "label": "Files",
+            "accessory": ""
+          }
+        ]
+      }
+    },
+    {
+      "phase": "settled",
+      "value": "Files",
+      "moving": false,
+      "positions": [
+        149,
+        53
+      ],
+      "target": [
+        149,
+        53
+      ],
+      "config": {
+        "label": "Project view",
+        "value": "Files",
+        "fullWidth": false,
+        "width": 360,
+        "height": 32,
+        "padding": 12,
+        "radius": 14,
+        "duration": 300,
+        "options": [
+          {
+            "value": "Review",
+            "label": "Review",
+            "accessory": ""
+          },
+          {
+            "value": "Activity",
+            "label": "Activity",
+            "accessory": ""
+          },
+          {
+            "value": "Files",
+            "label": "Files",
+            "accessory": ""
+          }
+        ]
+      }
+    }
+  ]
+}

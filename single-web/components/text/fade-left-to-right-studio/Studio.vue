@@ -20,7 +20,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Fade In Left to Right" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="从左向右渐显工作台">
+      <section class="workspace" aria-label="从左向右渐显工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">

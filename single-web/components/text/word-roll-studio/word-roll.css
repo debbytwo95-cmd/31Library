@@ -1,8 +1,8 @@
 .library-word-roll {
     box-sizing:border-box;display:grid;place-items:center;width:100%;min-width:0;padding:12px 24px;
-    --word-roll-text:#17181a;--word-roll-muted:#6f6e68;
+    --word-roll-text:#18181c;--word-roll-muted:#5c5c66;
 }
-.library-word-roll[data-appearance=dark] { --word-roll-text:#fff;--word-roll-muted:#9a9a9a; }
+.library-word-roll[data-appearance=dark] { --word-roll-text:#fff;--word-roll-muted:#9999a4; }
 .library-word-roll-line {
     display:flex;align-items:center;gap:.26em;margin:0;padding:0;border:0;border-radius:4px;
     background:transparent;color:var(--word-roll-text);font-family:Inter,"Helvetica Neue",Arial,sans-serif;

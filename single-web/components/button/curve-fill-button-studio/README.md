@@ -1,6 +1,6 @@
 # Curve Fill Button · 曲线填充按钮
 
-参考 https://annnimate.com/api/sandbox/iframe/curve-fill-button 。沿用四向最近边缘判断、八组 SVG 二次贝塞尔路径、500ms / power3.out 默认节奏；默认悬停填充为 #525252，暗色演示区使用白底黑字，悬停后白字，字体按 31Library 规范使用 Inter Semibold。
+参考 https://annnimate.com/api/sandbox/iframe/curve-fill-button 。沿用四向最近边缘判断、八组 SVG 二次贝塞尔路径、500ms / power3.out 默认节奏；默认悬停填充为 #232328，暗色演示区使用白底黑字，悬停后白字，字体按 31Library 规范使用 Inter Semibold。
 
 在仓库根目录运行 `npm run dev`，访问 `http://127.0.0.1:8080/single-web/components/button/curve-fill-button-studio/index.html`。先在仓库根目录执行 `npm ci` 安装工作台依赖。工作台使用仓库共用导航、字体、布局、封面和交付脚本。
 

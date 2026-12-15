@@ -350,7 +350,7 @@
 }
 
 .main-shell .settings .library-property input[type=checkbox]:checked {
-    background: #0e0f11;
+    background: var(--library-bg-inverse);
 }
 
 .main-shell .settings .library-property input[type=checkbox]:checked::after {
@@ -390,6 +390,16 @@
 
 /* The shared Color Picker panel lives in the top layer, outside parameter row styles. */
 .library-color-picker.library-property-picker {
+    /* The effect keeps its own palette; the reused parameter panel follows site tokens. */
+    --surface: var(--library-bg-page);
+    --surface-muted: var(--library-bg-surface);
+    --foreground: var(--library-text-primary);
+    --text-secondary: var(--library-text-secondary);
+    --border: var(--library-border-default);
+    --border-strong: var(--library-border-strong);
+    --danger: var(--library-status-danger);
+    --success: var(--library-status-success);
+    --warning: var(--library-status-warning);
     --picker-width: min(304px, calc(100vw - 32px));
     position: fixed;
     inset: auto;
@@ -406,6 +416,13 @@
     z-index: var(--library-z-dialog);
     color-scheme: light;
 }
+.library-color-picker.library-property-picker :focus-visible {
+    outline-color: var(--library-focus-ring);
+}
+.library-property-picker .cp-grade[data-grade=pass] { background: var(--library-status-success-bg); }
+.library-property-picker .cp-grade[data-grade=large] { background: var(--library-status-warning-bg); }
+.library-property-picker .cp-grade[data-grade=fail] { background: var(--library-status-danger-bg); }
+.library-property-picker .cp-format:hover { background: var(--library-bg-subtle); }
 .library-property-picker:not(:popover-open)[popover] { display: none; }
 .library-property-picker > .cp-trigger { visibility: hidden; pointer-events: none; }
 .library-property-picker > .cp-float { inset: 0 auto auto 0; }

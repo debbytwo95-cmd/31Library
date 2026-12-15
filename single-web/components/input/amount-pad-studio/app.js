@@ -24,7 +24,7 @@
             async bundle(){
                 const snapshot={...config}, appearance=root.dataset.appearance;
                 const [css,js,font]=await Promise.all([LibraryDelivery.read(new URL('effect.css',location.href).href),LibraryDelivery.read(new URL('effect.js',location.href).href),LibraryDelivery.fontCSS()]);
-                return {html:'<div class="library-amount-pad" data-appearance="'+appearance+'"></div>',css:font.replaceAll('LibraryButtonInter','LibraryAmountPadInter')+'\n'+css.replaceAll('Inter,','LibraryAmountPadInter,Inter,'),js:js+'\n(() => { const config = '+JSON.stringify(snapshot)+'; document.querySelectorAll(".library-amount-pad").forEach(root => LibraryAmountPad.mount(root, config)); })();',background:appearance==='dark'?'#171717':'#ffffff'};
+                return {html:'<div class="library-amount-pad" data-appearance="'+appearance+'"></div>',css:font.replaceAll('LibraryButtonInter','LibraryAmountPadInter')+'\n'+css.replaceAll('Inter,','LibraryAmountPadInter,Inter,'),js:js+'\n(() => { const config = '+JSON.stringify(snapshot)+'; document.querySelectorAll(".library-amount-pad").forEach(root => LibraryAmountPad.mount(root, config)); })();',background:appearance==='dark'?'#18181c':'#ffffff'};
             },
             prompt(){
                 const snapshot={...config};

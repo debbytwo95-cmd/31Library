@@ -4,7 +4,7 @@
     if (window.LibrarySmokyText) return;
     let nextId = 0;
     const defaults = Object.freeze({
-        text:'SMOKY TEXT', fontSize:32, color:'#3f3f46', position:'bottomLeft',
+        text:'SMOKY TEXT', fontSize:32, color:'#18181c', position:'bottomLeft',
         animationMode:'singleLine', intensity:10, duration:2, delay:0, autoplay:true
     });
     const modes = ['singleLine', 'multiLine', 'inPlace'], positions = ['bottomLeft', 'topLeft'];

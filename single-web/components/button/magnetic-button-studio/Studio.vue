@@ -28,7 +28,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Magnetic Button" category="按钮" /></header>
     <main>
       <div class="studio-viewport">
-      <section id="playground" class="workspace" aria-label="磁吸按钮交互工作台">
+      <section id="playground" class="workspace" aria-label="磁吸按钮交互工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">

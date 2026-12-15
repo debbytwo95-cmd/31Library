@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "index.html: category/search/filter, light cover with real hover and exact first-frame reset, both click targets, return and refresh on repository subpath",
+    "single-web/components/index.html: category/search/filter, light cover with real hover and exact first-frame reset, both click targets, return and refresh on repository subpath",
+    "detail page flies continuously on one WebGL2 canvas with 8 photos and a half-float air trail; source notes hidden",
+    "no centre text: with the sheets skipped the 16:10 frame is plain background (min channel 255)",
+    "cards travel with the scene clock (16.74), a real pointer gust displaces them (9.06) and reset clears the trail",
+    "reduced motion freezes the clock and the air trail under a real pointer",
+    "real parameter edits, themes, prompt clipboard, current code document with embedded photos, code tab/reset and fixed 360px footer",
+    "replay, hover-only mode returning to the first frame, offscreen suspension and resumption",
+    "exact document code runs offline (network blocked) in an existing two-column page: independent input, disposal, remount without duplicate canvases",
+    "390px phone: real touch start/move/release/cancel and no horizontal overflow",
+    "no console exceptions or failed resource requests"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "emptyCentreMin": 255,
+  "flight": 16.738738366270685,
+  "gust": 9.059987014935887
+}

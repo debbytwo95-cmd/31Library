@@ -21,7 +21,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Odometer" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="里程表数字工作台">
+      <section class="workspace" aria-label="里程表数字工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -62,7 +62,8 @@ useStudioRuntime([
 
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>点击、轻触数字或在按钮聚焦后按 Enter／空格，增加一次数值。数值范围 0–999999，超过上限回到初始数值；不自动计数。索引封面仅在真实鼠标移入时增加一次，移出静止复位。参数变化与重置恢复初始数值；重置保留主题与预览／代码页签。失焦、页面隐藏或操作取消时结束当前过渡，减少动态效果时直接显示目标数值。窄容器自动缩小字号。</p>
-        <p>原生 HTML、CSS 与 JavaScript 接入 Vue 3 + Vite 工作台，无新增第三方依赖。参考用户提供的 DesignBookmark Odometer 源码，按仓库规范移除自动增长；文字默认 32px，可调至 96px。组件本身无需图片或图标，下载内嵌仓库 Inter Semibold 字体及许可。</p>
+        <p>原生 HTML、CSS 与 JavaScript 接入 Vue 3 + Vite 工作台，无新增第三方依赖。默认不自动增长；文字默认 32px，可调至 96px。组件本身无需图片或图标，交付内嵌仓库 Inter Semibold 字体及许可。</p>
+        <p hidden data-reference-source>原生 HTML、CSS 与 JavaScript 接入 Vue 3 + Vite 工作台，无新增第三方依赖。参考用户提供的 DesignBookmark Odometer 源码，按仓库规范移除自动增长；文字默认 32px，可调至 96px。组件本身无需图片或图标，下载内嵌仓库 Inter Semibold 字体及许可。</p>
         <p>放置 <code>.library-odometer</code> 容器、引入一次样式与运行时，再调用 <code>LibraryOdometer.mount(root, config)</code>。返回 <code>set(value, instant)</code>、<code>next()</code>、<code>update(config)</code>、<code>reset()</code>、<code>finish()</code> 与 <code>destroy()</code>；<code>value</code> 读取当前目标数值。支持多实例独立操作。移除或重新挂载前调用 <code>destroy()</code>，清理事件、动画帧、尺寸观察器和实例滤镜。</p>
       </section>
     </main>

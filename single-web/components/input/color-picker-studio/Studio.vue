@@ -61,7 +61,8 @@ useStudioRuntime([
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>支持鼠标、触屏和键盘。方向键调整滑块，Shift 或 PageUp／PageDown 加大步长，Home／End 到边界。Enter 应用输入，第一次 Escape 丢弃草稿，再按关闭。色板方向键移动焦点，Alt 加方向键排序，Delete／Backspace 删除。色板只在当前实例内保存，不跨刷新持久化。</p>
         <p>屏幕取色仅在支持 EyeDropper API 的安全环境出现，点击“取色”后由系统取色器处理，Escape 取消；其余浏览器仍可使用完整色域和文本输入。对比度将前景透明度叠加到指定的不透明背景上，AA／AAA 按普通文字阈值，AA large 按大字阈值。</p>
-        <p>参考 <a href="https://uiarc.dev/components/color-picker" target="_blank" rel="noreferrer">Arc UI Color picker</a>，将 React 与 Motion 的运动机制适配为 Vue 3 + Vite 外框、独立 DOM 与物理弹簧运行时。使用仓库 check.svg 与 plus-03.svg；添加按钮显示十字图标，取色操作保留文字。导出内嵌 Inter 字体、许可与图标，无需外部运行库或网络资源。</p>
+        <p>使用 Vue 3 + Vite 外框、独立 DOM 与物理弹簧运行时。图标采用仓库 <code>check.svg</code> 与 <code>plus-03.svg</code>；添加按钮显示十字图标，取色操作保留文字。导出内嵌 Inter 字体、许可与图标，无需外部运行库或网络资源。</p>
+        <p hidden data-reference-source>参考 <a href="https://uiarc.dev/components/color-picker" target="_blank" rel="noreferrer">Arc UI Color picker</a>，将 React 与 Motion 的运动机制适配为 Vue 3 + Vite 外框、独立 DOM 与物理弹簧运行时。使用仓库 check.svg 与 plus-03.svg；添加按钮显示十字图标，取色操作保留文字。导出内嵌 Inter 字体、许可与图标，无需外部运行库或网络资源。</p>
         <p>放入交付结构，引入一次样式与颜色数学脚本、效果脚本，然后调用 <code>LibraryColorPicker.mount(root, config)</code>。容器右侧与下方应留出约 304 × 400px 空间。支持 <code>update(config)</code>、<code>snapshot()</code>、<code>reset()</code> 与 <code>destroy()</code>，移除前销毁实例。监听实例上的 <code>colorchange</code> 可取得大写 Hex、当前格式与色板。默认关闭；仅真实操作打开。多实例独立，取消、失焦、隐藏及销毁会释放交互与动画资源。</p>
       </section>
     </main>

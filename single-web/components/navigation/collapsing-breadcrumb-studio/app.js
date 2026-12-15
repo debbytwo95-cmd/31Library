@@ -34,7 +34,7 @@
             let binary=''; new Uint8Array(regular).forEach(byte => {binary+=String.fromCharCode(byte);});
             const face=font.replaceAll('LibraryButtonInter','LibraryBreadcrumbInter')+'\n@font-face{font-family:LibraryBreadcrumbInter;font-weight:400;font-display:swap;src:url(data:font/ttf;base64,'+btoa(binary)+") format('truetype')}";
             current.chevronIcon='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icon);
-            return {html:'<div class="library-collapsing-breadcrumb" data-appearance="'+appearance+'"></div>',css:face+'\n'+css.replaceAll('Inter,"Noto Sans SC"','LibraryBreadcrumbInter,Inter,"Noto Sans SC"'),js:js+'\n(() => { const config = '+JSON.stringify(current)+'; document.querySelectorAll(".library-collapsing-breadcrumb").forEach(root => LibraryCollapsingBreadcrumb.mount(root,config)); })();',background:appearance==='dark' ? '#171717' : '#ffffff'};
+            return {html:'<div class="library-collapsing-breadcrumb" data-appearance="'+appearance+'"></div>',css:face+'\n'+css.replaceAll('Inter,"Noto Sans SC"','LibraryBreadcrumbInter,Inter,"Noto Sans SC"'),js:js+'\n(() => { const config = '+JSON.stringify(current)+'; document.querySelectorAll(".library-collapsing-breadcrumb").forEach(root => LibraryCollapsingBreadcrumb.mount(root,config)); })();',background:appearance==='dark' ? '#18181c' : '#ffffff'};
         },
         prompt() {
             return '制作 Collapsing Breadcrumb · 折叠面包屑，参考用户提供的 uibrik 源码。当前参数 '+JSON.stringify(snapshot())+'；主题 '+root.dataset.appearance+'。'

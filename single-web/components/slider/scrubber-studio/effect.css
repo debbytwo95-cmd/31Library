@@ -20,8 +20,8 @@
     -webkit-tap-highlight-color: transparent;
 }
 .library-scrubber[data-appearance=dark] {
-    --scrubber-bg: #262626;
-    --scrubber-fg: #fafafa;
+    --scrubber-bg: #232328;
+    --scrubber-fg: #ffffff;
     color-scheme: dark;
 }
 .library-scrubber-fill {

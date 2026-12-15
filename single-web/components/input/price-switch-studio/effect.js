@@ -1,7 +1,7 @@
 /* Price Switch: source-derived Framer layout, independent DOM spring runtime. */
 (() => {
     'use strict';
-    const defaults = Object.freeze({ width:492, height:56, duration:400, bounce:0.2, freeLabel:'Free', premiumLabel:'Premium', monthlyLabel:'Monthly', annualLabel:'Annual', background:'#ebebeb', activeBackground:'#000000', freeText:'#ffffff', paidText:'#000000', inactiveText:'#999999', borderColor:'#c7c7c7', borderWidth:1, shadow:true });
+    const defaults = Object.freeze({ width:492, height:56, duration:400, bounce:0.2, freeLabel:'Free', premiumLabel:'Premium', monthlyLabel:'Monthly', annualLabel:'Annual', background:'#eeeef0', activeBackground:'#18181c', freeText:'#ffffff', paidText:'#18181c', inactiveText:'#9999a4', borderColor:'#e2e2e6', borderWidth:1, shadow:true });
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     function mount(root, options = {}) {
         root.libraryComponent?.destroy();

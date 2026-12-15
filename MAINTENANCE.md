@@ -1,6 +1,16 @@
 # 新增与维护清单
 
-滚动分页专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/pagination.browser.cjs`，验证双索引导航分类、搜索与筛选、封面真实悬停及复位、标题和封面跳转；正常动态效果下的胶囊滑动、双向按位数字滚动、固定宽度与末端换槽、跳页框展开／提交／取消、边界禁用、键盘与真实触屏、减少动态效果、参数主题重置及固定底栏、当前状态交付、静态下载、离线双实例和受控模式、动画中销毁重挂载。Windows 原生 Ctrl+V 附件运行 `node scripts/pagination-clipboard.browser.cjs`。报告和截图位于 `output/pagination/`；省略号图标缺失时保留可操作空位与可访问名称。
+环形图专项：构建并复用 `npm run preview` 后运行 `node scripts/donut-chart.browser.cjs`，验证双索引图表分类、搜索与筛选、封面真实悬停/复位和跳转；正常动态效果下角度变形中间帧、连续反向速度、落定、图例显隐与全环、归组增删、中心滚动计数、键盘固定和无图例路径、空数据、触屏取消与减少动态效果。检查当前参数/状态/主题交付、固定底栏、静态下载、离线已有页面双实例、受控确认/拒绝及销毁重挂载。Windows 原生附件粘贴运行 `node scripts/donut-chart-clipboard.browser.cjs`；报告、截图和公开参考源码位于 `output/donut-chart/`。
+
+滑动日历专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/calendar.browser.cjs`，覆盖双索引输入分类、搜索与筛选、封面悬停和移出复位及跳转；正常动态效果下选中盘滑移、月份连续反向与固定六周、结束和静止，日期限制、受控选择／月份、键盘跨月、Home/End和翻年、今天、本地日期、触屏取消与减少动态效果，参数主题重置、固定底栏、当前代码文档和实际提示词、静态下载、离线双实例及销毁重挂载。Windows 原生 Ctrl+V 附件另运行 `node scripts/calendar-clipboard.browser.cjs`。报告与截图位于 `output/calendar/`；公开 registry 与 motion tokens 原始资料保存在同目录。
+
+分段控件专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/segmented-control.browser.cjs`，覆盖双索引输入分类、搜索和筛选、封面真实悬停意图及移出复位、封面和标题跳转；正常弹簧中间帧、结束和连续反转、点击及键盘循环、受控确认与拒绝、触屏取消、减少动态效果、横向溢出和渐隐、参数主题重置、固定底栏、当前文档及实际提示词、静态下载、离线双实例和销毁重挂载。Windows 原生 Ctrl+V 附件运行 `node scripts/segmented-control-clipboard.browser.cjs`，报告位于 `output/segmented-control/`。
+
+惯性滑块专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/slider.browser.cjs`，覆盖双索引滑块分类、搜索／drag筛选、真实封面操作与复位、封面和标题跳转；正常动效下拖动跟手、轨道追赶、松手吸附、边界回弹、气泡和数字滚动、静止结束，单值／区间、间隔和重叠、键盘、触屏与取消、减少动态效果、当前参数和主题交付、静态下载、离线双实例、表单和销毁重挂载、宽窄屏与固定底栏。Windows原生Ctrl+V附件运行 `node scripts/slider-clipboard.browser.cjs`，报告、参考源码和截图位于 `output/slider/`。
+
+弹簧单选组专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/radio-group.browser.cjs`，验证双索引输入分类、搜索与 input 筛选、封面真实悬停与移出复位、封面和标题跳转；正常动态效果下选中框与圆点的中间帧、结束、连续反向和静止，原生方向键／空格／Tab、焦点、禁用、失焦与取消、长描述即时重排、参数主题重置、固定底栏和 10px 间距、当前选择与参数的代码文档及实际提示词、静态下载、离线双实例、原生表单提交／reset、受控选择确认与拒绝、动画中销毁重挂载、390px 触屏取消及减少动态效果。Windows 原生 Ctrl+V 附件另运行 `node scripts/radio-group-clipboard.browser.cjs`。报告与截图位于 `output/radio-group/`；参考 TSX/CSS 与 motion tokens 原始资料保存在 `output/radio-group-reference.json` 和 `output/radio-group-motion-reference.json`。
+
+滚动分页专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/pagination.browser.cjs`，验证双索引导航分类、搜索与筛选、封面真实悬停及复位、标题和封面跳转；正常动态效果下的胶囊滑动、双向按位数字滚动、固定宽度与末端换槽、跳页框展开／提交／取消、边界禁用、键盘与真实触屏、减少动态效果、参数主题重置及固定底栏、当前状态交付、静态下载、离线双实例和受控模式、动画中销毁重挂载。Windows 原生 Ctrl+V 附件运行 `node scripts/pagination-clipboard.browser.cjs`。报告和截图位于 `output/pagination/`；省略号使用公共 `assets/icons/dots.svg`（参考组件的 Tabler IconDots），同时核对封面、详情和离线交付的图标、主题颜色及 MIT 许可。
 
 折叠面包屑专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/collapsing-breadcrumb.browser.cjs`，覆盖双索引导航分类、搜索和筛选、封面真实悬停及复位、封面与标题跳转；正常弹簧展开中间帧、逐项错峰、落定与反向收拢、自然宽度测量、边缘渐隐、键盘焦点与 Escape、原生触屏横向滚动及取消、减少动态效果、参数主题重置、固定底栏、当前参数交付、静态文档下载、离线双实例及销毁重挂载。Windows 原生 Ctrl+V 附件运行 `node scripts/collapsing-breadcrumb-clipboard.browser.cjs`，报告与截图位于 `output/collapsing-breadcrumb/`。省略号图标缺失时按规范保留可操作空位，不绘制替代图形。
 
@@ -23,6 +33,8 @@
 字符影像专项：先 `npm run build`，再运行 `node scripts/ascii-media.browser.cjs`（自行以 `/31Library/` 子路径提供构建产物；也可传入预览地址）。覆盖双索引、静止封面的真实指针拨散与复位、默认图片主体与背景的墨量对比、更换三类图片与透明 PNG、损坏及不支持的文件、真实 WebM 上传的逐帧跟随与暂停、拨散后完全复原、当前参数的代码文档（视频内嵌当前帧）与提示词、重置、离线示例与补充视频、双实例和销毁、减少动态效果及 390px 触屏。报告与截图位于 `output/ascii-media/`。
 
 弧环画廊专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/arc-ring-gallery.browser.cjs`。覆盖双索引搜索、分类与筛选、封面真实经过及移出复位，截图默认值、纯图片默认自动播放与速度、拖拽暂停及松手惯性恢复、滚轮、键盘、取消和降动效，当前参数代码文档与提示词、静态站文档下载、Windows 原生文件粘贴、离线双实例及销毁、窄屏真实触屏与纵向滚动。报告及截图位于 `output/arc-ring-gallery/`。
+
+弧流画廊专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/arc-flow-gallery.browser.cjs`。覆盖双索引搜索、分类与筛选、封面真实经过流动及移出复位，WebGL 渲染与 12 张图片加载，打开时自动播放圆环开场的圆环／收拢／展开阶段及底色淡出、开场后自动流动，重播与关闭打开时开场，拖拽惯性、滚轮卡片带判定、方向键步进与 Home，点击放大与 Escape／关闭收回，自动流动开关与方向，当前参数代码文档与提示词、静态站文档下载、Windows 原生文件粘贴、离线双实例及重挂载销毁，减少动态效果和窄屏真实触屏与纵向滚动。报告及截图位于 `output/arc-flow-gallery/`。
 
 悬挂轮播专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/hanging-carousel.browser.cjs`；挂链与摆动模型测试为 `node --test scripts/hanging-carousel.test.cjs`（已纳入 `npm test`）。覆盖双索引分类、搜索和滚动筛选、封面移入摆到下一项及移出摆回静止、封面与标题跳转、未靠近的卡片之间不连接、绳子随指针远近由细线长粗或变细、指针静止时停止循环、远离后变细断开，真实列表悬停的单步移动、过冲摆动与静止时间、挂链到位后才更换文字、快速扫过与中途反向不排队、滚轮限速且不滚动页面、方向键与 Home／End、点击上下卡片、指针风动、只写 transform 且无逐帧布局、当前参数提示词与代码文档、离线 HTML、双实例隔离与销毁、减少动态效果只做透明度淡入（绳子出现时不由细变粗），以及 390px 窄屏布局、真实轻触切换和纵向页面滚动。报告与截图位于 `output/hanging-carousel/`。
 
@@ -126,6 +138,10 @@ Windows 文件剪贴板由 `scripts/file-clipboard.mjs` 接入 Vite 开发与预
 背景详情的全屏功能在构建后运行 `node scripts/stage-fullscreen.browser.cjs`。脚本自行提供仓库子路径服务，在正常动态效果下从真实索引进入各背景效果，检查按钮对齐、原生全屏与 Esc、画布铺满与真实输入、参数和焦点保留、封面及导出隔离，以及手机视口的替代全屏、焦点约束和卸载清理。截图与报告位于 `output/stage-fullscreen/`。
 
 共用参数颜色面板在构建后运行 `node scripts/property-color-pickers.browser.cjs`。检查所有含颜色参数的工作台、面板真实展开与拖动、格式和 Hex 双向同步、无效草稿、六位色值、重置与焦点恢复、手机视口定位、禁用与卸载，以及独立 Color Picker 的透明度和面板 ID。截图与报告位于 `output/property-color-pickers/`。
+
+公共配色巡检：启动 `npm run dev` 后运行 `node scripts/color-audit.browser.cjs`；也可传入正在运行的构建预览地址，例如 `node scripts/color-audit.browser.cjs http://127.0.0.1:8181/31Library/`。按目录检查两个索引入口及全部详情页，切换演示明暗模式、代码页签和参数颜色面板；对可见公共界面的文字、填充、描边以及选中、开关和焦点状态检查语义色值。色域、色块和效果自身配色独立维护，不做全局灰阶替换。报告位于 `output/color-audit/`，发现偏差或运行错误时脚本失败。
+
+黑白组件内容另运行 `node scripts/monochrome.browser.cjs`，可在末尾传入同样的构建预览地址。按 `assets/monochrome-components.json` 检查实际演示元素的文字、背景、描边和 SVG 填充，覆盖浅／深演示、悬停、焦点、重置与真实 iframe 封面。读取代码页签中的当前组件代码，在没有站点样式的独立页面运行并复查两种主题；有颜色参数时另确认自定义色仍能导出。结果写入 `output/monochrome/report.json`。检查不能只排除 `.field` 后验证外部工作台。
 
 像素流光按钮专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/pixel-button.browser.cjs`，验证双索引搜索、分类与筛选，真实封面交互及复位，悬停前后持续循环的描边及 72° / 288° 亮弧范围、偏底部与两端的 8px 外扩裁切内光晕、On Hover / Always 两种像素模式及切换、径向显现、闪烁、点击涟漪与收敛，Get Started 默认文字、键盘与 390px 触屏取消，当前参数代码文档与提示词、离线双实例与销毁、减少动态效果和资源加载。Windows 原生附件粘贴另运行 `node scripts/pixel-button-clipboard.browser.cjs`。报告与截图位于 `output/pixel-button/`。
 

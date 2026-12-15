@@ -110,12 +110,12 @@
 @media (prefers-contrast: more) { .cp-trigger, .cp-panel, .cp-field { border-color: var(--border-strong); } }
 @media (prefers-reduced-motion: reduce) { .cp-areaThumb, .cp-sliderThumb, .cp-swatchChip, .cp-iconButton, .cp-add { transition: none; } }
 
-.library-color-picker { --surface:#fff;--surface-raised:#242426;--surface-muted:#f7f7f8;--foreground:#17171a;--text-secondary:#75757b;--border:#e5e5e8;--border-strong:#b8b8bf;--shadow-resting:0 2px 8px #00000006;--radius-panel:26px;--radius-pill:999px;--font-body:Inter,Arial,sans-serif;--tracking-body:-.02em;--text-xs:12px;--text-sm:13px;--danger:#b42318;--success:#187044;--warning:#8d611b;--duration-fast:150ms;--duration-standard:220ms;--duration-spring:260ms;--ease-standard:ease;--ease-spring:cubic-bezier(.2,.8,.2,1);box-sizing:border-box; }
-.library-color-picker[data-appearance="dark"] { --surface:#242426;--surface-muted:#303033;--foreground:#f4f4f5;--text-secondary:#aaaab3;--border:#424247;--border-strong:#74747c;--danger:#ff938a;--success:#70d5a4;--warning:#e7c384; }
+.library-color-picker { --surface:#fff;--surface-raised:#232328;--surface-muted:#f7f7f8;--foreground:#18181c;--text-secondary:#5c5c66;--border:#e2e2e6;--border-strong:#9999a4;--shadow-resting:0 2px 8px #00000006;--radius-panel:26px;--radius-pill:999px;--font-body:Inter,Arial,sans-serif;--tracking-body:-.02em;--text-xs:12px;--text-sm:13px;--danger:#d92d20;--success:#067647;--warning:#b54708;--duration-fast:150ms;--duration-standard:220ms;--duration-spring:260ms;--ease-standard:ease;--ease-spring:cubic-bezier(.2,.8,.2,1);box-sizing:border-box; }
+.library-color-picker[data-appearance="dark"] { --surface:#232328;--surface-muted:#232328;--foreground:#ffffff;--text-secondary:#9999a4;--border:#5c5c66;--border-strong:#9999a4;--danger:#ff938a;--success:#70d5a4;--warning:#e7c384; }
 .library-color-picker *, .library-color-picker *::before, .library-color-picker *::after { box-sizing:border-box; }
 .library-color-picker [hidden] { display:none!important; }
 .library-color-picker button, .library-color-picker input { font-family:inherit; }
-.library-color-picker :focus-visible { outline:2px solid #5688ff;outline-offset:4px; }
+.library-color-picker :focus-visible { outline:2px solid #18181c;outline-offset:4px; }
 .library-color-picker .cp-trigger { min-width:150px; }
 .library-color-picker .cp-head { height:44px; }
 .library-color-picker .cp-headActions { margin-left:auto; }
@@ -135,3 +135,5 @@
 .library-color-picker .cp-swatchSlot { flex:0 1 30px;min-width:0; }
 .library-color-picker .cp-swatch { width:100%;max-width:30px; }
 .library-color-picker .cp-swatchChip { width:calc(100% - 4px);height:auto;aspect-ratio:1; }
+
+.library-color-picker[data-appearance="dark"] :focus-visible { outline-color:#ffffff; }

@@ -1,7 +1,7 @@
 .library-curve-button {
-    --curve-ink: #141314;
-    --curve-fill: #525252;
-    --curve-text: #f2f2ef;
+    --curve-ink: #18181c;
+    --curve-fill: #232328;
+    --curve-text: #ffffff;
     --curve-on-fill: #fff;
     position: relative;
     display: inline-flex;
@@ -61,7 +61,7 @@
 }
 
 .library-curve-button:focus-visible {
-    outline: 2px solid #7b7b82;
+    outline: 2px solid var(--curve-ink);
     outline-offset: 4px
 }
 

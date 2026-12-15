@@ -1,6 +1,6 @@
 (() => {
     'use strict';
-    const defaults = Object.freeze({ label: 'Button', size: 'large', travel: 4, duration: 600, scrambleMs: 600, background: '#18191b', foreground: '#ffffff', cornerColor: '#b9bbc6' });
+    const defaults = Object.freeze({ label: 'Button', size: 'large', travel: 4, duration: 600, scrambleMs: 600, background: '#18181c', foreground: '#ffffff', cornerColor: '#e2e2e6' });
     function mount(button, options = {}) {
         button.libraryComponent?.destroy();
         const measure = button.querySelector('.library-tactical-measure');

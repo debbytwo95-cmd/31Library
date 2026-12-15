@@ -43,7 +43,7 @@
                     html:clone.outerHTML,
                     css:font.replaceAll('LibraryButtonInter', 'LibraryOdometerInter') + '\n' + styles.replaceAll('Inter,', 'LibraryOdometerInter,Inter,'),
                     js:effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-odometer").forEach(root => {\n  root.libraryComponent?.destroy();\n  root.libraryComponent = LibraryOdometer.mount(root, config);\n });\n})();',
-                    background:appearance === 'dark' ? '#171717' : '#f7f7f8'
+                    background:appearance === 'dark' ? '#18181c' : '#f7f7f8'
                 };
             },
             prompt() {

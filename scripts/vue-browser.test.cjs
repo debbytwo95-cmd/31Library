@@ -80,6 +80,74 @@ async function main() {
     assert.deepEqual(result.contentChanged.sidebar, result.before.sidebar, entry + ': display spacing leaves index spacing unchanged');
     pass(entry + ': independently adjustable index/display top and bottom spacing');
   }
+  async function checkCategoryHighlight() {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const relativeBox = locator => locator.evaluate(node => {
+      const box = node.getBoundingClientRect(), list = node.closest('#categories').getBoundingClientRect();
+      return { x: box.x - list.x, y: box.y - list.y, width: box.width, height: box.height };
+    });
+    const aligned = async target => {
+      await page.waitForFunction(id => {
+        const list = document.getElementById('categories'), pill = list.querySelector('.category-highlight').getBoundingClientRect();
+        const row = [...list.querySelectorAll('.category')].find(node => node.dataset.category === id).getBoundingClientRect();
+        return ['x', 'y', 'width', 'height'].every(key => Math.abs(pill[key] - row[key]) < .7);
+      }, target);
+    };
+    for (const entry of ['index.html', 'single-web/components/index.html']) {
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await ready(base + entry);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(850);
+      await page.mouse.move(1, 1);
+      const pill = page.locator('.category-highlight');
+      const selected = page.locator('.category.active');
+      const initial = await relativeBox(selected);
+      const id = await selected.getAttribute('data-category');
+      await aligned(id);
+      const target = page.locator('.category[data-category="gallery"]');
+      const destination = await relativeBox(target);
+      await page.evaluate(() => {
+        const start = performance.now();
+        window.categoryHighlightRecording = new Promise(resolve => {
+          const samples = [];
+          function tick(now) {
+            const pill = document.querySelector('.category-highlight'), list = pill.parentElement;
+            samples.push({ t: now - start, y: pill.getBoundingClientRect().y - list.getBoundingClientRect().y });
+            if (now - start >= 450) resolve(samples); else requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      });
+      await target.hover();
+      const samples = await page.evaluate(() => window.categoryHighlightRecording);
+      assert.ok(samples.some(sample => sample.y > initial.y + 1 && sample.y < destination.y - 1), entry + ': real hover produces intermediate sliding frames');
+      assert.ok(samples.every(sample => sample.y >= initial.y - .7 && sample.y <= destination.y + .7), entry + ': glide stays between the two rows without bouncing');
+      await aligned('gallery');
+      assert.equal(await selected.getAttribute('data-category'), id, entry + ': hover does not filter content');
+      await page.mouse.move(1, 1); await aligned(id);
+      await target.click(); await aligned('gallery');
+      assert.equal(await page.locator('.category.active').getAttribute('data-category'), 'gallery');
+      await page.mouse.move(1, 1);
+      await page.locator('.category[data-category="background"]').focus();
+      await aligned('background');
+      assert.equal(await page.locator('.category.active').getAttribute('data-category'), 'gallery', 'keyboard focus previews without selecting');
+      await page.keyboard.press('Enter');
+      assert.equal(await page.locator('.category.active').getAttribute('data-category'), 'background');
+      await page.locator('#search').focus(); await aligned('background');
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.locator('.category[data-category="text"]').hover(); await aligned('text');
+      assert.ok((await relativeBox(pill)).width > 0, 'wrapped mobile categories keep a measured highlight');
+      await page.mouse.move(1, 1); await aligned('background');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.locator('.category[data-category="card"]').hover();
+      const reduced = await relativeBox(pill), row = await relativeBox(page.locator('.category[data-category="card"]'));
+      assert.ok(Math.abs(reduced.x - row.x) < .7 && Math.abs(reduced.y - row.y) < .7, 'reduced motion positions immediately');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    pass('both indexes: Combobox-style sliding category highlight, return to selection, click/keyboard, wrapped layout and reduced motion');
+  }
   async function checkCatalogScrolling() {
     await page.setViewportSize({ width: 1440, height: 420 });
     await ready(base);
@@ -236,6 +304,7 @@ async function main() {
     assert.ok(colors.every(color => color === (tone === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(24, 24, 28)')), id + ': title and attributes use the surface contrast color');
   }
   pass('overlay metadata: no bottom region, 16px insets and primary/white text for actual light/dark cover surfaces');
+  await checkCategoryHighlight();
   await checkCatalogScrolling();
   await ready(base);
   await page.evaluate(() => document.fonts.ready);
@@ -243,6 +312,13 @@ async function main() {
   for (const item of entries) {
     await ready(new URL(item.href, base).href);
     await page.locator('#preview-panel').waitFor({ state: 'visible' });
+    const usage = page.locator('.integration-notes, .principles');
+    const usageText = (await usage.allInnerTexts()).join('\n');
+    assert.doesNotMatch(usageText, /参考来源|视觉参考[：:]|参考网站|原作者的技术实现|原站|原版|公开预览|用户提供的|根据用户|Originkit|uibrik|Kites Motion|DesignBookmark|Microinteractions|Unicorn Studio|复刻依据|源码未公开|复刻/, item.id + ': public usage explains the component without source research');
+    for (const source of await page.locator('[data-reference-source]').all()) {
+      assert.equal(await source.isVisible(), false, item.id + ': source research stays hidden');
+      assert.equal(await source.getAttribute('hidden') !== null, true);
+    }
     assert.equal(await page.locator('.guide, #download').count(), 0, item.id + ': download example module removed');
     assert.equal(await page.locator('#copy-prompt').count(), 1, item.id + ': one prompt copy action');
     const hasSettings = await page.locator('.workspace > .settings').count();

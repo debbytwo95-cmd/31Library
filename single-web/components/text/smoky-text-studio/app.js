@@ -6,9 +6,9 @@
     if (cover) stage.dataset.theme = root.dataset.appearance = 'light';
     const runtime = LibrarySmokyText.mount(root, { ...config, autoplay:!cover && config.autoplay });
     const RANGES = [['fontSize','px'],['intensity',''],['duration','s'],['delay','s']];
-    let codeVisible = false, delivery;
+    let codeVisible = false, followsTheme = true, delivery;
     function sync(updateRuntime = true) {
-        if (['#e4e4e7', defaults.color].includes(config.color)) config.color = stage.dataset.theme === 'light' ? defaults.color : '#e4e4e7';
+        if (followsTheme) config.color = stage.dataset.theme === 'light' ? defaults.color : '#ffffff';
         if (updateRuntime) runtime.update(config);
         for (const [key, unit] of RANGES) {
             const input = $(key);input.value = config[key];
@@ -26,13 +26,13 @@
     RANGES.forEach(([key]) => $(key).addEventListener('input', event => { config[key] = Number(event.target.value);sync(); }));
     $('position').addEventListener('change', event => { config.position = event.target.value;sync(); });
     $('animationMode').addEventListener('change', event => { config.animationMode = event.target.value;sync(); });
-    $('color').addEventListener('input', event => { if (/^#[\da-f]{6}$/i.test(event.target.value)) { config.color = event.target.value;sync(); } });
+    $('color').addEventListener('input', event => { if (/^#[\da-f]{6}$/i.test(event.target.value)) { followsTheme = false;config.color = event.target.value;sync(); } });
     $('text').addEventListener('input', event => {
         config.text = event.target.value;runtime.update(config);
         if (codeVisible) delivery?.refresh();
     });
     $('reset').addEventListener('click', () => {
-        Object.assign(config, defaults);sync();
+        followsTheme = true;Object.assign(config, defaults);sync();
     });
     document.querySelectorAll('[data-stage-theme]').forEach(button => button.addEventListener('click', () => {
         const theme = button.dataset.stageTheme;
@@ -77,7 +77,7 @@
                     html:'<div class="library-smoky-text" data-appearance="' + appearance + '"><button class="library-smoky-text-trigger" type="button" aria-label="重新播放烟雾文字"><span class="library-smoky-text-content" aria-hidden="true"></span></button></div>',
                     css:font.replaceAll('LibraryButtonInter','LibrarySmokyTextInter') + '\n' + styles.replaceAll('Inter,','LibrarySmokyTextInter,Inter,'),
                     js:effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-smoky-text").forEach(root => LibrarySmokyText.mount(root, config));\n})();',
-                    background:appearance === 'dark' ? '#171717' : '#ffffff'
+                    background:appearance === 'dark' ? '#18181c' : '#ffffff'
                 };
             },
             prompt() {

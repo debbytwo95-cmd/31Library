@@ -20,7 +20,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Smoky Text" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="烟雾文字工作台">
+      <section class="workspace" aria-label="烟雾文字工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -50,7 +50,7 @@ useStudioRuntime([
           <div class="range-control"><label for="delay">触发后延迟<output id="delay-output" for="delay">0<span>s</span></output></label><input id="delay" type="range" min="0" max="5" step="0.1" value="0"></div>
           <div class="range-control"><label for="position">起烟方向</label><select id="position"><option value="bottomLeft">左下角吹入</option><option value="topLeft">左上角吹入</option></select></div>
           <div class="range-control"><label for="animationMode">动画模式</label><select id="animationMode"><option value="singleLine">整段逐字</option><option value="inPlace">原地聚拢</option></select></div>
-          <div class="range-control"><label for="color">烟雾颜色</label><input id="color" type="color" value="#3f3f46"></div>
+          <div class="range-control"><label for="color">烟雾颜色</label><input id="color" type="color" value="#18181c"></div>
           <div class="settings-note">文字保持单行；窄容器下自动缩小字号以完整显示</div>
         </SettingsPanel>
       </section>

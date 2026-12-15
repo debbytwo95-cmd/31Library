@@ -4,12 +4,15 @@
 @import url("ui.css");
 @import url("property-controls.css");
 @import url("workbench.css");
+@import url("monochrome.css");
 
 :root {
     font-synthesis: none;
     color-scheme: light;
 }
 body { font-family: var(--library-font); }
+/* Source research remains in the markup for maintenance, outside public usage instructions. */
+[data-reference-source][hidden] { display: none !important; }
 html:not([data-cover]) { scrollbar-gutter: stable; scroll-padding-top: calc(var(--library-header-height) + var(--library-space-6)); }
 html:not([data-cover]) > body { display: flex; flex-direction: column; min-height: 100svh; }
 html:not([data-cover]) .main-shell { flex: 1 0 auto; padding-bottom: var(--library-page-bottom-space); }

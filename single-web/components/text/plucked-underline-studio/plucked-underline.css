@@ -7,7 +7,7 @@
     color:var(--pluck-color);font-family:Inter,"Helvetica Neue",Arial,sans-serif;
     font-size:var(--pluck-font-size,32px);font-weight:600;line-height:1.25;letter-spacing:-.035em;
 }
-.library-plucked-underline[data-appearance=dark] { --pluck-color:#f7f7f8; }
+.library-plucked-underline[data-appearance=dark] { --pluck-color:#ffffff; }
 .library-plucked-underline plucked-underline { display:contents; }
 .library-plucked-underline .pluck-link {
     --pluck-x:50%;--pluck-duration:720ms;

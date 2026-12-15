@@ -105,7 +105,7 @@
                     html: clone.outerHTML,
                     css: font + '\n' + css.replace(/Inter, Arial/g, 'LibraryScrubberInter, Inter, Arial'),
                     js: effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-scrubber").forEach(root => {\n  root.libraryComponent?.destroy();\n  root.libraryComponent = LibraryScrubber.mount(root, config);\n });\n})();',
-                    background: appearance === 'dark' ? '#171717' : '#fff'
+                    background: appearance === 'dark' ? '#18181c' : '#fff'
                 };
             },
             prompt

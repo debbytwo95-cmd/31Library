@@ -33,7 +33,7 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="像素换词工作台">
+      <section class="workspace" aria-label="像素换词工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -81,7 +81,8 @@ useStudioRuntime([
 
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>页面和索引封面打开后自动轮换：每个词停留 1300ms，再用 650ms 经像素马赛克换到下一个词。鼠标或触控笔悬停标题、点击、轻触或 Enter／空格立即换到下一个词，切换进行中连续操作最多排队一次，之后重新计算停留。关闭“自动轮换”后保持静止，只在悬停期间循环，移出后完成当前切换再停住。系统开启“减少动态效果”时直接换词，不显示马赛克。失焦、页面隐藏或切到代码页签时暂停计时，返回后继续。窄容器按最长词预留宽度自动换行。</p>
-        <p>将交付结构放入目标页面，引入一次样式和脚本，再调用 <code>LibraryPixelWordSwap.mount(root, config)</code>。传入 <code>autoplay: false</code> 可关闭自动轮换。返回 <code>next()</code>、<code>play()</code>、<code>pause()</code>、<code>update(config)</code>、<code>reset()</code>、<code>refresh()</code> 和 <code>destroy()</code>；支持多实例独立运行，移除实例前请销毁，以清理事件、观察器、计时器与动画帧。文字绘制在 Canvas 2D 上，按钮保留完整句子作为可访问名称。原生 HTML、CSS、JavaScript，无第三方运行库；标题使用仓库内 Source Serif 4（SIL OFL 1.1）替代原站商用字体，交付内嵌同一字体及许可。中文词组使用系统衬线字体回退。</p>
+        <p>将交付结构放入目标页面，引入一次样式和脚本，再调用 <code>LibraryPixelWordSwap.mount(root, config)</code>。传入 <code>autoplay: false</code> 可关闭自动轮换。返回 <code>next()</code>、<code>play()</code>、<code>pause()</code>、<code>update(config)</code>、<code>reset()</code>、<code>refresh()</code> 和 <code>destroy()</code>；支持多实例独立运行，移除实例前请销毁，以清理事件、观察器、计时器与动画帧。文字绘制在 Canvas 2D 上，按钮保留完整句子作为可访问名称。原生 HTML、CSS、JavaScript，无第三方运行库；标题使用仓库内 Source Serif 4（SIL OFL 1.1），交付内嵌同一字体及许可。中文词组使用系统衬线字体回退。</p>
+        <p hidden data-reference-source>将交付结构放入目标页面，引入一次样式和脚本，再调用 <code>LibraryPixelWordSwap.mount(root, config)</code>。传入 <code>autoplay: false</code> 可关闭自动轮换。返回 <code>next()</code>、<code>play()</code>、<code>pause()</code>、<code>update(config)</code>、<code>reset()</code>、<code>refresh()</code> 和 <code>destroy()</code>；支持多实例独立运行，移除实例前请销毁，以清理事件、观察器、计时器与动画帧。文字绘制在 Canvas 2D 上，按钮保留完整句子作为可访问名称。原生 HTML、CSS、JavaScript，无第三方运行库；标题使用仓库内 Source Serif 4（SIL OFL 1.1）替代原站商用字体，交付内嵌同一字体及许可。中文词组使用系统衬线字体回退。</p>
       </section>
     </main>
   </div>

@@ -134,6 +134,10 @@
     }
     function register(options) {
         if (document.documentElement.hasAttribute('data-cover')) return { refresh() {} };
+        if (document.querySelector('.workspace[data-monochrome]') && typeof options.prompt === 'function') {
+            const prompt = options.prompt.bind(options);
+            options = { ...options, prompt: () => prompt() + '\n\n黑白默认配色遵循 31Library：主文字、深色实心填充和选中项 #18181C，白色表面和反色文字 #FFFFFF；辅助文字 #5C5C66／#7B7B82，次级填充 #EEEEF0，描边 #E2E2E6。深色演示使用 #18181C 背景、#232328 次级表面、#FFFFFF 主文字、#9999A4 辅助文字。具体表面、透明层和反馈状态以组件代码为准。当前参数中的自定义颜色优先，不能被默认配色覆盖；重置恢复该组件的规范默认值，独立代码包含相同配色。' };
+        }
         const copyButton = document.getElementById('copy-code');
         const fileClipboard = document.querySelector('meta[name="library-file-clipboard"]');
         const canCopyFile = fileClipboard?.dataset?.token && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);

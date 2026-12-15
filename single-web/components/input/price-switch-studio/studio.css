@@ -2,7 +2,7 @@
 @import url("effect.css");
 .field { display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;padding:28px; }
 .stage[data-theme=light] { --stage-bg:#fff; }
-.stage[data-theme=dark] { --stage-bg:#171717; }
+.stage[data-theme=dark] { --stage-bg:#18181c; }
 .settings-intro { margin:0 0 18px; }
 .range-control { margin-bottom:20px; }
 html[data-cover] .stage { --cover-component-height:56px; }

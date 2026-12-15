@@ -92,7 +92,7 @@
                     html: clone.outerHTML,
                     css: font + '\n' + css.replace(/\bInter\b/g, 'LibraryButtonInter'),
                     js,
-                    background: appearance === 'dark' ? '#171717' : '#f7f7f8'
+                    background: appearance === 'dark' ? '#18181c' : '#f7f7f8'
                 };
             },
             prompt() {

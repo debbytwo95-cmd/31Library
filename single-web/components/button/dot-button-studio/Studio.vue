@@ -20,7 +20,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Dot Button" category="按钮" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="圆点扩展按钮工作台">
+      <section class="workspace" aria-label="圆点扩展按钮工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -43,8 +43,8 @@ useStudioRuntime([
           <div class="range-control"><label for="dotSize">圆点直径<output id="dotSize-output" for="dotSize">7<span>px</span></output></label><input id="dotSize" type="range" min="2" max="16" step="1" value="7"></div>
           <div class="range-control"><label for="enterMs">展开时长<output id="enterMs-output" for="enterMs">400<span>ms</span></output></label><input id="enterMs" type="range" min="0" max="1500" step="50" value="400"></div>
           <div class="range-control"><label for="leaveMs">收回时长<output id="leaveMs-output" for="leaveMs">300<span>ms</span></output></label><input id="leaveMs" type="range" min="0" max="1500" step="50" value="300"></div>
-          <label for="lightColor">浅色</label><input id="lightColor" type="color" value="#f2f2f2">
-          <label for="darkColor">深色</label><input id="darkColor" type="color" value="#333333">
+          <label for="lightColor">浅色</label><input id="lightColor" type="color" value="#eeeef0">
+          <label for="darkColor">深色</label><input id="darkColor" type="color" value="#18181c">
 
         </SettingsPanel>
       </section>

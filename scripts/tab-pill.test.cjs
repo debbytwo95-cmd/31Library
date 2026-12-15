@@ -130,7 +130,7 @@ test('workbench exports current parameters and theme and resets without changing
     nodes.leadStiffness.emit('input', { target: { value: '880' } });
     const bundle = await pending;
     assert.match(bundle.js, /"leadStiffness":870/); assert.doesNotMatch(bundle.js, /"timeScale":0.25/);
-    assert.match(bundle.html, /data-appearance="dark"/); assert.equal(bundle.background, '#171717');
+    assert.match(bundle.html, /data-appearance="dark"/); assert.equal(bundle.background, '#18181c');
     assert.doesNotMatch(bundle.html, /main-shell|library-header|settings/);
     nodes['code-tab'].emit('click'); nodes.reset.emit('click');
     assert.equal(a.root.dataset.appearance, 'dark'); assert.equal(nodes['code-panel'].hidden, false);

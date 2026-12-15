@@ -26,7 +26,7 @@
 
 `source`（图片地址或 data URI）、`video`（视频地址，填写后优先）、`style`（blocks / dots / ascii）、`characters`、`cell`、`fit`（contain / cover）、`zoom`、`offsetX`、`offsetY`、`auto`、`polarity`（auto / dark / light）、`bgRemoval`、`gain`、`play`、`interactive`、`radius`、`ink`、`background`。
 
-默认值：点块、行高 12px、完整显示、自动分离开启、背景去除 0.5、字符浓度 1.5×、字符色 `#111111`、背景 `#ffffff`，示例图片为 `assets/images/doves-orange-silhouette.jpg`。
+默认值：点块、行高 12px、完整显示、自动分离开启、背景去除 0.5、字符浓度 1.5×、字符色 `#18181c`、背景 `#ffffff`，示例图片为 `assets/images/doves-orange-silhouette.jpg`。
 
 ## 素材与交付
 

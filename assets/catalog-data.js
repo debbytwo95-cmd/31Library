@@ -1,6 +1,113 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "donut-chart-studio",
+    "section": "components",
+    "category": "chart",
+    "title": "Donut Chart · 环形图",
+    "interactions": [
+      "hover",
+      "press",
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS",
+      "SVG"
+    ],
+    "description": "弧段随数据平滑变形，图例显隐联动；停留或固定份额，中心数值滚动呈现。",
+    "source": "Arc UI Donut Chart：https://uiarc.dev/components/donut-chart；用户提供Markdown与公开registry https://uiarc.dev/r/donut-chart.json，已读取TSX/CSS并操作公开周期预览。圆角扇环与归组算法适配Vue3工作台和独立DOM/SVG解析临界阻尼运行时，角度500ms、lift200ms、计数400ms。初始静止，不继承自动扫入；真实操作触发。",
+    "keywords": "环形图 甜甜圈 饼图 份额 占比 数据 图表 图例 donut chart pie ring data arc",
+    "previewHeight": 320,
+    "href": "./single-web/components/chart/donut-chart-studio/index.html"
+  },
+  {
+    "id": "calendar-studio",
+    "section": "components",
+    "category": "input",
+    "title": "Calendar · 滑动日历",
+    "interactions": [
+      "press",
+      "input",
+      "hover"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "紧凑六周月视图，月份横向滑动，选中圆片连续落位；支持日期限制、键盘跨月与今天操作。",
+    "source": "Arc UI Calendar：https://uiarc.dev/components/calendar；公开 registry calendar.json 与 arc-motion-tokens。已读取 TSX/CSS、弹簧参数并操作真实预览。当前源码固定六周、标题12px交叉滑移，优先于旧Markdown描述。Vue 3工作台与独立DOM解析弹簧，smooth/morph300ms、snappy200ms、bounce0；默认今天后第三天，真实操作触发，无自动演示。",
+    "keywords": "日期 日历 月份 选择 预约 今天 calendar date month picker booking arc",
+    "previewHeight": 420,
+    "href": "./single-web/components/input/calendar-studio/index.html"
+  },
+  {
+    "id": "segmented-control-studio",
+    "section": "components",
+    "category": "input",
+    "title": "Segmented Control · 分段控件",
+    "interactions": [
+      "press",
+      "input",
+      "hover"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "选中胶囊在相关视图间平滑滑动，宽度随文案变化；支持键盘循环、意图通知与横向溢出。",
+    "source": "Arc UI Segmented Control：https://uiarc.dev/components/segmented-control；公开 registry https://uiarc.dev/r/segmented-control.json 和 arc-motion-tokens。已读取 TSX/CSS、弹簧参数并核对真实预览。适配 Vue 3 工作台与独立 DOM 临界阻尼弹簧，morph 300ms、bounce 0；受控选择、悬停仅通知意图，无自动演示。",
+    "keywords": "分段 控件 视图 切换 胶囊 选择 segmented control view switcher toggle group arc",
+    "previewHeight": 180,
+    "href": "./single-web/components/input/segmented-control-studio/index.html"
+  },
+  {
+    "id": "slider-studio",
+    "section": "components",
+    "category": "slider",
+    "title": "Slider · 惯性滑块",
+    "interactions": [
+      "drag",
+      "press",
+      "input",
+      "hover"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "单值与区间随指尖移动，松手惯性吸附，气泡浮起与数字按位滚动，边界轻推回弹。",
+    "source": "Arc UI Slider：https://uiarc.dev/components/slider；公开源码 https://uiarc.dev/r/slider.json 和 arc-motion-tokens。已读取 TSX/CSS、弹簧参数并查看公开预览，适配为 Vue 3 工作台和独立 DOM 临界阻尼弹簧；snappy 200ms、bounce 0。默认预算区间，提供单值模式；不继承自动演示。",
+    "keywords": "滑块 惯性 区间 范围 输入 音量 预算 价格 数字 滚动 slider range momentum marks thumb arc",
+    "previewHeight": 240,
+    "href": "./single-web/components/slider/slider-studio/index.html"
+  },
+  {
+    "id": "radio-group-studio",
+    "section": "components",
+    "category": "input",
+    "title": "Radio Group · 弹簧单选组",
+    "interactions": [
+      "input",
+      "press",
+      "hover"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "一个选中框在选项间平滑滑动，圆点同步收放，保留原生单选框的键盘与表单语义。",
+    "source": "Arc UI Radio Group：https://uiarc.dev/components/radio-group；公开 registry https://uiarc.dev/r/radio-group.json 与其 arc-motion-tokens 依赖。已读取 TSX/CSS 和 motion tokens 并核对公开预览，适配 Vue 3 工作台与独立 DOM 临界阻尼弹簧。默认 morph 300ms、snappy 200ms、bounce 0；Inter 按仓库使用 400/600。封面只响应真实悬停，移出复位，无自动演示。",
+    "keywords": "单选 单选框 选择 表单 原生 圆点 弹簧 radio group review mode fieldset choice arc",
+    "previewHeight": 300,
+    "href": "./single-web/components/input/radio-group-studio/index.html"
+  },
+  {
     "id": "pagination-studio",
     "section": "components",
     "category": "navigation",
@@ -163,6 +270,29 @@ window.LibraryCatalog = [
     "keywords": "背景 数据 马赛克 像素 矩形 噪点 抖色 追踪 轮廓 光晕 蓝色 青色 data mosaic noise fill perlin dither mondrian blob tracking outline vignette automations unicorn webgl2",
     "previewHeight": 340,
     "href": "./single-web/components/background/data-mosaic-studio/index.html"
+  },
+  {
+    "id": "paper-wind-tunnel-studio",
+    "section": "components",
+    "category": "gallery",
+    "title": "Paper Wind Tunnel · 纸片风洞",
+    "interactions": [
+      "hover",
+      "drag"
+    ],
+    "technologies": [
+      "Vue",
+      "WebGL",
+      "GLSL",
+      "Canvas",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "照片纸片从远处沿风洞飞向镜头，卷曲、翻转并随风抖动；指针扫过留下持续气流把纸片吹开，叠加径向色散与画框折射。",
+    "source": "Unicorn Studio「IN FOCUS (Remix)」：https://www.unicorn.studio/edit/Jqjy4l5giucW6nTLi0IE。2026-12-14 在用户登录的编辑器中只读核对图层参数与实际编译的着色器；保留 Background #FFFFFF、Paper Wind Tunnel 自定义三通道、Chromatic abb. 与 2D SDF Shape Viewport，纸片与气流着色器原样沿用；按用户要求去掉中央 IN FOCUS 文字层并归入画廊分类，八张 AI 生成照片改为仓库 assets/images 示例图片。按用户选择，详情与交付默认持续飞行，封面只在真实移入时运动、移出回到首帧。",
+    "keywords": "画廊 照片 纸片 风洞 飞行 卷曲 翻转 气流 色散 折射 gallery paper wind tunnel photo cards cursor trail chromatic aberration refraction unicorn webgl2",
+    "previewHeight": 340,
+    "href": "./single-web/components/gallery/paper-wind-tunnel-studio/index.html"
   },
   {
     "id": "gradient-section-studio",
@@ -353,6 +483,31 @@ window.LibraryCatalog = [
     "keywords": "图片 画廊 弧形 圆环 轮播 拖拽 arc ring gallery details mcp",
     "previewHeight": 340,
     "href": "./single-web/components/gallery/arc-ring-gallery-studio/index.html"
+  },
+  {
+    "id": "arc-flow-gallery-studio",
+    "section": "components",
+    "category": "gallery",
+    "title": "Arc Flow Gallery · 弧流画廊",
+    "interactions": [
+      "press",
+      "drag",
+      "swipe",
+      "scroll"
+    ],
+    "technologies": [
+      "Vue",
+      "WebGL",
+      "GLSL",
+      "Canvas 2D",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "纯图片横向长廊，越靠两侧越被拉高；拖拽惯性、滚轮与键盘浏览，点击放大；打开时播放圆环展开开场并持续自动流动。",
+    "source": "Framer 站点 CMS Arc Flow Gallery：https://cmsarcflowgallery.framer.website/；根据公开页面与运行模块的顶点曲率公式、圆环开场时间轴、拖拽惯性及点击放大适配为原生 WebGL 运行时，作者未确认。按用户要求保留原页加载自动开场与持续流动（封面仍由经过触发），去除视频与标签文字，改用 assets/images 公共图片。",
+    "keywords": "画廊 图片 弧形 曲面 长廊 拉伸 拖拽 惯性 开场 圆环 放大 arc flow gallery webgl framer",
+    "previewHeight": 340,
+    "href": "./single-web/components/gallery/arc-flow-gallery-studio/index.html"
   },
   {
     "id": "waveflow-carousel-studio",

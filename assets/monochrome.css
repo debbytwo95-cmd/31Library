@@ -1,0 +1,16 @@
+/* Neutral content uses the same palette as its workbench. Effect exports carry
+   matching literal defaults, so they also work without the website stylesheet. */
+.main-shell .workspace[data-monochrome] .stage[data-theme=light] {
+    --stage-bg: var(--library-bg-page);
+    --stage-text: var(--library-text-primary);
+    --stage-muted: var(--library-text-secondary);
+    --stage-line: var(--library-border-default);
+    --stage-inverse: var(--library-bg-inverse);
+}
+.main-shell .workspace[data-monochrome] .stage[data-theme=dark] {
+    --stage-bg: var(--library-bg-inverse);
+    --stage-text: var(--library-text-on-inverse);
+    --stage-muted: var(--library-text-quaternary);
+    --stage-line: var(--library-text-secondary);
+    --stage-inverse: var(--library-bg-page);
+}

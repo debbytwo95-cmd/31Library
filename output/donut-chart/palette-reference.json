@@ -1,0 +1,7 @@
+{
+  "source": "https://uiarc.dev/components/donut-chart",
+  "method": "Read computed fill from the live figure path elements in each theme",
+  "light": ["oklch(0.58 0.15 250)", "oklch(0.45 0.19 307)", "oklch(0.72 0.18 74)", "oklch(0.58 0.21 182)"],
+  "dark": ["oklch(0.73 0.15 250)", "oklch(0.54 0.21 316)", "oklch(0.665 0.21 65)", "oklch(0.63 0.18 160)"],
+  "notes": "First four series use the measured live palette. Workbench text, surfaces and remaining neutral series follow 31Library colors."
+}

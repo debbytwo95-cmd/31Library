@@ -1,7 +1,7 @@
 /* Adapted from the supplied uibrik Pagination: fixed slots, directional digit rolls and a no-bounce spring. */
 (() => {
     'use strict';
-    const defaults = Object.freeze({total:24,defaultPage:6,siblings:1,boundaries:1,jump:true,size:'md',duration:.35,width:520,label:'Pagination',chevronIcon:''});
+    const defaults = Object.freeze({total:24,defaultPage:6,siblings:1,boundaries:1,jump:true,size:'md',duration:.35,width:520,label:'Pagination',chevronIcon:'',dotsIcon:''});
     const sizes = {sm:{h:32,text:13,radius:8,icon:16},md:{h:36,text:14,radius:10,icon:17},lg:{h:40,text:15,radius:11,icon:18}};
     const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
     const range = (a,b) => Array.from({length:Math.max(0,b-a+1)},(_,i) => a+i);
@@ -106,6 +106,12 @@
             button.replaceChildren();if(!config.chevronIcon)return;
             const img=document.createElement('img');img.src=config.chevronIcon;img.alt='';img.setAttribute('aria-hidden','true');button.append(img);
         }
+        function dots(button) {
+            if(!config.dotsIcon){button.replaceChildren();return;}
+            let icon=button.firstElementChild;
+            if(!icon){icon=document.createElement('span');icon.className='lp-dots';icon.setAttribute('aria-hidden','true');button.append(icon);}
+            icon.style.maskImage='url('+JSON.stringify(config.dotsIcon)+')';
+        }
         function closeEdit(submit,restore=true) {
             if(editing===null)return;
             const field=row.querySelector('input'), number=field?.value?Number(field.value):NaN;
@@ -143,7 +149,7 @@
                 } else {
                     const child=node.firstElementChild;child.style.borderRadius=s.radius+'px';
                     child.setAttribute('aria-label',kind==='input'?'Go to page, 1 to '+config.total:'Jump to a page');
-                    if(kind==='gap')child.disabled=!config.jump;
+                    if(kind==='gap'){child.disabled=!config.jump;dots(child);}
                 }
             });
             slots=nextSlots;prev.disabled=current<=1;next.disabled=current>=config.total;

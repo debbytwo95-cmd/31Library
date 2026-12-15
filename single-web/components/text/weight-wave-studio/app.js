@@ -72,11 +72,11 @@
                     html:'<div class="library-weight-wave" data-appearance="'+appearance+'"><p class="library-weight-wave-line" role="img" tabindex="0"></p></div>',
                     css:'/* Inter Variable · SIL OFL 1.1\n'+license.replace(/\*\//g,'* /')+'\n*/\n'+styles.replace('../../../../assets/fonts/inter-variable.woff2','data:font/woff2;base64,'+btoa(binary)),
                     js:effect+'\n(() => {\n const config = '+JSON.stringify(snapshot)+';\n document.querySelectorAll(".library-weight-wave").forEach(root => {\n  root.libraryComponent?.destroy();\n  root.libraryComponent = LibraryWeightWave.mount(root, config);\n });\n})();',
-                    background:appearance === 'dark' ? '#171717' : '#f7f7f8'
+                    background:appearance === 'dark' ? '#18181c' : '#f7f7f8'
                 };
             },
             prompt() {
-                return '复刻 Weight Wave · 字重波浪：居中单行文字 '+JSON.stringify(config.text)+'，Inter Variable 完整 100–900 字重轴，字号 '+config.fontSize+' px，行高 1.2，字距 -0.03em；窄屏按峰值字宽缩小。主题 '+root.dataset.appearance+'（浅色 #17181a，深色 #fff）。基础字重 '+config.light+'，峰值字重 '+config.bold+'，高斯波峰宽度为整行宽度的 '+Math.round(config.spread*100)+'%，静止不透明度 '+Math.round(config.opacity*100)+'%，随字重增加至 100%。指针水平位置用单位质量弹簧 150 s⁻² / 22 s⁻¹ 跟随，字母弹簧刚度 '+config.stiffness+' s⁻²、阻尼 '+config.damping+' s⁻¹。没有鼠标经过时自动左右扫动，余弦周期 4600 ms，波峰范围为整行 -6% 至 106%；真实鼠标移动、触屏按住移动或文字聚焦后的方向键 / Home / End 优先接管波峰，离开、松手、取消或 Escape 后平滑恢复自动播放，不使用虚拟光标。失焦、页面隐藏和代码页签暂停，返回后恢复；重置暂停并清除临时状态，保留主题与页签。减少动态效果时关闭闲置扫动，操作直接反馈。原生 HTML/CSS/JavaScript，无第三方运行库，内嵌相同 Inter 可变字体与 SIL OFL 许可；中文系统字体回退。提供 LibraryWeightWave.mount(root, config) 及 update/reset/play/pause/destroy，多实例独立，销毁清理事件、观察器和动画。隔离类名，不包含站点导航、参数区和封面跳转。参考 DesignBookmark https://designbookmark.com/motion#db-weight-wave。';
+                return '复刻 Weight Wave · 字重波浪：居中单行文字 '+JSON.stringify(config.text)+'，Inter Variable 完整 100–900 字重轴，字号 '+config.fontSize+' px，行高 1.2，字距 -0.03em；窄屏按峰值字宽缩小。主题 '+root.dataset.appearance+'（浅色 #18181c，深色 #fff）。基础字重 '+config.light+'，峰值字重 '+config.bold+'，高斯波峰宽度为整行宽度的 '+Math.round(config.spread*100)+'%，静止不透明度 '+Math.round(config.opacity*100)+'%，随字重增加至 100%。指针水平位置用单位质量弹簧 150 s⁻² / 22 s⁻¹ 跟随，字母弹簧刚度 '+config.stiffness+' s⁻²、阻尼 '+config.damping+' s⁻¹。没有鼠标经过时自动左右扫动，余弦周期 4600 ms，波峰范围为整行 -6% 至 106%；真实鼠标移动、触屏按住移动或文字聚焦后的方向键 / Home / End 优先接管波峰，离开、松手、取消或 Escape 后平滑恢复自动播放，不使用虚拟光标。失焦、页面隐藏和代码页签暂停，返回后恢复；重置暂停并清除临时状态，保留主题与页签。减少动态效果时关闭闲置扫动，操作直接反馈。原生 HTML/CSS/JavaScript，无第三方运行库，内嵌相同 Inter 可变字体与 SIL OFL 许可；中文系统字体回退。提供 LibraryWeightWave.mount(root, config) 及 update/reset/play/pause/destroy，多实例独立，销毁清理事件、观察器和动画。隔离类名，不包含站点导航、参数区和封面跳转。参考 DesignBookmark https://designbookmark.com/motion#db-weight-wave。';
             }
         });
     }

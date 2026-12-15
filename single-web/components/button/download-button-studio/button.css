@@ -1,12 +1,12 @@
 /* Shared icon source contours are unchanged. All rules are instance-scoped. */
 .library-download {
-    --download-idle:#171717;
+    --download-idle:#18181c;
     --download-on-idle:#fff;
-    --download-hover:#262626;
-    --download-track:#f5f5f5;
-    --download-fill:#e5e5e5;
-    --download-text:#171717;
-    --download-success:#16a34a;
+    --download-hover:#232328;
+    --download-track:#eeeef0;
+    --download-fill:#e2e2e6;
+    --download-text:#18181c;
+    --download-success:#067647;
     --download-height:40px;
     --download-pad:15px;
     --download-icon:17px;
@@ -17,11 +17,11 @@
 }
 .library-download[data-appearance=dark] {
     --download-idle:#fff;
-    --download-on-idle:#171717;
-    --download-hover:#e5e5e5;
-    --download-track:#171717;
-    --download-fill:#262626;
-    --download-text:#f5f5f5;
+    --download-on-idle:#18181c;
+    --download-hover:#e2e2e6;
+    --download-track:#18181c;
+    --download-fill:#232328;
+    --download-text:#ffffff;
     color-scheme:dark;
 }
 .library-download .library-download-button {

@@ -21,7 +21,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Plucked Underline" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="拨弦下划线工作台">
+      <section class="workspace" aria-label="拨弦下划线工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -62,7 +62,8 @@ useStudioRuntime([
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>默认不自动演示。鼠标每次进入后只拨弦一次，退出再进入可重拨；触屏或笔按下拨弦，点击仍遵循原生链接。工作台为方便调参拦截跳转并在参数区显示选择结果。Tab 显示焦点环和平直下划线，Enter 激活原生链接。触屏取消、窗口失焦、离页和重置清除临时状态；系统减少动态效果时立即显隐，不播放振荡。</p>
         <p>放置 <code>nav.library-plucked-underline</code>，引入一次隔离样式和脚本，再调用 <code>LibraryPluckedUnderline.mount(root, config)</code>。实例提供 <code>update(config)</code>、<code>reset()</code>、<code>inspect()</code>、<code>destroy()</code>；支持多实例，移除容器前销毁以清理监听、ResizeObserver、触屏计时器和 CSS 过渡。设置自己的 href；需要当前页指示时在对应链接添加 <code>aria-current="page"</code>。</p>
-        <p>参考来源：<a href="https://microinteractions.dev/plucked-underline/#implementation" target="_blank" rel="noreferrer">Microinteractions · Plucked underline</a>。保留原站的宽度调音、固定路径与 CSS linear() 振荡、真实移动判定和触屏收起机制；按文字分类规范改为默认 32px 与 Inter Semibold。原生 HTML、CSS、JavaScript、SVG 无第三方运行库；工作台通过 Vue 3 + Vite 挂载。需要支持 CSS linear()、clip-path 与 ResizeObserver 的现代浏览器；交付内嵌相同字体及许可，可离线运行。</p>
+        <p>采用宽度调音、固定路径与 CSS linear() 振荡、真实移动判定和触屏收起机制；文字默认 32px 与 Inter Semibold。原生 HTML、CSS、JavaScript、SVG，无第三方运行库；工作台通过 Vue 3 + Vite 挂载。需要支持 CSS linear()、clip-path 与 ResizeObserver 的现代浏览器；交付内嵌相同字体及许可，可离线运行。</p>
+        <p hidden data-reference-source>参考来源：<a href="https://microinteractions.dev/plucked-underline/#implementation" target="_blank" rel="noreferrer">Microinteractions · Plucked underline</a>。保留原站的宽度调音、固定路径与 CSS linear() 振荡、真实移动判定和触屏收起机制；按文字分类规范改为默认 32px 与 Inter Semibold。原生 HTML、CSS、JavaScript、SVG 无第三方运行库；工作台通过 Vue 3 + Vite 挂载。需要支持 CSS linear()、clip-path 与 ResizeObserver 的现代浏览器；交付内嵌相同字体及许可，可离线运行。</p>
       </section>
     </main>
   </div>

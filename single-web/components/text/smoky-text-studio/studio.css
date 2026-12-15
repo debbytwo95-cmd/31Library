@@ -5,7 +5,7 @@
 .stage { height:auto; }
 .field { position:relative;display:grid;place-items:center;inset:auto;min-height:419px;padding:56px 24px; }
 .stage[data-theme=light] { --stage-bg:#fff; }
-.stage[data-theme=dark] { --stage-bg:#171717;--stage-muted:#9a9a9a;--stage-inverse:#fff; }
+.stage[data-theme=dark] { --stage-bg:#18181c;--stage-muted:#9999a4;--stage-inverse:#fff; }
 .stage[data-theme=light] { --stage-bg:#fff;--stage-muted:#7b7b82;--stage-inverse:#18181c; }
 .settings { height:auto;min-height:0; }
 .settings-intro { margin:0 0 18px; }

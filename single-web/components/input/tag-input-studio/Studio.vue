@@ -20,7 +20,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Tag Input" category="输入" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="workspace" aria-label="标签输入工作台">
+        <section class="workspace" aria-label="标签输入工作台" data-monochrome>
           <div class="demo-column">
             <StudioToolbar />
             <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -58,7 +58,8 @@ useStudioRuntime([
       <section class="integration-notes">
         <h2>使用与接入</h2>
         <p>点击或轻触字段空白处聚焦，Enter、所选分隔符或失焦提交非空文字；中文输入法确认候选时不提交。空输入 Backspace 先选中最后一项，再次按下移除；光标在开头时 ← 逐项选择，→ 向后移动直至回到输入框，Delete 移除选中项，Escape 取消选择。关闭按钮可点击或轻触，键盘通过输入框选择及移除标签。达到上限后输入框只读，仍可移除已有标签；调低上限不删除已有数据。</p>
-        <p>参考用户提供的 uibrik Tag Input 源码与公开实时预览，适配 Vue 3 + Vite，独立运行时使用原生 DOM、Web Animations API 与 ResizeObserver，无 React、Tailwind 或 Motion 运行依赖。保留镜像文字、无回弹布局、缩小退出与重复轻推，字体按仓库规范使用 Inter 400／600。关闭图标使用公共 assets/icons/x-close.svg，缺失时保留可点击空位及可访问名称。无自动输入、自动演示或闲置循环，系统减少动态效果时直接落定。</p>
+        <p>使用 Vue 3 + Vite，独立运行时采用原生 DOM、Web Animations API 与 ResizeObserver，无 React、Tailwind 或 Motion 运行依赖。提供镜像文字、无回弹布局、缩小退出与重复轻推，字体使用 Inter 400／600。关闭图标使用公共 <code>assets/icons/x-close.svg</code>，缺失时保留可点击空位及可访问名称。无自动输入、自动演示或闲置循环，系统减少动态效果时直接落定。</p>
+        <p hidden data-reference-source>参考用户提供的 uibrik Tag Input 源码与公开实时预览，适配 Vue 3 + Vite，独立运行时使用原生 DOM、Web Animations API 与 ResizeObserver，无 React、Tailwind 或 Motion 运行依赖。保留镜像文字、无回弹布局、缩小退出与重复轻推，字体按仓库规范使用 Inter 400／600。关闭图标使用公共 assets/icons/x-close.svg，缺失时保留可点击空位及可访问名称。无自动输入、自动演示或闲置循环，系统减少动态效果时直接落定。</p>
         <p>放置 <code>.library-tag-input</code>，引入一次隔离样式与脚本，调用 <code>LibraryTagInput.mount(root, config)</code>。支持 <code>defaultValue</code>、<code>value</code> 与 <code>onChange(tags)</code> 受控模式、<code>transform(text)</code> 返回字符串或 null、<code>placeholder</code>、<code>max</code>、<code>duration</code>（秒）、<code>delimiters</code>、<code>ignoreCase</code>、<code>disabled</code>、<code>label</code>、<code>width</code>（px）、<code>closeIcon</code>。value 存在时通过回调接收候选值并用 update({value}) 更新。派发 <code>tag-input:change</code>，事件 detail.value 为新数组。</p>
         <p>实例提供 <code>update</code>、<code>setValue</code>、<code>getValue</code>、<code>getConfig</code>、<code>reset</code>、<code>settle</code>、<code>inspect</code> 与 <code>destroy</code>。Vue 在 onMounted 挂载，onBeforeUnmount 销毁；destroy 清理所有事件、观察器、动画与节点，可重新挂载，多实例独立。代码文档与提示词使用点击时的参数、标签和主题，离线文档内嵌 Inter 字体、OFL 许可与关闭图标。</p>
       </section>

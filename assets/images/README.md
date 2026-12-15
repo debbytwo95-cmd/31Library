@@ -25,6 +25,8 @@
 
 - `single-web/components/gallery/arc-ring-gallery-studio/`（Arc Ring Gallery · 弧环画廊）：yellow-lily-sky、white-flower-motion-blur、orange-petals-macro、face-orange-petals-blur、pink-petals-motion-blur、doves-orange-silhouette、peach-flower-blur、red-flower-motion-blur 八张 JPEG 重复两组，组成 16 张圆环卡片；封面、预览和交付使用同一组图片，离线 HTML 内嵌。
 
+- `single-web/components/gallery/arc-flow-gallery-studio/`（Arc Flow Gallery · 弧流画廊）：按上表顺序循环使用全部 12 张 JPEG，卡片按比例居中裁切，点击放大时显示原比例；圆环开场使用同一组前 12 张。封面、预览与交付共用；代码文档及独立 HTML 以 data URI 内嵌同一组图片。
+
 - `single-web/components/gallery/hanging-carousel-studio/`（Hanging Carousel · 悬挂轮播）：12 个示例项目按上表顺序各用一张 JPEG，挂链循环使用全部 12 张，卡片按所选比例居中裁切，绳子与细颈取样可见裁切边缘颜色。封面与实时预览共用；代码文档及独立 HTML 交付以 data URI 内嵌同一组图片。
 
 - `single-web/components/gallery/waveflow-carousel-studio/`（Waveflow Carousel · 波浪轮播）：上下两排按上表顺序及半组偏移循环使用全部 12 张 JPEG。封面与实时预览共用；代码文档及独立 HTML 交付内嵌同一组图片。
@@ -39,5 +41,7 @@
 - `single-web/motion-lab/sand-gather/`（Sand Gather · 聚沙成像）：画面槽可选 white-flower-motion-blur 作为“花影照片”，按亮度采样为沙点；默认序列不含照片。复制代码与下载示例仅在选中时以 data URI 内嵌。
 
 - `single-web/components/background/ascii-media-studio/`（ASCII Media · 字符影像）：默认素材使用 doves-orange-silhouette，按区域取样印成字符点阵；封面与预览共用，代码文档以 data URI 内嵌当前图片。用户上传的图片与视频只在浏览器本地处理，不写入本目录。
+
+- `single-web/components/gallery/paper-wind-tunnel-studio/`（Paper Wind Tunnel · 纸片风洞）：yellow-lily-sky、white-flower-motion-blur、orange-petals-macro、face-orange-petals-blur、pink-petals-motion-blur、doves-orange-silhouette、peach-flower-blur、red-flower-motion-blur 八张 JPEG 按纸片序号循环贴在飞行纸片正面，纸片宽高随照片比例；封面与预览共用，代码文档以 data URI 内嵌。
 
 新增使用位置时，在上方列表中补充。新增图片时，使用描述画面内容的 kebab-case 文件名，并在表格中登记尺寸与宽高比；删除图片前，先确认没有页面仍在引用。

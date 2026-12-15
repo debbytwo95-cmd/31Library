@@ -1,0 +1,167 @@
+{
+  "checks": [
+    "index.html: category/search/input filter, genuine cover hover and reset, fitted cover, cover/title navigation, return and refresh",
+    "single-web/components/index.html: category/search/input filter, genuine cover hover and reset, fitted cover, cover/title navigation, return and refresh",
+    "idle stability, normal-motion highlight/dot intermediate frames, end/reverse/reset, rapid changes, synthetic click ignored",
+    "native arrows/wrap/Space/Tab, visible focus, blur/cancel settling and disabled input",
+    "text/options validation, edited parameters/selection/theme in document and actual copied prompt, embedded font/license, reset retains theme/tab",
+    "360px panel, fixed footer/10px hint, expanded editor, narrow layout, long descriptions and instant resize positioning",
+    "export runs offline, two instances in existing forms, FormData/reset, generated names, controlled acceptance/rejection, animated destroy/remount and style isolation",
+    "genuine touch tap/cancel and reduced-motion touch/mouse",
+    "static subpath downloads current Markdown without native clipboard marker"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": [
+    {
+      "phase": "initial",
+      "value": "focused",
+      "moving": false,
+      "positions": [
+        0,
+        66,
+        1,
+        0,
+        0
+      ],
+      "target": [
+        0,
+        66,
+        1,
+        0,
+        0
+      ],
+      "config": {
+        "label": "Review mode",
+        "name": "",
+        "value": "focused",
+        "width": 384,
+        "padding": 12,
+        "gap": 8,
+        "radius": 14,
+        "duration": 300,
+        "dotDuration": 200,
+        "accent": "#1d1d1d",
+        "darkAccent": "#ededed",
+        "disabled": false,
+        "options": [
+          {
+            "value": "focused",
+            "label": "Focused review",
+            "description": "One reviewer at a time."
+          },
+          {
+            "value": "open",
+            "label": "Open review",
+            "description": "Everyone can comment together."
+          },
+          {
+            "value": "async",
+            "label": "Async review",
+            "description": "Reviewers leave notes when they can."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "in-flight",
+      "value": "async",
+      "moving": true,
+      "positions": [
+        47.6520509957563,
+        66,
+        0.479297501293872,
+        0,
+        0.520702498706128
+      ],
+      "target": [
+        147,
+        66,
+        0,
+        0,
+        1
+      ],
+      "config": {
+        "label": "Review mode",
+        "name": "",
+        "value": "async",
+        "width": 384,
+        "padding": 12,
+        "gap": 8,
+        "radius": 14,
+        "duration": 300,
+        "dotDuration": 200,
+        "accent": "#1d1d1d",
+        "darkAccent": "#ededed",
+        "disabled": false,
+        "options": [
+          {
+            "value": "focused",
+            "label": "Focused review",
+            "description": "One reviewer at a time."
+          },
+          {
+            "value": "open",
+            "label": "Open review",
+            "description": "Everyone can comment together."
+          },
+          {
+            "value": "async",
+            "label": "Async review",
+            "description": "Reviewers leave notes when they can."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "settled",
+      "value": "async",
+      "moving": false,
+      "positions": [
+        147,
+        66,
+        0,
+        0,
+        1
+      ],
+      "target": [
+        147,
+        66,
+        0,
+        0,
+        1
+      ],
+      "config": {
+        "label": "Review mode",
+        "name": "",
+        "value": "async",
+        "width": 384,
+        "padding": 12,
+        "gap": 8,
+        "radius": 14,
+        "duration": 300,
+        "dotDuration": 200,
+        "accent": "#1d1d1d",
+        "darkAccent": "#ededed",
+        "disabled": false,
+        "options": [
+          {
+            "value": "focused",
+            "label": "Focused review",
+            "description": "One reviewer at a time."
+          },
+          {
+            "value": "open",
+            "label": "Open review",
+            "description": "Everyone can comment together."
+          },
+          {
+            "value": "async",
+            "label": "Async review",
+            "description": "Reviewers leave notes when they can."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 @font-face { font-family:LibraryPixelSerif;src:url("../../../../assets/fonts/source-serif-4-latin-variable.woff2") format("woff2");font-weight:200 900;font-display:swap; }
 .library-pixel-word-swap {
-    --pixel-word-swap-size:32px;--pixel-word-swap-text:#0e0e0e;
+    --pixel-word-swap-size:32px;--pixel-word-swap-text:#18181c;
     box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:100%;min-width:0;padding:12px min(24px,4%);
 }
-.library-pixel-word-swap[data-appearance=dark] { --pixel-word-swap-text:#f4f4f5; }
+.library-pixel-word-swap[data-appearance=dark] { --pixel-word-swap-text:#ffffff; }
 .library-pixel-word-swap-title {
     position:relative;display:block;width:min(960px,100%);margin:0;padding:0;border:0;border-radius:4px;
     background:transparent;color:var(--pixel-word-swap-text);text-align:center;

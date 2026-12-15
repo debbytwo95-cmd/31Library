@@ -21,7 +21,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Roll Links" category="文字" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="滚动链接工作台">
+      <section class="workspace" aria-label="滚动链接工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -61,7 +61,8 @@ useStudioRuntime([
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>鼠标悬停、Tab 聚焦触发上滚，移出或失焦回滚；Enter、空格及点击可重新播放。触屏轻触播放一次后回到静止，取消手势立即复位。默认不自动演示；开启“减少动态效果”时直接更新高亮与字层，不播放位移。窄容器按最长一行缩小字号，菜单行数较多时演示区自然增高。</p>
         <p>将交付结构放入已有页面，引入一次隔离样式和脚本，再调用 <code>LibraryRollLinks.mount(root, config)</code>；支持 <code>update(config)</code>、<code>reset()</code>、<code>inspect()</code>、<code>destroy()</code> 与多实例独立使用。更新参数会清除临时状态，移除容器前请销毁。示例使用按钮展示交互，激活时派发 <code>roll-links:activate</code> 事件（含 index 和 word），可在自己的页面中绑定路由或导航行为。</p>
-        <p>原生 HTML、CSS 与 JavaScript，无第三方运行库；Vue 3 + Vite 负责工作台挂载。预览使用仓库 Inter Semibold，交付内嵌相同字体及许可，中文采用系统回退。参考为用户提供的 DesignBookmark Roll Links 源码，默认文字与弹簧刚度／阻尼保持参考值。</p>
+        <p>原生 HTML、CSS 与 JavaScript，无第三方运行库；Vue 3 + Vite 负责工作台挂载。预览使用仓库 Inter Semibold，交付内嵌相同字体及许可，中文采用系统回退。默认文字与弹簧刚度／阻尼可在调试面板中调整。</p>
+        <p hidden data-reference-source>原生 HTML、CSS 与 JavaScript，无第三方运行库；Vue 3 + Vite 负责工作台挂载。预览使用仓库 Inter Semibold，交付内嵌相同字体及许可，中文采用系统回退。参考为用户提供的 DesignBookmark Roll Links 源码，默认文字与弹簧刚度／阻尼保持参考值。</p>
       </section>
     </main>
   </div>

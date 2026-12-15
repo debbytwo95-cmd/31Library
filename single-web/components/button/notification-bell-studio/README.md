@@ -2,7 +2,7 @@
 
 分类：组件 / 按钮。参考为用户贴入的 uibrik Notification Bell 源码，来源：https://uibrik.com/components/notification-bell。原站在本次读取时不可访问；时序取自源码，并非观察实时预览。
 
-接入现有 Vue 3 + Vite 的公共工作台。预览、封面与代码交付共用 `effect.js` 和 `button.css`；独立组件为原生 DOM / Web Animations，无第三方运行依赖。未引入参考的 React、Tailwind、Motion 或 NumberFlow。数字使用逐位滚动；按用户本次要求，图标区域放大、数字缩小；角标使用 Inter 11px/600、行高 1、字距 −0.02em，角标最小 18px。默认数量 3，max=99，soft/md，红色 #dc2626，非圆点，点击清零。
+接入现有 Vue 3 + Vite 的公共工作台。预览、封面与代码交付共用 `effect.js` 和 `button.css`；独立组件为原生 DOM / Web Animations，无第三方运行依赖。未引入参考的 React、Tailwind、Motion 或 NumberFlow。数字使用逐位滚动；按用户本次要求，图标区域放大、数字缩小；角标使用 Inter 11px/600、行高 1、字距 −0.02em，角标最小 18px。默认数量 3，max=99，soft/md，红色 #d92d20，非圆点，点击清零。
 
 新增数量触发 650ms 衰减摆动 [0,14,−10,6,−3,0]°，铃舌延后 40ms 横移，左右声波 600ms 裁切揭示后消失。角标 350ms 跳起 3px，变化数字 450ms 上卷。清零时角标 300ms 缩小下落，铃身延迟 160ms 点头，轮廓微光延迟 140ms 增亮再恢复。初始与闲置无动画，封面只响应真实移入，移出回到默认状态。
 

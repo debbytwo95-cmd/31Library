@@ -1,0 +1,5427 @@
+{
+  "base": "http://127.0.0.1:8080/",
+  "pages": [
+    {
+      "entry": "index.html",
+      "checked": 55,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": null,
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      },
+      "states": []
+    },
+    {
+      "entry": "single-web/components/index.html",
+      "checked": 55,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": null,
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      },
+      "states": []
+    },
+    {
+      "entry": "single-web/components/slider/slider-studio/index.html",
+      "checked": 235,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 235,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 235,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 240,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 257,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/input/radio-group-studio/index.html",
+      "checked": 214,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 214,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 214,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 219,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 236,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/navigation/pagination-studio/index.html",
+      "checked": 160,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 160,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 160,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 165,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/navigation/collapsing-breadcrumb-studio/index.html",
+      "checked": 124,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 124,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 124,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 129,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/input/type-fighter-studio/index.html",
+      "checked": 157,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 157,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 157,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 162,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/input/tag-input-studio/index.html",
+      "checked": 169,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 169,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 169,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 174,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/input/combobox-studio/index.html",
+      "checked": 157,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 157,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 157,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 162,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/input/amount-pad-studio/index.html",
+      "checked": 149,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 149,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 149,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 154,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/notification-bell-studio/index.html",
+      "checked": 119,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 119,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 119,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 124,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 141,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/background/data-mosaic-studio/index.html",
+      "checked": 410,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 410,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 410,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "code",
+          "checked": 414,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 432,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/blocks/section-transition/gradient-section-studio/index.html",
+      "checked": 206,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 206,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 206,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 211,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 228,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/background/heater-logo-studio/index.html",
+      "checked": 267,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 267,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 267,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "code",
+          "checked": 271,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 289,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/gallery/hanging-carousel-studio/index.html",
+      "checked": 256,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 256,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 256,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 261,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/card/lenticular-card-studio/index.html",
+      "checked": 206,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 206,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 206,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 211,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/input/price-switch-studio/index.html",
+      "checked": 226,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 226,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 226,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 231,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 248,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/shader-button-studio/index.html",
+      "checked": 261,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 261,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 261,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 266,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 283,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/pixel-button-studio/index.html",
+      "checked": 192,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 192,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 192,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 197,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 214,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/tactical-button-studio/index.html",
+      "checked": 153,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 153,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 153,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 158,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 175,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/gallery/arc-ring-gallery-studio/index.html",
+      "checked": 206,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 206,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 206,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 211,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/gallery/waveflow-carousel-studio/index.html",
+      "checked": 236,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 236,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 236,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 241,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/plucked-underline-studio/index.html",
+      "checked": 170,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 170,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 170,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 175,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/roll-links-studio/index.html",
+      "checked": 177,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 177,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 177,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 182,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/odometer-studio/index.html",
+      "checked": 176,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 176,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 176,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 181,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/input/color-picker-studio/index.html",
+      "checked": 139,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 139,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 139,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 144,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 161,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/background/sequin-orrery-studio/index.html",
+      "checked": 584,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 584,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 584,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "code",
+          "checked": 588,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 606,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/background/light-bloom-studio/index.html",
+      "checked": 239,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 239,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 239,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "code",
+          "checked": 243,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 261,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/background/data-pixel-arc-studio/index.html",
+      "checked": 221,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      },
+      "states": [
+        {
+          "name": "code",
+          "checked": 228,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 243,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/smoky-text-studio/index.html",
+      "checked": 162,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 162,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 162,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 184,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/line-rise-studio/index.html",
+      "checked": 149,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 149,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 149,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 154,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/fade-left-to-right-studio/index.html",
+      "checked": 134,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 134,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 134,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 139,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/download-button-studio/index.html",
+      "checked": 154,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 154,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 154,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 159,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 176,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/card/lanyard-badge-studio/index.html",
+      "checked": 303,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 303,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 303,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 308,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 325,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/dot-button-studio/index.html",
+      "checked": 143,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 143,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 143,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 148,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 165,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/motion-lab/brand-signals/index.html",
+      "checked": 126,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 126,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 126,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 130,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/gallery/fan-gallery-studio/index.html",
+      "checked": 341,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 341,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 341,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 346,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/gallery/depth-field-studio/index.html",
+      "checked": 292,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 292,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 292,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 297,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 314,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/gallery/elliptical-gallery-studio/index.html",
+      "checked": 200,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 200,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 200,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 205,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/pixel-word-swap-studio/index.html",
+      "checked": 162,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 162,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 162,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/gallery/orbit-gallery-studio/index.html",
+      "checked": 182,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 182,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 182,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 187,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/motion-lab/trail-logo/index.html",
+      "checked": 219,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "code",
+          "checked": 226,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 241,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/motion-lab/spectral-logo/index.html",
+      "checked": 132,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 132,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 132,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 136,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 154,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/motion-lab/sand-gather/index.html",
+      "checked": 239,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 239,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 239,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 243,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 261,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/direction-aware-selection-studio/index.html",
+      "checked": 167,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 172,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 189,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/blur-reveal-studio/index.html",
+      "checked": 150,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 150,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 150,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 155,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/goo-morph-studio/index.html",
+      "checked": 167,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 172,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/weight-wave-studio/index.html",
+      "checked": 191,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 191,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 191,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 196,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/text/word-roll-studio/index.html",
+      "checked": 167,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 172,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/copy-button-studio/index.html",
+      "checked": 127,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 127,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 127,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 132,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/slider/scrubber-studio/index.html",
+      "checked": 160,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 160,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 160,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 165,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/tabs/tab-pill-studio/index.html",
+      "checked": 146,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 146,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 146,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 151,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/hold-button-studio/index.html",
+      "checked": 129,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 129,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 129,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 134,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/background/halftone-horizon-studio/index.html",
+      "checked": 308,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      },
+      "states": [
+        {
+          "name": "code",
+          "checked": 314,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 330,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/curve-fill-button-studio/index.html",
+      "checked": 134,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 134,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 134,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 139,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 156,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/icon-button-studio/index.html",
+      "checked": 167,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 167,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 172,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/button/magnetic-button-studio/index.html",
+      "checked": 163,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "dark-preview",
+          "checked": 163,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "light-preview",
+          "checked": 163,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "code",
+          "checked": 168,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            },
+            "selected": {
+              "bg": "rgb(255, 255, 255)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/motion-lab/earth-replica/dist/index.html",
+      "checked": 54,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": null,
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "code",
+          "checked": 61,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": null,
+            "switch": null,
+            "selected": null,
+            "fullscreen": null
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/background/ascii-field/index.html",
+      "checked": 257,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      },
+      "states": [
+        {
+          "name": "code",
+          "checked": 263,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 279,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/background/glyph-corona-studio/index.html",
+      "checked": 219,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      },
+      "states": [
+        {
+          "name": "code",
+          "checked": 226,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 241,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/components/background/ascii-media-studio/index.html",
+      "checked": 214,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      },
+      "states": [
+        {
+          "name": "code",
+          "checked": 221,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 236,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": {
+              "bg": "rgb(238, 238, 240)",
+              "color": "rgb(123, 123, 130)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "single-web/motion-lab/fluid-glow/index.html",
+      "checked": 192,
+      "issues": [],
+      "semanticFailures": [],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      },
+      "states": [
+        {
+          "name": "code",
+          "checked": 199,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": null
+          }
+        },
+        {
+          "name": "color-panel",
+          "checked": 214,
+          "issues": [],
+          "semanticFailures": [],
+          "chrome": {
+            "panel": {
+              "bg": "rgb(247, 247, 248)",
+              "color": "rgb(24, 24, 28)"
+            },
+            "switch": null,
+            "selected": null,
+            "fullscreen": null
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "failures": []
+}

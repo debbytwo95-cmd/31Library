@@ -1,8 +1,8 @@
 /* Icons are the unchanged shared assets/icons resources. */
 .library-copy-command {
-    --copy-fill: rgba(23,24,26,.07);
-    --copy-text: #17181a;
-    --copy-green: #15803d;
+    --copy-fill: rgba(24,24,28,.07);
+    --copy-text: #18181c;
+    --copy-green: #067647;
     box-sizing: border-box;
     position: relative;
     display: inline-flex;

@@ -19,7 +19,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Glyph Corona" category="背景" /></header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace lab-workspace" data-category="background" aria-label="字符光冕工作台">
+      <section class="workspace lab-workspace" data-category="background" aria-label="字符光冕工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="dark">
@@ -45,7 +45,7 @@ useStudioRuntime([
           <div class="range-control"><label for="speed">流转速度<output id="speed-value" for="speed"></output></label><input id="speed" type="range" min="0.2" max="3" step="0.1" value="1"></div>
           <div class="toggle-row"><label for="interactive">指针交互</label><input id="interactive" type="checkbox" checked></div>
           <div class="range-control"><label for="phrase">漂浮短语<span>大写字母、数字与 @.+#*&lt;&gt;[]=_-/|\: ，最多 32 字</span></label><input id="phrase" type="text" maxlength="32" spellcheck="false" autocomplete="off" value="31LIBRARY  LIGHT FIELD  "></div>
-          <div class="range-control"><label for="background">背景色</label><input id="background" type="color" value="#000000"></div>
+          <div class="range-control"><label for="background">背景色</label><input id="background" type="color" value="#18181c"></div>
           <div class="range-control"><label for="ink">字符色</label><input id="ink" type="color" value="#ffffff"></div>
         </SettingsPanel>
       </section>

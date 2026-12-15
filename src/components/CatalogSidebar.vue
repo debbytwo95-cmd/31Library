@@ -1,19 +1,23 @@
 <script setup>
+import { ref } from 'vue';
 import LibraryIcon from './LibraryIcon.vue';
+import { useCategoryHighlight } from '../composables/useCategoryHighlight.js';
 
-defineProps({
+const props = defineProps({
   heading: { type: String, required: true },
   categories: { type: Array, required: true },
   category: { type: String, required: true },
   entries: { type: Array, required: true }
 });
 const emit = defineEmits(['select']);
+const list = ref(), highlight = ref();
+const feedback = useCategoryHighlight(list, highlight, () => props.category, () => props.categories);
 </script>
 
 <template>
   <aside class="catalog-sidebar" aria-label="资源分类">
     <div class="category-heading"><LibraryIcon name="chevron-down" /><span class="category-heading-label">{{ heading }}</span></div>
-    <div id="categories"><button v-for="item in categories" :key="item.id" class="category" :class="{ active: category === item.id }" :data-category="item.id" :aria-pressed="category === item.id" @click="emit('select', item.id)"><span>{{ item.label }}</span><span class="count">{{ entries.filter(entry => item.id === 'all' || entry.category === item.id).length }}</span></button></div>
+    <div id="categories" ref="list" @pointerover="feedback.pointer" @pointermove="feedback.pointer" @pointerleave="feedback.leave" @pointercancel="feedback.settle" @focusin="feedback.focus" @focusout="feedback.focusout"><span ref="highlight" class="category-highlight" aria-hidden="true"></span><button v-for="item in categories" :key="item.id" class="category" :class="{ active: category === item.id }" :data-category="item.id" :aria-pressed="category === item.id" @click="emit('select', item.id)"><span>{{ item.label }}</span><span class="count">{{ entries.filter(entry => item.id === 'all' || entry.category === item.id).length }}</span></button></div>
   </aside>
 </template>
 
@@ -46,6 +50,7 @@ const emit = defineEmits(['select']);
     align-items: center;
     gap: var(--library-space-1);
     position: relative;
+    z-index: 1;
     margin-left: var(--library-space-4);
     width: calc(100% - var(--library-space-4));
     min-height: var(--library-control-md);
@@ -70,13 +75,23 @@ const emit = defineEmits(['select']);
 }
 
 .category.active {
-    background: var(--library-bg-surface);
     color: var(--library-text-primary);
 }
 
 .category.active::before { background: var(--library-border-strong); }
-.category:hover:not(.active):not(:disabled) { background: var(--library-bg-subtle); }
+.category:is(:hover, :focus-visible):not(:disabled) { color: var(--library-text-primary); }
 .category:disabled { opacity: .45; cursor: not-allowed; }
+
+#categories { position: relative; }
+.category-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: var(--library-radius-sm);
+    background: var(--library-bg-surface);
+    pointer-events: none;
+    opacity: 0;
+}
 
 .count {
     background: var(--library-bg-subtle);

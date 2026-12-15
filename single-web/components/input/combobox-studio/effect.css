@@ -1,10 +1,10 @@
 .library-combobox {
     --combobox-bg:#ffffff;
-    --combobox-fg:#171717;
-    --combobox-muted:#f5f5f5;
-    --combobox-muted-fg:#737373;
-    --combobox-border:#e5e5e5;
-    --combobox-ring:#a3a3a3;
+    --combobox-fg:#18181c;
+    --combobox-muted:#eeeef0;
+    --combobox-muted-fg:#5c5c66;
+    --combobox-border:#e2e2e6;
+    --combobox-ring:#18181c;
     --combobox-shadow:0 12px 32px -8px rgb(0 0 0 / .18),0 2px 6px rgb(0 0 0 / .06);
     position:relative;
     width:var(--combobox-width,320px);
@@ -17,12 +17,12 @@
     -webkit-tap-highlight-color:transparent;
 }
 .library-combobox[data-appearance=dark] {
-    --combobox-bg:#0a0a0a;
-    --combobox-fg:#fafafa;
-    --combobox-muted:#262626;
-    --combobox-muted-fg:#a1a1a1;
-    --combobox-border:#2e2e2e;
-    --combobox-ring:#737373;
+    --combobox-bg:#18181c;
+    --combobox-fg:#ffffff;
+    --combobox-muted:#232328;
+    --combobox-muted-fg:#9999a4;
+    --combobox-border:#5c5c66;
+    --combobox-ring:#ffffff;
     --combobox-shadow:0 12px 32px -8px rgb(0 0 0 / .6);
 }
 .library-combobox * { box-sizing:border-box; }

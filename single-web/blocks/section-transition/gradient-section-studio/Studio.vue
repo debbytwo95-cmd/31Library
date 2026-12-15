@@ -48,8 +48,8 @@ useStudioRuntime([{ src:'effect.js' }, { src:'../../../../assets/copy-springs.js
           <article><div class="principle-top">03 / REST</div><h3>长尾慢慢回收</h3><p>末段先保留被拉长的宽弧，再柔和变浅、展平。尾弧与上沿独立缓慢回收，避免突然缩尖或提前退走；收稳后停止绘制，重置立即恢复首节。</p></article>
         </div>
       </section>
-      <section class="integration-notes"><h2>参考与接入</h2>
-        <p>参考 Julian Fella 的 <a href="https://visualexplorer.app/p/one-of-my-favorite-animations-from-our-new-annnima-6c7ef6" target="_blank" rel="noopener">Gradient Section Transition</a> 循环视频，独立实现可见的曲面、绿色柔光与明暗转场。视频无法确认原始触发方式，本站采用真实滚动驱动，不继承循环演示，未使用原始源码。</p>
+      <section class="integration-notes"><h2>使用与接入</h2>
+        <p hidden data-reference-source>参考 Julian Fella 的 <a href="https://visualexplorer.app/p/one-of-my-favorite-animations-from-our-new-annnima-6c7ef6" target="_blank" rel="noopener">Gradient Section Transition</a> 循环视频，独立实现可见的曲面、绿色柔光与明暗转场。视频无法确认原始触发方式，本站采用真实滚动驱动，不继承循环演示，未使用原始源码。</p>
         <p>基于 Vue 3 + Vite 工作台，预览、封面与交付共用独立 Canvas 2D 运行时，无新增依赖、图片或图标。标题使用系统 Georgia 衬线字体，辅助文字内嵌 Inter 与许可。深色主题切换工作台底色，区块配色由三个颜色参数控制。</p>
         <p>放置带 <code>library-gradient-section</code> 类的容器，引入样式和脚本后调用 <code>LibraryGradientSection.mount(root, config)</code>。可通过 <code>update()</code>、<code>reset()</code>、<code>go(true|false)</code> 和 <code>destroy()</code> 控制实例。多实例独立，重复挂载自动清理；销毁释放滚动监听、尺寸观察及待绘制帧。交付 HTML 可离线运行。</p>
       </section>

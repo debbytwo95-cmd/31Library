@@ -64,7 +64,7 @@
                     html:'<div class="library-line-rise" data-appearance="' + appearance + '"><button class="library-line-rise-trigger" type="button" aria-label="重新播放逐行上升"><span class="library-line-rise-content" aria-hidden="true"></span></button></div>',
                     css:font.replaceAll('LibraryButtonInter','LibraryLineRiseInter') + '\n' + styles.replaceAll('Inter,','LibraryLineRiseInter,Inter,'),
                     js:effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-line-rise").forEach(root => LibraryLineRise.mount(root, config));\n})();',
-                    background:appearance === 'dark' ? '#171717' : '#f7f7f8'
+                    background:appearance === 'dark' ? '#18181c' : '#f7f7f8'
                 };
             },
             prompt() {

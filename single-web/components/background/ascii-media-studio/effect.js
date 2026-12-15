@@ -1,6 +1,6 @@
 /* ASCII media renderer shared by preview, cover and delivery. Self-contained: no outer references. */
 window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
-  const defaults = { source: '', video: '', style: 'blocks', characters: ' .:-=+*#%@', cell: 12, fit: 'contain', zoom: 1, offsetX: 0, offsetY: 0, auto: true, polarity: 'auto', bgRemoval: .5, gain: 1.5, play: true, interactive: true, radius: 90, ink: '#111111', background: '#ffffff' };
+  const defaults = { source: '', video: '', style: 'blocks', characters: ' .:-=+*#%@', cell: 12, fit: 'contain', zoom: 1, offsetX: 0, offsetY: 0, auto: true, polarity: 'auto', bgRemoval: .5, gain: 1.5, play: true, interactive: true, radius: 90, ink: '#18181c', background: '#ffffff' };
   root.libraryComponent?.destroy?.();
   const config = { ...defaults, ...initial, source: '', video: '' };
   const canvas = root.querySelector('canvas') || root.appendChild(document.createElement('canvas'));

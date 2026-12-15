@@ -11,7 +11,7 @@
 ```js
 const runtime = LibraryDownloadButton.mount(root, {
   label: 'Download', doneLabel: 'Open', size: 'md',
-  duration: 2.8, resetAfter: 3, successColor: '#16a34a',
+  duration: 2.8, resetAfter: 3, successColor: '#067647',
   progress: null,
   onDownload() {}, onCancel() {}, onOpen() {}, onComplete() {}
 });

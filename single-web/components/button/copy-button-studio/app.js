@@ -74,7 +74,7 @@
                     html: clone.outerHTML,
                     css: font.replaceAll('LibraryButtonInter', 'LibraryCopyInter') + '\n' + css,
                     js: springs + '\n' + effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-copy-command").forEach(root => {\n  root.libraryComponent?.destroy();\n  root.libraryComponent = LibraryCopyButton.mount(root, config);\n });\n})();',
-                    background: appearance === 'dark' ? '#171717' : '#f7f7f8'
+                    background: appearance === 'dark' ? '#18181c' : '#f7f7f8'
                 };
             },
             prompt() {

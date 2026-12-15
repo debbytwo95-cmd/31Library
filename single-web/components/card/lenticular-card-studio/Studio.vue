@@ -60,7 +60,8 @@ useStudioRuntime([
         <h2>使用与接入</h2>
         <p>鼠标移动倾斜；触屏在卡片内拖动，松手或取消后回正；Tab 聚焦后用方向键调整，Home／Escape 回正，失焦后复位。减少动态效果时不旋转、不回弹，仍可直接换图。无自动演示。卡片宽度随容器与演示区可用高度收缩，比例固定为 0.72。</p>
         <p>引入隔离 CSS 与 effect.js，放置 <code>.library-lenticular</code> 容器并调用 <code>LibraryLenticular.mount(root, { images: [左图, 中图, 右图], ...config })</code>。实例提供 <code>update()</code>、<code>reset()</code>、<code>inspect()</code>、<code>destroy()</code>；移除前销毁，重复挂载自动清理旧实例。无第三方运行依赖，代码文档内嵌实际图片和 Inter 字体许可，可离线接入。</p>
-        <p>参考 Kites Motion 收录的 danqi（@ohhdanqi）柱镜人像卡片视频与六帧图，以 CSS 分层和弹簧适配 Vue 3 + Vite；未取得原始源码或人像连续帧。演示采用仓库现有花卉图片，图片版权归原作者，对外使用请确认授权或替换。</p>
+        <p>使用 CSS 分层和弹簧运行时，接入 Vue 3 + Vite。演示采用仓库现有花卉图片，图片版权归权利人，对外使用请确认授权或替换。</p>
+        <p hidden data-reference-source>参考 Kites Motion 收录的 danqi（@ohhdanqi）柱镜人像卡片视频与六帧图，以 CSS 分层和弹簧适配 Vue 3 + Vite；未取得原始源码或人像连续帧。演示采用仓库现有花卉图片，图片版权归原作者，对外使用请确认授权或替换。</p>
       </section>
     </main>
   </div>

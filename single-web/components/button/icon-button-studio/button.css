@@ -7,10 +7,10 @@
     --icon-button-travel: 40px;
     --icon-button-cover: 150%;
     --icon-button-icon-center: 28px;
-    --icon-button-base: #18181b;
+    --icon-button-base: #18181c;
     --icon-button-ink: #fff;
     --icon-button-fill: #fff;
-    --icon-button-fill-ink: #18181b;
+    --icon-button-fill-ink: #18181c;
     position: relative;
     isolation: isolate;
     display: inline-flex;
@@ -34,8 +34,8 @@
 
 .library-icon-button[data-appearance=dark] {
     --icon-button-base: #fff;
-    --icon-button-ink: #18181b;
-    --icon-button-fill: #18181b;
+    --icon-button-ink: #18181c;
+    --icon-button-fill: #18181c;
     --icon-button-fill-ink: #fff
 }
 

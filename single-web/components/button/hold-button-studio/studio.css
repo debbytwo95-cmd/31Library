@@ -5,7 +5,7 @@
 .field { display:grid;place-items:center; }
 .field .library-hold-button { flex:none; }
 .stage[data-theme=light] { --stage-bg:#fff; }
-.stage[data-theme=dark] { --stage-bg:#171717;--stage-muted:#9a9a9a;--stage-inverse:#fff; }
+.stage[data-theme=dark] { --stage-bg:#18181c;--stage-muted:#9999a4;--stage-inverse:#fff; }
 .stage-themes { width:67px;height:37px; }
 .stage-themes button { min-width:0;display:grid;place-items:center;padding:0; }
 .settings { height:auto;min-height:0;padding-bottom:24px; }

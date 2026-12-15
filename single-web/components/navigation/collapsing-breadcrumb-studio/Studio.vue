@@ -14,7 +14,7 @@ useStudioRuntime([{src:'effect.js'},{src:'../../../../assets/studio-controls.js'
     <header class="topbar"><StudioBreadcrumbs title="Collapsing Breadcrumb" category="导航" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="workspace" aria-label="折叠面包屑工作台">
+        <section class="workspace" aria-label="折叠面包屑工作台" data-monochrome>
           <div class="demo-column">
             <StudioToolbar />
             <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -44,8 +44,10 @@ useStudioRuntime([{src:'effect.js'},{src:'../../../../assets/studio-controls.js'
         <h2>原理与使用说明</h2>
         <p>隐藏测量层读取每项自然宽度，从根节点之后依次折叠，优先保留当前位置附近的路径。悬停展开按钮 80ms 或点击／轻触展开，离开导航 320ms 后收拢。临界阻尼宽度弹簧保持反向时的速度，展开项按索引间隔 30ms 错峰，文字从 -6px 淡入；标签不会被横向压缩。</p>
         <p>展开后过长的路径可横向滚动，边缘渐隐提示剩余内容。键盘 Tab 进入展开按钮，Enter／空格展开并聚焦第一条隐藏链接；Escape、导航外点击、焦点移出或窗口失焦时收拢。触控取消清除待执行的悬停计时，不把原生滚动误判为关闭。减少动态效果时直接落定。演示链接使用页内锚点，接入时通过 items 的 href 提供实际地址。</p>
-        <p>按用户附件的 uibrik Collapsing Breadcrumb 源码适配 Vue 3 + Vite，独立运行时使用 DOM、ResizeObserver、Web Animations API 与解析临界阻尼弹簧，无额外运行依赖。分隔箭头复用 assets/icons/chevron-down.svg 并旋转；仓库暂无省略号图标，按规范保留 28px 可操作空位与可访问名称，待补充图标。</p>
-        <p>引入 effect.css 与 effect.js，调用 LibraryCollapsingBreadcrumb.mount(root, config)。items 支持 label、href 与公共图标 URL icon；expandOn、maxVisible、separator 与原参考含义一致，width 单位 px，duration 单位秒，label 为导航可访问名称。实例提供 update、getConfig、inspect、reset、destroy；Vue 在 onMounted 挂载、onBeforeUnmount 销毁。destroy 清理观察器、事件、定时器、动画及节点，可重挂载，多实例独立。代码文档内嵌相同实现、图标、Inter 字体及许可，当前参数和主题在读取资源前截取。</p>
+        <p>使用 Vue 3 + Vite 工作台，独立运行时采用 DOM、ResizeObserver、Web Animations API 与解析临界阻尼弹簧，无额外运行依赖。分隔箭头复用 <code>assets/icons/chevron-down.svg</code> 并旋转；图标资源缺失时保留 28px 可操作空位与可访问名称。</p>
+        <p hidden data-reference-source>按用户附件的 uibrik Collapsing Breadcrumb 源码适配 Vue 3 + Vite，独立运行时使用 DOM、ResizeObserver、Web Animations API 与解析临界阻尼弹簧，无额外运行依赖。分隔箭头复用 assets/icons/chevron-down.svg 并旋转；仓库暂无省略号图标，按规范保留 28px 可操作空位与可访问名称，待补充图标。</p>
+        <p>引入 <code>effect.css</code> 与 <code>effect.js</code>，调用 <code>LibraryCollapsingBreadcrumb.mount(root, config)</code>。items 支持 label、href 与公共图标 URL icon；expandOn 配置展开触发方式，maxVisible 设置可见项数，separator 设置分隔样式，width 单位 px，duration 单位秒，label 为导航可访问名称。实例提供 update、getConfig、inspect、reset、destroy；Vue 在 onMounted 挂载、onBeforeUnmount 销毁。destroy 清理观察器、事件、定时器、动画及节点，可重挂载，多实例独立。代码文档内嵌相同实现、图标、Inter 字体及许可，当前参数和主题在读取资源前截取。</p>
+        <p hidden data-reference-source>引入 effect.css 与 effect.js，调用 LibraryCollapsingBreadcrumb.mount(root, config)。items 支持 label、href 与公共图标 URL icon；expandOn、maxVisible、separator 与原参考含义一致，width 单位 px，duration 单位秒，label 为导航可访问名称。实例提供 update、getConfig、inspect、reset、destroy；Vue 在 onMounted 挂载、onBeforeUnmount 销毁。destroy 清理观察器、事件、定时器、动画及节点，可重挂载，多实例独立。代码文档内嵌相同实现、图标、Inter 字体及许可，当前参数和主题在读取资源前截取。</p>
       </section>
     </main>
   </div>

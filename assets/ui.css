@@ -240,6 +240,22 @@
     border-radius: var(--library-radius-2xl);
 }
 
+/* Keep the code surface inverse, with the same palette as the rest of the site. */
+.main-shell .code-panel {
+    background: var(--library-bg-inverse);
+    color: var(--library-text-on-inverse);
+}
+.main-shell :is(.code-heading, .code-bottom) {
+    color: var(--library-text-quaternary);
+    border-color: var(--library-text-secondary);
+}
+.main-shell .code-heading > span:first-child {
+    color: var(--library-text-on-inverse);
+}
+.main-shell .code-heading i {
+    background: var(--library-text-on-inverse);
+}
+
 .main-shell .stage[data-theme=light] {
     --stage-bg: var(--library-bg-surface);
 }

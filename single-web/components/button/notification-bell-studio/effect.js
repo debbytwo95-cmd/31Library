@@ -1,7 +1,7 @@
 /* Notification Bell: native, instance-scoped adaptation of the supplied uibrik source. */
 (() => {
     'use strict';
-    const defaults = Object.freeze({ count: 3, max: 99, color: '#dc2626', dot: false, variant: 'soft', size: 'md', clearOnClick: true });
+    const defaults = Object.freeze({ count: 3, max: 99, color: '#d92d20', dot: false, variant: 'soft', size: 'md', clearOnClick: true });
     const sizes = { sm: [40, 24], md: [46, 28], lg: [56, 32] };
     function prepareArtwork(svg) {
         if (!svg || svg.querySelector('[data-bell-body]')) return;

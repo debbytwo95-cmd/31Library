@@ -1,0 +1,131 @@
+{
+  "checks": [
+    "index.html: input category/search/filter, real cover hover, reset, cover/title navigation, return and refresh",
+    "single-web/components/index.html: input category/search/filter, real cover hover, reset, cover/title navigation, return and refresh",
+    "idle, straight selection glide intermediate/settled/reversal, continuous month strip/reversal, inert outgoing panes and constant six-week height",
+    "roving focus, keyboard skips blocked days/crosses months, week/month/year keys, Enter/Space, min/max boundaries and invalid drafts",
+    "Today selects only allowed day, current parameter/theme document and copied prompt, embedded font/icon/license, code/theme reset and fixed footer",
+    "delivered code offline, existing page style isolation, independent dual instances, controlled date/month rejection/acceptance, leap-year clamp, no available day, animated destroy/remount",
+    "390px layout, real touch tap/cancel, reduced-motion touch/mouse and direct month/selection placement",
+    "static repository subpath downloads Markdown"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": [
+    {
+      "phase": "initial",
+      "value": "2026-12-17",
+      "month": "2026-12-01",
+      "position": 24323,
+      "target": 24323,
+      "moving": false,
+      "panes": [
+        {
+          "month": 24323,
+          "state": [
+            4,
+            2,
+            1,
+            1
+          ],
+          "target": [
+            4,
+            2,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "selection-in-flight",
+      "value": "2026-12-29",
+      "month": "2026-12-01",
+      "position": 24323,
+      "target": 24323,
+      "moving": true,
+      "panes": [
+        {
+          "month": 24323,
+          "state": [
+            3.5653559702928925,
+            2.4346440297071075,
+            1,
+            1
+          ],
+          "target": [
+            2,
+            4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "selection-settled",
+      "value": "2026-12-29",
+      "month": "2026-12-01",
+      "position": 24323,
+      "target": 24323,
+      "moving": false,
+      "panes": [
+        {
+          "month": 24323,
+          "state": [
+            2,
+            4,
+            1,
+            1
+          ],
+          "target": [
+            2,
+            4,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "month-in-flight",
+      "value": "2026-12-31",
+      "month": "2027-01-01",
+      "position": 24323.217322014854,
+      "target": 24324,
+      "moving": true,
+      "panes": [
+        {
+          "month": 24323,
+          "state": [
+            4,
+            4,
+            1,
+            1
+          ],
+          "target": [
+            4,
+            4,
+            1,
+            1
+          ]
+        },
+        {
+          "month": 24324,
+          "state": [
+            4,
+            0,
+            1,
+            1
+          ],
+          "target": [
+            4,
+            0,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

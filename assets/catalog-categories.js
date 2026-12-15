@@ -13,6 +13,10 @@ window.LibraryCategories = [
     "label": "卡片"
   },
   {
+    "id": "chart",
+    "label": "图表"
+  },
+  {
     "id": "gallery",
     "label": "画廊"
   },

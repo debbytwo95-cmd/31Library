@@ -1,7 +1,7 @@
 /* Download Button: isolated native runtime, adapted from the supplied uibrik reference. */
 (() => {
     'use strict';
-    const defaults = Object.freeze({ label: 'Download', doneLabel: 'Open', duration: 2.8, resetAfter: 3, successColor: '#16a34a', size: 'md', progress: null });
+    const defaults = Object.freeze({ label: 'Download', doneLabel: 'Open', duration: 2.8, resetAfter: 3, successColor: '#067647', size: 'md', progress: null });
     const sizes = { sm: [32, 12, 15], md: [40, 15, 17], lg: [48, 18, 19] };
     const times = [0, .18, .42, .58, .84, 1], values = [0, .22, .46, .5, .84, 1];
     const clamp = (value, low, high) => Math.min(high, Math.max(low, value));

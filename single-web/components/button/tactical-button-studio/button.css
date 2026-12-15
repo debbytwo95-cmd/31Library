@@ -2,9 +2,9 @@
     --tactical-travel:4px;
     --tactical-duration:600ms;
     --tactical-delay:100ms;
-    --tactical-background:#18191b;
+    --tactical-background:#18181c;
     --tactical-foreground:#ffffff;
-    --tactical-corner-color:#b9bbc6;
+    --tactical-corner-color:#e2e2e6;
     --tactical-base:var(--tactical-background);
     --tactical-ink:var(--tactical-foreground);
     position:relative;
@@ -46,7 +46,7 @@
 .library-tactical-button[data-active] .library-tactical-corner { transform:translate(calc(var(--tactical-travel) * var(--tactical-x)),calc(var(--tactical-travel) * var(--tactical-y))); }
 .library-tactical-button[data-active] .library-tactical-background { inset:var(--tactical-travel);filter:blur(1px); }
 .library-tactical-button[data-active][data-size=large] .library-tactical-label { transform:scale(.95); }
-.library-tactical-button:focus-visible { outline:2px solid var(--tactical-corner-color);outline-offset:8px; }
+.library-tactical-button:focus-visible { outline:2px solid var(--tactical-base);outline-offset:8px; }
 .library-tactical-button:disabled { opacity:.5;cursor:default; }
 .library-tactical-button[data-instant] .library-tactical-corner,.library-tactical-button[data-instant] .library-tactical-background,.library-tactical-button[data-instant] .library-tactical-label { transition:none; }
 @media(prefers-reduced-motion:reduce) {

@@ -59,7 +59,8 @@ useStudioRuntime([
         <p>纯图片双排自动流动，不显示中央标题、说明或图片文字。正弦曲线与二次谐波叠加形成起伏；镜像模式将下排波形翻转，平行模式保持同向，错相模式将下排错开四分之一周期。图片到达边界后循环接续，播放速度以桌面基准 px/s 调节，可选同向或反向。</p>
         <p>鼠标或触屏水平拖拽任意一排，拖拽时暂停播放，松手惯性衰减后继续。纵向手势保留页面滚动，悬停或键盘聚焦轻微放大。左右方向键移动该排，Home 复位，Escape 停止当前运动；键盘操作时暂停，焦点离开后继续。取消、失焦、页面隐藏或离开视口会暂停，重新可见时恢复；重置后停在初态，可重新打开自动播放。系统减少动态效果时停止自动播放、惯性、平滑位移与缩放，保留直接拖拽和键盘操作。索引封面移入播放，移出复位。</p>
         <p>使用原生 HTML、CSS、JavaScript、requestAnimationFrame、ResizeObserver 与 IntersectionObserver，无第三方运行库；接入现有 Vue 3 + Vite 工作台。放入具有明确高度的 <code>.library-waveflow</code> 容器，引入 CSS 与 effect.js，调用 <code>LibraryWaveflow.mount(root, config, items)</code>。每项包含 <code>src</code> 和辅助技术可读的 <code>title</code>，画面不显示文字；提供 <code>update(config)</code>、<code>reset()</code>、<code>settle()</code>、<code>resume()</code>、<code>getConfig()</code> 与 <code>destroy()</code>，重复挂载先销毁旧实例，多实例独立。</p>
-        <p>封面、实时预览和交付使用相同运行时与仓库图片。代码文档附独立 HTML 示例，图片及 Inter 字体内嵌，附字体许可。重置恢复默认参数和初始位置，保留主题与页签。视觉参考为 <a href="https://www.framer.com/marketplace/components/waveflow-carousel/" target="_blank" rel="noreferrer">Interface Studio 的 Waveflow Carousel</a> 公开预览；本项目为独立实现，未使用付费组件源码。</p>
+        <p>封面、实时预览和交付使用相同运行时与仓库图片。代码文档附独立 HTML 示例，图片及 Inter 字体内嵌，附字体许可。重置恢复默认参数和初始位置，保留主题与页签。</p>
+        <p hidden data-reference-source>封面、实时预览和交付使用相同运行时与仓库图片。代码文档附独立 HTML 示例，图片及 Inter 字体内嵌，附字体许可。重置恢复默认参数和初始位置，保留主题与页签。视觉参考为 <a href="https://www.framer.com/marketplace/components/waveflow-carousel/" target="_blank" rel="noreferrer">Interface Studio 的 Waveflow Carousel</a> 公开预览；本项目为独立实现，未使用付费组件源码。</p>
       </section>
     </main>
   </div>

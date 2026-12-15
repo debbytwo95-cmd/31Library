@@ -42,12 +42,12 @@
                     html:'<div class="library-tag-input" data-appearance="' + appearance + '"></div>',
                     css:face + '\n' + css.replaceAll('Inter,"Noto Sans SC"','LibraryTagInputInter,Inter,"Noto Sans SC"'),
                     js:js + '\n(() => { const config = ' + JSON.stringify(current) + '; document.querySelectorAll(".library-tag-input").forEach(root => LibraryTagInput.mount(root,config)); })();',
-                    background:appearance === 'dark' ? '#171717' : '#ffffff'
+                    background:appearance === 'dark' ? '#18181c' : '#ffffff'
                 };
             },
             prompt() {
                 return '制作 Tag Input · 标签输入，参考 uibrik Tag Input 用户提供的源码与公开实时预览，适配现有项目。当前参数 ' + JSON.stringify(snapshot()) + '；主题 ' + root.dataset.appearance + '。'
-                    + '外框 6px 内边距、12px 圆角、1px 内描边，聚焦 #a3a3a3 描边与 3px 18% 光环；标签 28px 高、8px 圆角、6px 间距，文字 Inter 600 14px/20px，标签最多展示 16ch，过长省略，默认 Design/Motion/React。'
+            + '外框 6px 内边距、12px 圆角、1px 内描边，聚焦描边采用当前主题主文字色与 3px 18% 同色光环；标签 28px 高、8px 圆角、6px 间距，文字 Inter 600 14px/20px，标签最多展示 16ch，过长省略，默认 Design/Motion/React。'
                     + '透明输入框下方镜像绘制文字，Enter、delimiters 中的分隔符或失焦提交修剪后的非空文字；文字从镜像位置飞入新标签，底色从 .85 缩放并淡入，关闭按钮淡入。布局按 duration 秒无回弹弹簧移动，折行时外框高度同样缓动；删除项 160ms 缩小至 .8、淡出并模糊 2px，其他项立即补位。重复标签 300ms 在 0/-3/3/-2/0px 间轻推，ignoreCase 控制大小写去重。'
                     + '粘贴按换行、制表符及 delimiters 批量分割，最多 max 个，满额只读，调低上限不删除已有标签。空输入 Backspace 先选中最后标签、再次按下移除；← 在光标开头逐项选择，→ 后移并回到输入，Delete 移除，Escape 取消选择。点击或触摸关闭按钮移除并聚焦输入；输入法合成期间 Enter 不提交。禁用时整体 .5 透明度且忽略操作。placeholder 仅空列表显示，width 单位 px，label 为可访问名称。'
                     + '仅真实鼠标、键盘、触屏操作触发，不添加自动演示、模拟输入、虚拟光标或闲置循环；取消、失焦清除选择，减少动态效果时直接落定。原生 DOM/Web Animations API/ResizeObserver，无 React、Tailwind、Motion 依赖。样式全部隔离于 .library-tag-input。关闭图标仅使用 assets/icons/x-close.svg，离线交付内嵌它与 Inter 400/600 字体及 OFL 许可，缺失图标保留空位与可访问名称。'

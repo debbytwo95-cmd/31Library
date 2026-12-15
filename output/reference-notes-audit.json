@@ -1,0 +1,359 @@
+[
+  {
+    "id": 0,
+    "file": "single-web/blocks/section-transition/gradient-section-studio/Studio.vue",
+    "tag": "h2",
+    "text": "参考与接入",
+    "markup": "<h2>参考与接入</h2>"
+  },
+  {
+    "id": 1,
+    "file": "single-web/blocks/section-transition/gradient-section-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 Julian Fella 的 Gradient Section Transition 循环视频，独立实现可见的曲面、绿色柔光与明暗转场。视频无法确认原始触发方式，本站采用真实滚动驱动，不继承循环演示，未使用原始源码。",
+    "markup": "<p>参考 Julian Fella 的 <a href=\"https://visualexplorer.app/p/one-of-my-favorite-animations-from-our-new-annnima-6c7ef6\" target=\"_blank\" rel=\"noopener\">Gradient Section Transition</a> 循环视频，独立实现可见的曲面、绿色柔光与明暗转场。视频无法确认原始触发方式，本站采用真实滚动驱动，不继承循环演示，未使用原始源码。</p>"
+  },
+  {
+    "id": 2,
+    "file": "single-web/components/background/ascii-media-studio/Studio.vue",
+    "tag": "p",
+    "text": "字符样式提供点块（小点、双点与三档方块，对应参考画面）、圆点（九档半径）和自定义字符；自定义字符按每个字形实际落下的墨量排序，输入顺序不影响明暗。指针划过时，半径内的字符在约半秒内降档、散落并重新聚拢；触屏按住横向滑动同样生效，纵向滑动仍滚动页面。效果依赖指针位置，没有对应的键盘操作。",
+    "markup": "<p>字符样式提供点块（小点、双点与三档方块，对应参考画面）、圆点（九档半径）和自定义字符；自定义字符按每个字形实际落下的墨量排序，输入顺序不影响明暗。指针划过时，半径内的字符在约半秒内降档、散落并重新聚拢；触屏按住横向滑动同样生效，纵向滑动仍滚动页面。效果依赖指针位置，没有对应的键盘操作。</p>"
+  },
+  {
+    "id": 3,
+    "file": "single-web/components/background/data-mosaic-studio/Studio.vue",
+    "tag": "p",
+    "text": "效果依据 Unicorn Studio「Automations」模板的图层顺序重建，由下至上为 Noise Fill、Circle、Mondrian、Dither、Vignette、Blob Tracking 与 Outline，每层都是一次 WebGL2 全屏绘制，下一层读取上一层的结果。Noise Fill 使用三维 Perlin 噪声，Scale 534%、Skew 79%、Angle 90°、Threshold 90%，颜色在 #48c9fb 与黑色之间按余弦插值并经 S 形曲线压缩；Drift 27% 让采样空间沿旋转后的轴移动，画面因此持续向右流动。Mondrian 以 16 层不同尺寸、带偏移的像素网格对 UV 加权平均，把细噪声切成大小不一、共享边界的矩形，网格偏移随时间缓慢摆动。",
+    "markup": "<p>效果依据 Unicorn Studio「Automations」模板的图层顺序重建，由下至上为 Noise Fill、Circle、Mondrian、Dither、Vignette、Blob Tracking 与 Outline，每层都是一次 WebGL2 全屏绘制，下一层读取上一层的结果。Noise Fill 使用三维 Perlin 噪声，Scale 534%、Skew 79%、Angle 90°、Threshold 90%，颜色在 #48c9fb 与黑色之间按余弦插值并经 S 形曲线压缩；Drift 27% 让采样空间沿旋转后的轴移动，画面因此持续向右流动。Mondrian 以 16 层不同尺寸、带偏移的像素网格对 UV 加权平均，把细噪声切成大小不一、共享边界的矩形，网格偏移随时间缓慢摆动。</p>"
+  },
+  {
+    "id": 4,
+    "file": "single-web/components/background/data-pixel-arc-studio/Studio.vue",
+    "tag": "p",
+    "text": "根据用户提供的 Originkit Data Pixel Arc React / TypeScript 源码适配。保留 WebGL 片元着色器：以 |x| 的 1.8 次幂定义弧线，固定大小的方形像素留出间隙，亮度沿透明度变化；正弦与余弦波叠加亮度，指针探针局部提亮。默认构图沿用附件最终预设：位置 100%、下沉 0%、厚度 60%、衰减指数 6；弧形预设使用 40%、90%、35%、2.5。索引与详情统一采用深色背景，保留原始荧光配色；可通过背景色参数自定义颜色。",
+    "markup": "<p>根据用户提供的 Originkit Data Pixel Arc React / TypeScript 源码适配。保留 WebGL 片元着色器：以 |x| 的 1.8 次幂定义弧线，固定大小的方形像素留出间隙，亮度沿透明度变化；正弦与余弦波叠加亮度，指针探针局部提亮。默认构图沿用附件最终预设：位置 100%、下沉 0%、厚度 60%、衰减指数 6；弧形预设使用 40%、90%、35%、2.5。索引与详情统一采用深色背景，保留原始荧光配色；可通过背景色参数自定义颜色。</p>"
+  },
+  {
+    "id": 5,
+    "file": "single-web/components/background/halftone-horizon-studio/Studio.vue",
+    "tag": "p",
+    "text": "用 WebGL 片元着色器生成弧形亮度场，按固定间距采样圆形网点。暗部网点细小，接近地平线时逐渐变大并融入平滑渐变，固定的胶片颗粒让过渡更自然。支持四个方向、单色与六色渐变。依据 uibrik 的公开预览独立复刻，未使用其 Pro 源码。",
+    "markup": "<p>用 WebGL 片元着色器生成弧形亮度场，按固定间距采样圆形网点。暗部网点细小，接近地平线时逐渐变大并融入平滑渐变，固定的胶片颗粒让过渡更自然。支持四个方向、单色与六色渐变。依据 <a href=\"https://uibrik.com/components/halftone-horizon\" target=\"_blank\" rel=\"noreferrer\">uibrik 的公开预览</a>独立复刻，未使用其 Pro 源码。</p>"
+  },
+  {
+    "id": 6,
+    "file": "single-web/components/background/heater-logo-studio/Studio.vue",
+    "tag": "p",
+    "text": "已对照 Aryna Livadari 的 Unicorn Studio「Electric Heater Mark」图层控制项和片元着色器，采用原参考的 20 行、基准粗细 78%、渐变强度 77%、0° 竖向渐变、热光强度 60% 与光晕 78%。灯丝沿标志高度连续变细，间隙逐渐加宽；粗细与入场时序沿用参考公式，标志采用已确认的 31Library 站点图标，鼠标升温与输入映射为工作台适配。",
+    "markup": "<p>已对照 Aryna Livadari 的 Unicorn Studio「Electric Heater Mark」图层控制项和片元着色器，采用原参考的 20 行、基准粗细 78%、渐变强度 77%、0° 竖向渐变、热光强度 60% 与光晕 78%。灯丝沿标志高度连续变细，间隙逐渐加宽；粗细与入场时序沿用参考公式，标志采用已确认的 31Library 站点图标，鼠标升温与输入映射为工作台适配。</p>"
+  },
+  {
+    "id": 7,
+    "file": "single-web/components/background/heater-logo-studio/Studio.vue",
+    "tag": "p",
+    "text": "详情加载标志后播放一次 2560ms 入场，可点演示工具栏右侧的播放按钮，按当前参数从头重播。默认每节间隔约 62.53ms，先以目标宽度 14% 的暗红细丝点燃，在前 160ms 内短暂闪烁，再用 220ms 长到完整粗细；约 1.44 秒全部长齐，整体热光从约 0.49 秒起持续升温到 2.56 秒。顶部与底部行中心的灯丝分别占行距约 90.11% 和 30.13%，来自原参考粗细混合公式。光晕随整体热量平滑增强。原参考的闲置循环不继承，结束后静止。封面初始完整静止，真实移入播放入场，移出复位。触屏与键盘按住升温，松开或取消冷却；失焦、隐藏、重置清除动画，减少动态效果时直接显示完整标志。",
+    "markup": "<p>详情加载标志后播放一次 2560ms 入场，可点演示工具栏右侧的播放按钮，按当前参数从头重播。默认每节间隔约 62.53ms，先以目标宽度 14% 的暗红细丝点燃，在前 160ms 内短暂闪烁，再用 220ms 长到完整粗细；约 1.44 秒全部长齐，整体热光从约 0.49 秒起持续升温到 2.56 秒。顶部与底部行中心的灯丝分别占行距约 90.11% 和 30.13%，来自原参考粗细混合公式。光晕随整体热量平滑增强。原参考的闲置循环不继承，结束后静止。封面初始完整静止，真实移入播放入场，移出复位。触屏与键盘按住升温，松开或取消冷却；失焦、隐藏、重置清除动画，减少动态效果时直接显示完整标志。</p>"
+  },
+  {
+    "id": 8,
+    "file": "single-web/components/background/heater-logo-studio/Studio.vue",
+    "tag": "p",
+    "text": "光晕投影按原参考分三层计算：以 6 个方向、两圈半径采样标志轮廓，得到红橙色辉光；向左右各采样 6 次，形成横向拖光，默认长度控制值 38%；背后叠加 #1a0402 暗红环境投光，宽、高扩散尺度分别为标志的 1.25 倍和 2.25 倍。三层随整体升温曲线增强，保留轮廓外扩散与内部镂空的映光，不做逐行硬裁切。辉光、拖光和环境投光可分别调节，封面、预览与导出共用同一着色器。",
+    "markup": "<p>光晕投影按原参考分三层计算：以 6 个方向、两圈半径采样标志轮廓，得到红橙色辉光；向左右各采样 6 次，形成横向拖光，默认长度控制值 38%；背后叠加 <code>#1a0402</code> 暗红环境投光，宽、高扩散尺度分别为标志的 1.25 倍和 2.25 倍。三层随整体升温曲线增强，保留轮廓外扩散与内部镂空的映光，不做逐行硬裁切。辉光、拖光和环境投光可分别调节，封面、预览与导出共用同一着色器。</p>"
+  },
+  {
+    "id": 9,
+    "file": "single-web/components/background/light-bloom-studio/Studio.vue",
+    "tag": "p",
+    "text": "根据用户提供的 Originkit Light Bloom React / TypeScript 源码适配，保留原 WebGL 片元着色器：光源位于所选边缘之外，以指数距离衰减形成光晕，通过两层一维噪声调制光束；基础色过渡到高光色，叠加静态颗粒与暗角。默认使用参考中的深色黑底，浅色模式可切换为白色背景；其余默认参数沿用参考。未附公开来源链接。",
+    "markup": "<p>根据用户提供的 Originkit Light Bloom React / TypeScript 源码适配，保留原 WebGL 片元着色器：光源位于所选边缘之外，以指数距离衰减形成光晕，通过两层一维噪声调制光束；基础色过渡到高光色，叠加静态颗粒与暗角。默认使用参考中的深色黑底，浅色模式可切换为白色背景；其余默认参数沿用参考。未附公开来源链接。</p>"
+  },
+  {
+    "id": 10,
+    "file": "single-web/components/background/sequin-orrery-studio/Studio.vue",
+    "tag": "p",
+    "text": "根据用户提供的 Originkit Sequin Orrery React / TypeScript 源码适配。保留 WebGL2 / GLSL ES 3.00 着色器、58 个色带采样点、环表、透视雅可比光珠形状与八层散景；默认构图采用参考属性控件中的数值，浅色背景符合索引规范，深色可切回参考的海军蓝底。未附原始截图与公开来源链接，复刻依据为源码。",
+    "markup": "<p>根据用户提供的 Originkit Sequin Orrery React / TypeScript 源码适配。保留 WebGL2 / GLSL ES 3.00 着色器、58 个色带采样点、环表、透视雅可比光珠形状与八层散景；默认构图采用参考属性控件中的数值，浅色背景符合索引规范，深色可切回参考的海军蓝底。未附原始截图与公开来源链接，复刻依据为源码。</p>"
+  },
+  {
+    "id": 11,
+    "file": "single-web/components/button/download-button-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 uibrik 的用户提供源码，转为仓库独立运行时；下载与勾选使用共享图标，整枚下载图标下落，勾选采用遮罩揭示。按钮文字按仓库统一为 Inter Semibold 15px。交付内嵌同一图标和字体及字体许可，无外部运行依赖。",
+    "markup": "<p>参考 uibrik 的用户提供源码，转为仓库独立运行时；下载与勾选使用共享图标，整枚下载图标下落，勾选采用遮罩揭示。按钮文字按仓库统一为 Inter Semibold 15px。交付内嵌同一图标和字体及字体许可，无外部运行依赖。</p>"
+  },
+  {
+    "id": 12,
+    "file": "single-web/components/button/notification-bell-studio/Studio.vue",
+    "tag": "p",
+    "text": "根据用户提供的 uibrik Notification Bell 源码适配为 Vue 工作台与独立 DOM 运行时，不使用 React、Tailwind 或 NumberFlow。铃铛使用你提供的共享图标 bell-ringing-02.svg，按用户要求转回中心线描边，描边宽度为 1.5，铃身、铃舌与声波独立分组；声波以裁切揭示，已读时轮廓微光替代参考的内部填充。角标按本次要求缩小为 Inter 11px／600，代码文档内嵌原图标、字体及许可。",
+    "markup": "<p>根据用户提供的 uibrik Notification Bell 源码适配为 Vue 工作台与独立 DOM 运行时，不使用 React、Tailwind 或 NumberFlow。铃铛使用你提供的共享图标 bell-ringing-02.svg，按用户要求转回中心线描边，描边宽度为 1.5，铃身、铃舌与声波独立分组；声波以裁切揭示，已读时轮廓微光替代参考的内部填充。角标按本次要求缩小为 Inter 11px／600，代码文档内嵌原图标、字体及许可。</p>"
+  },
+  {
+    "id": 13,
+    "file": "single-web/components/button/pixel-button-studio/Studio.vue",
+    "tag": "p",
+    "text": "依据 Framer Pixel Button 公开预览独立实现。Canvas 方形像素从指针进入点径向显现，点击从落点产生涟漪，文字保留暗色光晕。描边光线持续循环；像素支持悬停显现与始终显示两种模式。悬停模式移出收回，始终显示模式保留像素闪烁。Tab 聚焦从中心显现，Enter／空格激活；触屏按下显现、松开收回，取消与窗口失焦清除状态。减少动态效果时直接显示静态像素，无闪烁、涟漪或缩放。",
+    "markup": "<p>依据 Framer Pixel Button 公开预览独立实现。Canvas 方形像素从指针进入点径向显现，点击从落点产生涟漪，文字保留暗色光晕。描边光线持续循环；像素支持悬停显现与始终显示两种模式。悬停模式移出收回，始终显示模式保留像素闪烁。Tab 聚焦从中心显现，Enter／空格激活；触屏按下显现、松开收回，取消与窗口失焦清除状态。减少动态效果时直接显示静态像素，无闪烁、涟漪或缩放。</p>"
+  },
+  {
+    "id": 14,
+    "file": "single-web/components/button/shader-button-studio/Studio.vue",
+    "tag": "p",
+    "text": "保留参考 Liquid Gradient 的种子旋转、多层正弦扰动、OKLCH 色彩插值及细腻抖动，以 WebGL 2 实时绘制四级黄绿色渐变。",
+    "markup": "<p>保留参考 Liquid Gradient 的种子旋转、多层正弦扰动、OKLCH 色彩插值及细腻抖动，以 WebGL 2 实时绘制四级黄绿色渐变。</p>"
+  },
+  {
+    "id": 15,
+    "file": "single-web/components/button/shader-button-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 Shouvik Biswas 的 Framer Shader Button，适配 Vue 3 + Vite 与独立 DOM 运行时。引入样式与脚本，为每个 button 调用 LibraryShaderButton.mount(button, config)，支持 update(config)、reset()、setPaused(boolean)、destroy()。业务动作监听原生 click；Enter／空格激活，触屏按住收暗、松手恢复亮度。按用户要求保留参考的默认持续流动，文字统一 Inter 15px / 600。右箭头直接使用公共 assets/icons/arrow-right.svg，20px 大小，继承文字颜色。不依赖 React、Framer 或外部网络，交付内嵌 GLSL、同一份箭头、Inter 字体与许可，可离线运行；浏览器需要 WebGL 2，不支持时保留静态深绿按钮。销毁释放事件、观察器、动画及 GPU 资源。",
+    "markup": "<p>参考 Shouvik Biswas 的 Framer Shader Button，适配 Vue 3 + Vite 与独立 DOM 运行时。引入样式与脚本，为每个 button 调用 <code>LibraryShaderButton.mount(button, config)</code>，支持 <code>update(config)</code>、<code>reset()</code>、<code>setPaused(boolean)</code>、<code>destroy()</code>。业务动作监听原生 click；Enter／空格激活，触屏按住收暗、松手恢复亮度。按用户要求保留参考的默认持续流动，文字统一 Inter 15px / 600。右箭头直接使用公共 assets/icons/arrow-right.svg，20px 大小，继承文字颜色。不依赖 React、Framer 或外部网络，交付内嵌 GLSL、同一份箭头、Inter 字体与许可，可离线运行；浏览器需要 WebGL 2，不支持时保留静态深绿按钮。销毁释放事件、观察器、动画及 GPU 资源。</p>"
+  },
+  {
+    "id": 16,
+    "file": "single-web/components/button/tactical-button-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 Till Janek 的 Framer Tactical Button 源码，适配为原生 CSS 与 JavaScript，并接入 Vue 3 + Vite 工作台。引入交付样式与脚本后，每个实例调用 LibraryTacticalButton.mount(button, config)，支持 update(config)、reset()、destroy()。业务动作监听原生 click；Tab 聚焦展开，Enter／空格激活，触屏按压展开。减少动态效果时关闭乱码、位移、缩放与模糊，保留透明度反馈。四角为组件边框结构，无图片或图标依赖；交付内嵌 Inter 字体与许可，示例可离线运行。",
+    "markup": "<p>参考 Till Janek 的 Framer Tactical Button 源码，适配为原生 CSS 与 JavaScript，并接入 Vue 3 + Vite 工作台。引入交付样式与脚本后，每个实例调用 <code>LibraryTacticalButton.mount(button, config)</code>，支持 <code>update(config)</code>、<code>reset()</code>、<code>destroy()</code>。业务动作监听原生 click；Tab 聚焦展开，Enter／空格激活，触屏按压展开。减少动态效果时关闭乱码、位移、缩放与模糊，保留透明度反馈。四角为组件边框结构，无图片或图标依赖；交付内嵌 Inter 字体与许可，示例可离线运行。</p>"
+  },
+  {
+    "id": 17,
+    "file": "single-web/components/card/lenticular-card-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 Kites Motion 收录的 danqi（@ohhdanqi）柱镜人像卡片视频与六帧图，以 CSS 分层和弹簧适配 Vue 3 + Vite；未取得原始源码或人像连续帧。演示采用仓库现有花卉图片，图片版权归原作者，对外使用请确认授权或替换。",
+    "markup": "<p>参考 Kites Motion 收录的 danqi（@ohhdanqi）柱镜人像卡片视频与六帧图，以 CSS 分层和弹簧适配 Vue 3 + Vite；未取得原始源码或人像连续帧。演示采用仓库现有花卉图片，图片版权归原作者，对外使用请确认授权或替换。</p>"
+  },
+  {
+    "id": 18,
+    "file": "single-web/components/gallery/arc-ring-gallery-studio/Studio.vue",
+    "tag": "p",
+    "text": "16 张横向图片以 22.5° 间隔围成圆环，画面裁切出上方弧线，图片随圆环一起转动。不包含参考页的标题、按钮和图片文字。悬停随真实指针轻微转动，移出收回；鼠标或触屏横向拖拽，拖拽时暂停自动播放，松手后惯性衰减并恢复自动流转；滚轮转动、左右方向键步进、Home 回初态、Escape 停止。触屏保留纵向页面滚动。默认自动转动 4°/s，可调速度或关闭；键盘操作暂停至焦点离开。取消、失焦、隐藏、离开视口或切换代码时暂停，返回预览或重新可见时恢复。减少动态效果时停止自动播放、惯性和悬停偏移，保留直接操作。",
+    "markup": "<p>16 张横向图片以 22.5° 间隔围成圆环，画面裁切出上方弧线，图片随圆环一起转动。不包含参考页的标题、按钮和图片文字。悬停随真实指针轻微转动，移出收回；鼠标或触屏横向拖拽，拖拽时暂停自动播放，松手后惯性衰减并恢复自动流转；滚轮转动、左右方向键步进、Home 回初态、Escape 停止。触屏保留纵向页面滚动。默认自动转动 4°/s，可调速度或关闭；键盘操作暂停至焦点离开。取消、失焦、隐藏、离开视口或切换代码时暂停，返回预览或重新可见时恢复。减少动态效果时停止自动播放、惯性和悬停偏移，保留直接操作。</p>"
+  },
+  {
+    "id": 19,
+    "file": "single-web/components/gallery/arc-ring-gallery-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 Details MCP 页面及用户截图，独立实现圆环排布。原页持续转动和滚动推动已观察；按用户要求启用默认自动播放。新增拖拽、键盘和触屏操作为本项目适配。",
+    "markup": "<p>参考 <a href=\"https://www.details.so/mcp\" target=\"_blank\" rel=\"noreferrer\">Details MCP</a> 页面及用户截图，独立实现圆环排布。原页持续转动和滚动推动已观察；按用户要求启用默认自动播放。新增拖拽、键盘和触屏操作为本项目适配。</p>"
+  },
+  {
+    "id": 20,
+    "file": "single-web/components/gallery/elliptical-gallery-studio/Studio.vue",
+    "tag": "p",
+    "text": "画布沿用原站 1440×900 视口比例。轨道中心、上下留白、纵向半径和图片宽度按画布高度换算，横向半径取宽度的 44%（最多 700px）。图片默认宽度为画布高度的 20%，比原站的 13.9% 更大；调到 13.9% 时，图片大小和间距与原站一致。窄竖屏画布（如手机）按原站手机版：取 10 张图片，横向半径为宽度的 105%，两侧超出画布，画布至少 840px 高。",
+    "markup": "<p>画布沿用原站 1440×900 视口比例。轨道中心、上下留白、纵向半径和图片宽度按画布高度换算，横向半径取宽度的 44%（最多 700px）。图片默认宽度为画布高度的 20%，比原站的 13.9% 更大；调到 13.9% 时，图片大小和间距与原站一致。窄竖屏画布（如手机）按原站手机版：取 10 张图片，横向半径为宽度的 105%，两侧超出画布，画布至少 840px 高。</p>"
+  },
+  {
+    "id": 21,
+    "file": "single-web/components/gallery/elliptical-gallery-studio/Studio.vue",
+    "tag": "p",
+    "text": "原生 HTML、CSS、JavaScript、ResizeObserver 与 IntersectionObserver，无第三方运行库。示例图片存放在仓库 assets/images/，可供其他项目复用；代码文档与下载示例以 data URI 内嵌同一组图片，同步当前参数、方向及主题，下载 HTML 可直接打开。示例图片仅作界面演示，版权归原作者，正式使用前请替换或确认授权。",
+    "markup": "<p>原生 HTML、CSS、JavaScript、ResizeObserver 与 IntersectionObserver，无第三方运行库。示例图片存放在仓库 <code>assets/images/</code>，可供其他项目复用；代码文档与下载示例以 data URI 内嵌同一组图片，同步当前参数、方向及主题，下载 HTML 可直接打开。示例图片仅作界面演示，版权归原作者，正式使用前请替换或确认授权。</p>"
+  },
+  {
+    "id": 22,
+    "file": "single-web/components/gallery/elliptical-gallery-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考来源：Melius 首页图片环绕。轨道比例、透视、速度、开场旋入、悬停减速放大与拖拽惯性按原站脚本复刻，沿用本次会话已要求的自动播放。",
+    "markup": "<p>参考来源：<a href=\"https://www.melius.com/?ref=minimal.gallery\" target=\"_blank\" rel=\"noreferrer\">Melius 首页图片环绕</a>。轨道比例、透视、速度、开场旋入、悬停减速放大与拖拽惯性按原站脚本复刻，沿用本次会话已要求的自动播放。</p>"
+  },
+  {
+    "id": 23,
+    "file": "single-web/components/gallery/hanging-carousel-studio/Studio.vue",
+    "tag": "p",
+    "text": "封面、实时预览和交付使用相同运行时与仓库图片；代码文档附独立 HTML 示例，图片及 Inter 字体内嵌，附字体许可。重置恢复默认参数并回到首项，保留主题与页签。动效参考 Yousuf Soomro 发布的作品集录屏；本项目为独立实现，项目名称与图片使用仓库示例内容，未复刻原视频的加载计数与圆环开场。",
+    "markup": "<p>封面、实时预览和交付使用相同运行时与仓库图片；代码文档附独立 HTML 示例，图片及 Inter 字体内嵌，附字体许可。重置恢复默认参数并回到首项，保留主题与页签。动效参考 <a href=\"https://x.com/YousufSoomroDev/status/2088657289410687111\" target=\"_blank\" rel=\"noreferrer\">Yousuf Soomro 发布的作品集录屏</a>；本项目为独立实现，项目名称与图片使用仓库示例内容，未复刻原视频的加载计数与圆环开场。</p>"
+  },
+  {
+    "id": 24,
+    "file": "single-web/components/gallery/waveflow-carousel-studio/Studio.vue",
+    "tag": "p",
+    "text": "封面、实时预览和交付使用相同运行时与仓库图片。代码文档附独立 HTML 示例，图片及 Inter 字体内嵌，附字体许可。重置恢复默认参数和初始位置，保留主题与页签。视觉参考为 Interface Studio 的 Waveflow Carousel 公开预览；本项目为独立实现，未使用付费组件源码。",
+    "markup": "<p>封面、实时预览和交付使用相同运行时与仓库图片。代码文档附独立 HTML 示例，图片及 Inter 字体内嵌，附字体许可。重置恢复默认参数和初始位置，保留主题与页签。视觉参考为 <a href=\"https://www.framer.com/marketplace/components/waveflow-carousel/\" target=\"_blank\" rel=\"noreferrer\">Interface Studio 的 Waveflow Carousel</a> 公开预览；本项目为独立实现，未使用付费组件源码。</p>"
+  },
+  {
+    "id": 25,
+    "file": "single-web/components/input/amount-pad-studio/Studio.vue",
+    "tag": "p",
+    "text": "根据用户提供的 uibrik React 源码适配 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。原站暂不可访问，未核对实时预览；运动阶段及默认参数依据附件。封面只聚焦真实输入，移出复位，不模拟键入。代码文档内嵌 Inter 字体与许可，同页多实例独立。",
+    "markup": "<p>根据用户提供的 uibrik React 源码适配 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。原站暂不可访问，未核对实时预览；运动阶段及默认参数依据附件。封面只聚焦真实输入，移出复位，不模拟键入。代码文档内嵌 Inter 字体与许可，同页多实例独立。</p>"
+  },
+  {
+    "id": 26,
+    "file": "single-web/components/input/color-picker-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 Arc UI Color picker，将 React 与 Motion 的运动机制适配为 Vue 3 + Vite 外框、独立 DOM 与物理弹簧运行时。使用仓库 check.svg 与 plus-03.svg；添加按钮显示十字图标，取色操作保留文字。导出内嵌 Inter 字体、许可与图标，无需外部运行库或网络资源。",
+    "markup": "<p>参考 <a href=\"https://uiarc.dev/components/color-picker\" target=\"_blank\" rel=\"noreferrer\">Arc UI Color picker</a>，将 React 与 Motion 的运动机制适配为 Vue 3 + Vite 外框、独立 DOM 与物理弹簧运行时。使用仓库 check.svg 与 plus-03.svg；添加按钮显示十字图标，取色操作保留文字。导出内嵌 Inter 字体、许可与图标，无需外部运行库或网络资源。</p>"
+  },
+  {
+    "id": 27,
+    "file": "single-web/components/input/combobox-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 uibrik Combobox（Pro）公开实时预览，源码未公开；依据实际交互、DOM 结构与逐帧取样的运动曲线独立实现，适配 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。Geist 字体按仓库规范改用 Inter 400／600。封面移入时聚焦并展开，真实点击可选择，移出复位；无自动演示或模拟输入。",
+    "markup": "<p>参考 uibrik Combobox（Pro）公开实时预览，源码未公开；依据实际交互、DOM 结构与逐帧取样的运动曲线独立实现，适配 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。Geist 字体按仓库规范改用 Inter 400／600。封面移入时聚焦并展开，真实点击可选择，移出复位；无自动演示或模拟输入。</p>"
+  },
+  {
+    "id": 28,
+    "file": "single-web/components/input/price-switch-studio/Studio.vue",
+    "tag": "p",
+    "text": "基于参考公开 Framer 模块中的三个布局状态适配为原生 DOM 弹簧，不依赖 React 或 Framer；独立代码内嵌 Inter 与 OFL 许可，可离线接入。宽度随容器收缩，长文案单行省略，完整方案由可访问名称提供。",
+    "markup": "<p>基于参考公开 Framer 模块中的三个布局状态适配为原生 DOM 弹簧，不依赖 React 或 Framer；独立代码内嵌 Inter 与 OFL 许可，可离线接入。宽度随容器收缩，长文案单行省略，完整方案由可访问名称提供。</p>"
+  },
+  {
+    "id": 29,
+    "file": "single-web/components/input/radio-group-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 Arc UI 的 Radio Group 公开源码，适配为 Vue 3 工作台和独立原生 DOM 运行时，无第三方运行依赖。保留默认 Review mode 的三组选项；Inter 使用仓库 400／600 字重。单选标记属于控件本体，无图片和图标依赖，无自动演示。",
+    "markup": "<p>参考 Arc UI 的 Radio Group 公开源码，适配为 Vue 3 工作台和独立原生 DOM 运行时，无第三方运行依赖。保留默认 Review mode 的三组选项；Inter 使用仓库 400／600 字重。单选标记属于控件本体，无图片和图标依赖，无自动演示。</p>"
+  },
+  {
+    "id": 30,
+    "file": "single-web/components/input/tag-input-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考用户提供的 uibrik Tag Input 源码与公开实时预览，适配 Vue 3 + Vite，独立运行时使用原生 DOM、Web Animations API 与 ResizeObserver，无 React、Tailwind 或 Motion 运行依赖。保留镜像文字、无回弹布局、缩小退出与重复轻推，字体按仓库规范使用 Inter 400／600。关闭图标使用公共 assets/icons/x-close.svg，缺失时保留可点击空位及可访问名称。无自动输入、自动演示或闲置循环，系统减少动态效果时直接落定。",
+    "markup": "<p>参考用户提供的 uibrik Tag Input 源码与公开实时预览，适配 Vue 3 + Vite，独立运行时使用原生 DOM、Web Animations API 与 ResizeObserver，无 React、Tailwind 或 Motion 运行依赖。保留镜像文字、无回弹布局、缩小退出与重复轻推，字体按仓库规范使用 Inter 400／600。关闭图标使用公共 assets/icons/x-close.svg，缺失时保留可点击空位及可访问名称。无自动输入、自动演示或闲置循环，系统减少动态效果时直接落定。</p>"
+  },
+  {
+    "id": 31,
+    "file": "single-web/components/input/type-fighter-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考 uibrik Type Fighter 公开演示与参数说明独立实现，未获取 Pro 源码。工作台使用 Vue 3 + Vite，效果使用原生 DOM、SVG 路径与 requestAnimationFrame，无 React、Tailwind 或 Motion 依赖。手写字形是重新绘制的近似，不保证与原站逐笔一致。交付内嵌 Inter 400/600 字体与许可；中文与未覆盖字形使用目标系统字体。",
+    "markup": "<p>参考 uibrik Type Fighter 公开演示与参数说明独立实现，未获取 Pro 源码。工作台使用 Vue 3 + Vite，效果使用原生 DOM、SVG 路径与 requestAnimationFrame，无 React、Tailwind 或 Motion 依赖。手写字形是重新绘制的近似，不保证与原站逐笔一致。交付内嵌 Inter 400/600 字体与许可；中文与未覆盖字形使用目标系统字体。</p>"
+  },
+  {
+    "id": 32,
+    "file": "single-web/components/navigation/collapsing-breadcrumb-studio/Studio.vue",
+    "tag": "p",
+    "text": "按用户附件的 uibrik Collapsing Breadcrumb 源码适配 Vue 3 + Vite，独立运行时使用 DOM、ResizeObserver、Web Animations API 与解析临界阻尼弹簧，无额外运行依赖。分隔箭头复用 assets/icons/chevron-down.svg 并旋转；仓库暂无省略号图标，按规范保留 28px 可操作空位与可访问名称，待补充图标。",
+    "markup": "<p>按用户附件的 uibrik Collapsing Breadcrumb 源码适配 Vue 3 + Vite，独立运行时使用 DOM、ResizeObserver、Web Animations API 与解析临界阻尼弹簧，无额外运行依赖。分隔箭头复用 assets/icons/chevron-down.svg 并旋转；仓库暂无省略号图标，按规范保留 28px 可操作空位与可访问名称，待补充图标。</p>"
+  },
+  {
+    "id": 33,
+    "file": "single-web/components/navigation/collapsing-breadcrumb-studio/Studio.vue",
+    "tag": "p",
+    "text": "引入 effect.css 与 effect.js，调用 LibraryCollapsingBreadcrumb.mount(root, config)。items 支持 label、href 与公共图标 URL icon；expandOn、maxVisible、separator 与原参考含义一致，width 单位 px，duration 单位秒，label 为导航可访问名称。实例提供 update、getConfig、inspect、reset、destroy；Vue 在 onMounted 挂载、onBeforeUnmount 销毁。destroy 清理观察器、事件、定时器、动画及节点，可重挂载，多实例独立。代码文档内嵌相同实现、图标、Inter 字体及许可，当前参数和主题在读取资源前截取。",
+    "markup": "<p>引入 effect.css 与 effect.js，调用 LibraryCollapsingBreadcrumb.mount(root, config)。items 支持 label、href 与公共图标 URL icon；expandOn、maxVisible、separator 与原参考含义一致，width 单位 px，duration 单位秒，label 为导航可访问名称。实例提供 update、getConfig、inspect、reset、destroy；Vue 在 onMounted 挂载、onBeforeUnmount 销毁。destroy 清理观察器、事件、定时器、动画及节点，可重挂载，多实例独立。代码文档内嵌相同实现、图标、Inter 字体及许可，当前参数和主题在读取资源前截取。</p>"
+  },
+  {
+    "id": 34,
+    "file": "single-web/components/navigation/pagination-studio/Studio.vue",
+    "tag": "p",
+    "text": "按用户提供的 uibrik Pagination 源码适配 Vue 3 + Vite，使用独立 DOM、ResizeObserver、Web Animations API 与临界阻尼弹簧。保持原参考的固定槽位算法：当前页及相邻页组成连续区间，在接近末尾时切换到首端边界页；切换总页数或槽位参数会重新布局。每个数字位置从右对齐，只有变化的位数滚动，向前翻页向上、向后翻页向下。页码宽度按总页数预留，翻页不改变整体宽度；跳页框主动展开时允许变宽。",
+    "markup": "<p>按用户提供的 uibrik Pagination 源码适配 Vue 3 + Vite，使用独立 DOM、ResizeObserver、Web Animations API 与临界阻尼弹簧。保持原参考的固定槽位算法：当前页及相邻页组成连续区间，在接近末尾时切换到首端边界页；切换总页数或槽位参数会重新布局。每个数字位置从右对齐，只有变化的位数滚动，向前翻页向上、向后翻页向下。页码宽度按总页数预留，翻页不改变整体宽度；跳页框主动展开时允许变宽。</p>"
+  },
+  {
+    "id": 35,
+    "file": "single-web/components/navigation/pagination-studio/Studio.vue",
+    "tag": "p",
+    "text": "点击页码、前后箭头或用 Tab、Enter／空格翻页。跳页按钮使用参考组件的 Tabler 三点图标，来自公共 assets/icons/dots.svg，并保留「Jump to a page」可访问名称；聚焦输入框后输入数字，Enter 或失焦提交，Escape 取消。跳页自动限制在 1 到总页数。触控支持轻触；触控取消、窗口失焦或隐藏页面会取消编辑并收敛动画。容器小于 352px 或放不下全部槽位时显示紧凑的「当前页 / 总页数」及前后箭头；减少动态效果时直接落定。无自动翻页或模拟操作。",
+    "markup": "<p>点击页码、前后箭头或用 Tab、Enter／空格翻页。跳页按钮使用参考组件的 Tabler 三点图标，来自公共 assets/icons/dots.svg，并保留「Jump to a page」可访问名称；聚焦输入框后输入数字，Enter 或失焦提交，Escape 取消。跳页自动限制在 1 到总页数。触控支持轻触；触控取消、窗口失焦或隐藏页面会取消编辑并收敛动画。容器小于 352px 或放不下全部槽位时显示紧凑的「当前页 / 总页数」及前后箭头；减少动态效果时直接落定。无自动翻页或模拟操作。</p>"
+  },
+  {
+    "id": 36,
+    "file": "single-web/components/slider/scrubber-studio/Studio.vue",
+    "tag": "p",
+    "text": "范围决定边界，步长决定精度；小数位只影响显示，刻度只提供视觉参考。",
+    "markup": "<p class=\"settings-intro\">范围决定边界，步长决定精度；小数位只影响显示，刻度只提供视觉参考。</p>"
+  },
+  {
+    "id": 37,
+    "file": "single-web/components/text/goo-morph-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考：DesignBookmark · Goo Morph（用户提供的参考源码）。按用户要求自动循环播放，并保留点击切换。",
+    "markup": "<p>参考：<a href=\"https://designbookmark.com/motion#db-goo-morph\" target=\"_blank\" rel=\"noreferrer\">DesignBookmark · Goo Morph</a>（用户提供的参考源码）。按用户要求自动循环播放，并保留点击切换。</p>"
+  },
+  {
+    "id": 38,
+    "file": "single-web/components/text/odometer-studio/Studio.vue",
+    "tag": "p",
+    "text": "原生 HTML、CSS 与 JavaScript 接入 Vue 3 + Vite 工作台，无新增第三方依赖。参考用户提供的 DesignBookmark Odometer 源码，按仓库规范移除自动增长；文字默认 32px，可调至 96px。组件本身无需图片或图标，下载内嵌仓库 Inter Semibold 字体及许可。",
+    "markup": "<p>原生 HTML、CSS 与 JavaScript 接入 Vue 3 + Vite 工作台，无新增第三方依赖。参考用户提供的 DesignBookmark Odometer 源码，按仓库规范移除自动增长；文字默认 32px，可调至 96px。组件本身无需图片或图标，下载内嵌仓库 Inter Semibold 字体及许可。</p>"
+  },
+  {
+    "id": 39,
+    "file": "single-web/components/text/pixel-word-swap-studio/Studio.vue",
+    "tag": "p",
+    "text": "将交付结构放入目标页面，引入一次样式和脚本，再调用 LibraryPixelWordSwap.mount(root, config)。传入 autoplay: false 可关闭自动轮换。返回 next()、play()、pause()、update(config)、reset()、refresh() 和 destroy()；支持多实例独立运行，移除实例前请销毁，以清理事件、观察器、计时器与动画帧。文字绘制在 Canvas 2D 上，按钮保留完整句子作为可访问名称。原生 HTML、CSS、JavaScript，无第三方运行库；标题使用仓库内 Source Serif 4（SIL OFL 1.1）替代原站商用字体，交付内嵌同一字体及许可。中文词组使用系统衬线字体回退。",
+    "markup": "<p>将交付结构放入目标页面，引入一次样式和脚本，再调用 <code>LibraryPixelWordSwap.mount(root, config)</code>。传入 <code>autoplay: false</code> 可关闭自动轮换。返回 <code>next()</code>、<code>play()</code>、<code>pause()</code>、<code>update(config)</code>、<code>reset()</code>、<code>refresh()</code> 和 <code>destroy()</code>；支持多实例独立运行，移除实例前请销毁，以清理事件、观察器、计时器与动画帧。文字绘制在 Canvas 2D 上，按钮保留完整句子作为可访问名称。原生 HTML、CSS、JavaScript，无第三方运行库；标题使用仓库内 Source Serif 4（SIL OFL 1.1）替代原站商用字体，交付内嵌同一字体及许可。中文词组使用系统衬线字体回退。</p>"
+  },
+  {
+    "id": 40,
+    "file": "single-web/components/text/plucked-underline-studio/Studio.vue",
+    "tag": "p",
+    "text": "参考来源：Microinteractions · Plucked underline。保留原站的宽度调音、固定路径与 CSS linear() 振荡、真实移动判定和触屏收起机制；按文字分类规范改为默认 32px 与 Inter Semibold。原生 HTML、CSS、JavaScript、SVG 无第三方运行库；工作台通过 Vue 3 + Vite 挂载。需要支持 CSS linear()、clip-path 与 ResizeObserver 的现代浏览器；交付内嵌相同字体及许可，可离线运行。",
+    "markup": "<p>参考来源：<a href=\"https://microinteractions.dev/plucked-underline/#implementation\" target=\"_blank\" rel=\"noreferrer\">Microinteractions · Plucked underline</a>。保留原站的宽度调音、固定路径与 CSS linear() 振荡、真实移动判定和触屏收起机制；按文字分类规范改为默认 32px 与 Inter Semibold。原生 HTML、CSS、JavaScript、SVG 无第三方运行库；工作台通过 Vue 3 + Vite 挂载。需要支持 CSS linear()、clip-path 与 ResizeObserver 的现代浏览器；交付内嵌相同字体及许可，可离线运行。</p>"
+  },
+  {
+    "id": 41,
+    "file": "single-web/components/text/roll-links-studio/Studio.vue",
+    "tag": "p",
+    "text": "原生 HTML、CSS 与 JavaScript，无第三方运行库；Vue 3 + Vite 负责工作台挂载。预览使用仓库 Inter Semibold，交付内嵌相同字体及许可，中文采用系统回退。参考为用户提供的 DesignBookmark Roll Links 源码，默认文字与弹簧刚度／阻尼保持参考值。",
+    "markup": "<p>原生 HTML、CSS 与 JavaScript，无第三方运行库；Vue 3 + Vite 负责工作台挂载。预览使用仓库 Inter Semibold，交付内嵌相同字体及许可，中文采用系统回退。参考为用户提供的 DesignBookmark Roll Links 源码，默认文字与弹簧刚度／阻尼保持参考值。</p>"
+  },
+  {
+    "id": 42,
+    "file": "single-web/motion-lab/brand-signals/Studio.vue",
+    "tag": "p",
+    "text": "三张卡片依次为 Formance（浅灰底、深灰竖线、蓝色检测框）、Xata（深靛蓝至蓝紫底、浅蓝竖线、洋红检测框）、Postqued（近黑底、红色竖线、白色检测框）。品牌图形只读取 assets/icons/ 中实际存在的 brand-formance.svg、brand-xata.svg、brand-postqued.svg（也可使用同名 PNG），保持原文件不变。缺少文件时，卡片保留图形空间并标注“图形待补充”，不绘制替代图形；补充文件后刷新即可采样。复制或下载时，已有图形以 data URI 内嵌。多个实例互不影响，可通过 root.libraryComponent.update({...}) 调参，update({ logos: { formance: url } }) 指定图形，reset() 恢复默认，移除前调用 destroy()。视觉参考：用户提供的 oguzyagizkara 视频（10.4 秒），复刻背景图形的竖线、扫描与检测动效，不含视频中的文字与品牌图形；属于根据画面建立的模型，不代表原作的技术实现。品牌名称与图形归各自权利人所有。",
+    "markup": "<p>三张卡片依次为 Formance（浅灰底、深灰竖线、蓝色检测框）、Xata（深靛蓝至蓝紫底、浅蓝竖线、洋红检测框）、Postqued（近黑底、红色竖线、白色检测框）。品牌图形只读取 <code>assets/icons/</code> 中实际存在的 <code>brand-formance.svg</code>、<code>brand-xata.svg</code>、<code>brand-postqued.svg</code>（也可使用同名 PNG），保持原文件不变。缺少文件时，卡片保留图形空间并标注“图形待补充”，不绘制替代图形；补充文件后刷新即可采样。复制或下载时，已有图形以 data URI 内嵌。多个实例互不影响，可通过 <code>root.libraryComponent.update({...})</code> 调参，<code>update({ logos: { formance: url } })</code> 指定图形，<code>reset()</code> 恢复默认，移除前调用 <code>destroy()</code>。视觉参考：用户提供的 oguzyagizkara 视频（10.4 秒），复刻背景图形的竖线、扫描与检测动效，不含视频中的文字与品牌图形；属于根据画面建立的模型，不代表原作的技术实现。品牌名称与图形归各自权利人所有。</p>"
+  },
+  {
+    "id": 43,
+    "file": "single-web/motion-lab/earth-replica/dist/Studio.vue",
+    "tag": "p",
+    "text": "视觉参考：connected.earth。Three.js 许可随源码包提供。",
+    "markup": "<p>视觉参考：<a href=\"https://www.connected.earth/\" target=\"_blank\" rel=\"noreferrer\">connected.earth</a>。<a href=\"./assets/THREE-LICENSE.txt\">Three.js 许可</a>随源码包提供。</p>"
+  },
+  {
+    "id": 44,
+    "file": "single-web/motion-lab/fluid-glow/Studio.vue",
+    "tag": "p",
+    "text": "播放按钮支持鼠标、触屏与键盘，Tab 聚焦、Enter／空格激活。减少动态效果时降低速度。视觉参考：uiuxarih 视频研究；这是根据画面建立的近似模型，不代表原作者的技术实现。",
+    "markup": "<p>播放按钮支持鼠标、触屏与键盘，Tab 聚焦、Enter／空格激活。减少动态效果时降低速度。视觉参考：uiuxarih 视频研究；这是根据画面建立的近似模型，不代表原作者的技术实现。</p>"
+  },
+  {
+    "id": 45,
+    "file": "single-web/motion-lab/fluid-glow/Studio.vue",
+    "tag": "details",
+    "text": "查看参考视频",
+    "markup": "<details class=\"integration-notes\"><summary>查看参考视频</summary><video src=\"uiuxarih.mp4\" controls playsinline preload=\"none\" style=\"display:block;width:100%;max-width:720px;margin-top:16px;border-radius:14px\" aria-label=\"uiuxarih 原始视觉参考\"></video></details>"
+  },
+  {
+    "id": 46,
+    "file": "single-web/motion-lab/fluid-glow/Studio.vue",
+    "tag": "summary",
+    "text": "查看参考视频",
+    "markup": "<summary>查看参考视频</summary>"
+  },
+  {
+    "id": 47,
+    "file": "single-web/motion-lab/sand-gather/Studio.vue",
+    "tag": "p",
+    "text": "视觉参考：Gather 聚 Lite（gather.be-of-dao.com）的点云成像、沙粒吹散与追踪读数。画面、标志与图形均为本仓库内容，代码独立实现，属于视觉近似复刻，不代表原作者的技术实现。",
+    "markup": "<p>视觉参考：Gather 聚 Lite（gather.be-of-dao.com）的点云成像、沙粒吹散与追踪读数。画面、标志与图形均为本仓库内容，代码独立实现，属于视觉近似复刻，不代表原作者的技术实现。</p>"
+  },
+  {
+    "id": 48,
+    "file": "single-web/motion-lab/spectral-logo/Studio.vue",
+    "tag": "p",
+    "text": "先把 31Library 字标转为有符号距离场，再由 WebGL 在 56 个深度切片中叠加波动、轮廓光和柔光，形成蓝色体积拖影。黑色字面保持清晰，细线框跟随字形边界。原始视频为视觉参考，效果由代码实时生成，不使用视频或逐帧图片播放。",
+    "markup": "<p>先把 31Library 字标转为有符号距离场，再由 WebGL 在 56 个深度切片中叠加波动、轮廓光和柔光，形成蓝色体积拖影。黑色字面保持清晰，细线框跟随字形边界。原始视频为视觉参考，效果由代码实时生成，不使用视频或逐帧图片播放。</p>"
+  },
+  {
+    "id": 49,
+    "file": "single-web/motion-lab/spectral-logo/Studio.vue",
+    "tag": "p",
+    "text": "视觉参考：用户提供的 secondeight 视频（10.1 秒）。保留蓝色轮廓拖影与追踪框的视觉语言，将原字标替换为 31Library；属于视觉近似复刻，不代表原作者的技术实现。",
+    "markup": "<p>视觉参考：用户提供的 secondeight 视频（10.1 秒）。保留蓝色轮廓拖影与追踪框的视觉语言，将原字标替换为 31Library；属于视觉近似复刻，不代表原作者的技术实现。</p>"
+  },
+  {
+    "id": 50,
+    "file": "single-web/motion-lab/trail-logo/Studio.vue",
+    "tag": "p",
+    "text": "将文档中的组件代码放入页面，容器宽高决定画面尺寸；交付内嵌 Inter Semibold 与许可，标注字体使用系统等宽字体。多实例各自独立，通过 root.libraryComponent.update({...}) 更新参数，play(true|false) 播放或暂停，reset() 回到静止构图，移除前调用 destroy() 清理事件、观察器、动画帧与 WebGL 资源。视觉参考：secondeight_ 发布的 Sixfold 标志动效视频，标志已替换为 31Library；这是根据画面建立的模型，不代表原作者的技术实现。",
+    "markup": "<p>将文档中的组件代码放入页面，容器宽高决定画面尺寸；交付内嵌 Inter Semibold 与许可，标注字体使用系统等宽字体。多实例各自独立，通过 <code>root.libraryComponent.update({...})</code> 更新参数，<code>play(true|false)</code> 播放或暂停，<code>reset()</code> 回到静止构图，移除前调用 <code>destroy()</code> 清理事件、观察器、动画帧与 WebGL 资源。视觉参考：secondeight_ 发布的 Sixfold 标志动效视频，标志已替换为 31Library；这是根据画面建立的模型，不代表原作者的技术实现。</p>"
+  }
+]

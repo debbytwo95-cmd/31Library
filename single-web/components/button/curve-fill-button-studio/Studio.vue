@@ -33,7 +33,7 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section id="playground" class="workspace" aria-label="曲线填充按钮工作台">
+      <section id="playground" class="workspace" aria-label="曲线填充按钮工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -77,7 +77,7 @@ useStudioRuntime([
               <option value="power2.out">三次减速</option>
               <option value="power1.inOut">柔和进出</option>
             </select></div>
-          <label class="color-control" for="fillColor">填充颜色<input type="color" id="fillColor" value="#525252"></label>
+          <label class="color-control" for="fillColor">填充颜色<input type="color" id="fillColor" value="#232328"></label>
 
         </SettingsPanel>
       </section>
@@ -95,7 +95,8 @@ useStudioRuntime([
           <article>
             <div class="principle-top"><span>02 / CURVE</span></div>
             <h3>让边界带一点弧度</h3>
-            <p>SVG 二次贝塞尔曲线随路径推进，<br>沿用原版的曲率与减速节奏。</p>
+            <p>SVG 二次贝塞尔曲线随路径推进，呈现连续的曲率变化与减速节奏。</p>
+        <p hidden data-reference-source>SVG 二次贝塞尔曲线随路径推进，<br>沿用原版的曲率与减速节奏。</p>
           </article>
           <article>
             <div class="principle-top"><span>03 / RETURN</span></div>

@@ -1,0 +1,14 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("effect.css");
+.field { display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;padding:28px; }
+#calendar.library-calendar { max-height:none!important;height:max-content;transform:scale(var(--calendar-fit,1));transform-origin:center; }
+.stage[data-theme=light] { --stage-bg:#fff; }
+.stage[data-theme=dark] { --stage-bg:#18181c; }
+.settings-intro { margin:0 0 18px; }
+.main-shell .settings .library-property :is(input[type=date],input[type=month]) { box-sizing:border-box;flex:1;min-width:0;width:0;height:27px;min-height:27px;margin:0;padding:6px 8px;border:0;border-radius:var(--library-radius-xs);background:var(--library-property-fill);color:var(--library-property-value);font:400 12px/15px Inter,var(--library-font);text-align:right; }
+.main-shell .settings .library-property :is(input[type=date],input[type=month])::-webkit-calendar-picker-indicator { opacity:0; }
+.main-shell .settings .calendar-disabled-editor .library-property { display:flex;flex-direction:column;align-items:stretch;gap:8px; }
+.main-shell .settings #disabledDates { flex:none;width:100%;height:82px;min-height:82px;text-align:left;resize:vertical;line-height:1.6; }
+.calendar-disabled-editor p { font-size:11px;color:var(--describe);margin:8px 0 20px; }
+html[data-cover] .field { padding:12px 18px 40px; }
+@media(max-width:759px) { .field { padding:0; } .principle-grid { display:grid;grid-template-columns:1fr;gap:20px; } }

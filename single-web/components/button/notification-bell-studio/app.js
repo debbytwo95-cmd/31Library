@@ -66,7 +66,7 @@
                     html: '<div class="library-notification-bell" data-appearance="' + appearance + '">' + artwork + '</div>',
                     css: font.replaceAll('LibraryButtonInter', 'LibraryBellInter') + '\n' + styles.replaceAll('Inter,', 'LibraryBellInter,Inter,'),
                     js: effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-notification-bell").forEach(root => LibraryNotificationBell.mount(root, config));\n})();',
-                    background: appearance === 'dark' ? '#171717' : '#f7f7f8'
+                    background: appearance === 'dark' ? '#18181c' : '#f7f7f8'
                 };
             },
             prompt() {

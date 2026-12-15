@@ -6,7 +6,7 @@
 }
 .library-weight-wave {
     --weight-wave-size: 32px;
-    --weight-wave-color: #17181a;
+    --weight-wave-color: #18181c;
     display: grid;
     place-items: center;
     width: 100%;

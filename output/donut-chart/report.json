@@ -1,0 +1,356 @@
+{
+  "checks": [
+    "index.html: 图表分类/搜索/hover筛选、真实封面运动/复位、封面或标题跳转、返回和刷新",
+    "single-web/components/index.html: 图表分类/搜索/hover筛选、真实封面运动/复位、封面或标题跳转、返回和刷新",
+    "默认静止、归组、无描边圆角几何、真实hover抬起/复位、周期反向角度中间帧/速度/落定、显隐合拢重分配",
+    "环面固定、图例方向键/Home/End/Enter/Space/Escape、aria-pressed、无图例键盘路径、取消及失焦",
+    "只留一段与全环、非正数/空数据/无效草稿、文本转义、归组加入退出与收拢后清理",
+    "改参/主题/固定状态同步代码文档和真实剪贴板提示词、字体内嵌、固定底栏/10px、重置保留主题页签、来源隐藏",
+    "390px布局、独立离线交付、已有页面双实例、样式隔离、受控请求/拒绝/确认、动画中销毁及重挂载",
+    "真实触屏轻触/取消、鼠标和触屏减少动态效果直接落定",
+    "静态托管仓库子路径实际下载Markdown"
+  ],
+  "motion": [
+    {
+      "phase": "lift-during",
+      "selected": null,
+      "preview": "search",
+      "current": "search",
+      "hidden": [],
+      "total": 40610,
+      "moving": true,
+      "reduced": false,
+      "slices": [
+        {
+          "key": "search",
+          "label": "Search",
+          "value": 16840
+        },
+        {
+          "key": "direct",
+          "label": "Direct",
+          "value": 8120
+        },
+        {
+          "key": "newsletter",
+          "label": "Newsletter",
+          "value": 5260
+        },
+        {
+          "key": "referrals",
+          "label": "Referrals",
+          "value": 6430
+        },
+        {
+          "key": "social",
+          "label": "Social",
+          "value": 2910
+        },
+        {
+          "key": "__other",
+          "label": "Other",
+          "value": 1050,
+          "members": [
+            {
+              "key": "podcasts",
+              "label": "Podcasts",
+              "value": 640
+            },
+            {
+              "key": "partners",
+              "label": "Partners",
+              "value": 410
+            }
+          ]
+        }
+      ],
+      "arcs": [
+        {
+          "key": "search",
+          "start": 0,
+          "end": 0.4146761881310022,
+          "targetStart": 0,
+          "targetEnd": 0.4146761881310022,
+          "velocity": 0,
+          "lift": 0.3698681541581911
+        },
+        {
+          "key": "direct",
+          "start": 0.4146761881310022,
+          "end": 0.6146269391775425,
+          "targetStart": 0.4146761881310022,
+          "targetEnd": 0.6146269391775425,
+          "velocity": 0,
+          "lift": 0
+        },
+        {
+          "key": "newsletter",
+          "start": 0.6146269391775425,
+          "end": 0.744151686776656,
+          "targetStart": 0.6146269391775425,
+          "targetEnd": 0.744151686776656,
+          "velocity": 0,
+          "lift": 0
+        },
+        {
+          "key": "referrals",
+          "start": 0.744151686776656,
+          "end": 0.9024870721497168,
+          "targetStart": 0.744151686776656,
+          "targetEnd": 0.9024870721497168,
+          "velocity": 0,
+          "lift": 0
+        },
+        {
+          "key": "social",
+          "start": 0.9024870721497168,
+          "end": 0.974144299433637,
+          "targetStart": 0.9024870721497168,
+          "targetEnd": 0.974144299433637,
+          "velocity": 0,
+          "lift": 0
+        },
+        {
+          "key": "__other",
+          "start": 0.974144299433637,
+          "end": 1,
+          "targetStart": 0.974144299433637,
+          "targetEnd": 1,
+          "velocity": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "phase": "center-roll-during",
+      "opacity": 0.670029,
+      "transform": "translateY(0.16401em)"
+    },
+    {
+      "phase": "dataset-in-flight",
+      "selected": null,
+      "preview": null,
+      "current": null,
+      "hidden": [],
+      "total": 515520,
+      "moving": true,
+      "reduced": false,
+      "slices": [
+        {
+          "key": "search",
+          "label": "Search",
+          "value": 186420
+        },
+        {
+          "key": "direct",
+          "label": "Direct",
+          "value": 102300
+        },
+        {
+          "key": "newsletter",
+          "label": "Newsletter",
+          "value": 74300
+        },
+        {
+          "key": "referrals",
+          "label": "Referrals",
+          "value": 89500
+        },
+        {
+          "key": "social",
+          "label": "Social",
+          "value": 42800
+        },
+        {
+          "key": "__other",
+          "label": "Other",
+          "value": 20200,
+          "members": [
+            {
+              "key": "podcasts",
+              "label": "Podcasts",
+              "value": 12800
+            },
+            {
+              "key": "partners",
+              "label": "Partners",
+              "value": 7400
+            }
+          ]
+        }
+      ],
+      "arcs": [
+        {
+          "key": "search",
+          "start": 0,
+          "end": 0.4072206741458917,
+          "targetStart": 0,
+          "targetEnd": 0.3616154562383613,
+          "velocity": -0.189105839356706,
+          "lift": 0
+        },
+        {
+          "key": "direct",
+          "start": 0.4072206741458917,
+          "end": 0.606959208535154,
+          "targetStart": 0.3616154562383613,
+          "targetEnd": 0.5600558659217877,
+          "velocity": -0.1944886217081576,
+          "lift": 0
+        },
+        {
+          "key": "newsletter",
+          "start": 0.606959208535154,
+          "end": 0.7385356093309344,
+          "targetStart": 0.5600558659217877,
+          "targetEnd": 0.7041821849782743,
+          "velocity": -0.14244933902430035,
+          "lift": 0
+        },
+        {
+          "key": "referrals",
+          "start": 0.7385356093309344,
+          "end": 0.8990173726903221,
+          "targetStart": 0.7041821849782743,
+          "targetEnd": 0.8777932960893855,
+          "velocity": -0.08800740363370566,
+          "lift": 0
+        },
+        {
+          "key": "social",
+          "start": 0.8990173726903221,
+          "end": 0.972271589482984,
+          "targetStart": 0.8777932960893855,
+          "targetEnd": 0.9608162631905649,
+          "velocity": -0.047500465802514075,
+          "lift": 0
+        },
+        {
+          "key": "__other",
+          "start": 0.972271589482984,
+          "end": 1,
+          "targetStart": 0.9608162631905649,
+          "targetEnd": 1,
+          "velocity": 0,
+          "lift": 0
+        }
+      ]
+    },
+    {
+      "phase": "count-during",
+      "value": 172744
+    },
+    {
+      "phase": "dataset-settled",
+      "selected": null,
+      "preview": null,
+      "current": null,
+      "hidden": [],
+      "total": 40610,
+      "moving": false,
+      "reduced": false,
+      "slices": [
+        {
+          "key": "search",
+          "label": "Search",
+          "value": 16840
+        },
+        {
+          "key": "direct",
+          "label": "Direct",
+          "value": 8120
+        },
+        {
+          "key": "newsletter",
+          "label": "Newsletter",
+          "value": 5260
+        },
+        {
+          "key": "referrals",
+          "label": "Referrals",
+          "value": 6430
+        },
+        {
+          "key": "social",
+          "label": "Social",
+          "value": 2910
+        },
+        {
+          "key": "__other",
+          "label": "Other",
+          "value": 1050,
+          "members": [
+            {
+              "key": "podcasts",
+              "label": "Podcasts",
+              "value": 640
+            },
+            {
+              "key": "partners",
+              "label": "Partners",
+              "value": 410
+            }
+          ]
+        }
+      ],
+      "arcs": [
+        {
+          "key": "search",
+          "start": 0,
+          "end": 0.4146761881310022,
+          "targetStart": 0,
+          "targetEnd": 0.4146761881310022,
+          "velocity": 0,
+          "lift": 0
+        },
+        {
+          "key": "direct",
+          "start": 0.4146761881310022,
+          "end": 0.6146269391775425,
+          "targetStart": 0.4146761881310022,
+          "targetEnd": 0.6146269391775425,
+          "velocity": 0,
+          "lift": 0
+        },
+        {
+          "key": "newsletter",
+          "start": 0.6146269391775425,
+          "end": 0.744151686776656,
+          "targetStart": 0.6146269391775425,
+          "targetEnd": 0.744151686776656,
+          "velocity": 0,
+          "lift": 0
+        },
+        {
+          "key": "referrals",
+          "start": 0.744151686776656,
+          "end": 0.9024870721497168,
+          "targetStart": 0.744151686776656,
+          "targetEnd": 0.9024870721497168,
+          "velocity": 0,
+          "lift": 0
+        },
+        {
+          "key": "social",
+          "start": 0.9024870721497168,
+          "end": 0.974144299433637,
+          "targetStart": 0.9024870721497168,
+          "targetEnd": 0.974144299433637,
+          "velocity": 0,
+          "lift": 0
+        },
+        {
+          "key": "__other",
+          "start": 0.974144299433637,
+          "end": 1,
+          "targetStart": 0.974144299433637,
+          "targetEnd": 1,
+          "velocity": 0,
+          "lift": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "badResponses": []
+}

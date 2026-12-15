@@ -20,7 +20,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Amount Pad" category="输入" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="workspace" aria-label="金额输入工作台">
+        <section class="workspace" aria-label="金额输入工作台" data-monochrome>
           <div class="demo-column">
             <StudioToolbar />
             <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -58,7 +58,8 @@ useStudioRuntime([
         <h2>使用与接入</h2>
         <p>点击或轻触金额区域聚焦真实输入框，支持键盘、手机数字键盘与粘贴替换。仅从末尾输入或删除，不提供中间光标编辑。最多 12 位整数；小数位数和上限实时生效。失焦或触屏取消时结束临时动画，保留输入；减少动态效果时保留拒绝反馈、取消位移和弹性，无自动演示。</p>
         <p>放置容器并引入隔离样式与脚本，调用 <code>LibraryAmountPad.mount(root, config)</code>。实例提供 <code>update</code>、<code>setValue</code>、<code>press</code>、<code>paste</code>、<code>clear</code>、<code>reset</code>、<code>settle</code>、<code>inspect</code> 和 <code>destroy</code>。通过 <code>onChange(value, amount)</code> 或 <code>amount-pad:change</code> 读取原始字符串和数值；移除前销毁实例，清理监听、尺寸观察器及动画。</p>
-        <p>根据用户提供的 uibrik React 源码适配 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。原站暂不可访问，未核对实时预览；运动阶段及默认参数依据附件。封面只聚焦真实输入，移出复位，不模拟键入。代码文档内嵌 Inter 字体与许可，同页多实例独立。</p>
+        <p>使用 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。封面只聚焦真实输入，移出复位，不模拟键入。代码文档内嵌 Inter 字体与许可，同页多实例独立。</p>
+        <p hidden data-reference-source>根据用户提供的 uibrik React 源码适配 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。原站暂不可访问，未核对实时预览；运动阶段及默认参数依据附件。封面只聚焦真实输入，移出复位，不模拟键入。代码文档内嵌 Inter 字体与许可，同页多实例独立。</p>
       </section>
     </main>
   </div>

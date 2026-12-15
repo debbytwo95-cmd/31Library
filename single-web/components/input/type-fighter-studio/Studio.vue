@@ -20,7 +20,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Type Fighter" category="输入" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="workspace" aria-label="飞入手写输入工作台">
+        <section class="workspace" aria-label="飞入手写输入工作台" data-monochrome>
           <div class="demo-column">
             <StudioToolbar />
             <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -60,7 +60,8 @@ useStudioRuntime([
         <h2>使用与接入</h2>
         <p>点击或轻触输入框，使用实体键盘或手机键盘输入。长文本随光标水平滚动；手写模式按可见笔画位置定位鼠标及触屏选区。模式与参数切换保留内容，重置清空并恢复默认参数，主题与页签保留。默认无自动演示与模拟输入。</p>
         <p>引入一次 <code>effect.css</code> 与 <code>effect.js</code>，调用 <code>LibraryTypeFighter.mount(root, config)</code>。通过 <code>onChange(value)</code> 或 <code>type-fighter:change</code> 的 <code>detail.value</code> 获取文本；实例提供 <code>update</code>、<code>setValue</code>、<code>getValue</code>、<code>getConfig</code>、<code>reset</code>、<code>settle</code>、<code>inspect</code> 和 <code>destroy</code>。Vue 挂载时初始化、卸载前销毁；多实例互不影响。</p>
-        <p>参考 uibrik Type Fighter 公开演示与参数说明独立实现，未获取 Pro 源码。工作台使用 Vue 3 + Vite，效果使用原生 DOM、SVG 路径与 requestAnimationFrame，无 React、Tailwind 或 Motion 依赖。手写字形是重新绘制的近似，不保证与原站逐笔一致。交付内嵌 Inter 400/600 字体与许可；中文与未覆盖字形使用目标系统字体。</p>
+        <p>工作台使用 Vue 3 + Vite，效果使用原生 DOM、SVG 路径与 requestAnimationFrame，无 React、Tailwind 或 Motion 依赖。交付内嵌 Inter 400/600 字体与许可；中文与未覆盖字形使用目标系统字体。</p>
+        <p hidden data-reference-source>参考 uibrik Type Fighter 公开演示与参数说明独立实现，未获取 Pro 源码。工作台使用 Vue 3 + Vite，效果使用原生 DOM、SVG 路径与 requestAnimationFrame，无 React、Tailwind 或 Motion 依赖。手写字形是重新绘制的近似，不保证与原站逐笔一致。交付内嵌 Inter 400/600 字体与许可；中文与未覆盖字形使用目标系统字体。</p>
       </section>
     </main>
   </div>

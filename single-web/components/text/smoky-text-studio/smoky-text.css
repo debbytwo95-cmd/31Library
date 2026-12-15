@@ -1,4 +1,4 @@
-.library-smoky-text { width:100%;max-width:100%;min-width:0;--smoky-text-size:32px;--smoky-text-color:#3f3f46;--smoky-text-line:1.15; }
+.library-smoky-text { width:100%;max-width:100%;min-width:0;--smoky-text-size:32px;--smoky-text-color:#18181c;--smoky-text-line:1.15; }
 .library-smoky-text .library-smoky-text-trigger {
     display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:4px 10px;outline-offset:6px;
     appearance:none;border:0;border-radius:6px;background:transparent;color:var(--smoky-text-color);

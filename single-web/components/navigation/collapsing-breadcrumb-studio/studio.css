@@ -2,7 +2,7 @@
 @import url("effect.css");
 .field { display:flex; align-items:center; justify-content:center; min-width:0; padding:48px 28px; }
 .stage[data-theme=light] { --stage-bg:#fff; }
-.stage[data-theme=dark] { --stage-bg:#171717; }
+.stage[data-theme=dark] { --stage-bg:#18181c; }
 .range-control, .text-control { margin-bottom:20px; }
 .control-note { font-size:12px; color:var(--muted); margin:-10px 0 20px; }
 html[data-cover] .field { padding:28px 20px; }

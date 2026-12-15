@@ -1,8 +1,8 @@
 .library-tab-pill {
-    --tab-pill-surface:#f0f0ef;
-    --tab-pill-fill:#0e0f11;
-    --tab-pill-muted:#6f6e68;
-    --tab-pill-active:#f4f3f1;
+    --tab-pill-surface:#eeeef0;
+    --tab-pill-fill:#18181c;
+    --tab-pill-muted:#5c5c66;
+    --tab-pill-active:#ffffff;
     box-sizing:border-box;
     position:relative;
     width:350px;
@@ -12,10 +12,10 @@
     color-scheme:light;
 }
 .library-tab-pill[data-appearance=dark] {
-    --tab-pill-surface:#262626;
+    --tab-pill-surface:#232328;
     --tab-pill-fill:#fff;
-    --tab-pill-muted:#9a9a9a;
-    --tab-pill-active:#000;
+    --tab-pill-muted:#9999a4;
+    --tab-pill-active:#18181c;
     color-scheme:dark;
 }
 .library-tab-pill .library-tab-pill-bar {

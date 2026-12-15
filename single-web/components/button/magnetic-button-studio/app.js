@@ -63,7 +63,7 @@
         html: clone.outerHTML,
         css: font + '\n' + css.replace(/\bInter\b/g, 'LibraryButtonInter'),
         js: '(() => {\nconst mount = ' + LibraryButtons.mountMagnetic.toString() + ';\ndocument.querySelectorAll(".library-magnetic-field").forEach(root => { root.libraryComponent?.destroy(); root.libraryComponent = mount(root, ' + JSON.stringify(snapshot) + '); });\n})();',
-        background: theme === 'dark' ? '#171717' : '#f7f7f8'
+        background: theme === 'dark' ? '#18181c' : '#f7f7f8'
       };
     },
     prompt() {

@@ -21,7 +21,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Notification Bell" category="按钮" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="workspace" aria-label="通知铃铛工作台">
+        <section class="workspace" aria-label="通知铃铛工作台" data-monochrome>
           <div class="demo-column">
             <StudioToolbar />
             <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -43,7 +43,7 @@ useStudioRuntime([
             <div class="select-control"><label for="max">显示上限</label><input id="max" type="number" min="1" max="999999" step="1" value="99"></div>
             <div class="select-control"><label for="size">按钮尺寸</label><select id="size"><option value="sm">小 · 40px</option><option value="md" selected>中 · 46px</option><option value="lg">大 · 56px</option></select></div>
             <div class="select-control"><label for="variant">背景样式</label><select id="variant"><option value="soft">柔和底色</option><option value="ghost">透明底色</option></select></div>
-            <div class="select-control"><label for="color">角标颜色</label><input id="color" type="color" value="#dc2626"></div>
+            <div class="select-control"><label for="color">角标颜色</label><input id="color" type="color" value="#d92d20"></div>
             <div class="toggle-row"><label for="dot">仅显示圆点</label><input id="dot" type="checkbox"></div>
             <div class="toggle-row"><label for="clearOnClick">点击标为已读</label><input id="clearOnClick" type="checkbox" checked></div>
             <div class="settings-note">数量超过上限显示「上限+」。修改外观不会自动摆铃；重置恢复 3 条未读并清除运动。</div>
@@ -61,7 +61,8 @@ useStudioRuntime([
       <section class="integration-notes"><h2>使用与接入</h2>
         <p>鼠标点击、触屏轻触和 Enter／空格均可标为已读；关闭「点击标为已读」可接入自己的通知面板。系统减少动态效果时直接更新数量，关闭摆动、滚动、缩放和声波。取消、Escape、失焦、隐藏及卸载会清理动画。</p>
         <p>将完整容器放入已有页面，引入一次组件 CSS 和 effect.js，调用 <code>LibraryNotificationBell.mount(root, config)</code>；通过 <code>update({ count: 4 })</code> 接收真实通知，<code>onCountChange</code> 同步已读数量，<code>onClick</code> 打开真实面板。提供 <code>getConfig()</code>、<code>getState()</code>、<code>reset()</code>、<code>settle()</code> 和 <code>destroy()</code>；移除容器前销毁，多实例互不影响。</p>
-        <p>根据用户提供的 uibrik Notification Bell 源码适配为 Vue 工作台与独立 DOM 运行时，不使用 React、Tailwind 或 NumberFlow。铃铛使用你提供的共享图标 bell-ringing-02.svg，按用户要求转回中心线描边，描边宽度为 1.5，铃身、铃舌与声波独立分组；声波以裁切揭示，已读时轮廓微光替代参考的内部填充。角标按本次要求缩小为 Inter 11px／600，代码文档内嵌原图标、字体及许可。</p>
+        <p>使用 Vue 工作台与独立 DOM 运行时，无 React、Tailwind 或 NumberFlow 运行依赖。铃铛使用共享图标 <code>bell-ringing-02.svg</code>，中心线描边宽度为 1.5，铃身、铃舌与声波独立分组；声波以裁切揭示，已读时显示轮廓微光。角标使用 Inter 11px／600，代码文档内嵌同一图标、字体及许可。</p>
+        <p hidden data-reference-source>根据用户提供的 uibrik Notification Bell 源码适配为 Vue 工作台与独立 DOM 运行时，不使用 React、Tailwind 或 NumberFlow。铃铛使用你提供的共享图标 bell-ringing-02.svg，按用户要求转回中心线描边，描边宽度为 1.5，铃身、铃舌与声波独立分组；声波以裁切揭示，已读时轮廓微光替代参考的内部填充。角标按本次要求缩小为 Inter 11px／600，代码文档内嵌原图标、字体及许可。</p>
       </section>
     </main>
   </div>

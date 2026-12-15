@@ -18,8 +18,8 @@
 }
 
 .stage[data-theme=dark] {
-    --stage-bg: #171717;
-    --stage-muted: #9a9a9a;
+    --stage-bg: #18181c;
+    --stage-muted: #9999a4;
     --stage-inverse: #fff;
 }
 

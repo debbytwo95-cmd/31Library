@@ -1,6 +1,6 @@
 (() => {
     'use strict';
-    const defaults = Object.freeze({ label: 'Button', dotSize: 7, enterMs: 400, leaveMs: 300, lightColor: '#f2f2f2', darkColor: '#333333' });
+    const defaults = Object.freeze({ label: 'Button', dotSize: 7, enterMs: 400, leaveMs: 300, lightColor: '#eeeef0', darkColor: '#18181c' });
     function mount(button, options = {}) {
         button.libraryComponent?.destroy();
         const label = button.querySelector('.library-dot-label');

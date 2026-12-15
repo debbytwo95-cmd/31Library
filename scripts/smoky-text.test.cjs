@@ -130,11 +130,11 @@ test('direction, mode, intensity and invalid input follow the documented ranges'
     assert.match(a.glyphs()[0].style.animationName, /^smt-bl-a/);
     a.runtime.update({ intensity:999, fontSize:5, duration:99, color:'nope' });
     assert.equal(a.root.style.values['--smoky-text-size'], '16px');
-    assert.match(env.head.children[0].textContent, /#3f3f46/, 'invalid colors keep the previous value');
+    assert.match(env.head.children[0].textContent, /#18181c/, 'invalid colors keep the previous library primary value');
     assert.ok(env.head.children[0].textContent.includes('206px'), 'maximum intensity reaches the peak blur');
     a.runtime.update({ color:'#ff0000' });
     assert.match(env.head.children[0].textContent, /#ff0000/);
-    assert.ok(!env.head.children[0].textContent.includes('#3f3f46'));
+    assert.ok(!env.head.children[0].textContent.includes('#18181c'));
     a.runtime.update({ text:'你 e\u0301 <script>' });
     assert.ok(a.glyphs().some(glyph => glyph.textContent === 'e\u0301'));
     assert.equal(a.glyphs().map(glyph => glyph.textContent).join(''), '你 e\u0301 <script>');

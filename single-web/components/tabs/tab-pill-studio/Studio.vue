@@ -31,7 +31,7 @@ useStudioRuntime([
     </header>
     <main>
       <div class="studio-viewport">
-      <section class="workspace" aria-label="弹性胶囊标签页工作台">
+      <section class="workspace" aria-label="弹性胶囊标签页工作台" data-monochrome>
         <div class="demo-column">
           <StudioToolbar />
           <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">

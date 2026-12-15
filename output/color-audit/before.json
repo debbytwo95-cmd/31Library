@@ -1,0 +1,4167 @@
+{
+  "base": "http://127.0.0.1:8080/",
+  "pages": [
+    {
+      "entry": "index.html",
+      "checked": 55,
+      "issues": [],
+      "chrome": {
+        "panel": null,
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/index.html",
+      "checked": 55,
+      "issues": [],
+      "chrome": {
+        "panel": null,
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/slider/slider-studio/index.html",
+      "checked": 232,
+      "issues": [
+        {
+          "node": "input#minStepsBetweenThumbs",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#thumbSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#trackSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#marks",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#showValue",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#showValue",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#disabled",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/input/radio-group-studio/index.html",
+      "checked": 211,
+      "issues": [
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#padding",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#gap",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#dotDuration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#disabled",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/navigation/pagination-studio/index.html",
+      "checked": 157,
+      "issues": [
+        {
+          "node": "input#total",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#defaultPage",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#siblings",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#boundaries",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/navigation/collapsing-breadcrumb-studio/index.html",
+      "checked": 121,
+      "issues": [
+        {
+          "node": "input#maxVisible",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/input/type-fighter-studio/index.html",
+      "checked": 154,
+      "issues": [
+        {
+          "node": "input#flyDuration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#sparkCount",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#disabled",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/input/tag-input-studio/index.html",
+      "checked": 166,
+      "issues": [
+        {
+          "node": "input#max",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#ignoreCase",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#ignoreCase",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#disabled",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/input/combobox-studio/index.html",
+      "checked": 154,
+      "issues": [
+        {
+          "node": "input#multiple",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#autocomplete",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#autocomplete",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#creatable",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#creatable",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#trigger",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#trigger",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#disabled",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/input/amount-pad-studio/index.html",
+      "checked": 146,
+      "issues": [
+        {
+          "node": "input#decimals",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#size",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/notification-bell-studio/index.html",
+      "checked": 116,
+      "issues": [
+        {
+          "node": "input#dot",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#clearOnClick",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#clearOnClick",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/background/data-mosaic-studio/index.html",
+      "checked": 406,
+      "issues": [
+        {
+          "node": "input#autoplay",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#autoplay",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#noiseScale",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#noiseDrift",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#noiseSpeed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#threshold",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#mondrianAmount",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#mondrianCurve",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#mondrianSpeed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#ditherMix",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#ditherSpeed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#glowRadius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#glowMix",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bandPosition",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bandRadius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#blobCount",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#blobThreshold",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#connectionDistance",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#outlineThickness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#outlineOpacity",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#connections",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#connections",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#labels",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#labels",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      }
+    },
+    {
+      "entry": "single-web/blocks/section-transition/gradient-section-studio/index.html",
+      "checked": 203,
+      "issues": [
+        {
+          "node": "input#curve",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#softness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#distance",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#inertia",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#elasticity",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#recovery",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/background/heater-logo-studio/index.html",
+      "checked": 263,
+      "issues": [
+        {
+          "node": "input#size",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#lines",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#thickness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#taper",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#entryDuration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#rowStagger",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#heat",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#glow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#streak",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#ambient",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#grain",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#distortion",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      }
+    },
+    {
+      "entry": "single-web/components/gallery/hanging-carousel-studio/index.html",
+      "checked": 253,
+      "issues": [
+        {
+          "node": "input#hoverSwitch",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#hoverSwitch",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#cardWidth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stringLength",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stringWidth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#tilt",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#depth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#swing",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#sway",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#damping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#breeze",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/card/lenticular-card-studio/index.html",
+      "checked": 203,
+      "issues": [
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#tilt",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#perspective",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#pitch",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#sheen",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#damping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/input/price-switch-studio/index.html",
+      "checked": 223,
+      "issues": [
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#height",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bounce",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#borderWidth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#shadow",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#shadow",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/shader-button-studio/index.html",
+      "checked": 258,
+      "issues": [
+        {
+          "node": "input#seed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#scale",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#amplitude",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#frequency",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#definition",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bands",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#height",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#padding",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#border",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/pixel-button-studio/index.html",
+      "checked": 189,
+      "issues": [
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#height",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#gap",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#size",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#revealMs",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#beamSeconds",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/tactical-button-studio/index.html",
+      "checked": 150,
+      "issues": [
+        {
+          "node": "input#travel",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#scrambleMs",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/gallery/arc-ring-gallery-studio/index.html",
+      "checked": 203,
+      "issues": [
+        {
+          "node": "input#autoplay",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#autoplay",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#cardWidth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#aspect",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#ringRadius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#corner",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#arcTop",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#sensitivity",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#friction",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#hoverTravel",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/gallery/waveflow-carousel-studio/index.html",
+      "checked": 233,
+      "issues": [
+        {
+          "node": "input#autoplay",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#autoplay",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#size",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#gap",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#amplitude",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#wavelength",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#ripple",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#separation",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#momentum",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#hoverScale",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/plucked-underline-studio/index.html",
+      "checked": 167,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#msPerPixel",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#depthLimit",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#strokeWidth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#gap",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/roll-links-studio/index.html",
+      "checked": 174,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stagger",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#damping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#gap",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#dim",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/odometer-studio/index.html",
+      "checked": 173,
+      "issues": [
+        {
+          "node": "input#group",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#group",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#damping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stagger",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#blur",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/input/color-picker-studio/index.html",
+      "checked": 136,
+      "issues": [
+        {
+          "node": "input#motionMs",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#maxSwatches",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/background/sequin-orrery-studio/index.html",
+      "checked": 580,
+      "issues": [
+        {
+          "node": "input#density",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#tilt",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#trail",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#scale",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#hover",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#x",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#y",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#angle",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#centerX",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#centerY",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#horizon",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#roll",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#rings",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#particles",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#innerTurns",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#loopS",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#dotSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#lineWidth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#glow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#ambient",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#dotted",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#redRings",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#whiteRings",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stars",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#twinkle",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bokeh",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bokehSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bokehTurns",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#exposure",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#grain",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#vignette",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      }
+    },
+    {
+      "entry": "single-web/components/background/light-bloom-studio/index.html",
+      "checked": 235,
+      "issues": [
+        {
+          "node": "input#rise",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spread",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#hover",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#count",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#amount",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#drift",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#grain",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#vignette",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      }
+    },
+    {
+      "entry": "single-web/components/background/data-pixel-arc-studio/index.html",
+      "checked": 220,
+      "issues": [
+        {
+          "node": "input#density",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#dotSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#hover",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#center",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#drop",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#thickness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#falloff",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      }
+    },
+    {
+      "entry": "single-web/components/text/smoky-text-studio/index.html",
+      "checked": 159,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#intensity",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#delay",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/line-rise-studio/index.html",
+      "checked": 146,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stagger",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/fade-left-to-right-studio/index.html",
+      "checked": 131,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#softness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/download-button-studio/index.html",
+      "checked": 151,
+      "issues": [
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#resetAfter",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#controlled",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#progress",
+          "prop": "color",
+          "value": "#c5c5c5",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/card/lanyard-badge-studio/index.html",
+      "checked": 300,
+      "issues": [
+        {
+          "node": "input#overlay",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#textFloat",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#textParallax",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#textShadow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#strapDrop",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#gravity",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#damping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#swivel",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#hoverNudge",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#zoom",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#restingYaw",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#draggable",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#draggable",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/dot-button-studio/index.html",
+      "checked": 140,
+      "issues": [
+        {
+          "node": "input#dotSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#enterMs",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#leaveMs",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/motion-lab/brand-signals/index.html",
+      "checked": 123,
+      "issues": [
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#intensity",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#zoom",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#boxes",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#links",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#links",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/gallery/fan-gallery-studio/index.html",
+      "checked": 338,
+      "issues": [
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stagger",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bounce",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#hoverSpeed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spacing",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#curve",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#tilt",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#lift",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spread",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#separateScroll",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#viewportStart",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#once",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#once",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#cardWidth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#aspectRatio",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/gallery/depth-field-studio/index.html",
+      "checked": 289,
+      "issues": [
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#entryBurst",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#entryDuration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#entryDelay",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#scrollBoost",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#rotationSpeed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spread",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#depth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#count",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#imageSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#imageRadius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#showText",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/gallery/elliptical-gallery-studio/index.html",
+      "checked": 197,
+      "issues": [
+        {
+          "node": "input#count",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spread",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#ellipse",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#size",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#depth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#blur",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/pixel-word-swap-studio/index.html",
+      "checked": 159,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#hold",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#pixel",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#autoplay",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#autoplay",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/gallery/orbit-gallery-studio/index.html",
+      "checked": 179,
+      "issues": [
+        {
+          "node": "input#count",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spread",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#size",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#depth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#sensitivity",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/motion-lab/trail-logo/index.html",
+      "checked": 219,
+      "issues": [
+        {
+          "node": "input#icon",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#icon",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#hud",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#hud",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#length",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#sway",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spread",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#depth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#gloss",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#glow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#focus",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#grain",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#pointer",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/motion-lab/spectral-logo/index.html",
+      "checked": 129,
+      "issues": [
+        {
+          "node": "input#depth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#wave",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#glow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#tracking",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#tracking",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/motion-lab/sand-gather/index.html",
+      "checked": 236,
+      "issues": [
+        {
+          "node": "input#invert",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#float",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#blow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#line",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#angle",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#kick",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#gather",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#depth",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#count",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#size",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#tracking",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#tracking",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#links",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#links",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#scan",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#trails",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#marks",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#marks",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/direction-aware-selection-studio/index.html",
+      "checked": 164,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bounce",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#padding",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#showSize",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#showSize",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/blur-reveal-studio/index.html",
+      "checked": 147,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stagger",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#blur",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/goo-morph-studio/index.html",
+      "checked": 164,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#hold",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#blur",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#threshold",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/weight-wave-studio/index.html",
+      "checked": 188,
+      "issues": [
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#light",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#bold",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spread",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#opacity",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#damping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/text/word-roll-studio/index.html",
+      "checked": 164,
+      "issues": [
+        {
+          "node": "input#interval",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#fontSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stagger",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#damping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/copy-button-studio/index.html",
+      "checked": 124,
+      "issues": [
+        {
+          "node": "input#doneMs",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#damping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/slider/scrubber-studio/index.html",
+      "checked": 157,
+      "issues": [
+        {
+          "node": "input#value",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#decimals",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#ticks",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#width",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/tabs/tab-pill-studio/index.html",
+      "checked": 143,
+      "issues": [
+        {
+          "node": "input#leadStiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#leadDamping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#trailStiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#trailDamping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/hold-button-studio/index.html",
+      "checked": 126,
+      "issues": [
+        {
+          "node": "input#holdMs",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#doneMs",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#rebound",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/background/halftone-horizon-studio/index.html",
+      "checked": 307,
+      "issues": [
+        {
+          "node": "input#multicolor",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#curve",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#reach",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#softness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spacing",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#dotSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#minDot",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#dots",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#grain",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#seed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#lens",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#trailLength",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#follow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#intro",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#introFrom",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#interactive",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#interactive",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#ripples",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#ripples",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      }
+    },
+    {
+      "entry": "single-web/components/button/curve-fill-button-studio/index.html",
+      "checked": 131,
+      "issues": [
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#cornerRadius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/icon-button-studio/index.html",
+      "checked": 164,
+      "issues": [
+        {
+          "node": "input#duration",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#arrowDelay",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#iconSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#arrowTravel",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#cornerRadius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/button/magnetic-button-studio/index.html",
+      "checked": 160,
+      "issues": [
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#strength",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#stiffness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#damping",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#cornerRadius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#show-radius.switch",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        },
+        "selected": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/motion-lab/earth-replica/dist/index.html",
+      "checked": 54,
+      "issues": [],
+      "chrome": {
+        "panel": null,
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      }
+    },
+    {
+      "entry": "single-web/components/background/ascii-field/index.html",
+      "checked": 256,
+      "issues": [
+        {
+          "node": "input#multicolor",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#custom-background",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#cellSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#scale",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#density",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#fade",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#glow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#twinkle",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#seed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#animate",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#animate",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#interactive",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#interactive",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#magnify",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#wake",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      }
+    },
+    {
+      "entry": "single-web/components/background/glyph-corona-studio/index.html",
+      "checked": 218,
+      "issues": [
+        {
+          "node": "input#knockout",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#knockout",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#markSize",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#cell",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#reach",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#shadow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#motes",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#brightness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#seed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#animate",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#animate",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#interactive",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#interactive",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      }
+    },
+    {
+      "entry": "single-web/components/background/ascii-media-studio/index.html",
+      "checked": 213,
+      "issues": [
+        {
+          "node": "input#cell",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#auto",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#auto",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#bgRemoval",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#gain",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#zoom",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#offsetX",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#offsetY",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#play",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#play",
+          "prop": "color",
+          "value": "#545454",
+          "text": ""
+        },
+        {
+          "node": "input#interactive",
+          "prop": "backgroundColor",
+          "value": "#0e0f11",
+          "text": ""
+        },
+        {
+          "node": "input#interactive",
+          "prop": "color",
+          "value": "#000000",
+          "text": ""
+        },
+        {
+          "node": "input#radius",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": {
+          "bg": "rgb(238, 238, 240)",
+          "color": "rgb(123, 123, 130)"
+        }
+      }
+    },
+    {
+      "entry": "single-web/motion-lab/fluid-glow/index.html",
+      "checked": 192,
+      "issues": [
+        {
+          "node": "input#speed",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#weave",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#glow",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#spacing",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#curvature",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#thickness",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#offset-x",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        },
+        {
+          "node": "input#offset-y",
+          "prop": "color",
+          "value": "#101010",
+          "text": ""
+        }
+      ],
+      "chrome": {
+        "panel": {
+          "bg": "rgb(247, 247, 248)",
+          "color": "rgb(24, 24, 28)"
+        },
+        "switch": null,
+        "selected": null,
+        "fullscreen": null
+      }
+    }
+  ],
+  "errors": []
+}

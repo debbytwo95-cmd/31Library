@@ -29,6 +29,7 @@ async function main(){
         assert.equal(await page.locator('.card').count(),1);
         const card=page.locator('[data-project=pagination-studio]'),frame=page.frameLocator('[data-project=pagination-studio] iframe');
         await frame.locator('body[data-library-ready=true]').waitFor();
+        assert.match(await frame.locator('.lp-dots').evaluate(n=>getComputedStyle(n).maskImage),/\/assets\/icons\/dots\.svg/);
         const cover=frame.locator('#pagination'),coverNext=cover.getByRole('button',{name:'Next page',exact:true});
         await coverNext.hover();await page.waitForTimeout(180);
         assert.notEqual(await coverNext.evaluate(n=>getComputedStyle(n).backgroundColor),'rgba(0, 0, 0, 0)');
@@ -43,6 +44,7 @@ async function main(){
     }
     await page.goto(detail);await ready();await page.evaluate(()=>document.fonts.ready);await settled();
     assert.equal((await state()).page,6);await page.waitForTimeout(600);assert.equal((await state()).moving,false);
+    assert.deepEqual(await jump.locator('.lp-dots').evaluate(n=>({width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height,color:getComputedStyle(n).backgroundColor})),{width:16,height:16,color:'rgb(115, 115, 115)'});
     await page.screenshot({path:path.join(output,'desktop-rest.png'),fullPage:true});
     await forward.click();await page.waitForTimeout(70);
     const roll=await root.locator('.lp-row .lp-digit').evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n).transform!=='none').map(n=>({old:n.classList.contains('lp-old'),transform:getComputedStyle(n).transform,text:n.textContent})));
@@ -73,6 +75,7 @@ async function main(){
     await jump.click();await page.waitForTimeout(70);const opening=await state();report.motion.push({phase:'jump-opening',...opening});
     assert.ok(opening.pill[2]>36&&opening.pill[2]<63);assert.equal(await root.locator('input').evaluate(n=>n===document.activeElement),true);
     await root.locator('input').fill('12');await root.locator('input').press('Enter');await settled();assert.equal((await state()).page,12);
+    assert.equal(await jump.locator('.lp-dots').count(),1);
     await jump.click();await root.locator('input').fill('9');await root.locator('input').press('Escape');await settled();assert.equal((await state()).page,12);assert.equal(await root.locator('[aria-current=page]').evaluate(n=>n===document.activeElement),true);
     await jump.click();await root.locator('input').fill('20');await page.locator('#preview-tab').click();await settled();assert.equal((await state()).page,20);
     await jump.click();await root.locator('input').fill('99');await root.locator('input').press('Enter');await settled();assert.equal((await state()).page,24);
@@ -89,17 +92,20 @@ async function main(){
     assert.equal(await page.locator('.settings').evaluate(n=>n.offsetWidth),360);
     await range('total',80);await range('siblings',2);await range('boundaries',2);await range('duration',.8);await range('width',700);await range('defaultPage',19);await page.locator('#size').selectOption('lg');
     await page.locator('[data-stage-theme=dark]').click();await forward.click();await settled();
+    assert.equal(await jump.locator('.lp-dots').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(163, 163, 163)');
     await page.screenshot({path:path.join(output,'desktop-dark.png'),fullPage:true});
     await page.locator('#copy-prompt').click();await page.locator('#copy-prompt[data-copy-state=copied]').waitFor();
     const prompt=await page.evaluate(()=>navigator.clipboard.readText());
     for(const text of ['"total":80','"defaultPage":20','"siblings":2','"boundaries":2','"size":"lg"','"duration":0.8','dark'])assert.ok(prompt.includes(text),text);
     const {code,markdown}=await readCodeDocument(page);await fs.writeFile(path.join(output,'pagination-component.md'),markdown);await writeExample(path.join(output,'pagination.html'),code);
     assert.ok(code.includes('"defaultPage":20'));assert.ok(code.includes('data-appearance="dark"'));assert.match(code,/data:font\/ttf;base64/);assert.match(code,/SIL OPEN FONT LICENSE/);assert.match(code,/data:image\/svg/);
+    assert.match(code,/Tabler Icons license/);assert.match(code,/Copyright \(c\) 2020-2026 Paweł Kuna/);
     assert.doesNotMatch(code,/main-shell|settings-footer|(?:src|href)="https?:|url\(["']?https?:/);await page.locator('#code-tab').click();await page.locator('#reset').click();
     assert.equal(await page.locator('#code-panel').isVisible(),true);assert.equal(await root.getAttribute('data-appearance'),'dark');assert.equal((await state()).page,6);
     await page.locator('#preview-tab').click();await page.locator('[data-stage-theme=light]').click();
     pass('fixed 360px sidebar/footer and 10px note, edited current state/parameters/theme in actual prompt and code document, reset retains theme/tab');
     const independent=await context.newPage();observe(independent);await independent.goto(pathToFileURL(path.join(output,'pagination.html')).href);
+    assert.match(await independent.locator('.lp-dots').evaluate(n=>getComputedStyle(n).maskImage),/data:image\/svg\+xml/);
     assert.equal(await independent.locator('.library-pagination').getAttribute('data-page'),'20');await independent.getByRole('button',{name:'Next page',exact:true}).click();assert.equal(await independent.locator('.library-pagination').getAttribute('data-page'),'21');
     await independent.close();
     const embedded=await context.newPage();observe(embedded);

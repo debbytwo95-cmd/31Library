@@ -1,0 +1,16 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("effect.css");
+.field { display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-width:0;padding:28px; }
+.stage[data-theme=light] { --stage-bg:#fff; }
+.stage[data-theme=dark] { --stage-bg:#18181c; }
+.settings-intro { margin:0 0 18px; }
+.main-shell .settings .radio-editor .library-property { display:flex;flex-direction:column;align-items:stretch;gap:8px; }
+.main-shell .settings .radio-editor #options { flex:none;width:100%;height:166px;min-height:166px;resize:vertical;line-height:1.6;text-align:left; }
+.radio-editor p { font-size:11px;color:var(--describe);margin:8px 0 20px; }
+html[data-cover] .stage { --cover-component-height:230px; }
+html[data-cover] .field { padding:20px 20px 70px; }
+html[data-cover] .library-radio-group { position:absolute;left:50%;top:calc(50% - 25px);max-width:none;transform:translate(-50%,-50%) scale(var(--radio-cover-scale,1));transform-origin:center; }
+@media(max-width:759px) {
+    .field { padding:0; }
+    .principle-grid { display:grid;grid-template-columns:1fr;gap:20px; }
+}

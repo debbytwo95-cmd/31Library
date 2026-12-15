@@ -5,7 +5,7 @@ window.mountGlyphCorona = function mountGlyphCorona(root, options = {}) {
   const GLYPHS = [...new Set([' ', ...'0123456789', '·', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ@.+#*<>[]=_-/|\\:'])];
   const SETTLED = TUNE.SETTLE + TUNE.OPEN + 1, STEPS = 14, NPTS = 16, NRIP = 8, TRAIL = 1.1, RIPPLE = 2.2;
   const PAD = .25, TEX = 1024, RANGE = .5; // the mark fills the middle half of its textures; distances are stored in mark heights
-  const defaults = { mark:'image', image:'', knockout:true, markSize:.2, cell:12, brightness:1, reach:.75, shadow:1.48, motes:.016, seed:916, speed:1, animate:true, interactive:true, phrase:'31LIBRARY  LIGHT FIELD  ', background:'#000000', ink:'#ffffff' };
+  const defaults = { mark:'image', image:'', knockout:true, markSize:.2, cell:12, brightness:1, reach:.75, shadow:1.48, motes:.016, seed:916, speed:1, animate:true, interactive:true, phrase:'31LIBRARY  LIGHT FIELD  ', background:'#18181c', ink:'#ffffff' };
   const limits = { markSize:[.1,.4], cell:[8,24], brightness:[.4,1.6], reach:[.3,1.5], shadow:[0,2.5], motes:[0,.06], seed:[0,999], speed:[.2,3] };
   const marks = ['image', 'circle', 'ring', 'diamond', 'none'];
   const defines = Object.entries(TUNE).map(([key, value]) => '#define ' + key + ' ' + Number(value).toFixed(4)).join('\n') + '\n#define DIGIT0 ' + GLYPHS.indexOf('0').toFixed(1) + '\n#define DOT ' + GLYPHS.indexOf('·').toFixed(1) + '\n#define OPEN_END ' + SETTLED.toFixed(4) + '\n#define RANGE ' + RANGE.toFixed(4) + '\n';

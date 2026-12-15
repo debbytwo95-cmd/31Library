@@ -30,11 +30,11 @@
                     html,
                     css:font.replaceAll('LibraryButtonInter', 'LibraryGooMorphInter') + '\n' + styles.replaceAll('Inter,', 'LibraryGooMorphInter,Inter,'),
                     js:effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-goo-morph").forEach(root => {\n  root.libraryComponent?.destroy();\n  root.libraryComponent = LibraryGooMorph.mount(root, config);\n });\n})();',
-                    background:appearance === 'dark' ? '#171717' : '#f7f7f8'
+                    background:appearance === 'dark' ? '#18181c' : '#f7f7f8'
                 };
             },
             prompt() {
-                return '制作 Goo Morph · 液态文字变形。居中文字，词组 ' + JSON.stringify(config.words) + '；Inter Semibold，字号 ' + config.fontSize + ' px，行高 1.2，字距 -0.045em，窄容器按最长词缩小。主题 ' + root.dataset.appearance + '，浅色文字 #17181a，深色 #fff。自动循环轮换，无需点击或悬停；每个词停留 ' + config.hold + ' ms，再进行变形。点击、轻触、Enter／空格可立即切换下一词，变形中忽略追加操作，手动切换后重新等待完整停留时间。封面、详情和导出示例均默认自动循环，指针进入或移出不改变播放。变形时长 ' + config.duration + ' ms；进度采用 smoothstep，旧词和新词 fraction 相反，模糊为 min(' + config.blur + '/fraction-' + config.blur + ',100) px，透明度为 fraction^0.4；变形时对双层容器应用 SVG feColorMatrix，alpha=255*alpha-' + config.threshold + '，停止后移除阈值滤镜恢复清晰边缘。减少动态效果时直接切换，窗口失焦时保持自动播放，页面隐藏或切到代码页签时暂停，返回后重新等待完整停留时间；取消时结束临时动效，销毁清理计时器和动画帧。原生 HTML/CSS/JavaScript/SVG，无第三方运行库，交付内嵌 Inter 及许可，中文用系统回退。提供 LibraryGooMorph.mount 与 next/update/reset/finish/play/pause/destroy；滤镜 ID 每实例唯一，多实例独立，销毁清理事件、观察器和动画。仅交付隔离的效果实现，排除网站外框和封面跳转。参考 DesignBookmark Goo Morph 用户提供源码。';
+                return '制作 Goo Morph · 液态文字变形。居中文字，词组 ' + JSON.stringify(config.words) + '；Inter Semibold，字号 ' + config.fontSize + ' px，行高 1.2，字距 -0.045em，窄容器按最长词缩小。主题 ' + root.dataset.appearance + '，浅色文字 #18181c，深色 #fff。自动循环轮换，无需点击或悬停；每个词停留 ' + config.hold + ' ms，再进行变形。点击、轻触、Enter／空格可立即切换下一词，变形中忽略追加操作，手动切换后重新等待完整停留时间。封面、详情和导出示例均默认自动循环，指针进入或移出不改变播放。变形时长 ' + config.duration + ' ms；进度采用 smoothstep，旧词和新词 fraction 相反，模糊为 min(' + config.blur + '/fraction-' + config.blur + ',100) px，透明度为 fraction^0.4；变形时对双层容器应用 SVG feColorMatrix，alpha=255*alpha-' + config.threshold + '，停止后移除阈值滤镜恢复清晰边缘。减少动态效果时直接切换，窗口失焦时保持自动播放，页面隐藏或切到代码页签时暂停，返回后重新等待完整停留时间；取消时结束临时动效，销毁清理计时器和动画帧。原生 HTML/CSS/JavaScript/SVG，无第三方运行库，交付内嵌 Inter 及许可，中文用系统回退。提供 LibraryGooMorph.mount 与 next/update/reset/finish/play/pause/destroy；滤镜 ID 每实例唯一，多实例独立，销毁清理事件、观察器和动画。仅交付隔离的效果实现，排除网站外框和封面跳转。参考 DesignBookmark Goo Morph 用户提供源码。';
             }
         });
     }

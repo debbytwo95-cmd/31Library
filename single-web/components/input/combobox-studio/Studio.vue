@@ -20,7 +20,7 @@ useStudioRuntime([
     <header class="topbar"><StudioBreadcrumbs title="Combobox" category="输入" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="workspace" aria-label="组合搜索框工作台">
+        <section class="workspace" aria-label="组合搜索框工作台" data-monochrome>
           <div class="demo-column">
             <StudioToolbar />
             <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -62,7 +62,8 @@ useStudioRuntime([
         <p>点击、轻触或键盘聚焦输入框展开列表。↑↓ 移动高亮，PageUp／PageDown 跳过五项，Ctrl+Home／End 到首末项；Enter 选择，Escape 收起并恢复已选文字，失焦同样收起。单选选中后填入名称并收起；多选保持展开，再次选择取消勾选。空间不足时自动翻转到另一侧，面板最高 296px 并随可用空间收缩。禁用时整体变淡、忽略输入。</p>
         <p>本地选项按 Frameworks、Languages 分组，异步搜索模拟人员检索：空输入显示前五位建议，输入后等待防抖时长，再经约 420ms 返回同时匹配姓名或部门的结果；首次加载显示脉动骨架。新建项追加到当前数据源，可在同一会话中再次搜索。选项左侧的品牌图标与标签移除按钮的关闭图标均来自仓库 <code>assets/icons/</code>（品牌图标取自 Simple Icons，CC0；关闭图标取自 Untitled UI Icons，MIT），以 currentColor 单色跟随明暗；某个图标缺失时位置保持空白，保留可访问名称与点击区域。</p>
         <p>放置容器并引入隔离样式与脚本，调用 <code>LibraryCombobox.mount(root, config)</code>；config 可包含 <code>source</code>、<code>multiple</code>、<code>autocomplete</code>、<code>creatable</code>、<code>trigger</code>（是否显示右侧展开按钮）、<code>side</code>、<code>disabled</code>、<code>debounce</code>、<code>width</code>、<code>defaultValue</code>、<code>icons</code>，以及 <code>onChange(value)</code>、<code>onSearch(query, signal)</code>、<code>onCreate(query)</code>。实例提供 <code>update</code>、<code>open</code>、<code>close</code>、<code>setValue</code>、<code>getValue</code>、<code>reset</code>、<code>settle</code>、<code>inspect</code>、<code>getConfig</code> 和 <code>destroy</code>，并派发 <code>combobox:change</code>、<code>combobox:open</code>、<code>combobox:close</code>。移除前销毁实例，清理监听、请求、尺寸观察器及动画。</p>
-        <p>参考 uibrik Combobox（Pro）公开实时预览，源码未公开；依据实际交互、DOM 结构与逐帧取样的运动曲线独立实现，适配 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。Geist 字体按仓库规范改用 Inter 400／600。封面移入时聚焦并展开，真实点击可选择，移出复位；无自动演示或模拟输入。</p>
+        <p>使用 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。字体使用 Inter 400／600。封面移入时聚焦并展开，真实点击可选择，移出复位；无自动演示或模拟输入。</p>
+        <p hidden data-reference-source>参考 uibrik Combobox（Pro）公开实时预览，源码未公开；依据实际交互、DOM 结构与逐帧取样的运动曲线独立实现，适配 Vue 3 + Vite 工作台，独立运行时为原生 DOM 弹簧，无 React、Tailwind 或 Motion 依赖。Geist 字体按仓库规范改用 Inter 400／600。封面移入时聚焦并展开，真实点击可选择，移出复位；无自动演示或模拟输入。</p>
       </section>
     </main>
   </div>

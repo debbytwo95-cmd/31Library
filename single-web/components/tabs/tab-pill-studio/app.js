@@ -79,7 +79,7 @@
                     html: clone.outerHTML,
                     css: font.replace(/LibraryButtonInter/g, 'LibraryTabPillInter') + '\n' + css.replace(/Inter,/g, 'LibraryTabPillInter,Inter,'),
                     js: effect + '\n(() => {\n const config = ' + JSON.stringify(snapshot) + ';\n document.querySelectorAll(".library-tab-pill").forEach(root => {\n  root.libraryComponent?.destroy();\n  root.libraryComponent = LibraryTabPill.mount(root, config);\n });\n})();',
-                    background: appearance === 'dark' ? '#171717' : '#fff'
+                    background: appearance === 'dark' ? '#18181c' : '#fff'
                 };
             },
             prompt() {

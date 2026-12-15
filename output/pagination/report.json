@@ -41,32 +41,32 @@
       "digits": [
         {
           "old": false,
-          "transform": "matrix(1, 0, 0, 1, 0, 9.50576)",
+          "transform": "matrix(1, 0, 0, 1, 0, 9.59192)",
           "text": "6"
         },
         {
           "old": true,
-          "transform": "matrix(1, 0, 0, 1, 0, -7.99424)",
+          "transform": "matrix(1, 0, 0, 1, 0, -7.90807)",
           "text": "5"
         },
         {
           "old": false,
-          "transform": "matrix(1, 0, 0, 1, 0, 9.50576)",
+          "transform": "matrix(1, 0, 0, 1, 0, 9.59192)",
           "text": "7"
         },
         {
           "old": true,
-          "transform": "matrix(1, 0, 0, 1, 0, -7.99424)",
+          "transform": "matrix(1, 0, 0, 1, 0, -7.90807)",
           "text": "6"
         },
         {
           "old": false,
-          "transform": "matrix(1, 0, 0, 1, 0, 9.50576)",
+          "transform": "matrix(1, 0, 0, 1, 0, 9.59192)",
           "text": "8"
         },
         {
           "old": true,
-          "transform": "matrix(1, 0, 0, 1, 0, -7.99424)",
+          "transform": "matrix(1, 0, 0, 1, 0, -7.90807)",
           "text": "7"
         }
       ]
@@ -86,7 +86,7 @@
       "compact": false,
       "moving": true,
       "pill": [
-        26.63367298665451,
+        18.014785914029936,
         36,
         36
       ],
@@ -115,7 +115,7 @@
       "pill": [
         40,
         36,
-        51.33110512793881
+        48.15998049197011
       ],
       "target": [
         40,

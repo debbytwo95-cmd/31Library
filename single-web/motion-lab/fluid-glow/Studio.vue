@@ -51,8 +51,9 @@ useStudioRuntime([
 <label for="color">光效颜色 <output id="color-value">#FF5C37</output></label><input id="color" type="color" value="#ff5c37"><div class="lab-actions" role="group" aria-label="预设颜色"><button data-color="#ff5c37" aria-pressed="true">橙</button><button data-color="#388cff" aria-pressed="false">蓝</button><button data-color="#29e1cc" aria-pressed="false">青</button><button data-color="#b56aff" aria-pressed="false">紫</button><button data-color="#ff5fbc" aria-pressed="false">粉</button></div></SettingsPanel>
       </section>
       </div>
-      <section class="integration-notes"><h2>原理与使用</h2><p>18 根光轨叠加相位波动，以离屏画布生成光带，再合成柔光、辉光和清晰核心。点击“拆解光轨”观察曲线。颜色、粗细与位移均会带入代码、示例和提示词；随机模式保留当前每根光线的宽度。</p><p>无第三方依赖与外部资源，下载 HTML 可直接打开。从代码文档中取出代码后放置完整容器，样式引入一次，在结构之后初始化。多个实例互不影响；移除前调用 <code>root.libraryComponent.destroy()</code>，<code>reset()</code> 暂停并恢复静态。</p><p>播放按钮支持鼠标、触屏与键盘，Tab 聚焦、Enter／空格激活。减少动态效果时降低速度。视觉参考：uiuxarih 视频研究；这是根据画面建立的近似模型，不代表原作者的技术实现。</p></section>
-      <details class="integration-notes"><summary>查看参考视频</summary><video src="uiuxarih.mp4" controls playsinline preload="none" style="display:block;width:100%;max-width:720px;margin-top:16px;border-radius:14px" aria-label="uiuxarih 原始视觉参考"></video></details>
+      <section class="integration-notes"><h2>原理与使用</h2><p>18 根光轨叠加相位波动，以离屏画布生成光带，再合成柔光、辉光和清晰核心。点击“拆解光轨”观察曲线。颜色、粗细与位移均会带入代码、示例和提示词；随机模式保留当前每根光线的宽度。</p><p>无第三方依赖与外部资源，下载 HTML 可直接打开。从代码文档中取出代码后放置完整容器，样式引入一次，在结构之后初始化。多个实例互不影响；移除前调用 <code>root.libraryComponent.destroy()</code>，<code>reset()</code> 暂停并恢复静态。</p><p>播放按钮支持鼠标、触屏与键盘，Tab 聚焦、Enter／空格激活。减少动态效果时降低速度。</p>
+        <p hidden data-reference-source>播放按钮支持鼠标、触屏与键盘，Tab 聚焦、Enter／空格激活。减少动态效果时降低速度。视觉参考：uiuxarih 视频研究；这是根据画面建立的近似模型，不代表原作者的技术实现。</p></section>
+      <details hidden data-reference-source class="integration-notes"><summary>查看参考视频</summary><video src="uiuxarih.mp4" controls playsinline preload="none" style="display:block;width:100%;max-width:720px;margin-top:16px;border-radius:14px" aria-label="uiuxarih 原始视觉参考"></video></details>
 
     </main>
   </div>

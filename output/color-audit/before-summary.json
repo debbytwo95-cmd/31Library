@@ -1,0 +1,2196 @@
+[
+  {
+    "issue": "input#minStepsBetweenThumbs color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/slider/slider-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#width color #101010",
+    "count": 13,
+    "pages": [
+      "single-web/components/slider/slider-studio/index.html",
+      "single-web/components/input/radio-group-studio/index.html",
+      "single-web/components/navigation/pagination-studio/index.html",
+      "single-web/components/navigation/collapsing-breadcrumb-studio/index.html",
+      "single-web/components/input/type-fighter-studio/index.html",
+      "single-web/components/input/tag-input-studio/index.html",
+      "single-web/components/input/combobox-studio/index.html",
+      "single-web/components/input/amount-pad-studio/index.html",
+      "single-web/components/card/lenticular-card-studio/index.html",
+      "single-web/components/input/price-switch-studio/index.html",
+      "single-web/components/button/pixel-button-studio/index.html",
+      "single-web/components/text/line-rise-studio/index.html",
+      "single-web/components/slider/scrubber-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#thumbSize color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/slider/slider-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#trackSize color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/slider/slider-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#duration color #101010",
+    "count": 19,
+    "pages": [
+      "single-web/components/slider/slider-studio/index.html",
+      "single-web/components/input/radio-group-studio/index.html",
+      "single-web/components/navigation/pagination-studio/index.html",
+      "single-web/components/navigation/collapsing-breadcrumb-studio/index.html",
+      "single-web/components/input/tag-input-studio/index.html",
+      "single-web/components/input/price-switch-studio/index.html",
+      "single-web/components/button/tactical-button-studio/index.html",
+      "single-web/components/text/smoky-text-studio/index.html",
+      "single-web/components/text/line-rise-studio/index.html",
+      "single-web/components/text/fade-left-to-right-studio/index.html",
+      "single-web/components/button/download-button-studio/index.html",
+      "single-web/motion-lab/brand-signals/index.html",
+      "single-web/components/text/pixel-word-swap-studio/index.html",
+      "single-web/components/gallery/orbit-gallery-studio/index.html",
+      "single-web/components/text/direction-aware-selection-studio/index.html",
+      "single-web/components/text/blur-reveal-studio/index.html",
+      "single-web/components/text/goo-morph-studio/index.html",
+      "single-web/components/button/curve-fill-button-studio/index.html",
+      "single-web/components/button/icon-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#marks color #000000",
+    "count": 2,
+    "pages": [
+      "single-web/components/slider/slider-studio/index.html",
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#showValue backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/slider/slider-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#showValue color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/slider/slider-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#disabled color #000000",
+    "count": 5,
+    "pages": [
+      "single-web/components/slider/slider-studio/index.html",
+      "single-web/components/input/radio-group-studio/index.html",
+      "single-web/components/input/type-fighter-studio/index.html",
+      "single-web/components/input/tag-input-studio/index.html",
+      "single-web/components/input/combobox-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#padding color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/input/radio-group-studio/index.html",
+      "single-web/components/button/shader-button-studio/index.html",
+      "single-web/components/text/direction-aware-selection-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#gap color #101010",
+    "count": 5,
+    "pages": [
+      "single-web/components/input/radio-group-studio/index.html",
+      "single-web/components/button/pixel-button-studio/index.html",
+      "single-web/components/gallery/waveflow-carousel-studio/index.html",
+      "single-web/components/text/plucked-underline-studio/index.html",
+      "single-web/components/text/roll-links-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#radius color #101010",
+    "count": 11,
+    "pages": [
+      "single-web/components/input/radio-group-studio/index.html",
+      "single-web/components/gallery/hanging-carousel-studio/index.html",
+      "single-web/components/card/lenticular-card-studio/index.html",
+      "single-web/components/button/shader-button-studio/index.html",
+      "single-web/components/button/pixel-button-studio/index.html",
+      "single-web/components/gallery/waveflow-carousel-studio/index.html",
+      "single-web/components/gallery/fan-gallery-studio/index.html",
+      "single-web/components/background/halftone-horizon-studio/index.html",
+      "single-web/components/button/magnetic-button-studio/index.html",
+      "single-web/components/background/ascii-field/index.html",
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#dotDuration color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/radio-group-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#total color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/navigation/pagination-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#defaultPage color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/navigation/pagination-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#siblings color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/navigation/pagination-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#boundaries color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/navigation/pagination-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#maxVisible color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/navigation/collapsing-breadcrumb-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#flyDuration color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/type-fighter-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#sparkCount color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/type-fighter-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#max color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/tag-input-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ignoreCase backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/tag-input-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ignoreCase color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/tag-input-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#multiple color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/combobox-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#autocomplete backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/combobox-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#autocomplete color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/combobox-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#creatable backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/combobox-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#creatable color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/combobox-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#trigger backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/combobox-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#trigger color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/combobox-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#decimals color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/input/amount-pad-studio/index.html",
+      "single-web/components/slider/scrubber-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#size color #101010",
+    "count": 7,
+    "pages": [
+      "single-web/components/input/amount-pad-studio/index.html",
+      "single-web/components/background/heater-logo-studio/index.html",
+      "single-web/components/button/pixel-button-studio/index.html",
+      "single-web/components/gallery/waveflow-carousel-studio/index.html",
+      "single-web/components/gallery/elliptical-gallery-studio/index.html",
+      "single-web/components/gallery/orbit-gallery-studio/index.html",
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#dot color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/notification-bell-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#clearOnClick backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/notification-bell-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#clearOnClick color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/notification-bell-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#autoplay backgroundColor #0e0f11",
+    "count": 4,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html",
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html",
+      "single-web/components/gallery/waveflow-carousel-studio/index.html",
+      "single-web/components/text/pixel-word-swap-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#autoplay color #000000",
+    "count": 4,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html",
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html",
+      "single-web/components/gallery/waveflow-carousel-studio/index.html",
+      "single-web/components/text/pixel-word-swap-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#speed color #101010",
+    "count": 17,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html",
+      "single-web/components/background/heater-logo-studio/index.html",
+      "single-web/components/button/shader-button-studio/index.html",
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html",
+      "single-web/components/gallery/waveflow-carousel-studio/index.html",
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/components/background/light-bloom-studio/index.html",
+      "single-web/components/background/data-pixel-arc-studio/index.html",
+      "single-web/components/gallery/fan-gallery-studio/index.html",
+      "single-web/components/gallery/depth-field-studio/index.html",
+      "single-web/components/gallery/elliptical-gallery-studio/index.html",
+      "single-web/motion-lab/trail-logo/index.html",
+      "single-web/motion-lab/spectral-logo/index.html",
+      "single-web/components/background/halftone-horizon-studio/index.html",
+      "single-web/components/background/ascii-field/index.html",
+      "single-web/components/background/glyph-corona-studio/index.html",
+      "single-web/motion-lab/fluid-glow/index.html"
+    ]
+  },
+  {
+    "issue": "input#noiseScale color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#noiseDrift color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#noiseSpeed color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#threshold color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html",
+      "single-web/components/text/goo-morph-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#mondrianAmount color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#mondrianCurve color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#mondrianSpeed color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ditherMix color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ditherSpeed color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#glowRadius color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#glowMix color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#bandPosition color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#bandRadius color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#blobCount color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#blobThreshold color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#connectionDistance color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#outlineThickness color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#outlineOpacity color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#connections backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#connections color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#labels backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#labels color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-mosaic-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#curve color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/blocks/section-transition/gradient-section-studio/index.html",
+      "single-web/components/gallery/fan-gallery-studio/index.html",
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#softness color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/blocks/section-transition/gradient-section-studio/index.html",
+      "single-web/components/text/fade-left-to-right-studio/index.html",
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#distance color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/blocks/section-transition/gradient-section-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#inertia color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/blocks/section-transition/gradient-section-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#elasticity color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/blocks/section-transition/gradient-section-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#recovery color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/blocks/section-transition/gradient-section-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#lines color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#thickness color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html",
+      "single-web/components/background/data-pixel-arc-studio/index.html",
+      "single-web/motion-lab/fluid-glow/index.html"
+    ]
+  },
+  {
+    "issue": "input#taper color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#entryDuration color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html",
+      "single-web/components/gallery/depth-field-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#rowStagger color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#heat color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#glow color #101010",
+    "count": 6,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html",
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/motion-lab/trail-logo/index.html",
+      "single-web/motion-lab/spectral-logo/index.html",
+      "single-web/components/background/ascii-field/index.html",
+      "single-web/motion-lab/fluid-glow/index.html"
+    ]
+  },
+  {
+    "issue": "input#streak color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ambient color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html",
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#grain color #101010",
+    "count": 5,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html",
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/components/background/light-bloom-studio/index.html",
+      "single-web/motion-lab/trail-logo/index.html",
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#distortion color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/heater-logo-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#hoverSwitch backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#hoverSwitch color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#cardWidth color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html",
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html",
+      "single-web/components/gallery/fan-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#stringLength color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#stringWidth color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#tilt color #101010",
+    "count": 4,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html",
+      "single-web/components/card/lenticular-card-studio/index.html",
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/components/gallery/fan-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#depth color #101010",
+    "count": 7,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html",
+      "single-web/components/gallery/depth-field-studio/index.html",
+      "single-web/components/gallery/elliptical-gallery-studio/index.html",
+      "single-web/components/gallery/orbit-gallery-studio/index.html",
+      "single-web/motion-lab/trail-logo/index.html",
+      "single-web/motion-lab/spectral-logo/index.html",
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#swing color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#sway color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html",
+      "single-web/motion-lab/trail-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#stiffness color #101010",
+    "count": 8,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html",
+      "single-web/components/card/lenticular-card-studio/index.html",
+      "single-web/components/text/roll-links-studio/index.html",
+      "single-web/components/text/odometer-studio/index.html",
+      "single-web/components/text/weight-wave-studio/index.html",
+      "single-web/components/text/word-roll-studio/index.html",
+      "single-web/components/button/copy-button-studio/index.html",
+      "single-web/components/button/magnetic-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#damping color #101010",
+    "count": 9,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html",
+      "single-web/components/card/lenticular-card-studio/index.html",
+      "single-web/components/text/roll-links-studio/index.html",
+      "single-web/components/text/odometer-studio/index.html",
+      "single-web/components/card/lanyard-badge-studio/index.html",
+      "single-web/components/text/weight-wave-studio/index.html",
+      "single-web/components/text/word-roll-studio/index.html",
+      "single-web/components/button/copy-button-studio/index.html",
+      "single-web/components/button/magnetic-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#breeze color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/hanging-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#perspective color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lenticular-card-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#pitch color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lenticular-card-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#sheen color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lenticular-card-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#height color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/input/price-switch-studio/index.html",
+      "single-web/components/button/shader-button-studio/index.html",
+      "single-web/components/button/pixel-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#bounce color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/input/price-switch-studio/index.html",
+      "single-web/components/gallery/fan-gallery-studio/index.html",
+      "single-web/components/text/direction-aware-selection-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#borderWidth color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/price-switch-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#shadow backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/price-switch-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#shadow color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/price-switch-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#seed color #101010",
+    "count": 4,
+    "pages": [
+      "single-web/components/button/shader-button-studio/index.html",
+      "single-web/components/background/halftone-horizon-studio/index.html",
+      "single-web/components/background/ascii-field/index.html",
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#scale color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/button/shader-button-studio/index.html",
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/components/background/ascii-field/index.html"
+    ]
+  },
+  {
+    "issue": "input#amplitude color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/button/shader-button-studio/index.html",
+      "single-web/components/gallery/waveflow-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#frequency color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/shader-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#definition color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/shader-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#bands color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/shader-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#border color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/shader-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#revealMs color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/pixel-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#beamSeconds color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/pixel-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#travel color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/tactical-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#scrambleMs color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/tactical-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#aspect color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ringRadius color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#corner color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#arcTop color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#sensitivity color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html",
+      "single-web/components/gallery/orbit-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#friction color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#hoverTravel color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/arc-ring-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#wavelength color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/waveflow-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ripple color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/waveflow-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#separation color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/waveflow-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#momentum color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/waveflow-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#hoverScale color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/waveflow-carousel-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#fontSize color #101010",
+    "count": 12,
+    "pages": [
+      "single-web/components/text/plucked-underline-studio/index.html",
+      "single-web/components/text/roll-links-studio/index.html",
+      "single-web/components/text/odometer-studio/index.html",
+      "single-web/components/text/smoky-text-studio/index.html",
+      "single-web/components/text/line-rise-studio/index.html",
+      "single-web/components/text/fade-left-to-right-studio/index.html",
+      "single-web/components/text/pixel-word-swap-studio/index.html",
+      "single-web/components/text/direction-aware-selection-studio/index.html",
+      "single-web/components/text/blur-reveal-studio/index.html",
+      "single-web/components/text/goo-morph-studio/index.html",
+      "single-web/components/text/weight-wave-studio/index.html",
+      "single-web/components/text/word-roll-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#msPerPixel color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/plucked-underline-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#depthLimit color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/plucked-underline-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#strokeWidth color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/plucked-underline-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#stagger color #101010",
+    "count": 6,
+    "pages": [
+      "single-web/components/text/roll-links-studio/index.html",
+      "single-web/components/text/odometer-studio/index.html",
+      "single-web/components/text/line-rise-studio/index.html",
+      "single-web/components/gallery/fan-gallery-studio/index.html",
+      "single-web/components/text/blur-reveal-studio/index.html",
+      "single-web/components/text/word-roll-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#dim color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/roll-links-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#group backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/odometer-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#group color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/odometer-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#blur color #101010",
+    "count": 4,
+    "pages": [
+      "single-web/components/text/odometer-studio/index.html",
+      "single-web/components/gallery/elliptical-gallery-studio/index.html",
+      "single-web/components/text/blur-reveal-studio/index.html",
+      "single-web/components/text/goo-morph-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#motionMs color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/color-picker-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#maxSwatches color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/input/color-picker-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#density color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/components/background/data-pixel-arc-studio/index.html",
+      "single-web/components/background/ascii-field/index.html"
+    ]
+  },
+  {
+    "issue": "input#trail color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#hover color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/components/background/light-bloom-studio/index.html",
+      "single-web/components/background/data-pixel-arc-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#x color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#y color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#angle color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#centerX color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#centerY color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#horizon color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#roll color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#rings color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#particles color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#innerTurns color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#loopS color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#dotSize color #101010",
+    "count": 4,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/components/background/data-pixel-arc-studio/index.html",
+      "single-web/components/button/dot-button-studio/index.html",
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#lineWidth color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#dotted color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#redRings color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#whiteRings color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#stars color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#twinkle color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/components/background/ascii-field/index.html"
+    ]
+  },
+  {
+    "issue": "input#bokeh color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#bokehSize color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#bokehTurns color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#exposure color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#vignette color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/sequin-orrery-studio/index.html",
+      "single-web/components/background/light-bloom-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#rise color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/light-bloom-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#spread color #101010",
+    "count": 7,
+    "pages": [
+      "single-web/components/background/light-bloom-studio/index.html",
+      "single-web/components/gallery/fan-gallery-studio/index.html",
+      "single-web/components/gallery/depth-field-studio/index.html",
+      "single-web/components/gallery/elliptical-gallery-studio/index.html",
+      "single-web/components/gallery/orbit-gallery-studio/index.html",
+      "single-web/motion-lab/trail-logo/index.html",
+      "single-web/components/text/weight-wave-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#count color #101010",
+    "count": 5,
+    "pages": [
+      "single-web/components/background/light-bloom-studio/index.html",
+      "single-web/components/gallery/depth-field-studio/index.html",
+      "single-web/components/gallery/elliptical-gallery-studio/index.html",
+      "single-web/components/gallery/orbit-gallery-studio/index.html",
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#amount color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/light-bloom-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#drift color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/light-bloom-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#center color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-pixel-arc-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#drop color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-pixel-arc-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#falloff color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/data-pixel-arc-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#intensity color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/text/smoky-text-studio/index.html",
+      "single-web/motion-lab/brand-signals/index.html"
+    ]
+  },
+  {
+    "issue": "input#delay color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/smoky-text-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#resetAfter color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/download-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#controlled color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/download-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#progress color #c5c5c5",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/download-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#overlay color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#textFloat color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#textParallax color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#textShadow color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#strapDrop color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#gravity color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#swivel color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#hoverNudge color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#zoom color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html",
+      "single-web/motion-lab/brand-signals/index.html",
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#restingYaw color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#draggable backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#draggable color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/card/lanyard-badge-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#enterMs color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/dot-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#leaveMs color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/dot-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#boxes color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/brand-signals/index.html"
+    ]
+  },
+  {
+    "issue": "input#links backgroundColor #0e0f11",
+    "count": 2,
+    "pages": [
+      "single-web/motion-lab/brand-signals/index.html",
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#links color #000000",
+    "count": 2,
+    "pages": [
+      "single-web/motion-lab/brand-signals/index.html",
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#hoverSpeed color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/fan-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#spacing color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/gallery/fan-gallery-studio/index.html",
+      "single-web/components/background/halftone-horizon-studio/index.html",
+      "single-web/motion-lab/fluid-glow/index.html"
+    ]
+  },
+  {
+    "issue": "input#lift color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/fan-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#separateScroll color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/fan-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#viewportStart color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/fan-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#once backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/fan-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#once color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/fan-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#aspectRatio color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/fan-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#entryBurst color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/depth-field-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#entryDelay color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/depth-field-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#scrollBoost color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/depth-field-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#rotationSpeed color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/depth-field-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#imageSize color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/depth-field-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#imageRadius color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/depth-field-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#showText color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/depth-field-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ellipse color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/gallery/elliptical-gallery-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#hold color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/text/pixel-word-swap-studio/index.html",
+      "single-web/components/text/goo-morph-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#pixel color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/pixel-word-swap-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#icon backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/trail-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#icon color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/trail-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#hud backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/trail-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#hud color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/trail-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#length color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/trail-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#gloss color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/trail-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#focus color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/trail-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#pointer color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/trail-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#wave color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/spectral-logo/index.html"
+    ]
+  },
+  {
+    "issue": "input#tracking backgroundColor #0e0f11",
+    "count": 2,
+    "pages": [
+      "single-web/motion-lab/spectral-logo/index.html",
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#tracking color #000000",
+    "count": 2,
+    "pages": [
+      "single-web/motion-lab/spectral-logo/index.html",
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#invert color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#float color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#blow color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#line color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#kick color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#gather color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#scan color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#trails color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#marks backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/sand-gather/index.html"
+    ]
+  },
+  {
+    "issue": "input#showSize backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/direction-aware-selection-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#showSize color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/direction-aware-selection-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#light color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/weight-wave-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#bold color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/weight-wave-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#opacity color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/weight-wave-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#interval color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/text/word-roll-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#doneMs color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/button/copy-button-studio/index.html",
+      "single-web/components/button/hold-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#value color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/slider/scrubber-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ticks color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/slider/scrubber-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#leadStiffness color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/tabs/tab-pill-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#leadDamping color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/tabs/tab-pill-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#trailStiffness color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/tabs/tab-pill-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#trailDamping color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/tabs/tab-pill-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#holdMs color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/hold-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#rebound color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/hold-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#multicolor color #000000",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html",
+      "single-web/components/background/ascii-field/index.html"
+    ]
+  },
+  {
+    "issue": "input#reach color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html",
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#minDot color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#dots color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#lens color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#trailLength color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#follow color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#intro color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#introFrom color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#interactive backgroundColor #0e0f11",
+    "count": 4,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html",
+      "single-web/components/background/ascii-field/index.html",
+      "single-web/components/background/glyph-corona-studio/index.html",
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#interactive color #000000",
+    "count": 4,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html",
+      "single-web/components/background/ascii-field/index.html",
+      "single-web/components/background/glyph-corona-studio/index.html",
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ripples backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#ripples color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/halftone-horizon-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#cornerRadius color #101010",
+    "count": 3,
+    "pages": [
+      "single-web/components/button/curve-fill-button-studio/index.html",
+      "single-web/components/button/icon-button-studio/index.html",
+      "single-web/components/button/magnetic-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#arrowDelay color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/icon-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#iconSize color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/icon-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#arrowTravel color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/icon-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#strength color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/magnetic-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#show-radius.switch color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/button/magnetic-button-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#custom-background color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-field/index.html"
+    ]
+  },
+  {
+    "issue": "input#cellSize color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-field/index.html"
+    ]
+  },
+  {
+    "issue": "input#fade color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-field/index.html"
+    ]
+  },
+  {
+    "issue": "input#animate backgroundColor #0e0f11",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/ascii-field/index.html",
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#animate color #000000",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/ascii-field/index.html",
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#magnify color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-field/index.html"
+    ]
+  },
+  {
+    "issue": "input#wake color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-field/index.html"
+    ]
+  },
+  {
+    "issue": "input#knockout backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#knockout color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#markSize color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#cell color #101010",
+    "count": 2,
+    "pages": [
+      "single-web/components/background/glyph-corona-studio/index.html",
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#shadow color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#motes color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#brightness color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/glyph-corona-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#auto backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#auto color #000000",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#bgRemoval color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#gain color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#offsetX color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#offsetY color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#play backgroundColor #0e0f11",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#play color #545454",
+    "count": 1,
+    "pages": [
+      "single-web/components/background/ascii-media-studio/index.html"
+    ]
+  },
+  {
+    "issue": "input#weave color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/fluid-glow/index.html"
+    ]
+  },
+  {
+    "issue": "input#curvature color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/fluid-glow/index.html"
+    ]
+  },
+  {
+    "issue": "input#offset-x color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/fluid-glow/index.html"
+    ]
+  },
+  {
+    "issue": "input#offset-y color #101010",
+    "count": 1,
+    "pages": [
+      "single-web/motion-lab/fluid-glow/index.html"
+    ]
+  }
+]

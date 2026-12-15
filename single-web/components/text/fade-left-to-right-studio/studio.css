@@ -4,7 +4,7 @@
 .intro h1 { white-space:normal;font-size:clamp(36px,5vw,64px); }
 .field { display:grid;place-items:center;inset:0;padding:32px 20px; }
 .stage[data-theme=light] { --stage-bg:#fff; }
-.stage[data-theme=dark] { --stage-bg:#171717;--stage-muted:#9a9a9a;--stage-inverse:#fff; }
+.stage[data-theme=dark] { --stage-bg:#18181c;--stage-muted:#9999a4;--stage-inverse:#fff; }
 .settings { height:auto;min-height:0; }
 .settings-intro { margin:0 0 18px; }
 .principles { height:auto;min-height:230px; }

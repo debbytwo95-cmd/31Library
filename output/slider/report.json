@@ -1,0 +1,356 @@
+{
+  "checks": [
+    "index.html: slider category, search/drag filter, real cover focus/input/reset, cover/title navigation and restored return/refresh",
+    "single-web/components/index.html: slider category, search/drag filter, real cover focus/input/reset, cover/title navigation and restored return/refresh",
+    "normal motion: idle, 1:1 drag, rolling readout and lifted bubble, velocity release, one commit, exact spring endpoint, linger fade and track catch-up",
+    "fast real flick carries one step to 4500; paused release snaps to 4000 without carry",
+    "keyboard steps, large steps, Home/End bounds, ARIA/focus, limit strain, rubber resistance, cancellation and blur",
+    "non-divisible maximum remains reachable by End and track click; initial endpoint and formatted precision preserve .95",
+    "950 to 1,000 opens a digit and comma; reverse closes them; rapid wheel reversal settles",
+    "single mode and clickable marks, bounded edge bubbles, disabled/showValue, fractional min/step, invalid draft, stacked range direction",
+    "current edited values/theme in Markdown and real copied prompt, embedded 400/600 font/license, reset retains theme/tab, 360px panel/fixed footer/10px gap and mobile layout",
+    "offline document execution, existing page dual instances/style isolation, form submission/reset/disabled, animation destroy and remount",
+    "CDP real touch drag/release/cancel, vertical pan enabled, reduced motion touch/keyboard without inertia/strain/rolling",
+    "static production subpath downloads complete Markdown without local clipboard capability"
+  ],
+  "motion": [
+    {
+      "phase": "rest",
+      "value": [
+        2000,
+        8000
+      ],
+      "moving": false,
+      "dragging": null,
+      "positions": [
+        20,
+        80
+      ],
+      "targets": [
+        20,
+        80
+      ],
+      "wheels": 0,
+      "config": {
+        "label": "Budget",
+        "value": [
+          2000,
+          8000
+        ],
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "largeStep": 1000,
+        "minStepsBetweenThumbs": 1,
+        "prefix": "$",
+        "suffix": "",
+        "marks": false,
+        "showValue": true,
+        "disabled": false,
+        "name": "",
+        "width": 420,
+        "thumbSize": 22,
+        "trackSize": 6,
+        "duration": 200,
+        "accent": "#18181c",
+        "darkAccent": "#ffffff"
+      }
+    },
+    {
+      "phase": "dragging",
+      "value": [
+        4000,
+        8000
+      ],
+      "moving": true,
+      "dragging": 0,
+      "positions": [
+        38.99999877316269,
+        80
+      ],
+      "targets": [
+        40,
+        80
+      ],
+      "wheels": 6,
+      "config": {
+        "label": "Budget",
+        "value": [
+          4000,
+          8000
+        ],
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "largeStep": 1000,
+        "minStepsBetweenThumbs": 1,
+        "prefix": "$",
+        "suffix": "",
+        "marks": false,
+        "showValue": true,
+        "disabled": false,
+        "name": "",
+        "width": 420,
+        "thumbSize": 22,
+        "trackSize": 6,
+        "duration": 200,
+        "accent": "#18181c",
+        "darkAccent": "#ffffff"
+      }
+    },
+    {
+      "phase": "release",
+      "value": [
+        4000,
+        8000
+      ],
+      "moving": true,
+      "dragging": null,
+      "positions": [
+        39.072536255814896,
+        80
+      ],
+      "targets": [
+        40,
+        80
+      ],
+      "wheels": 7,
+      "config": {
+        "label": "Budget",
+        "value": [
+          4000,
+          8000
+        ],
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "largeStep": 1000,
+        "minStepsBetweenThumbs": 1,
+        "prefix": "$",
+        "suffix": "",
+        "marks": false,
+        "showValue": true,
+        "disabled": false,
+        "name": "",
+        "width": 420,
+        "thumbSize": 22,
+        "trackSize": 6,
+        "duration": 200,
+        "accent": "#18181c",
+        "darkAccent": "#ffffff"
+      }
+    },
+    {
+      "phase": "settling",
+      "value": [
+        4000,
+        8000
+      ],
+      "moving": true,
+      "dragging": null,
+      "positions": [
+        39.520965114304516,
+        80
+      ],
+      "targets": [
+        40,
+        80
+      ],
+      "wheels": 7,
+      "config": {
+        "label": "Budget",
+        "value": [
+          4000,
+          8000
+        ],
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "largeStep": 1000,
+        "minStepsBetweenThumbs": 1,
+        "prefix": "$",
+        "suffix": "",
+        "marks": false,
+        "showValue": true,
+        "disabled": false,
+        "name": "",
+        "width": 420,
+        "thumbSize": 22,
+        "trackSize": 6,
+        "duration": 200,
+        "accent": "#18181c",
+        "darkAccent": "#ffffff"
+      }
+    },
+    {
+      "phase": "finished",
+      "value": [
+        4000,
+        8000
+      ],
+      "moving": false,
+      "dragging": null,
+      "positions": [
+        40,
+        80
+      ],
+      "targets": [
+        40,
+        80
+      ],
+      "wheels": 0,
+      "config": {
+        "label": "Budget",
+        "value": [
+          4000,
+          8000
+        ],
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "largeStep": 1000,
+        "minStepsBetweenThumbs": 1,
+        "prefix": "$",
+        "suffix": "",
+        "marks": false,
+        "showValue": true,
+        "disabled": false,
+        "name": "",
+        "width": 420,
+        "thumbSize": 22,
+        "trackSize": 6,
+        "duration": 200,
+        "accent": "#18181c",
+        "darkAccent": "#ffffff"
+      }
+    },
+    {
+      "phase": "fast-flick",
+      "value": [
+        4500,
+        8000
+      ],
+      "moving": true,
+      "dragging": null,
+      "positions": [
+        41.03656908380012,
+        80
+      ],
+      "targets": [
+        45,
+        80
+      ],
+      "wheels": 7,
+      "config": {
+        "label": "Budget",
+        "value": [
+          4500,
+          8000
+        ],
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "largeStep": 1000,
+        "minStepsBetweenThumbs": 1,
+        "prefix": "$",
+        "suffix": "",
+        "marks": false,
+        "showValue": true,
+        "disabled": false,
+        "name": "",
+        "width": 420,
+        "thumbSize": 22,
+        "trackSize": 6,
+        "duration": 200,
+        "accent": "#18181c",
+        "darkAccent": "#ffffff"
+      }
+    },
+    {
+      "phase": "paused-release",
+      "value": [
+        4000,
+        8000
+      ],
+      "moving": true,
+      "dragging": null,
+      "positions": [
+        39.07179578498186,
+        80
+      ],
+      "targets": [
+        40,
+        80
+      ],
+      "wheels": 7,
+      "config": {
+        "label": "Budget",
+        "value": [
+          4000,
+          8000
+        ],
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "largeStep": 1000,
+        "minStepsBetweenThumbs": 1,
+        "prefix": "$",
+        "suffix": "",
+        "marks": false,
+        "showValue": true,
+        "disabled": false,
+        "name": "",
+        "width": 420,
+        "thumbSize": 22,
+        "trackSize": 6,
+        "duration": 200,
+        "accent": "#18181c",
+        "darkAccent": "#ffffff"
+      }
+    },
+    {
+      "phase": "boundary-key-bump",
+      "value": [
+        7500,
+        8000
+      ],
+      "moving": true,
+      "dragging": null,
+      "positions": [
+        75.78247053552943,
+        80
+      ],
+      "targets": [
+        75,
+        80
+      ],
+      "wheels": 1,
+      "config": {
+        "label": "Budget",
+        "value": [
+          7500,
+          8000
+        ],
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "largeStep": 1000,
+        "minStepsBetweenThumbs": 1,
+        "prefix": "$",
+        "suffix": "",
+        "marks": false,
+        "showValue": true,
+        "disabled": false,
+        "name": "",
+        "width": 420,
+        "thumbSize": 22,
+        "trackSize": 6,
+        "duration": 200,
+        "accent": "#18181c",
+        "darkAccent": "#ffffff"
+      }
+    }
+  ],
+  "errors": [],
+  "badResponses": []
+}

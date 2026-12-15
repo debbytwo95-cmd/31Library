@@ -40,7 +40,7 @@
                     html:'<div class="library-price-switch" data-appearance="'+appearance+'" aria-label="价格方案"></div>',
                     css:font.replaceAll('LibraryButtonInter','LibraryPriceSwitchInter')+'\n'+styles.replaceAll('Inter,','LibraryPriceSwitchInter,Inter,'),
                     js:effect+'\n(() => {\n const config = '+JSON.stringify(snapshot)+';\n document.querySelectorAll(".library-price-switch").forEach(root => LibraryPriceSwitch.mount(root, config));\n})();',
-                    background:appearance==='dark'?'#171717':'#ffffff'
+                    background:appearance==='dark'?'#18181c':'#ffffff'
                 };
             },
             prompt() {

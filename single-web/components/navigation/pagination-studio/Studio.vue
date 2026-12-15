@@ -14,7 +14,7 @@ useStudioRuntime([{src:'effect.js'},{src:'../../../../assets/studio-controls.js'
     <header class="topbar"><StudioBreadcrumbs title="Pagination" category="导航" /></header>
     <main>
       <div class="studio-viewport">
-        <section class="workspace" aria-label="滚动分页工作台">
+        <section class="workspace" aria-label="滚动分页工作台" data-monochrome>
           <div class="demo-column">
             <StudioToolbar />
             <div class="stage" id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" data-theme="light">
@@ -43,9 +43,11 @@ useStudioRuntime([{src:'effect.js'},{src:'../../../../assets/studio-controls.js'
       </div>
       <section class="integration-notes">
         <h2>原理与使用说明</h2>
-        <p>按用户提供的 uibrik Pagination 源码适配 Vue 3 + Vite，使用独立 DOM、ResizeObserver、Web Animations API 与临界阻尼弹簧。保持原参考的固定槽位算法：当前页及相邻页组成连续区间，在接近末尾时切换到首端边界页；切换总页数或槽位参数会重新布局。每个数字位置从右对齐，只有变化的位数滚动，向前翻页向上、向后翻页向下。页码宽度按总页数预留，翻页不改变整体宽度；跳页框主动展开时允许变宽。</p>
-        <p>点击页码、前后箭头或用 Tab、Enter／空格翻页。跳页按钮因仓库暂无省略号图标，保留与参考一致的可点击空位及「Jump to a page」可访问名称；聚焦输入框后输入数字，Enter 或失焦提交，Escape 取消。跳页自动限制在 1 到总页数。触控支持轻触；触控取消、窗口失焦或隐藏页面会取消编辑并收敛动画。容器小于 352px 或放不下全部槽位时显示紧凑的「当前页 / 总页数」及前后箭头；减少动态效果时直接落定。无自动翻页或模拟操作。</p>
-        <p>引入 effect.css 与 effect.js 后调用 LibraryPagination.mount(root, config)，通过 pagination:change 事件或 onPageChange 回调接入真实内容。page 与 onPageChange 提供受控模式；不传 page 时由实例管理页码，defaultPage 为初始值。total、siblings、boundaries 单位为页，duration 为秒，width 为 px；size 为 sm／md／lg，label 为导航可访问名称。实例支持 update、go、getConfig、inspect、reset、destroy。destroy 清理事件、动画、观察器及帧循环，支持独立多实例与重挂载。Vue onMounted 挂载，onBeforeUnmount 销毁。文档内嵌同一效果实现、公共箭头、Inter 字体及许可，仅交付组件。</p>
+        <p>使用 Vue 3 + Vite 工作台，独立运行时采用 DOM、ResizeObserver、Web Animations API 与临界阻尼弹簧。固定槽位算法让当前页及相邻页组成连续区间，在接近末尾时切换到首端边界页；切换总页数或槽位参数会重新布局。每个数字位置从右对齐，只有变化的位数滚动，向前翻页向上、向后翻页向下。页码宽度按总页数预留，翻页不改变整体宽度；跳页框主动展开时允许变宽。</p>
+        <p hidden data-reference-source>按用户提供的 uibrik Pagination 源码适配 Vue 3 + Vite，使用独立 DOM、ResizeObserver、Web Animations API 与临界阻尼弹簧。保持原参考的固定槽位算法：当前页及相邻页组成连续区间，在接近末尾时切换到首端边界页；切换总页数或槽位参数会重新布局。每个数字位置从右对齐，只有变化的位数滚动，向前翻页向上、向后翻页向下。页码宽度按总页数预留，翻页不改变整体宽度；跳页框主动展开时允许变宽。</p>
+        <p>点击页码、前后箭头或用 Tab、Enter／空格翻页。跳页按钮使用公共 <code>assets/icons/dots.svg</code>（Tabler 三点图标），并保留「Jump to a page」可访问名称；聚焦输入框后输入数字，Enter 或失焦提交，Escape 取消。跳页自动限制在 1 到总页数。触控支持轻触；触控取消、窗口失焦或隐藏页面会取消编辑并收敛动画。容器小于 352px 或放不下全部槽位时显示紧凑的「当前页 / 总页数」及前后箭头；减少动态效果时直接落定。无自动翻页或模拟操作。</p>
+        <p hidden data-reference-source>点击页码、前后箭头或用 Tab、Enter／空格翻页。跳页按钮使用参考组件的 Tabler 三点图标，来自公共 assets/icons/dots.svg，并保留「Jump to a page」可访问名称；聚焦输入框后输入数字，Enter 或失焦提交，Escape 取消。跳页自动限制在 1 到总页数。触控支持轻触；触控取消、窗口失焦或隐藏页面会取消编辑并收敛动画。容器小于 352px 或放不下全部槽位时显示紧凑的「当前页 / 总页数」及前后箭头；减少动态效果时直接落定。无自动翻页或模拟操作。</p>
+        <p>引入 effect.css 与 effect.js 后调用 LibraryPagination.mount(root, config)，通过 pagination:change 事件或 onPageChange 回调接入真实内容。page 与 onPageChange 提供受控模式；不传 page 时由实例管理页码，defaultPage 为初始值。total、siblings、boundaries 单位为页，duration 为秒，width 为 px；size 为 sm／md／lg，label 为导航可访问名称。实例支持 update、go、getConfig、inspect、reset、destroy。destroy 清理事件、动画、观察器及帧循环，支持独立多实例与重挂载。Vue onMounted 挂载，onBeforeUnmount 销毁。文档内嵌同一效果实现、公共箭头、省略号、Tabler MIT 许可、Inter 字体及许可，仅交付组件。</p>
       </section>
     </main>
   </div>
