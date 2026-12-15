@@ -1,0 +1,8 @@
+@import './component.css';
+.furnace-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+.furnace-control{min-width:0}
+.settings-state{font-size:12px;font-weight:400;color:var(--library-text-tertiary)}
+html[data-cover] .library-furnace-glow{min-height:0;aspect-ratio:4/3}
+/* Lift the bright floor line clear of the card title. */
+html[data-cover] .library-furnace-glow>canvas{top:-18%;bottom:auto;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+@media(max-width:600px){.library-furnace-glow{min-height:300px;aspect-ratio:1/1}}

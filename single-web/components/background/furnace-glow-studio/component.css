@@ -1,0 +1,4 @@
+.library-furnace-glow{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-width:0;min-height:280px;aspect-ratio:1440/1230;background:var(--furnace-background,#000000);font-family:LibraryFurnaceInter,Inter,system-ui,sans-serif;touch-action:pan-y}
+.library-furnace-glow>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.library-furnace-glow:focus-visible{outline:2px solid #ff8285;outline-offset:-4px}
+.library-furnace-glow>.furnace-fallback{position:relative;margin:0;padding:24px;color:#a08886;font-size:14px;line-height:1.6}

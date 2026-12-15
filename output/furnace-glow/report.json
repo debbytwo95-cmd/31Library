@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "index.html: category/search/filter, real hover runs and leaving eases to a stop, both click targets, return and refresh",
+    "single-web/components/index.html: category/search/filter, real hover runs and leaving eases to a stop, both click targets, return and refresh",
+    "detail page flows continuously without a pointer",
+    "twelve restarts at different frame offsets all keep flowing",
+    "953×814 frames match the template at three moments: {\"gridMean\":1.03,\"worstRow\":1.86,\"columnMean\":2.1,\"columnMax\":20,\"motion\":{\"5461\":{\"early\":5.34,\"exact\":1.19,\"late\":6.03},\"5506.5\":{\"early\":3.76,\"exact\":1.25,\"late\":4.47}}}",
+    "pulses cross in opposite directions and repeat every 100/(0.6·speed) seconds",
+    "reduced motion holds the picture still and resumes afterwards",
+    "real parameter and text edits, themes, prompt clipboard, current code document, reset and fixed 360px footer",
+    "replay, hover-only mode, offscreen suspension and resumption",
+    "delivered code runs offline from file:// with two independent instances and clean destroy",
+    "phone layout and press-hold-release touch",
+    "no console errors or failed requests"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "reference": {
+    "gridMean": 1.03,
+    "worstRow": 1.86,
+    "columnMean": 2.1,
+    "columnMax": 20,
+    "motion": {
+      "5461": {
+        "early": 5.34,
+        "exact": 1.19,
+        "late": 6.03
+      },
+      "5506.5": {
+        "early": 3.76,
+        "exact": 1.25,
+        "late": 4.47
+      }
+    }
+  },
+  "ok": true
+}

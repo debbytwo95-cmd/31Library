@@ -1,6 +1,29 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "furnace-glow-studio",
+    "section": "components",
+    "category": "background",
+    "title": "Furnace Glow · 熔炉辉光",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "WebGL",
+      "GLSL",
+      "Canvas",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "红色光槽托起翻涌的薄雾，两道光脉冲沿地线对向流过，像素微粒随噪声明灭；立壁贴边，适配任意比例。",
+    "source": "Unicorn Studio「FURNACE (Remix)」：https://www.unicorn.studio/edit/Mn79nQ16BzKfjpM4NVnC。2026-12-15 在用户的编辑器中只读核对各图层参数与运行时 uniform；算法参照编辑器公开前端脚本，重写为多通道 WebGL2。原场景的两张 PNG 未收录，光槽与像素点遮罩改为程序化重绘；标题字体 Delight 以 Inter 代替。详情与交付保留原作的持续流动，封面只在真实移入时运动。",
+    "keywords": "背景 熔炉 炉火 光槽 辉光 流光 光脉冲 雾气 像素点 红色 标题 furnace glow trough fog beam pulse pixel dots red hero unicorn webgl2",
+    "previewHeight": 340,
+    "href": "./single-web/components/background/furnace-glow-studio/index.html"
+  },
+  {
     "id": "donut-chart-studio",
     "section": "components",
     "category": "chart",

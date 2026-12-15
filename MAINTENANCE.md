@@ -145,4 +145,6 @@ Windows 文件剪贴板由 `scripts/file-clipboard.mjs` 接入 Vite 开发与预
 
 像素流光按钮专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/pixel-button.browser.cjs`，验证双索引搜索、分类与筛选，真实封面交互及复位，悬停前后持续循环的描边及 72° / 288° 亮弧范围、偏底部与两端的 8px 外扩裁切内光晕、On Hover / Always 两种像素模式及切换、径向显现、闪烁、点击涟漪与收敛，Get Started 默认文字、键盘与 390px 触屏取消，当前参数代码文档与提示词、离线双实例与销毁、减少动态效果和资源加载。Windows 原生附件粘贴另运行 `node scripts/pixel-button-clipboard.browser.cjs`。报告与截图位于 `output/pixel-button/`。
 
+熔炉辉光专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/furnace-glow.browser.cjs`，覆盖双索引分类、搜索与筛选，封面真实移入运动与移出缓停，953×814 三个时刻的参考像素对照，两道脉冲的方向与周期，参数、文字与主题，固定底栏，当前代码文档与提示词，重置与重播，仅悬停运动，离线双实例与销毁，减少动态效果，离开视口暂停和手机触控。图层依据与对照数据见组件 REFERENCE.md；报告与截图位于 `output/furnace-glow/`。
+
 数据马赛克专项：构建并启动或复用 npm run preview 后运行 node scripts/data-mosaic.browser.cjs，覆盖双索引分类、搜索与筛选、黑色封面真实移入运动与移出后回到首帧、两种跳转、WebGL2 七层输出、按 60fps 时钟推进的右向漂移速度、录屏亮度分布对照、追踪槽位与方点连线、光晕跟随指针、参数与主题、固定底栏、当前代码文档及提示词、重置与重播、离线双实例与销毁重挂载、减少动态效果、离开视口暂停和手机触控。图层依据与统计对照见组件 REFERENCE.md。Windows 原生文件附件粘贴运行 node scripts/data-mosaic-clipboard.browser.cjs；报告与截图位于 output/data-mosaic/。
