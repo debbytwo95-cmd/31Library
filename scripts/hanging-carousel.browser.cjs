@@ -136,6 +136,13 @@ async function main() {
     const onGap = await strands(), gapNeck = await neck();
     assert.equal(onGap.length,1,'only the gap within reach links'); assert.ok(onGap[0].fill.includes('linear-gradient') && onGap[0].opacity === 1);
     assert.ok(gapNeck > restNeck * 2.5,'the necks flare with the strand: ' + restNeck.toFixed(2) + ' → ' + gapNeck.toFixed(2));
+    const join = await root.evaluate(node => {
+        const neckMatrix = new DOMMatrix(getComputedStyle(node.querySelector('.hanging-card.is-active .hanging-neck-bottom')).transform);
+        const strand = [...node.querySelectorAll('.hanging-string')].find(item => getComputedStyle(item).visibility === 'visible'), strandMatrix = new DOMMatrix(getComputedStyle(strand).transform);
+        return { neckWidth:neckMatrix.a,lean:Math.atan(neckMatrix.c / neckMatrix.d) * 180 / Math.PI,strandWidth:Math.hypot(strandMatrix.a,strandMatrix.b),strandAngle:Math.atan2(strandMatrix.b,strandMatrix.a) * 180 / Math.PI };
+    });
+    assert.ok(Math.abs(join.neckWidth - join.strandWidth) < .005,'the neck stem is exactly as wide as the strand end: ' + JSON.stringify(join));
+    assert.ok(Math.abs(join.lean + join.strandAngle) < .5,'the neck leans along the strand: ' + JSON.stringify(join));
     await page.screenshot({ path:path.join(output,'desktop.png') });
     await page.mouse.move(geometry.active.centre,geometry.active.middle,{ steps:8 }); await idle();
     const atCentre = await strands(), centreNeck = await neck(), ratio = Math.min(...atCentre.map(item => item.width)) / onGap[0].width;
@@ -148,7 +155,7 @@ async function main() {
     assert.ok(thin.some(width => width > 0 && width < atCentre[0].width * .5) && thin.at(-1) === 0,'thins to a hairline, then snaps');
     await idle(); assert.equal((await strands()).length,0); assert.ok(Math.abs(await neck() - restNeck) < .01);
     report.motion.strands = { restNeck,gapNeck,centreNeck,ratio,grow:[grow[0],grow.at(-1)] };
-    pass(`strand width follows pointer distance: hairline ${grow[0].toFixed(2)} → ${grow.at(-1).toFixed(2)} on the gap, ${ratio.toFixed(2)}× from the card centre, necks ${restNeck.toFixed(2)}→${gapNeck.toFixed(2)}; far pointer thins and snaps; idle when resting`);
+    pass(`strand width follows pointer distance: hairline ${grow[0].toFixed(2)} → ${grow.at(-1).toFixed(2)} on the gap, ${ratio.toFixed(2)}× from the card centre, necks ${restNeck.toFixed(2)}→${gapNeck.toFixed(2)} (stem = strand width, leaning with it); far pointer thins and snaps; idle when resting`);
 
     // Single step by real list hover; sample every frame.
     const cdp = await context.newCDPSession(page); await cdp.send('Performance.enable');
@@ -239,13 +246,12 @@ async function main() {
     // Parameters, prompt, code document, offline HTML, reset.
     await page.locator('[data-stage-theme=dark]').click();
     await range('cardWidth',396); await range('stringWidth',6); await range('swing',18); await range('breeze',80);
-    await page.locator('#aspect').selectOption('4:3'); await page.locator('#stringColor').selectOption('ink');
+    await page.locator('#aspect').selectOption('4:3');
     const snapshot = await config(); assert.equal(snapshot.cardWidth,396); assert.equal(snapshot.stringWidth,6); assert.equal(snapshot.aspect,'4:3');
     assert.ok(Math.abs(await root.locator('.hanging-card.is-active').evaluate(node => node.offsetWidth / node.offsetHeight) - 4 / 3) < .02);
-    assert.equal(await root.locator('.hanging-string').first().evaluate(node => getComputedStyle(node).backgroundImage),'none');
     await page.locator('#copy-prompt').click(); await page.waitForFunction(() => document.querySelector('#copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
-    assert.ok(prompt.includes('"cardWidth":396') && prompt.includes('"stringColor":"ink"') && prompt.includes('"showText":true') && prompt.includes('主题 dark') && prompt.includes('不排队'));
+    assert.ok(prompt.includes('"cardWidth":396') && !prompt.includes('stringColor') && prompt.includes('"showText":true') && prompt.includes('主题 dark') && prompt.includes('不排队'));
     await page.locator('#code-tab').click(); await page.waitForFunction(() => document.querySelector('#source-code').textContent.includes('"cardWidth":396'));
     const document = await readCodeDocument(page); await fs.writeFile(path.join(output,document.filename),document.markdown);
     assert.ok(document.code.includes('data:image/jpeg;base64,') && document.code.includes('data:font/ttf;base64,') && document.code.includes('SIL OPEN FONT LICENSE'));

@@ -7,7 +7,7 @@
     const defaults = Object.freeze({
         cardWidth:354, aspect:'3:2', radius:16, stringLength:170, stringWidth:24, tilt:16, depth:28,
         swing:12, sway:25, stiffness:140, damping:16, breeze:50,
-        stringColor:'image', showText:false, hoverSwitch:true, wheel:true
+        showText:false, hoverSwitch:true, wheel:true
     });
     const ranges = [['cardWidth',200,480],['radius',0,40],['stringLength',80,280],['stringWidth',1,40],['tilt',0,30],['depth',0,60],['swing',0,30],['sway',5,60],['stiffness',60,400],['damping',6,40],['breeze',0,100]];
     const aspects = Object.freeze({ '3:2':1.5,'4:3':4 / 3,'1:1':1,'4:5':.8 });
@@ -28,7 +28,6 @@
             result[key] = clamp(Number.isFinite(value) ? value : defaults[key],min,max);
         }
         if (!(result.aspect in aspects)) result.aspect = defaults.aspect;
-        if (!['image','ink'].includes(result.stringColor)) result.stringColor = defaults.stringColor;
         result.showText = Boolean(result.showText); result.hoverSwitch = Boolean(result.hoverSwitch); result.wheel = Boolean(result.wheel);
         return result;
     }
@@ -87,7 +86,7 @@
         const list = element('ol','hanging-list'), status = element('span','hanging-sr');
         list.setAttribute('aria-label','项目列表'); status.setAttribute('aria-live','polite');
         const strings = [], cards = [];
-        const links = Array.from({ length:slots },() => ({ width:0,target:0,exists:false,alpha:0,geometry:null,opacity:'' }));
+        const links = Array.from({ length:slots },() => ({ width:0,target:0,exists:false,alpha:0,geometry:null,draw:null,opacity:'' }));
         for (let slot = 0; slot < slots; slot++) {
             const project = projects[slot % count];
             const string = element('span','hanging-string'), card = element('div','hanging-card'), face = element('div','hanging-face');
@@ -99,7 +98,7 @@
                 if (image.complete && image.naturalWidth) queueMicrotask(() => sample(slot)); else listen(image,'load',() => sample(slot));
             }
             card.append(top,bottom,face); strings.push(string);
-            cards.push({ node:card,top,bottom,image:face.firstChild,colors:null,visible:true,depth:0,z:0,index:0,topScale:'',bottomScale:'' });
+            cards.push({ node:card,top,bottom,image:face.firstChild,colors:null,visible:true,depth:0,z:0,index:0,rz:0,topScale:'',bottomScale:'' });
         }
         scene.append(...strings,...cards.map(card => card.node));
         const fields = {};
@@ -116,7 +115,7 @@
         root.replaceChildren(scene,meta,list,status);
 
         const active = () => mod(model.target,count);
-        // Sample the visible crop's top and bottom edge so strings and necks take the image colors.
+        // Sample the visible crop's top and bottom edge: four tones across the neck base and the centre tone the strand ends in.
         function sample(slot) {
             const card = cards[slot], image = card.image;
             if (disposed || !image?.naturalWidth) return;
@@ -129,9 +128,10 @@
                 if (natural > ratio) sw = sh * ratio; else sh = sw / ratio;
                 context.drawImage(image,(image.naturalWidth - sw) / 2,(image.naturalHeight - sh) / 2,sw,sh,0,0,canvas.width,canvas.height);
                 const row = y => {
-                    const data = context.getImageData(16,y,8,1).data, colors = [];
-                    for (let x = 0; x < 8; x += 2) colors.push('rgb(' + [0,1,2].map(c => Math.round((data[x * 4 + c] + data[x * 4 + 4 + c]) / 2)).join(',') + ')');
-                    return colors;
+                    const data = context.getImageData(16,y,8,1).data, tones = [];
+                    for (let x = 0; x < 8; x += 2) tones.push([0,1,2].map(c => Math.round((data[x * 4 + c] + data[x * 4 + 4 + c]) / 2)));
+                    const centre = [0,1,2].map(c => Math.round((tones[1][c] + tones[2][c]) / 2));
+                    return { colors:tones.map(tone => 'rgb(' + tone + ')'),centre:'rgb(' + centre + ')',clear:'rgba(' + centre + ',0)' };
                 };
                 card.colors = { top:row(0),bottom:row(canvas.height - 1) };
             } catch { card.colors = null; }
@@ -139,13 +139,14 @@
         }
         function paint() {
             cards.forEach((card,slot) => {
-                const below = cards[(slot + 1) % slots], useImage = config.stringColor === 'image';
-                for (const [neck,edge] of [[card.top,'top'],[card.bottom,'bottom']]) {
-                    const colors = useImage && card.colors?.[edge];
-                    neck.style.setProperty('--hanging-neck-fill',colors ? 'linear-gradient(90deg,' + colors.join(',') + ')' : '');
+                const below = cards[(slot + 1) % slots];
+                // The neck's tip takes exactly the colour its strand ends in, then blends into the card edge at its base.
+                for (const [neck,edge,toward] of [[card.top,'top','to bottom'],[card.bottom,'bottom','to top']]) {
+                    const tone = card.colors?.[edge];
+                    neck.style.setProperty('--hanging-neck-fill',tone ? 'linear-gradient(' + toward + ',' + tone.centre + ' 0%,' + tone.centre + ' 35%,' + tone.clear + ' 100%),linear-gradient(90deg,' + tone.colors.join(',') + ')' : '');
                 }
-                const from = useImage && card.colors?.bottom, to = useImage && below.colors?.top;
-                strings[slot].style.setProperty('--hanging-string-fill',from && to ? 'linear-gradient(' + from[1] + ',' + to[2] + ')' : '');
+                const from = card.colors?.bottom, to = below.colors?.top;
+                strings[slot].style.setProperty('--hanging-string-fill',from && to ? 'linear-gradient(' + from.centre + ' 18%,' + to.centre + ' 82%)' : '');
             });
         }
         function measure() {
@@ -189,12 +190,7 @@
                 card.node.style.transform = 'translate3d(' + (x - cardWidth / 2).toFixed(2) + 'px,' + (y - cardHeight / 2).toFixed(2) + 'px,0) rotateZ(' + rz.toFixed(3) + 'deg) rotateX(' + rx.toFixed(3) + 'deg)';
                 const z = 10 - Math.round(Math.abs(d) * 2);
                 if (z !== card.z) { card.z = z; card.node.style.zIndex = z; }
-                // Each neck grows with its strand: none when unlinked, a full flare when linked, shorter while the chain moves fast.
-                for (const [neck,key,link] of [[card.top,'topScale',links[(slot + slots - 1) % slots]],[card.bottom,'bottomScale',links[slot]]]) {
-                    const grown = link.exists || link.alpha > 0 ? link.width : 0;
-                    const value = 'scale(' + grown.toFixed(3) + ',' + (grown * (1 - tension)).toFixed(3) + ')';
-                    if (card[key] !== value) { card[key] = value; neck.style.transform = value; }
-                }
+                card.rz = rz;
                 // Strings run from card edge to card edge, under the pointed necks; the rest pose gives each strand its natural length.
                 const reach = cardHeight / 2 - 1, restX = cx, restY = cy + d * spacing, restZ = clamp(d,-1.6,1.6) * config.tilt;
                 ends[slot] = { top:attach(x,y,rz,rx,-reach),bottom:attach(x,y,rz,rx,reach),restTop:attach(restX,restY,restZ,rx,-reach),restBottom:attach(restX,restY,restZ,rx,reach),index };
@@ -202,6 +198,7 @@
             strings.forEach((string,slot) => {
                 const upper = ends[slot], lower = ends[(slot + 1) % slots], link = links[slot];
                 const hide = () => { if (string.style.visibility !== 'hidden') string.style.visibility = 'hidden'; };
+                link.draw = null;
                 if (!upper || !lower || lower.index !== upper.index + 1) { link.geometry = null; hide(); return; }
                 const [ax,ay] = upper.bottom, [bx,by] = lower.top, length = Math.max(0,Math.hypot(bx - ax,by - ay));
                 link.geometry = [ax,ay,bx,by];
@@ -209,13 +206,25 @@
                 const natural = Math.hypot(lower.restTop[0] - upper.restBottom[0],lower.restTop[1] - upper.restBottom[1]);
                 // Gooey strand: it thins as it stretches past its rest length and while the chain is moving fast.
                 const thin = clamp(Math.pow(natural / Math.max(1,length),1.5) * (1 - .55 * tension),.25,1.2);
-                // Width follows the pointer's distance, never thinner than a hairline; reduced motion fades strands in and out.
+                // Even width (the flares make the ends swell) following the pointer's distance, never thinner than a hairline;
+                // its end colours hold over the stretch the neck stems cover. Reduced motion fades strands in and out.
                 const hair = Math.min(1,1.2 / stringPixels), grown = hair + (1 - hair) * link.width;
                 const opacity = link.alpha.toFixed(3);
                 const angle = Math.atan2(ax - bx,by - ay) * 180 / Math.PI;
                 if (string.style.visibility !== 'visible') string.style.visibility = 'visible';
                 if (link.opacity !== opacity) { link.opacity = opacity; string.style.opacity = opacity; }
                 string.style.transform = 'translate(' + ax.toFixed(2) + 'px,' + ay.toFixed(2) + 'px) rotate(' + angle.toFixed(3) + 'deg) scale(' + (thin * grown).toFixed(3) + ',' + (length / 100).toFixed(4) + ')';
+                link.draw = { angle,width:thin * grown,grown };
+            });
+            // Necks: the narrow end is exactly as wide as the strand's end and the flare leans (skewX about its base) along the
+            // strand's direction, so strand and neck join without a step or kink. No strand, no neck. Shorter while the chain moves fast.
+            cards.forEach((card,slot) => {
+                if (!card.visible) return;
+                for (const [neck,key,link] of [[card.top,'topScale',links[(slot + slots - 1) % slots]],[card.bottom,'bottomScale',links[slot]]]) {
+                    const draw = link.draw;
+                    const value = draw ? 'skewX(' + clamp(card.rz - draw.angle,-40,40).toFixed(2) + 'deg) scale(' + draw.width.toFixed(3) + ',' + (draw.grown * (1 - tension)).toFixed(3) + ')' : 'scale(0)';
+                    if (card[key] !== value) { card[key] = value; neck.style.transform = value; }
+                }
             });
         }
         function text(name,index) {

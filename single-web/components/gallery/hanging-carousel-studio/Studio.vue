@@ -46,7 +46,6 @@ useStudioRuntime([
             <SettingsHeading title="调试你的参数" />
             <p class="settings-intro">尺寸以 760px 高的演示区为基准，按容器等比缩放；刚度与阻尼作用于整条挂链的切换弹簧。</p>
             <div class="select-control"><label for="aspect">卡片比例</label><select id="aspect"><option value="3:2">3:2</option><option value="4:3">4:3</option><option value="1:1">1:1</option><option value="4:5">4:5</option></select></div>
-            <div class="select-control"><label for="stringColor">绳线颜色</label><select id="stringColor"><option value="image">跟随图片</option><option value="ink">深色</option></select></div>
             <label class="toggle-control" for="showText"><span>显示文字</span><input id="showText" type="checkbox"><span class="toggle-track"></span></label>
             <label class="toggle-control" for="hoverSwitch"><span>悬停列表切换</span><input id="hoverSwitch" type="checkbox" checked><span class="toggle-track"></span></label>
             <div v-for="[id,label,min,max,value,unit] in ranges" :key="id" class="range-control">

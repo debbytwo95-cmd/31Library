@@ -14,9 +14,9 @@ function run(state,seconds,options = config,observe) {
 }
 
 test('normalize clamps every range and rejects unknown choices', () => {
-    const low = model.normalize({ cardWidth:-1,radius:-5,stringLength:0,stringWidth:0,tilt:-9,depth:-9,swing:-9,sway:0,stiffness:0,damping:0,breeze:-1,aspect:'9:9',stringColor:'red',hoverSwitch:0,wheel:''});
+    const low = model.normalize({ cardWidth:-1,radius:-5,stringLength:0,stringWidth:0,tilt:-9,depth:-9,swing:-9,sway:0,stiffness:0,damping:0,breeze:-1,aspect:'9:9',hoverSwitch:0,wheel:''});
     assert.deepEqual([low.cardWidth,low.radius,low.stringLength,low.stringWidth,low.tilt,low.depth,low.swing,low.sway,low.stiffness,low.damping,low.breeze],[200,0,80,1,0,0,0,5,60,6,0]);
-    assert.equal(low.aspect,defaults.aspect); assert.equal(low.stringColor,defaults.stringColor);
+    assert.equal(low.aspect,defaults.aspect); assert.equal('stringColor' in defaults,false,'no string colour option');
     assert.equal(low.hoverSwitch,false); assert.equal(low.wheel,false);
     assert.equal(defaults.showText,false,'text is hidden by default'); assert.equal(model.normalize({ showText:1 }).showText,true); assert.equal(model.normalize({}).showText,false);
     const high = model.normalize({ cardWidth:9e9,stringWidth:99,stiffness:9e9,breeze:500,cardWidth2:1 });
@@ -102,7 +102,7 @@ test('real Vue controls match the runtime ranges and defaults', () => {
         for (const [name,value] of [['min',min],['max',max],['value',defaults[key]]]) assert.ok(input.includes(name + '="' + value + '"'),key + ' ' + name);
         assert.equal(model.normalize({ [key]:min - 1 })[key],min); assert.equal(model.normalize({ [key]:max + 1 })[key],max);
     }
-    for (const id of ['aspect','stringColor']) assert.ok(page.includes('<select id="' + id + '"'),id);
+    assert.ok(page.includes('<select id="aspect"')); assert.ok(!page.includes('id="stringColor"'),'string colour control removed');
     assert.ok(/<input id="hoverSwitch" type="checkbox"[^>]*checked/.test(page));
     const showText = page.match(/<input id="showText" type="checkbox"[^>]*>/)?.[0];
     assert.ok(showText && !showText.includes('checked'),'the text toggle starts off');
