@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "index.html: category/search/filter, real hover raises and leaving settles the light, both click targets, return and refresh",
+    "single-web/components/index.html: category/search/filter, real hover raises and leaving settles the light, both click targets, return and refresh",
+    "detail page keeps the nebula flowing at the resting light",
+    "1142×714 frame matches the template pixels: {\"mean\":0.631578947368421,\"max\":5}",
+    "beam, nebula and flare follow near^4, near^2.16 and near^6, then return to rest",
+    "nebula drifts at its own speed and freezes at zero",
+    "reduced motion keeps the nebula still while the light answers the pointer",
+    "real parameter edits, themes, prompt clipboard, current code document, reset and fixed 360px footer",
+    "replay, hover-only mode, offscreen suspension and resumption",
+    "delivered code runs offline from file:// with two independent instances and clean destroy",
+    "phone layout and press-hold-release touch",
+    "no console errors or failed requests"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "reference": {
+    "mean": 0.631578947368421,
+    "max": 5
+  },
+  "ok": true
+}

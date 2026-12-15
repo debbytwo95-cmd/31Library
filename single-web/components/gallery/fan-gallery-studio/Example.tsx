@@ -1,7 +1,7 @@
 import { FanGallery } from './components/fan-gallery';
 
-const files = ['apple-gradient-blur.jpg', 'red-flower-motion-blur.jpg', 'yellow-lily-sky.jpg', 'peach-gradient-blur.jpg', 'doves-orange-silhouette.jpg'];
-const descriptions = ['红苹果柔焦渐变', '红色花影动态模糊', '黄色百合与蓝天', '粉橙渐变柔焦', '橙色人影与白鸽'];
+const files = ['apple-gradient-blur.jpg', 'red-flower-motion-blur.jpg', 'yellow-lily-sky.jpg', 'peach-gradient-blur.jpg', 'orange-lily-blur.jpg'];
+const descriptions = ['红苹果柔焦渐变', '红色花影动态模糊', '黄色百合与蓝天', '粉橙渐变柔焦', '橙色百合柔焦'];
 const items = files.map((file, i) => ({ src: '../../../../assets/images/' + file, alt: descriptions[i] }));
 
 // Resolve the relative image URLs against the page hosting this example.

@@ -1,0 +1,7 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("effect.css");
+.field { display:flex; align-items:center; justify-content:center; min-width:0; padding:48px 36px; }
+.stage[data-theme=light] { --stage-bg:#fff; }
+.stage[data-theme=dark] { --stage-bg:#18181c; }
+html[data-cover] .field { padding:28px 24px; }
+@media(max-width:759px) { .field { padding:40px 20px; } }

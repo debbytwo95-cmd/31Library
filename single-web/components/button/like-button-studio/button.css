@@ -1,0 +1,21 @@
+.library-like { --like-ink:#18181c;--like-surface:#eeeef0;--like-on:#e5484d;display:inline-flex;max-width:100%; }
+.library-like[data-appearance=dark] { --like-ink:#fff;--like-surface:#232328; }
+.library-like[data-color=Ink] { --like-on:var(--like-ink); }
+.library-like .library-like-button { box-sizing:border-box;appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:var(--like-radius,22px);background:var(--like-surface);color:var(--like-ink);font:600 15px/1 Inter,"Noto Sans SC",Arial,sans-serif;letter-spacing:-.02em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent; }
+.library-like .library-like-button:focus-visible { outline:2px solid var(--like-on);outline-offset:4px; }
+.library-like[data-liked=true] .library-like-button { color:var(--like-on); }
+.library-like .library-like-heart { position:relative;display:block;width:20px;height:20px;flex:0 0 20px;color:inherit; }
+.library-like .library-like-glyph { position:absolute;inset:0;display:block; }
+.library-like .library-like-glyph svg { display:block;width:20px;height:20px;overflow:visible; }
+.library-like .library-like-glyph path { stroke:currentColor;fill:none; }
+.library-like[data-liked=true] .library-like-glyph path { fill:currentColor; }
+.library-like .library-like-count { display:inline-flex;align-items:center;height:18px;font:inherit;letter-spacing:inherit;font-variant-numeric:tabular-nums; }
+.library-like .library-like-wheel { position:relative;display:inline-block;overflow:hidden;width:.64em;height:18px; }
+.library-like .library-like-comma { display:inline-block;height:18px; }
+.library-like .library-like-digit { display:block;height:18px;line-height:18px; }
+.library-like .library-like-outgoing { position:absolute;inset:0;height:18px;line-height:18px; }
+.library-like .library-like-burst { position:absolute;inset:0;pointer-events:none; }
+.library-like .library-like-bloom { position:absolute;box-sizing:border-box;left:50%;top:50%;margin:-14px;width:28px;height:28px;border:10px solid var(--like-on);border-radius:50%;opacity:0; }
+.library-like .library-like-dot { position:absolute;display:block;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;opacity:0; }
+.library-like .library-like-firework { position:absolute;left:50%;top:50%; }
+@media(prefers-reduced-motion:reduce) { .library-like *, .library-like *::before, .library-like *::after { animation:none!important;transition:none!important; } }

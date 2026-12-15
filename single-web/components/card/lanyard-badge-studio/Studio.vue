@@ -49,16 +49,23 @@ useStudioRuntime([
           <p class="settings-intro">工牌初始静止，只响应真实的拖拽、悬停与方向键。</p>
           <div class="lanyard-controls">
             <div class="lanyard-group" aria-hidden="true">卡面</div>
-            <div class="select-control"><label for="image">卡面图片</label><select id="image"></select></div>
+            <div class="lanyard-image-control wide">
+              <div class="lab-actions" role="group" aria-label="卡面图片">
+                <button id="upload-image" type="button" aria-describedby="image-status">上传卡面图片</button>
+                <button id="clear-image" type="button">移除图片</button>
+                <input id="image" type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="上传卡面图片">
+              </div>
+              <p id="image-status" class="lanyard-image-status" role="status">当前图片：蓝底白蝶</p>
+            </div>
             <div class="range-control"><label for="overlay">文字遮罩<output id="overlay-output" for="overlay"></output></label><input id="overlay" type="range" min="0" max="100" step="5"></div>
             <div class="select-control"><label for="textColor">文字颜色</label><input id="textColor" type="color"></div>
             <div class="select-control"><label for="cardBase">卡面底色</label><input id="cardBase" type="color"></div>
             <div class="select-control"><label for="cardAccent">强调色</label><input id="cardAccent" type="color"></div>
             <div class="select-control"><label for="cardSecondary">中间色</label><input id="cardSecondary" type="color"></div>
             <div class="lanyard-group" aria-hidden="true">文字</div>
-            <div class="select-control"><label for="brand">活动名称</label><textarea id="brand" rows="2"></textarea></div>
+            <div class="select-control"><label for="brand">活动名称</label><textarea id="brand" rows="5"></textarea></div>
             <div class="select-control"><label for="role">身份</label><input id="role" type="text"></div>
-            <div class="select-control"><label for="name">姓名</label><textarea id="name" rows="2"></textarea></div>
+            <div class="select-control"><label for="name">姓名</label><textarea id="name" rows="5"></textarea></div>
             <div class="select-control"><label for="job">职位</label><input id="job" type="text"></div>
             <div class="select-control"><label for="company">公司</label><input id="company" type="text"></div>
             <div class="range-control"><label for="textFloat">文字浮起<output id="textFloat-output" for="textFloat"></output></label><input id="textFloat" type="range" min="0" max="100" step="2"></div>
@@ -90,7 +97,7 @@ useStudioRuntime([
 
       <section class="integration-notes"><h2>交互与接入</h2>
         <p>鼠标或触屏按住卡面拖拽，松手后自然摆动回到静止；从卡面以外开始的触屏手势保持页面滚动。鼠标扫过卡面会按移动方向轻推工牌，指针位置让卡片和浮字轻微转向，移出后回正。容器取得焦点后，左右方向键轻推一次。失焦、取消或离开窗口时释放拖拽。系统减少动态效果时加大阻尼并关闭悬停推动，拖拽仍可使用。没有自动演示、闲置摆动或模拟输入，运动收敛后停止渲染循环。</p>
-        <p>照片取自仓库示例图片，也可选择无图片的渐变光环卡面。</p>
+        <p>默认卡面为蓝底白蝶。可上传 PNG、JPG 或 WebP 图片，或移除图片使用渐变光环；上传内容只在浏览器本地处理，代码文档内嵌当前图片。重置恢复默认卡面。活动名称与姓名支持换行。</p>
         <p>放入 <code>.library-lanyard</code> 容器，引入一次 CSS 与脚本，调用 <code>LibraryLanyardBadge.mount(root, config)</code>；返回 <code>update(config)</code>、<code>getConfig()</code>、<code>reset()</code>、<code>release()</code> 和 <code>destroy()</code>。同页多个实例互相独立，移除前调用 destroy 释放事件、观察器、动画帧与 WebGL 资源。需要 WebGL；脚本内含 three.js 0.187.0（MIT 许可），无需联网。</p>
       </section>
     </main>

@@ -10,7 +10,7 @@
         ['face-orange-petals-blur.jpg','Quiet Light','花影侧脸'], ['peach-gradient-blur.jpg','Daydream','粉橙渐变'],
         ['orange-lily-blur.jpg','Wild Bloom','橙色百合'], ['white-flower-motion-blur.jpg','Paper Moon','白色花影'],
         ['coral-bloom-grain.jpg','Coral Notes','珊瑚花蕊'], ['peach-flower-blur.jpg','Pale Signal','浅橙花影'],
-        ['pink-petals-motion-blur.jpg','Small Hours','粉色花瓣'], ['doves-orange-silhouette.jpg','Open Circle','人影与白鸽']
+        ['pink-petals-motion-blur.jpg','Small Hours','粉色花瓣'], ['orange-lily-blur.jpg','Open Circle','人影与白鸽']
     ];
     const items = images.map(([file,title,caption]) => ({ src:'../../../../assets/images/' + file,title,caption }));
     const runtime = LibraryWaveflow.mount(root,config,items);

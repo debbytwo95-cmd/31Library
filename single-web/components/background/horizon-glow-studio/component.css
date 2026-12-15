@@ -1,0 +1,4 @@
+.library-horizon-glow{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-width:0;min-height:280px;aspect-ratio:8/5;background:var(--horizon-background,#00070f);touch-action:pan-y}
+.library-horizon-glow>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.library-horizon-glow:focus-visible{outline:2px solid #459aff;outline-offset:-4px}
+.library-horizon-glow>.horizon-fallback{position:relative;margin:0;padding:24px;color:#7d8a99;font:14px/1.6 system-ui}

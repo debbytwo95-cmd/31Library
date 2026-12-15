@@ -1,0 +1,115 @@
+{
+  "checks": [
+    "index.html: category/search/drag, cover pointer/reset, cover or title navigation, refresh and return",
+    "single-web/components/index.html: category/search/drag, cover pointer/reset, cover or title navigation, refresh and return",
+    "normal motion: edge stretching/overshoot/settling/reversal, digit rolls, cyclic arrows and keyboard, track click, captured drag, Escape/blur and idle",
+    "09→10 two digit columns and delay, edited parameter/theme prompt + code document, embedded resources, fixed footer, reset retains theme/tab, mobile layout",
+    "delivered code runs offline, static document download, two instances in existing page, style isolation and animation-time destroy/remount cleanup",
+    "real touch tap/drag/cancel, pointer and touch reduced motion; no console or resource errors"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": [
+    {
+      "value": 3,
+      "left": 1.296675208838585,
+      "right": 2.588643476455169,
+      "lv": 5.520797155097422,
+      "rv": 8.340594804249418,
+      "dragging": false,
+      "phase": "moving",
+      "animations": 1,
+      "frame": true,
+      "destroyed": false
+    },
+    {
+      "value": 2,
+      "left": 1.4054631913631443,
+      "right": 2.6993589002560494,
+      "lv": -8.28887511533458,
+      "rv": -5.527524417206695,
+      "dragging": false,
+      "phase": "moving",
+      "animations": 1,
+      "frame": true,
+      "destroyed": false
+    },
+    {
+      "overshoot": 9.243430578337867,
+      "samples": [
+        {
+          "value": 9,
+          "left": 0.31825836808988905,
+          "right": 1.8187610519502861,
+          "lv": 22.664841516080095,
+          "rv": 55.638316970688415,
+          "dragging": false,
+          "phase": "moving",
+          "animations": 1,
+          "frame": true,
+          "destroyed": false
+        },
+        {
+          "value": 9,
+          "left": 0.8156710478037075,
+          "right": 2.9412914299571624,
+          "lv": 33.49532480201599,
+          "rv": 72.0733244224652,
+          "dragging": false,
+          "phase": "moving",
+          "animations": 1,
+          "frame": true,
+          "destroyed": false
+        },
+        {
+          "value": 9,
+          "left": 1.4458961440197382,
+          "right": 4.180466170028942,
+          "lv": 40.191531510974464,
+          "rv": 74.86120332762086,
+          "dragging": false,
+          "phase": "moving",
+          "animations": 1,
+          "frame": true,
+          "destroyed": false
+        },
+        {
+          "value": 9,
+          "left": 2.1614528182954915,
+          "right": 5.388010618010713,
+          "lv": 43.67345444800228,
+          "rv": 69.28399006322789,
+          "dragging": false,
+          "phase": "moving",
+          "animations": 1,
+          "frame": true,
+          "destroyed": false
+        },
+        {
+          "value": 9,
+          "left": 2.898767481612501,
+          "right": 6.439157156150101,
+          "lv": 44.58872676991713,
+          "rv": 59.39483080355688,
+          "dragging": false,
+          "phase": "moving",
+          "animations": 1,
+          "frame": true,
+          "destroyed": false
+        },
+        {
+          "value": 9,
+          "left": 3.635305121824784,
+          "right": 7.3109473605219115,
+          "lv": 43.60911518685532,
+          "rv": 47.803805900868305,
+          "dragging": false,
+          "phase": "moving",
+          "animations": 1,
+          "frame": true,
+          "destroyed": false
+        }
+      ]
+    }
+  ]
+}

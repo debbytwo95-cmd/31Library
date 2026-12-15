@@ -31,7 +31,7 @@ useStudioRuntime([
           <section class="intro"><div class="eyebrow"><span>ASCII MEDIA · 字符影像</span><span class="tag">悬停</span></div><div class="title-row"><h1>ASCII Media</h1></div><p class="intro-copy">把一张照片或一段视频印成一行行字符。<span>换素材，主体依然清楚。</span></p></section>
           <SettingsHeading title="调试你的参数"><span class="settings-state" id="state">Canvas 2D</span></SettingsHeading>
           <div class="lab-actions" role="group" aria-label="素材"><button id="upload" type="button" aria-describedby="media-name">上传图片或视频</button><button id="restore" type="button">恢复示例图片</button><input id="media-file" class="ascii-media-upload" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" tabindex="-1" aria-hidden="true"></div>
-          <p class="ascii-media-file" id="media-name" role="status">素材：示例图片 · 橙色人影与白鸽</p>
+          <p class="ascii-media-file" id="media-name" role="status">素材：示例图片 · 橙色百合柔焦</p>
           <div class="range-control"><label for="cell">字符行高<output id="cell-value" for="cell"></output></label><input id="cell" type="range" min="6" max="24" step="1" value="12"></div>
           <div class="select-control"><label for="style">字符样式</label><select id="style"><option value="blocks">点块</option><option value="dots">圆点</option><option value="ascii">自定义字符</option></select></div>
           <div class="range-control"><label for="characters">字符集<span>任意顺序，按墨量自动排序，最多 24 个</span></label><input id="characters" type="text" maxlength="24" spellcheck="false" autocomplete="off" value=" .:-=+*#%@"></div>

@@ -1,5 +1,9 @@
 # 新增与维护清单
 
+幻灯计数器专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/slide-counter.browser.cjs`，覆盖双索引滑块分类、搜索与拖动筛选、封面真实经过和移出复位、封面与标题跳转；正常动态效果下双边弹簧的拉长、中间帧、轻微过冲、反向与落定、逐位数字滚动、首尾循环、点按/拖动/键盘/触屏取消、减少动态效果、当前参数和主题交付、固定底栏、静态下载、离线已有页面双实例及销毁重挂载。Windows 原生 Ctrl+V 附件运行 `node scripts/slide-counter-clipboard.browser.cjs`。报告与截图位于 `output/slide-counter/`。
+
+点赞按钮专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/like-button.browser.cjs`，覆盖双索引按钮分类、搜索和 press 筛选、封面真实悬停／移出复位及跳转；正常动态效果下 Bloom 圆环与七对彩点、Firework 十二粒子、数字正反滚动、只更新变化位与逐位进位、连续反转、键盘、触屏取消、减少动态效果、当前参数主题交付、固定底栏、静态下载、离线双实例及销毁重挂载。Windows 原生 Ctrl+V 附件另运行 `node scripts/like-button-clipboard.browser.cjs`；报告与截图位于 `output/like-button/`。心形使用共享 assets/icons/heart.svg，检查轮廓／填充切换、缩放回弹与离线内嵌资源。
+
 环形图专项：构建并复用 `npm run preview` 后运行 `node scripts/donut-chart.browser.cjs`，验证双索引图表分类、搜索与筛选、封面真实悬停/复位和跳转；正常动态效果下角度变形中间帧、连续反向速度、落定、图例显隐与全环、归组增删、中心滚动计数、键盘固定和无图例路径、空数据、触屏取消与减少动态效果。检查当前参数/状态/主题交付、固定底栏、静态下载、离线已有页面双实例、受控确认/拒绝及销毁重挂载。Windows 原生附件粘贴运行 `node scripts/donut-chart-clipboard.browser.cjs`；报告、截图和公开参考源码位于 `output/donut-chart/`。
 
 滑动日历专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/calendar.browser.cjs`，覆盖双索引输入分类、搜索与筛选、封面悬停和移出复位及跳转；正常动态效果下选中盘滑移、月份连续反向与固定六周、结束和静止，日期限制、受控选择／月份、键盘跨月、Home/End和翻年、今天、本地日期、触屏取消与减少动态效果，参数主题重置、固定底栏、当前代码文档和实际提示词、静态下载、离线双实例及销毁重挂载。Windows 原生 Ctrl+V 附件另运行 `node scripts/calendar-clipboard.browser.cjs`。报告与截图位于 `output/calendar/`；公开 registry 与 motion tokens 原始资料保存在同目录。
@@ -145,6 +149,10 @@ Windows 文件剪贴板由 `scripts/file-clipboard.mjs` 接入 Vite 开发与预
 
 像素流光按钮专项：构建并复用或启动 `npm run preview` 后运行 `node scripts/pixel-button.browser.cjs`，验证双索引搜索、分类与筛选，真实封面交互及复位，悬停前后持续循环的描边及 72° / 288° 亮弧范围、偏底部与两端的 8px 外扩裁切内光晕、On Hover / Always 两种像素模式及切换、径向显现、闪烁、点击涟漪与收敛，Get Started 默认文字、键盘与 390px 触屏取消，当前参数代码文档与提示词、离线双实例与销毁、减少动态效果和资源加载。Windows 原生附件粘贴另运行 `node scripts/pixel-button-clipboard.browser.cjs`。报告与截图位于 `output/pixel-button/`。
 
+地平线辉光专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/horizon-glow.browser.cjs`，覆盖双索引分类、搜索与筛选，封面真实移入升亮与移出回落，1142×714 参考像素对照，三条接近曲线，星云流动与冻结，参数与主题，固定底栏，当前代码文档与提示词，重置与重播，离线双实例与销毁，减少动态效果，离开视口暂停和手机触控。图层依据与对照数据见组件 REFERENCE.md；报告与截图位于 `output/horizon-glow/`。
+
 熔炉辉光专项：构建并启动或复用 `npm run preview` 后运行 `node scripts/furnace-glow.browser.cjs`，覆盖双索引分类、搜索与筛选，封面真实移入运动与移出缓停，953×814 三个时刻的参考像素对照，两道脉冲的方向与周期，参数、文字与主题，固定底栏，当前代码文档与提示词，重置与重播，仅悬停运动，离线双实例与销毁，减少动态效果，离开视口暂停和手机触控。图层依据与对照数据见组件 REFERENCE.md；报告与截图位于 `output/furnace-glow/`。
 
 数据马赛克专项：构建并启动或复用 npm run preview 后运行 node scripts/data-mosaic.browser.cjs，覆盖双索引分类、搜索与筛选、黑色封面真实移入运动与移出后回到首帧、两种跳转、WebGL2 七层输出、按 60fps 时钟推进的右向漂移速度、录屏亮度分布对照、追踪槽位与方点连线、光晕跟随指针、参数与主题、固定底栏、当前代码文档及提示词、重置与重播、离线双实例与销毁重挂载、减少动态效果、离开视口暂停和手机触控。图层依据与统计对照见组件 REFERENCE.md。Windows 原生文件附件粘贴运行 node scripts/data-mosaic-clipboard.browser.cjs；报告与截图位于 output/data-mosaic/。
+
+曲面轮播专项：构建并启动或复用 npm run preview 后运行 node scripts/curved-carousel.browser.cjs，覆盖双索引分类／搜索／拖拽筛选、封面真实拖拽及移出复位、详情正常动效中的拖拽／惯性／停止、键盘、参数主题与固定底栏、实际提示词剪贴板、代码文档文件与静态下载、离线执行、已有页面双实例独立操作与销毁重挂载、减少动态效果、移动布局与真实触屏取消。Windows 原生附件粘贴运行 node scripts/curved-carousel-clipboard.browser.cjs；报告和截图位于 output/curved-carousel/。

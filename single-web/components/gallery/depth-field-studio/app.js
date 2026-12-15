@@ -2,7 +2,7 @@
     'use strict';
     const $ = id => document.getElementById(id), cover = document.documentElement.hasAttribute('data-cover');
     const config = { ...LibraryDepthField.defaults }, stage = $('preview-panel'), root = $('depth-field');
-    const imageFiles = ['apple-gradient-blur.jpg', 'orange-petals-macro.jpg', 'face-orange-petals-blur.jpg', 'white-flower-motion-blur.jpg', 'coral-bloom-grain.jpg', 'doves-orange-silhouette.jpg'];
+    const imageFiles = ['apple-gradient-blur.jpg', 'orange-petals-macro.jpg', 'face-orange-petals-blur.jpg', 'white-flower-motion-blur.jpg', 'coral-bloom-grain.jpg', 'orange-lily-blur.jpg'];
     const images = imageFiles.map(file => '../../../../assets/images/' + file);
     const ranges = [
         ['speed', '前进速度', 0, 60, 1, '深度单位/s'], ['entryBurst', '入场峰值速度', 0, 500, 5, '深度单位/s'],

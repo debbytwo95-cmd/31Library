@@ -1,0 +1,8 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("button.css");
+.field { display:grid;place-items:center;min-width:0; }
+.stage[data-theme=light] { --stage-bg:#fff; }
+.stage[data-theme=dark] { --stage-bg:#18181c;--stage-muted:#9999a4;--stage-inverse:#fff; }
+.settings-intro { margin:0 0 18px; }
+html[data-cover] .library-like { margin:auto; }
+html[data-cover] .stage { --cover-component-height:44px; }

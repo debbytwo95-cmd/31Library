@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "index.html search/category/filter, real cover drag/reset, navigation/return/refresh",
+    "single-web/components/index.html search/category/filter, real cover drag/reset, navigation/return/refresh",
+    "normal motion drag → inertial movement → settle; keyboard, reset and hidden research",
+    "edited parameters/theme in real clipboard prompt and Markdown file, fixed footer, reset retains tab/theme",
+    "static website downloads complete Markdown document",
+    "offline document code, existing page two independent instances, destroy/remount cleanup",
+    "reduced motion direct input, mobile layout and real touch drag/cancel",
+    "no browser console/resource errors"
+  ],
+  "errors": [],
+  "responses": [],
+  "motion": [
+    {
+      "offset": 3136.25,
+      "velocity": -1470.3344269091203,
+      "dragging": true,
+      "animating": false,
+      "destroyed": false
+    },
+    {
+      "offset": 3040.32136013547,
+      "velocity": -969.8786170362908,
+      "dragging": false,
+      "animating": true,
+      "destroyed": false
+    },
+    {
+      "offset": 2854.454493745656,
+      "velocity": 0,
+      "dragging": false,
+      "animating": false,
+      "destroyed": false
+    }
+  ]
+}

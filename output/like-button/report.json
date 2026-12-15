@@ -1,0 +1,207 @@
+{
+  "checks": [
+    "index.html: category/search/press filter, real cover hover/reset, cover/title navigation, refresh and return",
+    "single-web/components/index.html: category/search/press filter, real cover hover/reset, cover/title navigation, refresh and return",
+    "normal Bloom: actual moving frame, disc/ring and 14 dots, changed-digit node retention, up/down directions and 1299↔1300 carry delays",
+    "Firework 12 deterministic particles, rapid reversal, keyboard/escape/blur, zero burst/count and digit-length boundary",
+    "edited parameter/theme prompt and actual code document, embedded Inter/license, fixed footer/10px gap, reset retaining theme/tab, desktop/mobile layout",
+    "delivered document runs offline, actual static document download, two independent instances in existing page, style isolation/remount/destroy cleanup",
+    "real touch tap and cancellation, pointer and touch reduced-motion static state, no page/resource errors"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "motion": [
+    {
+      "state": {
+        "liked": true,
+        "count": 1301,
+        "phase": "moving",
+        "animations": 19,
+        "reducedMotion": false,
+        "destroyed": false
+      },
+      "dots": 14,
+      "unchanged": true,
+      "frames": [
+        {
+          "duration": 180,
+          "delay": 0,
+          "frames": [
+            null,
+            null
+          ]
+        },
+        {
+          "duration": 420,
+          "delay": 0,
+          "frames": [
+            "translateY(100%)",
+            "translateY(0px)"
+          ]
+        },
+        {
+          "duration": 420,
+          "delay": 0,
+          "frames": [
+            "translateY(0px)",
+            "translateY(-100%)"
+          ]
+        },
+        {
+          "duration": 650,
+          "delay": 0,
+          "frames": [
+            "scale(0)",
+            "scale(0)",
+            "scale(1.3)",
+            "scale(0.92)",
+            "scale(1)"
+          ]
+        },
+        {
+          "duration": 480,
+          "delay": 0,
+          "frames": [
+            "scale(0.15)",
+            "scale(1)",
+            "scale(1.25)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(4.89859e-16px, -8px) scale(0)",
+            "translate(1.0287e-15px, -16.8px) scale(1)",
+            "translate(1.46958e-15px, -24px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(0.974955px, -7.94037px) scale(0)",
+            "translate(1.67887px, -13.6733px) scale(1)",
+            "translate(2.39839px, -19.5333px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(6.25465px, -4.98792px) scale(0)",
+            "translate(13.1348px, -10.4746px) scale(1)",
+            "translate(18.764px, -14.9638px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(6.8159px, -4.18849px) scale(0)",
+            "translate(11.737px, -7.21258px) scale(1)",
+            "translate(16.7671px, -10.3037px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(7.79942px, 1.78017px) scale(0)",
+            "translate(16.3788px, 3.73835px) scale(1)",
+            "translate(23.3983px, 5.3405px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(7.52434px, 2.71741px) scale(0)",
+            "translate(12.9569px, 4.67938px) scale(1)",
+            "translate(18.5099px, 6.68483px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(3.47107px, 7.20775px) scale(0)",
+            "translate(7.28925px, 15.1363px) scale(1)",
+            "translate(10.4132px, 21.6233px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(2.56679px, 7.57704px) scale(0)",
+            "translate(4.42002px, 13.0477px) scale(1)",
+            "translate(6.31431px, 18.6395px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(-3.47107px, 7.20775px) scale(0)",
+            "translate(-7.28925px, 15.1363px) scale(1)",
+            "translate(-10.4132px, 21.6233px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(-4.3236px, 6.73101px) scale(0)",
+            "translate(-7.44524px, 11.5908px) scale(1)",
+            "translate(-10.6361px, 16.5583px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(-7.79942px, 1.78017px) scale(0)",
+            "translate(-16.3788px, 3.73835px) scale(1)",
+            "translate(-23.3983px, 5.3405px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(-7.95824px, 0.816388px) scale(0)",
+            "translate(-13.7041px, 1.40582px) scale(1)",
+            "translate(-19.5773px, 2.00831px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(-6.25465px, -4.98792px) scale(0)",
+            "translate(-13.1348px, -10.4746px) scale(1)",
+            "translate(-18.764px, -14.9638px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 620,
+          "delay": 80,
+          "frames": [
+            "translate(-5.60016px, -5.71299px) scale(0)",
+            "translate(-9.64347px, -9.83777px) scale(1)",
+            "translate(-13.7764px, -14.054px) scale(0.1)"
+          ]
+        },
+        {
+          "duration": 800,
+          "delay": 0,
+          "frames": [
+            null,
+            null
+          ]
+        }
+      ]
+    }
+  ]
+}

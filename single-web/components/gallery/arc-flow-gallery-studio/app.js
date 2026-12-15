@@ -6,7 +6,7 @@
         ['apple-gradient-blur.jpg','红苹果柔焦渐变'], ['orange-petals-macro.jpg','橙色花瓣微距'], ['red-flower-motion-blur.jpg','红色花影动态模糊'],
         ['yellow-lily-sky.jpg','黄色百合与蓝天'], ['face-orange-petals-blur.jpg','橙色花影中的侧脸'], ['peach-gradient-blur.jpg','粉橙渐变柔焦'],
         ['orange-lily-blur.jpg','橙色百合柔焦'], ['white-flower-motion-blur.jpg','白色花朵动态模糊'], ['coral-bloom-grain.jpg','珊瑚色花蕊颗粒渐变'],
-        ['peach-flower-blur.jpg','浅橙花朵与蓝天柔焦'], ['pink-petals-motion-blur.jpg','粉色花瓣动态模糊'], ['doves-orange-silhouette.jpg','橙色人影与白鸽']
+        ['peach-flower-blur.jpg','浅橙花朵与蓝天柔焦'], ['pink-petals-motion-blur.jpg','粉色花瓣动态模糊'], ['orange-lily-blur.jpg','橙色百合柔焦']
     ];
     const items = images.map(([file,alt]) => ({ src:'../../../../assets/images/' + file,alt }));
     if (cover) Object.assign(config,{ clickOpen:false,autoIntro:false,autoScroll:false });

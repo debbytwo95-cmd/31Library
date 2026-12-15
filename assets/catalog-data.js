@@ -1,6 +1,71 @@
 /* Project metadata; paths and category IDs follow the component folders. */
 window.LibraryCatalog = [
   {
+    "id": "curved-carousel-studio",
+    "section": "components",
+    "category": "gallery",
+    "title": "Curved Carousel · 曲面轮播",
+    "interactions": [
+      "drag",
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "Canvas",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "图片沿曲面透视展开，真实拖拽驱动循环接续，松手惯性逐渐收敛。",
+    "source": "用户提供 Framer CurvedCarousel 模块：https://framer.com/m/CurvedCarousel-6Vfn6S.js@CFLWGhRLCdNq6k2tnwOY 。2026-12-15 读取公开源码，沿用逐列非线性投影公式、透视与纹理循环算法，适配原生 Canvas 运行时与 Vue 3 工作台；按仓库要求关闭自动播放、使用共享图片及浅色封面。",
+    "keywords": "曲面 弧形 轮播 图片 拖拽 惯性 curved carousel canvas projection",
+    "previewHeight": 360,
+    "href": "./single-web/components/gallery/curved-carousel-studio/index.html"
+  },
+  {
+    "id": "slide-counter-studio",
+    "section": "components",
+    "category": "slider",
+    "title": "Slide Counter · 幻灯计数器",
+    "interactions": [
+      "drag",
+      "press",
+      "hover"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS",
+      "Web Animations API"
+    ],
+    "description": "数字逐位滚动，细线滑块的前沿先行、后沿跟进，轻微回弹后落定；点按、拖动或键盘循环翻页。",
+    "source": "Tobia Donadon Construct Design Slide counter：https://www.tobiadonadon.com/projects/construct/design?kind=component&block=slide-counter。2026-12-15 操作公开预览与可见样式，依据公开双边弹簧片段独立实现：前沿420、后沿150、阻尼比0.72，数字620ms与十位70ms延迟。完整React源码为付费内容，未获取。适配Vue3+Vite、浅色封面与Inter数字，不继承自动演示。",
+    "keywords": "幻灯 计数器 分页 轨道 滑块 数字 滚动 弹簧 毛毛虫 slide counter odometer caterpillar scrub navigation",
+    "previewHeight": 280,
+    "href": "./single-web/components/slider/slide-counter-studio/index.html"
+  },
+  {
+    "id": "like-button-studio",
+    "section": "components",
+    "category": "button",
+    "title": "Like Button · 点赞按钮",
+    "interactions": [
+      "press",
+      "hover"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS",
+      "Web Animations API"
+    ],
+    "description": "点赞绽放圆环彩点或抛射烟花，计数只滚动变化位数；取消时反向回落，心形在轮廓与填充间切换。",
+    "source": "用户提供 React / Framer Motion / Lucide Heart TSX 附件，未提供来源链接与 CSS。420ms 数字滚动、曲线和40ms逐位延迟取自源码；Bloom/Firework 样式与粒子时间曲线按源码阶段补齐，适配 Vue 3 工作台与独立 Web Animations API 运行时。心形使用用户补充的共享 assets/icons/heart.svg 原始路径，预览、封面及交付一致。",
+    "keywords": "点赞 喜欢 心形 计数 翻滚 彩点 烟花 like heart bloom firework confetti roll counter",
+    "previewHeight": 280,
+    "href": "./single-web/components/button/like-button-studio/index.html"
+  },
+  {
     "id": "furnace-glow-studio",
     "section": "components",
     "category": "background",
@@ -22,6 +87,29 @@ window.LibraryCatalog = [
     "keywords": "背景 熔炉 炉火 光槽 辉光 流光 光脉冲 雾气 像素点 红色 标题 furnace glow trough fog beam pulse pixel dots red hero unicorn webgl2",
     "previewHeight": 340,
     "href": "./single-web/components/background/furnace-glow-studio/index.html"
+  },
+  {
+    "id": "horizon-glow-studio",
+    "section": "components",
+    "category": "background",
+    "title": "Horizon Glow · 地平线辉光",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "WebGL",
+      "GLSL",
+      "Canvas",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "光源藏在微弯的地平线后，随指针靠近升起；体积星云与横向光晕按各自曲线同步点亮，再统一映射为深蓝渐变。",
+    "source": "Unicorn Studio「Beyond Horizons (Remix)」：https://www.unicorn.studio/edit/3i7roqQISflYlMEd6aBJ?template=true。2026-12-15 在用户登录的编辑器中只读核对各图层参数与三个 Mousemove 接近度事件；算法参照编辑器公开前端脚本，重写为单通道 WebGL2。按用户要求去掉 Beyond Horizon 文字层；详情与交付保留原作的星云持续流动，封面只在真实移入时运动。",
+    "keywords": "背景 地平线 日出 光源 辉光 光晕 星云 体积光 接近 蓝色 horizon glow sunrise beam nebula flare proximity gradient map beyond horizons unicorn webgl2",
+    "previewHeight": 340,
+    "href": "./single-web/components/background/horizon-glow-studio/index.html"
   },
   {
     "id": "donut-chart-studio",

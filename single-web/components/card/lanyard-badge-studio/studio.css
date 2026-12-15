@@ -4,14 +4,21 @@
 .stage-themes { margin-left:auto; }
 .workspace .stage { position:relative; }
 .workspace .stage .stage-top { position:absolute; top:28px; right:28px; z-index:2; }
-.field { display:block; }
+.field { display:flex;min-width:0;padding:0; }
 .library-lanyard { border-radius:20px; }
+.library-lanyard:focus-visible { outline:1.5px solid var(--library-focus-ring);outline-offset:-2px; }
+@media(min-width:1024px) {
+    html:not([data-cover]) .main-shell .workspace .stage .field > .library-lanyard { height:100%;min-height:0; }
+}
 .settings { height:auto; min-height:0; }
 .settings-intro { margin:8px 0 20px; line-height:1.7; }
 .lanyard-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 16px; }
 .lanyard-controls .wide { grid-column:1 / -1; }
 .lanyard-group { grid-column:1 / -1; margin:18px 0 2px; font-size:12px; color:var(--library-text-tertiary, #8a8a90); }
-.lanyard-controls textarea { resize:vertical; }
+.main-shell .settings .lanyard-controls .select-control.library-property textarea { height:90px;min-height:90px;resize:vertical; }
+.lanyard-image-control .lab-actions { display:flex;flex-wrap:wrap;gap:8px; }
+.lanyard-image-status { margin:8px 0 0;color:var(--library-text-tertiary);font-size:12px;line-height:1.5;overflow-wrap:anywhere; }
+.lanyard-image-status[data-state=error] { color:var(--library-text-primary); }
 .principles { height:auto; padding-bottom:30px; }
 .integration-notes { padding-top:28px; }
 .integration-notes h2 { font-size:16px; font-weight:500; }

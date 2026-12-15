@@ -25,7 +25,7 @@ async function main() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = 'http://127.0.0.1:' + server.address().port + '/31Library/';
   const detail = base + 'single-web/components/background/ascii-field/index.html';
-  const image = path.join(root, 'assets/images/doves-orange-silhouette.jpg');
+  const image = path.join(root, 'assets/images/orange-lily-blur.jpg');
   browser = await chromium.launch({ headless: true, ...(process.platform === 'win32' ? { channel: 'msedge' } : {}) });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference', acceptDownloads: true });
   const page = await context.newPage();
@@ -35,7 +35,7 @@ async function main() {
   const frame = page => page.locator('#ascii canvas').evaluate(canvas => canvas.toDataURL());
   await ready(page, base + 'single-web/components/index.html?section=components&category=background');
   await page.getByRole('link', { name: /ASCII Field · 字符光场/ }).click(); await page.locator('body[data-library-ready=true]').waitFor();
-  await upload(page); assert.match(await page.locator('#image-name').textContent(), /doves-orange/);
+  await upload(page); assert.match(await page.locator('#image-name').textContent(), /orange-lily/);
   assert.equal(await page.locator('#pattern').isDisabled(), true);
   await page.locator('#imageMotion').press('End');
   const moving = await frame(page); await page.waitForTimeout(400); assert.notEqual(await frame(page), moving);

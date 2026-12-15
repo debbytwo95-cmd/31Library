@@ -3,8 +3,8 @@
   const $ = id => document.getElementById(id);
   const root = $('media');
   const cover = document.documentElement.hasAttribute('data-cover');
-  const sample = new URL('../../../../assets/images/doves-orange-silhouette.jpg', location.href).href;
-  const sampleLabel = '示例图片 · 橙色人影与白鸽';
+  const sample = new URL('../../../../assets/images/orange-lily-blur.jpg', location.href).href;
+  const sampleLabel = '示例图片 · 橙色百合柔焦';
   // Covers stay on the still picture until a real pointer enters.
   const effect = mountAsciiMedia(root, cover ? { source: sample, play: false } : { source: sample });
   const initial = effect.getConfig(); initial.source = sample;

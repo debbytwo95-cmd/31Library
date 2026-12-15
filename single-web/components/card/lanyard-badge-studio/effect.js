@@ -261,14 +261,14 @@ export function mountLanyardBadge(root, options = {}) {
     for (const ctx of [detail, headline]) { ctx.shadowColor = 'rgba(0,0,0,.38)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4; ctx.fillStyle = config.textColor; ctx.textBaseline = 'middle'; }
     const spacing = (ctx, value) => { if ('letterSpacing' in ctx) ctx.letterSpacing = value; };
     detail.font = f.brand; spacing(detail, '-0.36px'); detail.textAlign = 'left';
-    lines(config.brand).forEach((line, i) => detail.fillText(line, 88, 196 + i * 42));
+    lines(config.brand).forEach((line, i) => detail.fillText(line, 88, 136 + i * 42));
     detail.font = f.name; spacing(detail, '-0.38px');
     lines(config.name).forEach((line, i) => detail.fillText(line, 86, 1288 + i * 44));
     detail.font = f.meta; spacing(detail, '0px'); detail.textAlign = 'right'; detail.globalAlpha = 0.92;
     [config.job, config.company].forEach((line, i) => detail.fillText(String(line || ''), 938, 1300 + i * 34));
     detail.globalAlpha = 1;
     headline.font = f.role; spacing(headline, '-4.4px'); headline.textAlign = 'left';
-    const roles = lines(config.role); roles.forEach((line, i) => headline.fillText(line, 82, h * 0.62 + (i - (roles.length - 1) / 2) * 152));
+    const roles = lines(config.role); roles.forEach((line, i) => headline.fillText(line, 82, h * 0.72 + (i - (roles.length - 1) / 2) * 152));
     const shadow = shadowCanvas.getContext('2d'), sw = shadowCanvas.width, sh = shadowCanvas.height;
     shadow.save(); shadow.clearRect(0, 0, sw, sh); shadow.filter = 'blur(10px)';
     shadow.drawImage(detailCanvas, 0, 0, sw, sh); shadow.drawImage(headlineCanvas, 0, 0, sw, sh);

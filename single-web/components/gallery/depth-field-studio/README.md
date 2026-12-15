@@ -9,7 +9,7 @@
 
 默认使用用户给定配置（speed 5、entryBurst 70、entryDuration 2.8、scrollBoost 50、rotationSpeed 11、spread 12、depth 96、count 36、imageSize 3.8），连续自动穿行与逆时针旋转。默认 showText=false，隐藏中央标题、副标题与两个按钮；图片解码后从空场入场。封面仅真实悬停播放，移出回静态。重置恢复默认参数并暂停，保留主题与页签。
 
-六张公共 JPEG：apple-gradient-blur、orange-petals-macro、face-orange-petals-blur、white-flower-motion-blur、coral-bloom-grain、doves-orange-silhouette。字体栈保留指定值，由本地 Inter Variable 回退；Plus Jakarta Sans 不在仓库内。可选文案开启后，按钮主链接改为 `../../index.html`，兼容仓库子路径；离线示例改为示例内锚点。
+六张公共 JPEG：apple-gradient-blur、orange-petals-macro、face-orange-petals-blur、white-flower-motion-blur、coral-bloom-grain、orange-lily-blur。字体栈保留指定值，由本地 Inter Variable 回退；Plus Jakarta Sans 不在仓库内。可选文案开启后，按钮主链接改为 `../../index.html`，兼容仓库子路径；离线示例改为示例内锚点。
 
 ## 接入与交付
 

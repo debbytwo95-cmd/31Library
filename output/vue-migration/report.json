@@ -8,6 +8,11 @@
     "overlay metadata: no bottom region, 16px insets and primary/white text for actual light/dark cover surfaces",
     "both indexes: Combobox-style sliding category highlight, return to selection, click/keyboard, wrapped layout and reduced motion",
     "native wheel over index and cover, isolated scroll boundaries, return/reload/back restore both positions",
+    "curved-carousel-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "slide-counter-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "like-button-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "furnace-glow-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "horizon-glow-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "donut-chart-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "calendar-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "segmented-control-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
@@ -85,9 +90,34 @@
   "badResponses": [],
   "downloads": [
     {
+      "id": "curved-carousel-studio",
+      "filename": "curved-carousel-component.md",
+      "bytes": 772637
+    },
+    {
+      "id": "slide-counter-studio",
+      "filename": "slide-counter-component.md",
+      "bytes": 68606
+    },
+    {
+      "id": "like-button-studio",
+      "filename": "like-button-component.md",
+      "bytes": 66697
+    },
+    {
+      "id": "furnace-glow-studio",
+      "filename": "furnace-glow-component.md",
+      "bytes": 89706
+    },
+    {
+      "id": "horizon-glow-studio",
+      "filename": "horizon-glow-component.md",
+      "bytes": 25028
+    },
+    {
       "id": "donut-chart-studio",
       "filename": "donut-chart-component.md",
-      "bytes": 125067
+      "bytes": 125154
     },
     {
       "id": "calendar-studio",
@@ -152,7 +182,7 @@
     {
       "id": "paper-wind-tunnel-studio",
       "filename": "paper-wind-tunnel-component.md",
-      "bytes": 419900
+      "bytes": 406825
     },
     {
       "id": "gradient-section-studio",
@@ -167,7 +197,7 @@
     {
       "id": "hanging-carousel-studio",
       "filename": "hanging-carousel-component.md",
-      "bytes": 771767
+      "bytes": 758699
     },
     {
       "id": "lenticular-card-studio",
@@ -197,17 +227,17 @@
     {
       "id": "arc-ring-gallery-studio",
       "filename": "arc-ring-gallery-component.md",
-      "bytes": 395590
+      "bytes": 382515
     },
     {
       "id": "arc-flow-gallery-studio",
       "filename": "arc-flow-gallery-component.md",
-      "bytes": 722962
+      "bytes": 709881
     },
     {
       "id": "waveflow-carousel-studio",
       "filename": "waveflow-carousel-component.md",
-      "bytes": 791562
+      "bytes": 778494
     },
     {
       "id": "plucked-underline-studio",
@@ -267,7 +297,7 @@
     {
       "id": "lanyard-badge-studio",
       "filename": "lanyard-badge-component.md",
-      "bytes": 721332
+      "bytes": 799414
     },
     {
       "id": "dot-button-studio",
@@ -282,17 +312,17 @@
     {
       "id": "fan-gallery-studio",
       "filename": "fan-gallery-component.md",
-      "bytes": 537560
+      "bytes": 524479
     },
     {
       "id": "depth-field-studio",
       "filename": "depth-field-component.md",
-      "bytes": 1071062
+      "bytes": 1057987
     },
     {
       "id": "elliptical-gallery-studio",
       "filename": "elliptical-gallery-component.md",
-      "bytes": 705358
+      "bytes": 692277
     },
     {
       "id": "pixel-word-swap-studio",
@@ -302,7 +332,7 @@
     {
       "id": "orbit-gallery-studio",
       "filename": "orbit-gallery-component.md",
-      "bytes": 747096
+      "bytes": 1350732
     },
     {
       "id": "trail-logo",
@@ -402,12 +432,12 @@
     {
       "id": "ascii-media-studio",
       "filename": "ascii-media-component.md",
-      "bytes": 100842
+      "bytes": 87774
     },
     {
       "id": "fluid-glow",
       "filename": "fluid-glow-component.md",
-      "bytes": 13878
+      "bytes": 13870
     }
   ]
 }

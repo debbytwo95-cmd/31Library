@@ -1,0 +1,6 @@
+@import './component.css';
+.horizon-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:16px}
+.horizon-control{min-width:0}
+.settings-state{font-size:12px;font-weight:400;color:var(--library-text-tertiary)}
+html[data-cover] .library-horizon-glow{min-height:0;aspect-ratio:4/3}
+@media(max-width:600px){.library-horizon-glow{min-height:300px;aspect-ratio:1/1}}

@@ -6,7 +6,7 @@
     const images = [
         ['yellow-lily-sky.jpg','黄色百合与蓝天'], ['white-flower-motion-blur.jpg','白色花影'],
         ['orange-petals-macro.jpg','橙色花瓣微距'], ['face-orange-petals-blur.jpg','花影侧脸'],
-        ['pink-petals-motion-blur.jpg','粉色花瓣'], ['doves-orange-silhouette.jpg','人影与白鸽'],
+        ['pink-petals-motion-blur.jpg','粉色花瓣'], ['orange-lily-blur.jpg','人影与白鸽'],
         ['peach-flower-blur.jpg','浅橙花影'], ['red-flower-motion-blur.jpg','红色花影']
     ];
     const items = images.map(([file,alt]) => ({ src:'../../../../assets/images/' + file,alt }));

@@ -102,8 +102,8 @@ async function main() {
   pass('default picture: the figure is printed densely (' + (figure * 100).toFixed(1) + '% ink) and the background stays blank (' + (corner * 100).toFixed(2) + '%), with no idle loop');
 
   // A light subject on a dark gradient must come out without touching any control.
-  await page.locator('#media-file').setInputFiles(path.join(root, 'assets/images/3502e70e8186d27c32ae76a6c31aa11f.jpg'));
-  await media('3502e70e8186d27c32ae76a6c31aa11f.jpg');
+  await page.locator('#media-file').setInputFiles(path.join(root, 'assets/images/white-butterfly-blue.jpg'));
+  await media('white-butterfly-blue.jpg');
   const butterfly = await state(stage);
   assert.equal(butterfly.separated, true);
   const wing = await ink(stage, .44, .34, .56, .62), sky = await ink(stage, .36, 0, .64, .25);

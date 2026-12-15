@@ -4,7 +4,9 @@ three.js 立体挂绳工牌：拖拽卡面拉动挂绳，松手后摆荡回弹�
 
 - 参考：<https://alert-business-169150.framer.app/>（Framer 挂绳工牌代码组件的公开预览）。依据外观与交互独立实现，未复制其源码。
 - 未保留参考中的持续“微风”摆动（仓库规则：不添加闲置循环）；卡面徽记、二维码等图形不自行绘制。
-- 卡面照片取自仓库 `assets/images/`，默认 `doves-orange-silhouette.jpg`，可切换为任一示例图片或无图片的渐变光环。
+- 默认卡面照片取自仓库 `assets/images/white-butterfly-blue.jpg`。工作台通过「上传卡面图片」选择本地 PNG、JPG 或 WebP，或「移除图片」切换为渐变光环；重置恢复默认照片。
+- 上传只在浏览器本地处理，最长边限制为 2048px，保持比例与透明度；代码文档内嵌当前图片，离线可用。取消或读取失败保留原卡面，重置会取消未完成的上传。
+- 活动名称与姓名使用最小高度 90px 的多行文本框，可继续向下拉高；换行同步到预览和交付。
 
 ## 文件
 
@@ -24,6 +26,14 @@ npm --prefix single-web/components/card/lanyard-badge-studio install
 npm --prefix single-web/components/card/lanyard-badge-studio run build
 npm --prefix single-web/components/card/lanyard-badge-studio run check
 ```
+
+桌面详情页画布填满演示区的可用高度，封面与窄屏保留各自的尺寸规则。布局和图片专项检查（先构建并运行 `npm run preview`）：
+
+```powershell
+node scripts/lanyard-badge.browser.cjs
+```
+
+覆盖真实索引进入、桌面与移动尺寸、多行输入、本地上传与失败保留、移除与重置、WebGL 拖拽回弹，以及离线交付图片。
 
 ## 接口
 

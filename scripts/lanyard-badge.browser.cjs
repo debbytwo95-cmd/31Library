@@ -1,0 +1,123 @@
+/* Build and start npm run preview before running this WebGL regression check. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const readCodeDocument = require('./read-code-document.cjs');
+const { writeExample } = require('./code-document-example.cjs');
+
+(async () => {
+    const browser = await chromium.launch({ headless: true, ...(process.platform === 'win32' ? { channel: 'msedge' } : {}) });
+    const output = path.resolve('.cache/lanyard-badge-fix');
+    const base = process.argv[2] || 'http://127.0.0.1:8181/31Library/';
+    const errors = [], badResponses = [];
+    try {
+        await fs.mkdir(output, { recursive: true });
+        const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference' });
+        const page = await context.newPage();
+        page.on('pageerror', error => errors.push(error.message));
+        page.on('response', response => { if (response.status() >= 400) badResponses.push(response.url()); });
+        await page.goto(base + 'single-web/components/index.html?category=card&q=Lanyard%20Badge');
+        await page.locator('body[data-library-ready=true]').waitFor();
+        const frame = page.frameLocator('[data-project=lanyard-badge-studio] iframe');
+        await frame.locator('#lanyard[data-image=ready]').waitFor();
+        assert.match(await frame.locator('#image-status').textContent(), /蓝底白蝶/);
+        await page.locator('[data-project=lanyard-badge-studio] .card-info').click();
+        await page.locator('body[data-library-ready=true]').waitFor();
+        const root = page.locator('#lanyard');
+        const rest = () => page.waitForFunction(() => document.querySelector('#lanyard').dataset.motion === 'rest');
+        await page.locator('#lanyard[data-image=ready]').waitFor();
+        assert.equal(await root.getAttribute('data-renderer'), 'webgl');
+        assert.match(await page.locator('#image-status').textContent(), /蓝底白蝶/);
+        assert.equal(await page.locator('select#image').count(), 0, 'upload replaces the image selector');
+        for (const [width, height] of [[2560, 1280], [1440, 1000], [1024, 768], [390, 844]]) {
+            await page.setViewportSize({ width, height });
+            await page.waitForTimeout(100);
+            const layout = await root.evaluate(node => {
+                const r = node.getBoundingClientRect(), f = node.parentElement.getBoundingClientRect(), c = node.querySelector('canvas').getBoundingClientRect();
+                return { rootHeight: r.height, fieldHeight: f.height, canvasHeight: c.height, aligned: Math.abs(r.top - f.top) < 1 && Math.abs(r.bottom - f.bottom) < 1,
+                    overflow: document.documentElement.scrollWidth - innerWidth };
+            });
+            assert.ok(layout.aligned && Math.abs(layout.rootHeight - layout.canvasHeight) < 1, width + ': renderer fills its field');
+            assert.ok(layout.overflow <= 1 && layout.rootHeight > 250, width + ': usable responsive preview without overflow');
+            for (const id of ['brand', 'name']) {
+                const textarea = await page.locator('#' + id).evaluate(node => ({ height: node.getBoundingClientRect().height, overflow: node.scrollHeight > node.clientHeight }));
+                assert.ok(textarea.height >= 90 && !textarea.overflow, width + ': multiline field shows its initial content');
+            }
+        }
+        await page.setViewportSize({ width: 1440, height: 1000 });
+        await rest();
+        await page.screenshot({ path: path.join(output, 'desktop.png') });
+        const bounds = await root.boundingBox();
+        await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height * .6);
+        await page.mouse.down();
+        assert.equal(await root.getAttribute('data-dragging'), 'true', 'pointer hits the visible card');
+        await page.mouse.move(bounds.x + bounds.width / 2 + 90, bounds.y + bounds.height * .6 - 60, { steps: 10 });
+        await page.screenshot({ path: path.join(output, 'dragging.png') });
+        await page.mouse.up();
+        assert.equal(await root.getAttribute('data-dragging'), 'false');
+        await page.mouse.move(5, 5);
+        await rest();
+        await root.press('ArrowRight');
+        assert.equal(await root.getAttribute('data-motion'), 'moving');
+        await page.locator('#reset').click();
+        await rest();
+        await page.locator('#brand').fill('Design\nConference\n2026');
+        await page.locator('#name').fill('Alex\nChen');
+        const chooser = page.waitForEvent('filechooser');
+        await page.locator('#upload-image').click();
+        await (await chooser).setFiles('assets/images/yellow-lily-sky.jpg');
+        await page.waitForFunction(() => document.querySelector('#image-status').textContent.includes('yellow-lily-sky.jpg'));
+        await page.locator('#lanyard[data-image=ready]').waitFor();
+        const uploaded = await root.evaluate(node => node.libraryComponent.getConfig().image);
+        assert.ok(uploaded.startsWith('data:image/jpeg;base64,'), 'uploaded image is portable');
+        await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+        await page.locator('#copy-prompt').click();
+        await page.waitForFunction(() => document.querySelector('#copy-prompt').textContent.includes('已复制'));
+        const prompt = await page.evaluate(() => navigator.clipboard.readText());
+        assert.ok(prompt.includes('yellow-lily-sky.jpg') && !prompt.includes('data:image/'), 'prompt describes the uploaded image without base64 noise');
+        assert.equal(await root.evaluate(node => node.libraryComponent.getConfig().brand), 'Design\nConference\n2026');
+        await page.locator('#image').setInputFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not an image') });
+        await page.waitForFunction(() => document.querySelector('#image-status').dataset.state === 'error');
+        assert.equal(await root.evaluate(node => node.libraryComponent.getConfig().image), uploaded, 'invalid upload keeps the current card');
+        await page.locator('#image').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('text') });
+        assert.match(await page.locator('#image-status').textContent(), /请选择/);
+        assert.equal(await root.evaluate(node => node.libraryComponent.getConfig().image), uploaded);
+        await page.locator('#image').setInputFiles('assets/images/yellow-lily-sky.jpg');
+        await page.waitForFunction(() => document.querySelector('#image-status').textContent.includes('yellow-lily-sky.jpg'));
+        assert.equal(await page.locator('#image').inputValue(), '', 'same file can be selected again');
+        await page.screenshot({ path: path.join(output, 'uploaded.png') });
+        await page.locator('[data-stage-theme=dark]').click();
+        await page.locator('#code-tab').click();
+        const document = await readCodeDocument(page);
+        assert.ok(document.code.includes(uploaded), 'document embeds the uploaded photo');
+        assert.ok(document.code.includes('Design\\nConference\\n2026'), 'document retains edited multiline content');
+        assert.ok(!document.code.includes('doves-orange-silhouette'));
+        const example = path.join(output, 'standalone.html');
+        await writeExample(example, document.code);
+        const offline = await context.newPage();
+        offline.on('pageerror', error => errors.push(error.message));
+        await offline.route('http**/*', route => route.abort());
+        await offline.goto(pathToFileURL(example).href);
+        await offline.locator('.library-lanyard[data-image=ready][data-renderer=webgl]').waitFor();
+        await offline.close();
+        await page.locator('#clear-image').click();
+        assert.equal(await root.evaluate(node => node.libraryComponent.getConfig().image), '');
+        assert.equal(await page.locator('#overlay').isDisabled(), true);
+        assert.equal(await page.locator('#clear-image').isDisabled(), true);
+        await page.locator('#image').setInputFiles('assets/icons/31logo.png');
+        await page.waitForFunction(() => document.querySelector('#image-status').textContent.includes('31logo.png'));
+        await page.locator('#lanyard[data-image=ready]').waitFor({ state: 'attached' });
+        assert.ok((await root.evaluate(node => node.libraryComponent.getConfig().image)).startsWith('data:image/png;base64,'), 'PNG retains its transparency-capable format');
+        await page.locator('#reset').click();
+        await page.locator('#lanyard[data-image=ready]').waitFor({ state: 'attached' });
+        assert.match(await page.locator('#image-status').textContent(), /蓝底白蝶/);
+        assert.match(await root.evaluate(node => node.libraryComponent.getConfig().image), /white-butterfly-blue.jpg$/);
+        assert.equal(await page.locator('#preview-panel').getAttribute('data-theme'), 'dark');
+        assert.equal(await page.locator('#code-panel').isVisible(), true);
+        assert.deepEqual(errors, []);
+        assert.deepEqual(badResponses, []);
+        console.log('PASS: real index/cover, 2560–390px preview and multiline sizing, WebGL drag/release/settle, keyboard/reset, image chooser/upload/errors/removal, themes, uploaded image and edited text in offline export');
+    } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

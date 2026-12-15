@@ -1,5 +1,17 @@
 {
   "checks": [
+    "horizon-glow-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "slider-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "radio-group-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "notification-bell-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "data-mosaic-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "paper-wind-tunnel-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "gradient-section-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "heater-logo-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "price-switch-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "shader-button-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "pixel-button-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "tactical-button-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "color-picker-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "sequin-orrery-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "light-bloom-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
@@ -11,15 +23,18 @@
     "depth-field-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "trail-logo: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "spectral-logo: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "sand-gather: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "direction-aware-selection-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "halftone-horizon-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "curve-fill-button-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "ascii-field: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "glyph-corona-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
+    "ascii-media-studio: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "fluid-glow: all fields, animated shared panel, format/drag, hex/drafts, opaque values, reset/focus and isolated export",
     "mobile viewport placement, disabled fields and unmount cleanup",
     "standalone Color Picker retains alpha and unique IDs; no page errors or missing resources"
   ],
   "errors": [],
   "badResponses": [],
-  "pages": 16
+  "pages": 31
 }

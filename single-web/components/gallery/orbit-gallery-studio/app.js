@@ -9,7 +9,10 @@
         ['face-orange-petals-blur.jpg','橙色花影中的侧脸'], ['peach-gradient-blur.jpg','粉橙渐变柔焦'],
         ['orange-lily-blur.jpg','橙色百合柔焦'], ['white-flower-motion-blur.jpg','白色花朵动态模糊'],
         ['coral-bloom-grain.jpg','珊瑚色花蕊颗粒渐变'], ['peach-flower-blur.jpg','浅橙花朵与蓝天柔焦'],
-        ['pink-petals-motion-blur.jpg','粉色花瓣动态模糊'], ['doves-orange-silhouette.jpg','橙色人影与白鸽']
+        ['pink-petals-motion-blur.jpg','粉色花瓣动态模糊'],
+        ['vitality-orange-poster.jpg','活力橙色海报'], ['growth-green-poster.jpg','成长绿色海报'],
+        ['white-butterfly-blue.jpg','蓝底白蝶'], ['star-multicolor-gradient.jpg','彩色渐变星形'],
+        ['clarity-blue-poster.jpg','清晰蓝色海报'], ['connection-pink-poster.jpg','联结粉色海报']
     ];
     const items = images.map(([file,title]) => ({ src:'../../../../assets/images/' + file, title, category:'示例摄影' }));
     const runtime = root.libraryComponent = LibraryOrbitGallery.mount(root,config,items);

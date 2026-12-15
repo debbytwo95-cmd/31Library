@@ -11,7 +11,7 @@
         ['face-orange-petals-blur.jpg','Quiet Light','Branding','2025'], ['peach-gradient-blur.jpg','Daydream','Web Design','2026'],
         ['orange-lily-blur.jpg','Wild Bloom','Photography','2023'], ['white-flower-motion-blur.jpg','Paper Moon','E-commerce','2025'],
         ['coral-bloom-grain.jpg','Coral Notes','Web Design','2024'], ['peach-flower-blur.jpg','Pale Signal','Branding','2023'],
-        ['pink-petals-motion-blur.jpg','Small Hours','Motion','2026'], ['doves-orange-silhouette.jpg','Open Circle','E-commerce','2024']
+        ['pink-petals-motion-blur.jpg','Small Hours','Motion','2026'], ['orange-lily-blur.jpg','Open Circle','E-commerce','2024']
     ];
     const items = projects.map(([file,title,category,year]) => ({ src:'../../../../assets/images/' + file,title,category,year }));
     const runtime = LibraryHangingCarousel.mount(root,config,items);

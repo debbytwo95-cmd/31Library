@@ -3,7 +3,7 @@
   const cover=document.documentElement.hasAttribute('data-cover');
   // Eight photos from the shared assets/images library, cycled across the sheets (card i uses photo i mod 8).
   const photos=['yellow-lily-sky','white-flower-motion-blur','orange-petals-macro','face-orange-petals-blur',
-    'pink-petals-motion-blur','doves-orange-silhouette','peach-flower-blur','red-flower-motion-blur']
+    'pink-petals-motion-blur','orange-lily-blur','peach-flower-blur','red-flower-motion-blur']
     .map(name=>new URL('../../../../assets/images/'+name+'.jpg',location.href).href);
   const effect=mountPaperWindTunnel(root,cover?{autoplay:false}:{},photos),initial=effect.getConfig();
   const controls=[...document.querySelectorAll('.tunnel-controls input')],cleanup=[];
@@ -45,7 +45,7 @@
       +'片元：textureGrad 取照片（翻面时为纸背色 *mix(1,照片,.12)），光源 normalize(-.35,.55,.75)，shade=mix(1,.45+.6*wrap,shading)，高光 pow(…,16)*.12*shading；开头 10% 淡入（smoothstep(0,.1,t)），结尾 .86–.97 用交错梯度噪声抖动丢弃淡出；边缘按像素足迹抗锯齿。Composite 将预乘纸片叠在背景上。'
             +'3) Chromatic abb.：Radial，Blue/Green（r 取中心加权平均，g 取左、b 取右），Blend 开（8 次采样、交错梯度噪声抖动），Spread '+config.aberration+'%（偏移=amount*dir*.03*mDist），Mix radius '+config.aberrationRadius+'% 反转：mDist=max(0,.5-max(0,1-dist*4*(1-mixRadius)))，dist 为宽高比校正后到中心的距离。'
       +'4) 2D SDF Shape 的 Viewport 形状：sd=sdBox(uv-.5,.5)-.0025，st=(uv-.5)*aspect/1.2，折射偏移=st/sd（|sd| 至少 .0025）*(refraction-.5)*色散系数（r mix(.01,.008,dispersion)、g .01、b mix(.01,.012,dispersion)），在 ±.2、±.4 个 fwidth(sd) 处共采样 5 次平均，refraction='+config.refraction+'%、dispersion='+config.dispersion+'%。'
-      +'当前参数 '+JSON.stringify(config)+'；speed 为原图层 Speed 百分比，其余百分比与原面板一一对应，cardCount 为 8–24 张。八张照片使用仓库 assets/images 的 yellow-lily-sky、white-flower-motion-blur、orange-petals-macro、face-orange-petals-blur、pink-petals-motion-blur、doves-orange-silhouette、peach-flower-blur、red-flower-motion-blur，按 i mod 8 分配，上传时 flipY 并生成 mipmap。'
+      +'当前参数 '+JSON.stringify(config)+'；speed 为原图层 Speed 百分比，其余百分比与原面板一一对应，cardCount 为 8–24 张。八张照片使用仓库 assets/images 的 yellow-lily-sky、white-flower-motion-blur、orange-petals-macro、face-orange-petals-blur、pink-petals-motion-blur、orange-lily-blur、peach-flower-blur、red-flower-motion-blur，按 i mod 8 分配，上传时 flipY 并生成 mipmap。'
       +'用户要求持续飞行：详情与交付 autoplay=true，提供「持续飞行」开关，关闭后只在指针停留或按住时运动，移出回到首帧；索引封面 autoplay=false，只在真实鼠标移入时运动，移出回到首帧。不加入自动演示、虚拟光标或模拟输入。reset 清空时间与气流并暂停，replay 从首帧播放。支持触屏按住拖动（保留纵向滚动）、取消、失焦、页面隐藏与离开视口时暂停，减少动态效果时停止飞行和气流、只显示静止画面。'
       +'mountPaperWindTunnel(root,config,images) 提供 update、getConfig、reset、replay、play、pause、destroy；多实例互不影响，销毁时释放 RAF、事件、观察器、帧缓冲、纹理与程序；需要 WebGL2，指针气流需要 EXT_color_buffer_float，不支持时省略气流。独立代码只包含 .library-paper-tunnel 容器、隔离 CSS 与初始化，内嵌八张照片，不依赖网络。';
   }
