@@ -5,7 +5,7 @@ import LibraryIcon from './LibraryIcon.vue';
 const site = useSite();
 const input = ref();
 const mac = ref(false);
-const sections = [['components', '组件'], ['blocks', '区块'], ['lab', '实验室']];
+const sections = [['components', '组件'], ['blocks', '区块'], ['websites', '网站'], ['lab', '实验室']];
 function select(event, name) {
   if (!site.catalog || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
   event.preventDefault();

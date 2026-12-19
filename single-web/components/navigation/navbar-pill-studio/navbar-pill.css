@@ -1,0 +1,66 @@
+.library-navbar-pill {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 20px 12px;
+    container-type: inline-size;
+    --np-bg: rgb(245 245 245 / 70%);
+    --np-line: #e5e5e5;
+    --np-text: #737373;
+    --np-active: #0a0a0a;
+    --np-pill: white;
+    --np-shadow: inset 0 1px 0 rgb(255 255 255 / 85%), 0 1px 2px rgb(0 0 0 / 6%);
+}
+.library-navbar-pill[data-appearance=dark] {
+    --np-bg: black;
+    --np-line: rgb(255 255 255 / 9%);
+    --np-text: #a3a3a3;
+    --np-active: #fafafa;
+    --np-pill: rgb(255 255 255 / 10%);
+    --np-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 1px 2px rgb(0 0 0 / 55%);
+}
+.library-navbar-pill > nav {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px;
+    border: 1px solid var(--np-line);
+    border-radius: 999px;
+    background: var(--np-bg);
+}
+.library-navbar-pill > nav > span {
+    position: absolute;
+    inset: 4px auto 4px 0;
+    background: var(--np-pill);
+    box-shadow: var(--np-shadow);
+    border-radius: inherit;
+    pointer-events: none;
+}
+.library-navbar-pill > nav > a {
+    position: relative;
+    flex: none;
+    padding: 8px var(--np-pad);
+    border-radius: inherit;
+    font: 500 var(--np-size)/1.5 NavbarPillInter, sans-serif;
+    letter-spacing: normal;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--np-text);
+    transition: color .3s;
+}
+.library-navbar-pill > nav > a[data-highlight] { color: var(--np-active); }
+.library-navbar-pill > nav > a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@container (width < 616px) {
+    .library-navbar-pill > nav > a { padding-inline: min(calc(var(--np-pad) * 7 / 12), max(5px, calc(12.5cqw - 25px))); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .library-navbar-pill > nav > a { transition: none; }
+}

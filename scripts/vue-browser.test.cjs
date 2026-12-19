@@ -8,7 +8,7 @@ const readCodeDocument = require('./read-code-document.cjs');
 
 const root = path.resolve(__dirname, '..');
 const dist = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, 'dist');
-const output = path.join(root, 'output/vue-migration');
+const output = process.env.LIBRARY_BROWSER_OUTPUT || path.join(root, 'output/vue-migration');
 const report = { checks: [], errors: [], badResponses: [], downloads: [] };
 const pass = value => { report.checks.push(value); console.log('PASS:', value); };
 const prefixes = ['/31Library/', '/another-repository/'];
@@ -261,10 +261,56 @@ async function main() {
     await page.locator('.library-nav-item').filter({ hasText: '区块' }).click();
     assert.equal(await page.locator('.card').count(), entries.filter(item => item.section === 'blocks').length);
     assert.equal(await page.locator('.empty').count(), entries.some(item => item.section === 'blocks') ? 0 : 1);
+    await page.getByRole('link', { name: '网站', exact: true }).click();
+    assert.equal(await page.locator('.website').count(), 3);
+    assert.equal(await page.locator('.catalog-sidebar').count(), 0);
+    assert.deepEqual(await page.locator('.website .card-info p').allTextContents(), ['Web3', 'SaaS', 'AI']);
+    const website = page.locator('.website').first();
+    await website.hover();
+    assert.equal(await website.locator('.card-info').evaluate(node => getComputedStyle(node).opacity), '1');
+    await page.locator('h1').hover();
+    assert.equal(await website.locator('.card-info').evaluate(node => getComputedStyle(node).opacity), '0');
+    await page.locator('#search').fill('订阅收入');
+    assert.equal(await page.locator('.website').count(), 1);
+    await page.locator('#search').fill('');
+    for (const id of ['web3-hero', 'saas-hero', 'ai-hero']) {
+      await page.locator(`.website[data-project="${id}"]`).click();
+      await page.waitForURL(base + 'single-web/websites/' + id + '/index.html');
+      assert.equal(await page.locator('.library-header, .settings-scroll').count(), 0);
+      await page.locator('html[lang="en"] #lang-switch').click();
+      await page.locator('html[lang="zh-CN"] #lang-switch').click();
+      await page.locator('html[lang="en"]').waitFor();
+      await page.goBack();
+      await page.locator('.website').first().waitFor();
+    }
     await page.locator('.library-nav-item').filter({ hasText: '组件' }).click();
     assert.equal(await page.locator('h1').textContent(), '按钮');
     pass(entry + ': categories, search, filters, cover, detail/return, keyboard and sections');
   }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await ready(base + 'index.html?section=websites');
+  await page.locator('.library-header, .title, .grid').evaluateAll(nodes => Promise.allSettled(nodes.flatMap(node => node.getAnimations().map(animation => animation.finished))));
+  const typography = await page.locator('.website-intro').evaluate(node => {
+    const title = node.querySelector('h1'), subtitle = node.querySelector('p');
+    return [getComputedStyle(title).fontSize, getComputedStyle(subtitle).fontSize,
+      Math.round(subtitle.getBoundingClientRect().top - title.getBoundingClientRect().bottom),
+      Math.round(node.getBoundingClientRect().top - document.querySelector('.library-header').getBoundingClientRect().bottom),
+      Math.round(document.querySelector('#grid').getBoundingClientRect().top - node.getBoundingClientRect().bottom)];
+  });
+  assert.deepEqual(typography, ['48px', '15px', 6, 100, 80]);
+  assert.equal(await page.locator('.website-intro h1 span').count(), 2);
+  assert.match(await page.locator('.website-intro h1 span').last().evaluate(node => getComputedStyle(node).backgroundImage), /linear-gradient/);
+  await page.getByRole('button', { name: '浏览网站' }).click();
+  for (const card of await page.locator('.website').all()) {
+    const preview = card.frameLocator('iframe');
+    await preview.locator('html[lang="en"] .hero__bg').waitFor();
+    await card.hover({ position: { x: 45, y: 90 } });
+    await preview.locator('html[data-preview="active"] .hero__bg:is([data-motion="active"],[data-motion="playing"],[data-motion="autoplay"])').waitFor();
+    await page.locator('h1').hover();
+    await preview.locator('html[data-preview="idle"] .hero__bg[data-motion="idle"]').waitFor();
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  pass('website typography and live English covers with hover and reset');
   for (const entry of ['index.html', 'single-web/components/index.html']) {
     for (const [width, columns] of [[1440, 3], [900, 2], [390, 1]]) {
       await page.setViewportSize({ width, height: 1000 });

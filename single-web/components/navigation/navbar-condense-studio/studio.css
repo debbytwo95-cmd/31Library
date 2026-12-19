@@ -1,0 +1,63 @@
+@import url("../../../../assets/workbench-base.css");
+@import url("navbar-condense.css");
+@font-face {
+    font-family: NavbarCondenseInter;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../../../../assets/fonts/inter-variable.woff2") format("woff2");
+}
+.stage .field {
+    display:block;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:none;
+    touch-action:pan-y;
+    container-type:size;
+}
+.stage .field::after { content:""; display:block; height:calc(100% + 240px); min-height:640px; }
+.stage #navbar-condense { top:calc(50% - 34px); }
+@container (width < 768px) {
+    .stage #navbar-condense { --nc-menu-height:180px; }
+    .stage #navbar-condense:has([data-open]) { top:52px; }
+}
+@container (height >= 420px) {
+    .stage #navbar-condense { --nc-menu-height:280px; }
+    .stage #navbar-condense:has([data-open]) { top:max(52px, calc(50% - 174px)); }
+}
+html[data-cover] .stage .field { overflow:hidden; }
+html[data-cover] .stage .field::after { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+    .stage #navbar-condense { transition:top .25s cubic-bezier(.16,1,.3,1); }
+}
+.stage[data-theme=light] { --stage-bg: white; }
+.stage[data-theme=dark] { --stage-bg: #171717; }
+
+.nc-editor { margin-top: 12px; min-width: 0; font-size: 13px; color: #18181c; }
+.nc-heading, .nc-heading label, .nc-row > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.nc-heading { justify-content: space-between; }
+.nc-heading h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.nc-heading button { padding: 6px 10px; border: none; border-radius: 8px; font: inherit; cursor: pointer; }
+#nc-add { background: #18181c; color: white; }
+.nc-heading .nc-remove { background: transparent; color: #66666b; }
+.nc-heading .nc-remove:hover:enabled { color: #ae2525; background: #fff; }
+.nc-heading button:disabled { opacity: .4; cursor: default; }
+.nc-row { display: grid; gap: 6px; margin-top: 10px; padding: 10px 12px 12px; border-radius: 12px; background: #eeeef0; }
+.nc-row > label { color: #64646b; }
+.nc-row input[type=radio] { margin: 0; accent-color: #18181c; }
+.nc-row > label input {
+    min-width: 0;
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font: inherit;
+    color: #18181c;
+    background: white;
+}
+.nc-row > label input:focus { outline: 1px solid #787880; }
+.nc-row small { color: #ae2525; }
+

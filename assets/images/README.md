@@ -54,3 +54,8 @@
 新增使用位置时，在上方列表中补充。新增图片时，使用描述画面内容的 kebab-case 文件名，并在表格中登记尺寸与宽高比；删除图片前，先确认没有页面仍在引用。
 
 - `single-web/components/gallery/curved-carousel-studio/`（Curved Carousel · 曲面轮播）：使用现有11种JPEG组成12个图片槽位（橙色百合重复），封面、预览与代码文档共用；离线文档内嵌同组图片。
+
+## 网站案例
+
+- `websites/logo/logo-01.svg` 至 `logo-12.svg` 来自案例原始素材。Web3 页面用于品牌与合作伙伴，SaaS 和 AI 页面分别使用 09 和 12 作为品牌标志。
+- 网站索引顶部的案例胶囊复用上述 08、09、12 三个品牌标志。

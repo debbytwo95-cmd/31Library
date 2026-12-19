@@ -170,3 +170,7 @@ footer.library-footer {
 @media (prefers-reduced-motion: reduce) {
     .library-nav .library-nav-item { transition: none; }
 }
+
+@media (max-width: 355px) {
+    .library-nav .library-nav-item { padding-inline: var(--library-space-1); }
+}

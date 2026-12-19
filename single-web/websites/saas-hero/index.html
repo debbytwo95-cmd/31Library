@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
+<script src="../cover.js"></script>
+<title>订阅收入，一屏看清 · 订阅收入分析平台</title>
+<meta name="description" content="实时汇总月度经常性收入、留存与流失，不用再导表格对数。">
+<!-- 31Library 背景组件样式（原样引入一次），页面样式在其后覆盖 -->
+<link rel="stylesheet" href="light-bloom.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 后台示意里用到的图标 -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="m10.2 10.2 3.3 3.3"/></symbol>
+  <symbol id="i-overview" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></symbol>
+  <symbol id="i-customers" viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.75 13.25c.4-2.3 2.1-3.5 4.25-3.5s3.85 1.2 4.25 3.5M10.75 3.2a2.5 2.5 0 0 1 0 4.6M12.2 9.9c1.2.5 1.9 1.6 2.1 3.35"/></symbol>
+  <symbol id="i-subs" viewBox="0 0 16 16"><path d="M2.5 7a5.5 5.5 0 0 1 9.7-3M13.5 9a5.5 5.5 0 0 1-9.7 3"/><path d="M12.5 1.75V4.25H10M3.5 14.25v-2.5H6"/></symbol>
+  <symbol id="i-billing" viewBox="0 0 16 16"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.75"/><path d="M1.75 6.5h12.5M4.5 10h2.5"/></symbol>
+  <symbol id="i-reports" viewBox="0 0 16 16"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V3.5M11.5 11V6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 12 12"><path d="M3 9 9 3M4.5 3H9v4.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 12 12"><path d="M3 3l6 6M9 4.5V9H4.5"/></symbol>
+</svg>
+
+<section class="hero" id="top">
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Logoipsum 首页" data-i18n-aria="home" data-rise style="--n:0">
+      <span class="brand__crop"><img src="../../../assets/images/websites/logo/logo-09.svg" alt="" width="220" height="80"></span>
+    </a>
+
+    <nav class="nav__links" id="nav-menu" aria-label="主导航" data-i18n-aria="nav" data-rise style="--n:1">
+      <a href="#product" data-i18n="nav1">产品</a>
+      <a href="#solutions" data-i18n="nav2">解决方案</a>
+      <a href="#pricing" data-i18n="nav3">定价</a>
+      <a href="#customers" data-i18n="nav4">客户案例</a>
+      <a href="#docs" data-i18n="nav5">文档</a>
+      <!-- 手机上顶栏放不下「登录」，收进菜单末尾 -->
+      <a class="nav__menu-login" href="#login" data-i18n="login">登录</a>
+    </nav>
+
+    <div class="nav__actions" data-rise style="--n:2">
+      <!-- 中英文切换：一个按钮，点击在两种语言间切换 -->
+      <button class="lang" type="button" id="lang-switch" aria-label="切换语言，当前为中文" data-i18n-aria="lang">
+        <span class="lang__option is-active" data-lang="zh" aria-hidden="true">中</span>
+        <span class="lang__option" data-lang="en" aria-hidden="true">EN</span>
+      </button>
+      <a class="nav__login" href="#login" data-i18n="login">登录</a>
+      <a class="btn btn--glass btn--sm nav__cta" href="#signup" data-i18n="cta">免费试用</a>
+      <button class="nav__toggle" type="button" aria-label="菜单" data-i18n-aria="menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="hero__body">
+    <a class="badge" href="#product" data-rise style="--n:3">
+      <svg aria-hidden="true" viewBox="0 0 18 16"><path d="M7 3c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6Z"/><path d="M13.5 1.2c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8Z"/></svg>
+      <span data-i18n="badge">新功能：AI 流失预警现已上线</span>
+    </a>
+    <h1 class="hero__title" data-rise style="--n:4"><span data-i18n="titleA">订阅收入</span> <span data-i18n="titleB">一屏看清</span></h1>
+    <p class="hero__lead" data-rise style="--n:5"><span data-i18n="leadA">实时汇总月度经常性收入、留存与流失，</span><span data-i18n="leadB">不用再导表格对数。</span></p>
+    <div class="hero__cta" data-rise style="--n:6">
+      <a class="btn btn--solid" href="#signup"><span data-i18n="cta">免费试用</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+
+  <!-- 后台界面示意：纯展示，不可操作，读屏只读这一句说明 -->
+  <div class="app" role="img" aria-label="后台界面示意：收入概览、最近订阅变动与套餐构成" data-i18n-aria="app" data-rise style="--n:7">
+    <div class="app__frame" aria-hidden="true">
+
+      <aside class="app__side">
+        <div class="app-search">
+          <svg><use href="#i-search"/></svg>
+          <span data-i18n="search">搜索…</span>
+          <kbd>Ctrl K</kbd>
+        </div>
+        <ul class="app-menu">
+          <li class="is-active"><svg><use href="#i-overview"/></svg><span data-i18n="m1">概览</span></li>
+          <li><svg><use href="#i-customers"/></svg><span data-i18n="m2">客户</span><em>2,318</em></li>
+          <li><svg><use href="#i-subs"/></svg><span data-i18n="m3">订阅</span></li>
+          <li><svg><use href="#i-billing"/></svg><span data-i18n="m4">账单</span></li>
+          <li><svg><use href="#i-reports"/></svg><span data-i18n="m5">报表</span></li>
+        </ul>
+        <p class="app-label" data-i18n="views">已保存的视图</p>
+        <ul class="app-views">
+          <li data-i18n="v1">企业版客户</li>
+          <li data-i18n="v2">本月新增</li>
+          <li data-i18n="v3">流失风险</li>
+          <li data-i18n="v4">试用即将到期</li>
+        </ul>
+      </aside>
+
+      <div class="app__main">
+        <div class="app-head">
+          <p class="app-head__title" data-i18n="overview">收入概览</p>
+          <div class="app-seg"><span data-i18n="seg1">30 天</span><span data-i18n="seg2">90 天</span><span class="is-active" data-i18n="seg3">12 个月</span></div>
+        </div>
+
+        <div class="app-kpis">
+          <div class="kpi">
+            <p class="kpi__label" data-i18n="k1">月度经常性收入</p>
+            <p class="kpi__value">¥486,200</p>
+            <p class="kpi__delta is-good"><svg><use href="#i-up"/></svg>6.8%<span data-i18n="mom">较上月</span></p>
+          </div>
+          <div class="kpi">
+            <p class="kpi__label" data-i18n="k2">活跃订阅</p>
+            <p class="kpi__value">2,318</p>
+            <p class="kpi__delta is-good"><svg><use href="#i-up"/></svg>86<span data-i18n="mom">较上月</span></p>
+          </div>
+          <div class="kpi">
+            <p class="kpi__label" data-i18n="k3">净收入留存</p>
+            <p class="kpi__value">108%</p>
+            <p class="kpi__delta is-good"><svg><use href="#i-up"/></svg>2.1%<span data-i18n="mom">较上月</span></p>
+          </div>
+          <div class="kpi">
+            <p class="kpi__label" data-i18n="k4">流失率</p>
+            <p class="kpi__value">1.9%</p>
+            <p class="kpi__delta is-good"><svg><use href="#i-down"/></svg>0.3%<span data-i18n="mom">较上月</span></p>
+          </div>
+        </div>
+
+        <div class="app-card chart">
+          <div class="app-card__head">
+            <p data-i18n="chartTitle">月度经常性收入</p>
+            <span data-i18n="chartRange">2026 年 1 月 – 12 月</span>
+          </div>
+          <div class="chart__body">
+            <div class="chart__y"><span data-i18n="y1">50 万</span><span data-i18n="y2">40 万</span><span data-i18n="y3">30 万</span><span data-i18n="y4">20 万</span></div>
+            <div class="chart__plot">
+              <!-- 纵轴 20 万–50 万，横轴 12 个月。各月数值（千元）：262, 276, 291, 305, 324, 341, 362, 381, 403, 428, 455.2, 486.2 -->
+              <svg viewBox="0 0 1100 300" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#8a5cff" stop-opacity=".42"/>
+                    <stop offset="1" stop-color="#6b2bf5" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path class="chart__area" d="M0 238 C16.7 235.7 66.7 228.8 100 224 C133.3 219.2 166.7 213.8 200 209 C233.3 204.2 266.7 200.5 300 195 C333.3 189.5 366.7 182 400 176 C433.3 170 466.7 165.3 500 159 C533.3 152.7 566.7 144.7 600 138 C633.3 131.3 666.7 125.8 700 119 C733.3 112.2 766.7 104.8 800 97 C833.3 89.2 866.7 80.7 900 72 C933.3 63.3 966.7 54.5 1000 44.8 C1033.3 35.1 1083.3 19 1100 13.8 V300 H0 Z"/>
+                <path class="chart__line" d="M0 238 C16.7 235.7 66.7 228.8 100 224 C133.3 219.2 166.7 213.8 200 209 C233.3 204.2 266.7 200.5 300 195 C333.3 189.5 366.7 182 400 176 C433.3 170 466.7 165.3 500 159 C533.3 152.7 566.7 144.7 600 138 C633.3 131.3 666.7 125.8 700 119 C733.3 112.2 766.7 104.8 800 97 C833.3 89.2 866.7 80.7 900 72 C933.3 63.3 966.7 54.5 1000 44.8 C1033.3 35.1 1083.3 19 1100 13.8"/>
+              </svg>
+              <div class="chart__tip"><b>¥486,200</b><span data-i18n="mo12">12 月</span></div>
+              <i class="chart__dot"></i>
+            </div>
+            <div class="chart__x"><span data-i18n="mo1">1 月</span><span data-i18n="mo2">2 月</span><span data-i18n="mo3">3 月</span><span data-i18n="mo4">4 月</span><span data-i18n="mo5">5 月</span><span data-i18n="mo6">6 月</span><span data-i18n="mo7">7 月</span><span data-i18n="mo8">8 月</span><span data-i18n="mo9">9 月</span><span data-i18n="mo10">10 月</span><span data-i18n="mo11">11 月</span><span data-i18n="mo12">12 月</span></div>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div class="app-card__head">
+            <p data-i18n="tableTitle">最近订阅变动</p>
+            <span data-i18n="today">今天</span>
+          </div>
+          <div class="app-table">
+            <div class="app-table__row app-table__row--head"><span data-i18n="th1">客户</span><span data-i18n="th2">套餐</span><span data-i18n="th3">变动</span><span data-i18n="th4">月收入变化</span><span data-i18n="th5">时间</span></div>
+            <div class="app-table__row"><span><i class="avatar" style="--h:262" data-i18n="a1">青</i><span data-i18n="c1">青禾科技</span></span><span data-i18n="p1">企业版</span><span><b class="tag tag--up" data-i18n="tagUp">升级</b></span><span class="is-good">+¥4,800</span><span data-i18n="t1">10 分钟前</span></div>
+            <div class="app-table__row"><span><i class="avatar" style="--h:205" data-i18n="a2">北</i><span data-i18n="c2">北辰物流</span></span><span data-i18n="p2">团队版</span><span><b class="tag tag--new" data-i18n="tagNew">新订阅</b></span><span class="is-good">+¥1,200</span><span data-i18n="t2">1 小时前</span></div>
+            <div class="app-table__row"><span><i class="avatar" style="--h:160" data-i18n="a3">云</i><span data-i18n="c3">云杉教育</span></span><span data-i18n="p3">基础版</span><span><b class="tag tag--down" data-i18n="tagDown">降级</b></span><span class="is-bad">−¥600</span><span data-i18n="t3">2 小时前</span></div>
+            <div class="app-table__row"><span><i class="avatar" style="--h:320" data-i18n="a4">海</i><span data-i18n="c4">海棠医疗</span></span><span data-i18n="p1">企业版</span><span><b class="tag tag--down" data-i18n="tagCancel">取消</b></span><span class="is-bad">−¥3,600</span><span data-i18n="t4">3 小时前</span></div>
+            <div class="app-table__row"><span><i class="avatar" style="--h:35" data-i18n="a5">拾</i><span data-i18n="c5">拾光设计</span></span><span data-i18n="p2">团队版</span><span><b class="tag" data-i18n="tagRenew">续费</b></span><span>¥1,200</span><span data-i18n="t5">5 小时前</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="app__rail">
+        <div class="app-head">
+          <p class="app-head__title" data-i18n="mix">套餐构成</p>
+          <span class="app-head__note" data-i18n="mixNote">按月收入</span>
+        </div>
+        <ul class="plans">
+          <li>
+            <p><span data-i18n="p1">企业版</span><b>¥262,500</b></p>
+            <div class="plans__bar"><i style="--w:54%"></i></div>
+            <small data-i18n="mix1">54% · 312 个订阅</small>
+          </li>
+          <li>
+            <p><span data-i18n="p2">团队版</span><b>¥165,300</b></p>
+            <div class="plans__bar"><i style="--w:34%"></i></div>
+            <small data-i18n="mix2">34% · 846 个订阅</small>
+          </li>
+          <li>
+            <p><span data-i18n="p3">基础版</span><b>¥58,400</b></p>
+            <div class="plans__bar"><i style="--w:12%"></i></div>
+            <small data-i18n="mix3">12% · 1,160 个订阅</small>
+          </li>
+        </ul>
+        <p class="app-label" data-i18n="activity">最近动态</p>
+        <ul class="feed">
+          <li><b data-i18n="c1">青禾科技</b> <span data-i18n="f1">升级到企业版</span><small data-i18n="t1">10 分钟前</small></li>
+          <li><b data-i18n="c2">北辰物流</b> <span data-i18n="f2">开始订阅团队版</span><small data-i18n="t2">1 小时前</small></li>
+          <li><b data-i18n="c3">云杉教育</b> <span data-i18n="f3">降级到基础版</span><small data-i18n="t3">2 小时前</small></li>
+          <li><b data-i18n="c4">海棠医疗</b> <span data-i18n="f4">取消了订阅</span><small data-i18n="t4">3 小时前</small></li>
+          <li><b data-i18n="c5">拾光设计</b> <span data-i18n="f5">完成续费</span><small data-i18n="t5">5 小时前</small></li>
+        </ul>
+      </aside>
+
+    </div>
+    <!-- 边缘光线：鼠标经过面板时亮起，纯装饰 -->
+    <div class="app__edge" aria-hidden="true"></div>
+  </div>
+
+  <!-- 背景：31Library · Light Bloom 边缘光晕，保持完整容器。
+       放在内容之后，键盘 Tab 先到导航和按钮，最后才到背景 -->
+  <div class="hero__bg library-light-bloom" role="group" data-i18n-aria="bloom" aria-label="边缘光晕：移动指针，触屏按住移动，键盘按住 Enter 或空格"><canvas aria-hidden="true"></canvas></div>
+
+</section>
+
+<script src="light-bloom.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

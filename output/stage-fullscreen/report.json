@@ -1,5 +1,9 @@
 {
   "checks": [
+    "furnace-glow-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
+    "horizon-glow-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
+    "data-mosaic-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
+    "heater-logo-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
     "sequin-orrery-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
     "light-bloom-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",
     "data-pixel-arc-studio: index/cover, 40px/20px alignment, native enter/exit/Esc, canvas resize/real input, state/focus and isolated export",

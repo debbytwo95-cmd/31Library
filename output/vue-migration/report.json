@@ -4,6 +4,7 @@
     "index.html: categories, search, filters, cover, detail/return, keyboard and sections",
     "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
     "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
+    "website typography and live English covers with hover and reset",
     "both indexes: fixed 4:3 live covers, aligned row-major grids and 3/2/1 responsive columns",
     "overlay metadata: no bottom region, 16px insets and primary/white text for actual light/dark cover surfaces",
     "both indexes: Combobox-style sliding category highlight, return to selection, click/keyboard, wrapped layout and reduced motion",
@@ -27,6 +28,9 @@
     "notification-bell-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "data-mosaic-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "paper-wind-tunnel-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "navbar-announce-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "navbar-condense-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
+    "navbar-pill-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "gradient-section-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "heater-logo-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
     "hanging-carousel-studio: first-screen layout, fixed prompt footer, code document, tabs, theme/reset, prompt and refresh",
@@ -92,27 +96,27 @@
     {
       "id": "curved-carousel-studio",
       "filename": "curved-carousel-component.md",
-      "bytes": 772637
+      "bytes": 772709
     },
     {
       "id": "slide-counter-studio",
       "filename": "slide-counter-component.md",
-      "bytes": 68606
+      "bytes": 68787
     },
     {
       "id": "like-button-studio",
       "filename": "like-button-component.md",
-      "bytes": 66697
+      "bytes": 66837
     },
     {
       "id": "furnace-glow-studio",
       "filename": "furnace-glow-component.md",
-      "bytes": 89706
+      "bytes": 90174
     },
     {
       "id": "horizon-glow-studio",
       "filename": "horizon-glow-component.md",
-      "bytes": 25028
+      "bytes": 25335
     },
     {
       "id": "donut-chart-studio",
@@ -185,6 +189,21 @@
       "bytes": 406825
     },
     {
+      "id": "navbar-announce-studio",
+      "filename": "navbar-announce-component.md",
+      "bytes": 501248
+    },
+    {
+      "id": "navbar-condense-studio",
+      "filename": "navbar-condense-component.md",
+      "bytes": 498477
+    },
+    {
+      "id": "navbar-pill-studio",
+      "filename": "navbar-pill-component.md",
+      "bytes": 484724
+    },
+    {
       "id": "gradient-section-studio",
       "filename": "gradient-section-component.md",
       "bytes": 72464
@@ -197,7 +216,7 @@
     {
       "id": "hanging-carousel-studio",
       "filename": "hanging-carousel-component.md",
-      "bytes": 758699
+      "bytes": 761142
     },
     {
       "id": "lenticular-card-studio",
@@ -297,7 +316,7 @@
     {
       "id": "lanyard-badge-studio",
       "filename": "lanyard-badge-component.md",
-      "bytes": 799414
+      "bytes": 803651
     },
     {
       "id": "dot-button-studio",
@@ -432,12 +451,12 @@
     {
       "id": "ascii-media-studio",
       "filename": "ascii-media-component.md",
-      "bytes": 87774
+      "bytes": 98152
     },
     {
       "id": "fluid-glow",
       "filename": "fluid-glow-component.md",
-      "bytes": 13870
+      "bytes": 13880
     }
   ]
 }

@@ -1,114 +1,57 @@
 {
   "components": [
     {
-      "id": "slide-counter-studio",
+      "id": "glyph-corona-studio",
       "states": [
         {
-          "name": "light",
+          "name": "default",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "default-hover",
+          "colors": [
+            "rgb(24, 24, 28)"
+          ],
+          "issues": []
+        },
+        {
+          "name": "default-focus",
           "colors": [
             "rgb(24, 24, 28)",
-            "rgb(123, 123, 130)",
-            "rgb(226, 226, 230)",
-            "rgb(153, 153, 164)",
-            "rgb(238, 238, 240)"
+            "rgb(153, 153, 164)"
           ],
           "issues": []
         },
         {
-          "name": "light-hover",
+          "name": "default-isolated",
           "colors": [
-            "rgb(24, 24, 28)",
-            "rgb(123, 123, 130)",
-            "rgb(226, 226, 230)",
-            "rgb(153, 153, 164)",
-            "rgb(238, 238, 240)"
-          ],
-          "issues": []
-        },
-        {
-          "name": "light-focus",
-          "colors": [
-            "rgb(24, 24, 28)",
-            "rgb(123, 123, 130)",
-            "rgb(226, 226, 230)",
-            "rgb(153, 153, 164)",
-            "rgb(238, 238, 240)"
-          ],
-          "issues": []
-        },
-        {
-          "name": "light-isolated",
-          "colors": [
-            "rgb(24, 24, 28)",
-            "rgb(123, 123, 130)",
-            "rgb(226, 226, 230)",
-            "rgb(153, 153, 164)",
-            "rgb(238, 238, 240)"
-          ],
-          "issues": []
-        },
-        {
-          "name": "dark",
-          "colors": [
-            "rgb(255, 255, 255)",
-            "rgb(153, 153, 164)",
-            "rgb(92, 92, 102)",
-            "rgb(35, 35, 40)"
-          ],
-          "issues": []
-        },
-        {
-          "name": "dark-hover",
-          "colors": [
-            "rgb(255, 255, 255)",
-            "rgb(153, 153, 164)",
-            "rgb(92, 92, 102)",
-            "rgb(35, 35, 40)"
-          ],
-          "issues": []
-        },
-        {
-          "name": "dark-focus",
-          "colors": [
-            "rgb(255, 255, 255)",
-            "rgb(153, 153, 164)",
-            "rgb(92, 92, 102)",
-            "rgb(35, 35, 40)"
-          ],
-          "issues": []
-        },
-        {
-          "name": "dark-isolated",
-          "colors": [
-            "rgb(255, 255, 255)",
-            "rgb(153, 153, 164)",
-            "rgb(92, 92, 102)",
-            "rgb(35, 35, 40)"
+            "rgb(24, 24, 28)"
           ],
           "issues": []
         },
         {
           "name": "reset",
           "colors": [
-            "rgb(255, 255, 255)",
-            "rgb(153, 153, 164)",
-            "rgb(92, 92, 102)",
-            "rgb(35, 35, 40)"
+            "rgb(24, 24, 28)"
           ],
           "issues": []
         },
         {
           "name": "cover",
           "colors": [
-            "rgb(24, 24, 28)",
-            "rgb(123, 123, 130)",
-            "rgb(226, 226, 230)",
-            "rgb(153, 153, 164)",
-            "rgb(238, 238, 240)"
+            "rgb(24, 24, 28)"
           ],
           "issues": []
         }
       ],
+      "canvasPalette": {
+        "ink": "#ffffff",
+        "background": "#18181c"
+      },
+      "customColorExport": true,
       "promptPalette": true
     }
   ],

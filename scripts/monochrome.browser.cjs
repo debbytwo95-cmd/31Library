@@ -97,9 +97,9 @@ async function main() {
         await page.bringToFront();
         await page.locator('#preview-tab').click();
       }
-      if (entry.id === 'glyph-corona-studio' || entry.id === 'ascii-media-studio') {
+      if (entry.id === 'glyph-corona-studio') {
         record.canvasPalette = await page.evaluate(()=>({ink:document.getElementById('ink').value,background:document.getElementById('background').value}));
-        assert.deepEqual(record.canvasPalette, entry.id === 'glyph-corona-studio' ? {ink:'#ffffff',background:'#18181c'} : {ink:'#18181c',background:'#ffffff'});
+        assert.deepEqual(record.canvasPalette, {ink:'#ffffff',background:'#18181c'});
       }
       await page.locator('#reset').click();
       await read('reset');

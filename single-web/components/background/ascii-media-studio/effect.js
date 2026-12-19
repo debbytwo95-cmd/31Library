@@ -1,6 +1,6 @@
 /* ASCII media renderer shared by preview, cover and delivery. Self-contained: no outer references. */
 window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
-  const defaults = { source: '', video: '', style: 'blocks', characters: ' .:-=+*#%@', cell: 12, fit: 'contain', zoom: 1, offsetX: 0, offsetY: 0, auto: true, polarity: 'auto', bgRemoval: .5, gain: 1.5, play: true, interactive: true, radius: 90, ink: '#18181c', background: '#ffffff' };
+  const defaults = { source: '', video: '', style: 'dither', characters: ' .:-=+*#%@', cell: 6, fit: 'subject', zoom: 1, offsetX: 0, offsetY: 0, auto: true, polarity: 'auto', bgRemoval: .1, gain: 1.5, intro: true, scan: true, loop: false, speed: 1, play: true, interactive: true, radius: 90, ink: '#4c4d76', glow: '#ffffff', background: '#18181c' };
   root.libraryComponent?.destroy?.();
   const config = { ...defaults, ...initial, source: '', video: '' };
   const canvas = root.querySelector('canvas') || root.appendChild(document.createElement('canvas'));
@@ -18,8 +18,19 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
   let still = null, film = null, stillVersion = 0, filmVersion = 0, filmTime = -1;
   let dirty = true, stirring = false, frame = 0, last = 0, frames = 0, inked = 0, visible = true, destroyed = false, motion = '';
   let lastX = null, lastY = null, fallback = false;
+  // The sequence runs on its own clock in seconds; -1 is the finished picture at rest.
+  // Dots lie scattered, gather into the picture, a light line sweeps down it, the whole flashes, and a bright ring spreads.
+  const GATHER = .55, GATHERED = 2.05, SCAN = 2.6, SWEEP = 1.35, FLASH = 4.2, RIPPLE = 5.15, END = 5.95, CYCLE = 6.05;
+  let clock = -1, closing = false, dim = 1;
+  // Ordered 8×8 thresholds: tone becomes the density of equal dots.
+  const bayer = new Float32Array(64);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    let v = 0;
+    for (let bit = 0; bit < 3; bit++) v |= (((x ^ y) >> bit & 1) << 1 | (y >> bit & 1)) << 2 * (2 - bit);
+    bayer[y * 8 + x] = (v + .5) / 64;
+  }
   // Tone model of the current picture: background colours, their spread, and how far the subject strays from them.
-  const model = { ready: false, masked: false, lo: 0, hi: 1, mean: .5, backLight: .5, clusters: [], spread: 0, span: .3 };
+  const model = { ready: false, masked: false, lo: 0, hi: 1, mean: .5, backLight: .5, clusters: [], spread: 0, span: .3, bare: false, box: null };
   const linear = new Float32Array(256);
   for (let i = 0; i < 256; i++) { const v = i / 255; linear[i] = v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }
 
@@ -50,7 +61,7 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
   const foreign = url => /^https?:/i.test(url) && new URL(url, location.href).origin !== location.origin;
   function fail(message) { if (message) root.dataset.error = message; else delete root.dataset.error; }
   function setMotion() {
-    const next = destroyed ? 'destroyed' : stirring ? 'active' : playing() ? 'playing' : 'idle';
+    const next = destroyed ? 'destroyed' : stirring ? 'active' : playing() || running() ? 'playing' : 'idle';
     if (next !== motion) root.dataset.motion = motion = next;
   }
 
@@ -77,7 +88,8 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
     }
     if (!count) return;
     const percentile = q => { let seen = 0; for (let i = 0; i < 256; i++) { seen += hist[i]; if (seen >= count * q) return i / 255; } return 1; };
-    const next = { masked: count < total * .95, lo: percentile(.02), hi: percentile(.98), mean: sum / count, backLight: sum / count, clusters: [], spread: 0, span: .3 };
+    const next = { masked: count < total * .95, lo: percentile(.02), hi: percentile(.98), mean: sum / count, backLight: sum / count, clusters: [], spread: 0, span: .3, bare: false, box: null };
+    const apart = new Float32Array(total);
     if (!next.masked && ring.length >= 16) {
       // Group the border into four colours; a group holding under 15% of it is taken for a subject cut by the edge.
       const K = 4, centres = [], owner = new Uint8Array(ring.length);
@@ -125,9 +137,20 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
       const own = Float32Array.from(ring.filter((i, n) => kept.includes(owner[n])), i => away(colour[i * 3], colour[i * 3 + 1], colour[i * 3 + 2]));
       own.sort(); next.spread = own.length ? own[Math.floor((own.length - 1) * .9)] : 0;
       const reach = new Float32Array(count); let n = 0;
-      for (let i = 0; i < total; i++) if (solid[i]) reach[n++] = away(colour[i * 3], colour[i * 3 + 1], colour[i * 3 + 2]);
+      for (let i = 0; i < total; i++) if (solid[i]) reach[n++] = apart[i] = away(colour[i * 3], colour[i * 3 + 1], colour[i * 3 + 2]);
       reach.sort(); next.span = reach[Math.floor((count - 1) * .99)];
       model.clusters = previous;
+    }
+    // Where the subject stands, in fractions of the picture; rows and columns holding under an eighth of the fullest one (a thin stem, stray pixels) do not count.
+    if (next.masked || next.clusters.length) {
+      const cut = next.spread + .016, far = Math.max(.05, next.span - cut), firm = next.spread + .08 + .3 * Math.max(.05, next.span - next.spread - .08), inside = i => next.masked ? solid[i] : apart[i] > cut + far * .08;
+      const across = new Uint8Array(THUMB), down = new Uint8Array(THUMB); let strong = 0;
+      for (let i = 0; i < total; i++) { if (inside(i)) { across[i % THUMB]++; down[i / THUMB | 0]++; } if (next.masked || apart[i] >= firm) strong++; }
+      const edge = list => { const least = Math.max(2, Math.max(...list) * .125); let a = 0, b = THUMB - 1; while (a < b && list[a] < least) a++; while (b > a && list[b] < least) b--; return [a / THUMB, (b + 1) / THUMB]; };
+      const [x0, x1] = edge(across), [y0, y1] = edge(down);
+      // A border that already holds every colour leaves no subject to separate.
+      next.bare = strong < count * .015;
+      if (!next.bare && x1 - x0 > .03 && y1 - y0 > .03) next.box = [x0, y0, x1, y1];
     }
     if (!model.ready || blend >= 1 || next.masked !== model.masked) Object.assign(model, next, { ready: true });
     else {
@@ -145,9 +168,16 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
 
   function media() { return film ? { node: film, width: film.videoWidth, height: film.videoHeight } : still ? { node: still.mips[0], width: still.width, height: still.height } : null; }
   function placement(m) {
-    const scale = (config.fit === 'cover' ? Math.max : Math.min)(width / m.width, height / m.height) * config.zoom;
+    let scale = (config.fit === 'cover' ? Math.max : Math.min)(width / m.width, height / m.height), cx = .5, cy = .5;
+    // Frame the subject of a still instead of the whole picture. A video keeps its full frame: its subject moves.
+    if (config.fit === 'subject' && !film && model.box && (config.auto || model.masked)) {
+      const [x0, y0, x1, y1] = model.box;
+      scale = clamp(Math.min(width * .94 / (m.width * (x1 - x0)), height * .94 / (m.height * (y1 - y0))), scale, scale * 3);
+      cx = (x0 + x1) / 2; cy = (y0 + y1) / 2;
+    }
+    scale *= config.zoom;
     const w = m.width * scale, h = m.height * scale;
-    return [(width - w) / 2 + config.offsetX * width / 2, (height - h) / 2 + config.offsetY * height / 2, w, h];
+    return [width / 2 - w * cx + config.offsetX * width / 2, height / 2 - h * cy + config.offsetY * height / 2, w, h];
   }
   // Average the picture over every cell: each cell reads a block of supersampled pixels, never a single point.
   function sample() {
@@ -177,7 +207,6 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
       const side = polarity();
       const cut = model.masked ? 0 : separate ? model.spread + config.bgRemoval * .16 : config.bgRemoval * .4;
       const reach = Math.max(.05, model.span - cut);
-      let strong = 0, seen = 0;
       for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
         let r = 0, g = 0, b = 0, alpha = 0;
         for (let j = 0; j < S; j++) {
@@ -194,22 +223,68 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
           const raw = flat ? 1 : clamp((side === 'dark' ? model.hi - cell[0] : cell[0] - model.lo) / range);
           t = clamp((raw - cut) / (1 - cut));
         }
-        seen++; if (t >= .3) strong++;
         tone[row * cols + col] = alpha / (area * 255) * clamp((floor + (1 - floor) * t) * (t > 0 || floor ? config.gain : 0));
       }
-      return strong >= seen * .015;
     };
     const separate = config.auto && !model.masked && model.clusters.length > 0;
-    fallback = false;
     // A still whose border already holds every colour has no background to remove: map it by lightness instead.
-    if (!fill(separate) && separate && !film) { fallback = true; tone.fill(0); fill(false); }
+    fallback = separate && !film && model.bare;
+    fill(separate && !fallback);
   }
 
+  const ease = v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+  function running() { return clock >= 0; }
+  function finish() { clock = -1; closing = false; dim = 1; }
+  function start(from = 0) {
+    if (destroyed || reduced.matches || !media()) { finish(); return false; }
+    calm(); finish(); clock = from; render(); kick();
+    return true;
+  }
+  function advance(dt) {
+    if (closing) {
+      // Asked to stop: hurry the dots home, or let the light fade.
+      if (clock < GATHERED) { clock += dt * 2.5 * Math.max(1, config.speed); if (clock >= GATHERED) finish(); }
+      else { dim *= Math.exp(-dt / .12); if (dim < .03) finish(); }
+      return;
+    }
+    clock += dt * config.speed;
+    if (config.scan && config.loop) { if (clock >= SCAN + CYCLE) clock -= CYCLE; }
+    else if (clock >= (config.scan ? END : GATHERED)) finish();
+  }
+  // The subject's rectangle on screen, which the light follows.
+  function target() {
+    const [x, y, w, h] = placement(media()), [x0, y0, x1, y1] = !film && !fallback && model.box || [0, 0, 1, 1];
+    return [clamp(x + w * x0, 0, width), clamp(y + h * y0, 0, height), clamp(x + w * x1, 0, width), clamp(y + h * y1, 0, height)];
+  }
+  // Everything that glows at this moment, in CSS pixels.
+  function light() {
+    if (clock < SCAN || !config.scan || !media()) return null;
+    const [x0, y0, x1, y1] = target(), out = { x0, x1, line: -1, power: 0, flash: 0, ring: -1, cx: x0 + (x1 - x0) * .38, cy: y0 + (y1 - y0) * .55, band: 1 };
+    const sweep = clock - SCAN, flash = clock - FLASH, ring = (clock - RIPPLE) / (END - RIPPLE);
+    if (sweep < FLASH - SCAN) { out.line = y0 + (y1 - y0) * ease(clamp(sweep / SWEEP)); out.power = dim * Math.min(1, sweep / .15, (FLASH - SCAN - sweep) / .06); }
+    else if (flash < .95) out.flash = .8 * dim * (flash < .12 ? 1 : Math.exp(-(flash - .12) / .16));
+    if (ring >= 0 && ring < 1) { const far = Math.hypot(Math.max(out.cx - x0, x1 - out.cx), Math.max(out.cy - y0, y1 - out.cy)); out.band = Math.max(cellH * 4, far * .13); out.ring = ring * (far + out.band); out.power = .85 * dim; }
+    return out;
+  }
+  function drawLine(l) {
+    const left = Math.round((l.x0 - (l.x1 - l.x0) * .05) * dpr), span = Math.round((l.x1 - l.x0) * 1.1 * dpr), parts = 64, y = l.line * dpr;
+    ctx.fillStyle = config.glow;
+    for (let i = 0; i < parts; i++) {
+      const a = Math.pow(Math.sin(Math.PI * (i + .5) / parts), .8) * l.power, x = left + Math.round(span * i / parts), w = left + Math.round(span * (i + 1) / parts) - x;
+      for (const reach of [12, 8, 5, 3]) { ctx.globalAlpha = a * .035; ctx.fillRect(x, y - reach * dpr, w, reach * 2 * dpr); }
+      ctx.globalAlpha = a * .95; ctx.fillRect(x, Math.round(y - .75 * dpr), w, Math.max(1, Math.round(1.5 * dpr)));
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  const INKS = [.7, .85, 1], GLOWS = 6;
   function buildAtlas() {
     const h = cellH * dpr, glyphs = [];
     tileW = Math.max(1, Math.ceil(cellW * dpr)); tileH = Math.max(1, Math.ceil(h));
     const square = (g, cx, cy, side) => { const s = Math.max(1, Math.round(side)); g.fillRect(Math.round(cx - s / 2), Math.round(cy - s / 2), s, s); };
-    if (config.style === 'dots') {
+    if (config.style === 'dither') {
+      glyphs.push((g, cx, cy) => { g.beginPath(); g.arc(cx, cy, h * .38, 0, Math.PI * 2); g.fill(); });
+    } else if (config.style === 'dots') {
       for (let i = 1; i <= 9; i++) glyphs.push((g, cx, cy) => { g.beginPath(); g.arc(cx, cy, Math.max(.5, h * (.05 + .027 * i)), 0, Math.PI * 2); g.fill(); });
     } else if (config.style === 'ascii') {
       const font = '600 ' + (h * .95).toFixed(2) + 'px ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace';
@@ -232,11 +307,17 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
       for (const side of [.28, .4, .52]) glyphs.push((g, cx, cy) => square(g, cx, cy, h * side));
     }
     levels = glyphs.length + 1;
-    atlas.width = tileW * levels; atlas.height = tileH;
-    atlasCtx.clearRect(0, 0, atlas.width, atlas.height); atlasCtx.fillStyle = config.ink;
+    // One row per shade: three strengths of ink for sparse to dense areas, then ink lit up toward the glow colour.
+    atlas.width = tileW * levels; atlas.height = tileH * (INKS.length + GLOWS);
+    atlasCtx.clearRect(0, 0, atlas.width, atlas.height);
     glyphs.forEach((glyph, i) => {
-      atlasCtx.save(); atlasCtx.beginPath(); atlasCtx.rect((i + 1) * tileW, 0, tileW, tileH); atlasCtx.clip();
-      glyph(atlasCtx, (i + 1) * tileW + tileW / 2, tileH / 2); atlasCtx.restore();
+      for (let shade = 0; shade < INKS.length + GLOWS; shade++) {
+        const x = (i + 1) * tileW, y = shade * tileH, lit = (shade - INKS.length + 1) / GLOWS;
+        atlasCtx.save(); atlasCtx.beginPath(); atlasCtx.rect(x, y, tileW, tileH); atlasCtx.clip();
+        atlasCtx.fillStyle = config.ink; atlasCtx.globalAlpha = INKS[shade] || 1; glyph(atlasCtx, x + tileW / 2, y + tileH / 2);
+        if (lit > 0) { atlasCtx.fillStyle = config.glow; atlasCtx.globalAlpha = lit; glyph(atlasCtx, x + tileW / 2, y + tileH / 2); }
+        atlasCtx.restore();
+      }
     });
   }
   function resize() {
@@ -244,7 +325,9 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
     width = Math.max(1, box.width); height = Math.max(1, box.height);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    cellH = clamp(Number(config.cell) || defaults.cell, 4, 48); cellW = cellH * .6;
+    cellH = clamp(Number(config.cell) || defaults.cell, 4, 48); cellW = Math.max(1, Math.round(cellH * .6 * dpr)) / dpr;
+    // Equal dots sit on a square grid.
+    if (config.style === 'dither') cellW = cellH = Math.max(1, Math.round(cellH * dpr)) / dpr;
     cols = Math.ceil(width / cellW); rows = Math.ceil(height / cellH);
     tone = new Float32Array(cols * rows); stir = new Float32Array(cols * rows); stirring = false;
     buildAtlas(); dirty = true;
@@ -254,29 +337,50 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
     if (dirty) sample();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (config.background) { ctx.fillStyle = config.background; ctx.fillRect(0, 0, canvas.width, canvas.height); } else ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const top = levels - 1, step = reduced.matches ? 0 : Math.floor(now / 70), sx = cellW * dpr, sy = cellH * dpr;
+    const top = levels - 1, step = reduced.matches ? 0 : Math.floor(now / 70), sx = cellW * dpr, sy = cellH * dpr, dither = config.style === 'dither';
+    const gathering = running() && clock < GATHERED, lit = running() ? light() : null;
     let count = 0;
+    if (gathering) ctx.globalAlpha = clamp(clock / .12);
     for (let row = 0; row < rows; row++) {
-      const y = Math.round(row * sy);
       for (let col = 0; col < cols; col++) {
-        const i = row * cols + col, s = stir[i];
-        let level = Math.round(tone[i] * top);
-        if (s > .02) {
+        const i = row * cols + col, s = stir[i], t = tone[i];
+        let level = dither ? (t > bayer[(row & 7) * 8 + (col & 7)] ? 1 : 0) : Math.round(t * top);
+        if (s > .02 && !dither) {
           // A passing pointer knocks glyphs down a few sizes and throws specks into the gaps.
           const roll = hash(col + step * 7, row - step * 3);
           if (level) { if (roll < s) level = Math.floor(hash(col - step, row + step * 5) * level); }
           else if (roll < s * .18) level = 1;
         }
         if (!level) continue;
-        ctx.drawImage(atlas, level * tileW, 0, tileW, tileH, Math.round(col * sx), y, tileW, tileH);
+        let x = Math.round(col * sx), y = Math.round(row * sy), shade = dither ? t < .3 ? 0 : t < .6 ? 1 : 2 : 2;
+        if (gathering) {
+          // Every dot owns a random place on the stage and a slightly different departure.
+          const p = ease(clamp((clock - GATHER - hash(col + 977, row + 131) * .35) / (GATHERED - GATHER - .35)));
+          if (p < 1) { x += (hash(col * 3 + 11, row * 5 + 71) * (canvas.width - tileW) - x) * (1 - p); y += (hash(col * 7 + 401, row * 3 + 29) * (canvas.height - tileH) - y) * (1 - p); }
+        }
+        if (s > .02 && dither) {
+          // Equal dots are thrown off their cells instead and drift back as the trace fades.
+          const turn = hash(col + 53, row + 811) * Math.PI * 2, reach = s * s * hash(col + 307, row + 19) * config.radius * .45 * dpr;
+          x += Math.cos(turn) * reach; y += Math.sin(turn) * reach;
+        }
+        if (lit) {
+          let g = lit.flash;
+          const py = (row + .5) * cellH;
+          if (lit.line >= 0) g = Math.max(g, lit.power * (1 - Math.abs(py - lit.line) / 14));
+          if (lit.ring >= 0) g = Math.max(g, lit.power * (1 - Math.abs(Math.hypot((col + .5) * cellW - lit.cx, py - lit.cy) - lit.ring) / lit.band));
+          if (g > .08) shade = INKS.length - 1 + Math.min(GLOWS, Math.ceil(g * GLOWS));
+        }
+        ctx.drawImage(atlas, level * tileW, shade * tileH, tileW, tileH, x, y, tileW, tileH);
         count++;
       }
     }
+    ctx.globalAlpha = 1;
+    if (lit && lit.line >= 0) drawLine(lit);
     inked = count; frames++;
   }
 
   function playing() { return Boolean(film) && config.play && !reduced.matches && !film.paused; }
-  function busy() { return playing() || stirring; }
+  function busy() { return playing() || stirring || running(); }
   function syncFilm() {
     if (!film) return;
     const want = config.play && !reduced.matches && visible && !document.hidden && !destroyed;
@@ -292,6 +396,7 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
       for (let i = 0; i < stir.length; i++) { const v = stir[i] * decay; stir[i] = v; if (v > .02) alive = true; }
       if (!alive) { stir.fill(0); stirring = false; }
     }
+    if (running()) advance(dt);
     if (film && film.currentTime !== filmTime) { filmTime = film.currentTime; analyse(film, .12); dirty = true; }
     draw(now); setMotion();
     if (visible && !document.hidden && busy()) frame = requestAnimationFrame(tick); else last = 0;
@@ -299,6 +404,9 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
   function kick() { if (!frame && !destroyed && visible && !document.hidden && busy()) { last = 0; frame = requestAnimationFrame(tick); } }
   function render() { if (!destroyed) { draw(performance.now()); setMotion(); } }
   function refresh() { dirty = true; render(); kick(); }
+
+  // New media arrives as scattered dots when the opening is enabled, otherwise as the finished picture.
+  function enter() { dirty = true; finish(); if (!config.intro || !start()) refresh(); }
 
   function loadStill(url) {
     const version = ++stillVersion;
@@ -322,7 +430,8 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
         }
         still = { mips, width: mips[0].width, height: mips[0].height }; config.source = url;
         if (!film) analyse(mips[0], 1);
-        refresh(); resolve(true);
+        if (!film) enter(); else refresh();
+        resolve(true);
       };
       image.onerror = () => reject(new Error('无法读取这张图片'));
       image.src = url;
@@ -335,7 +444,7 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
       if (film) { dropFilm(film); film = null; }
       config.video = ''; filmTime = -1; model.ready = false;
       if (still) analyse(still.mips[0], 1);
-      refresh(); return Promise.resolve(true);
+      finish(); refresh(); return Promise.resolve(true);
     }
     return new Promise((resolve, reject) => {
       const node = document.createElement('video');
@@ -350,7 +459,7 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
         film = node; config.video = url; filmTime = -1; model.ready = false;
         on(node, 'playing', kick);
         on(node, 'seeked', () => { if (film === node && node.paused) { filmTime = node.currentTime; analyse(node, 1); refresh(); } });
-        analyse(node, 1); refresh(); syncFilm(); kick(); resolve(true);
+        analyse(node, 1); enter(); syncFilm(); kick(); resolve(true);
       }, { once: true });
       node.addEventListener('error', () => { node.remove(); reject(new Error('无法播放这个视频')); }, { once: true });
       root.appendChild(node); node.src = url; node.load();
@@ -386,7 +495,7 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
   on(root, 'pointercancel', release);
   on(window, 'blur', () => { calm(); render(); });
   on(document, 'visibilitychange', () => { calm(); syncFilm(); if (!document.hidden) { render(); kick(); } });
-  on(reduced, 'change', () => { syncFilm(); render(); kick(); });
+  on(reduced, 'change', () => { if (reduced.matches) finish(); syncFilm(); render(); kick(); });
   const observer = new ResizeObserver(() => { resize(); render(); kick(); }); observer.observe(root);
   const viewport = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
     visible = entries[entries.length - 1].isIntersecting; syncFilm();
@@ -403,18 +512,26 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
       if (destroyed) return Promise.resolve(false);
       const { source, video, ...rest } = next, previous = { ...config };
       Object.assign(config, rest);
-      if (previous.cell !== config.cell) resize();
-      else if (['style', 'characters', 'ink'].some(key => previous[key] !== config[key])) buildAtlas();
+      if (previous.cell !== config.cell || previous.style !== config.style) resize();
+      else if (['characters', 'ink', 'glow'].some(key => previous[key] !== config[key])) buildAtlas();
       if (!config.interactive) calm();
       syncFilm(); refresh();
+      if (config.loop && config.scan && !(previous.loop && previous.scan) && !running() && !('source' in next || 'video' in next)) start(SCAN);
       const jobs = [];
       if ('source' in next && source !== config.source) jobs.push(loadStill(source));
       if ('video' in next && video !== config.video) jobs.push(loadFilm(video));
       return Promise.all(jobs).then(results => results.every(Boolean));
     },
+    // Plays the sequence from the scattered dots; false when motion is reduced or nothing is loaded.
+    replay() { return start(); },
     play(enabled = true) { if (destroyed) return; config.play = Boolean(enabled); syncFilm(); render(); kick(); },
-    // Clears pointer traces and rewinds a video; the play setting is kept.
-    reset() { if (destroyed) return; calm(); if (film && film.currentTime) film.currentTime = 0; render(); kick(); },
+    // Clears pointer traces, rewinds a video and brings a running sequence quickly to the finished picture; the play setting is kept.
+    reset() {
+      if (destroyed) return;
+      calm(); if (film && film.currentTime) film.currentTime = 0;
+      if (running()) closing = true;
+      render(); kick();
+    },
     // The frame currently on screen as a JPEG data URI, used as the still that ships with exported code.
     poster(limit = 960) {
       const m = media();
@@ -425,7 +542,7 @@ window.mountAsciiMedia = function mountAsciiMedia(root, initial = {}) {
       try { g.drawImage(m.node, 0, 0, board.width, board.height); return board.toDataURL('image/jpeg', .84); } catch { return ''; }
     },
     getConfig() { return { ...config }; },
-    getState() { return { motion, media: film ? 'video' : still ? 'image' : 'none', polarity: polarity(), masked: model.masked, separated: config.auto && !model.masked && model.clusters.length > 0 && !fallback, cols, rows, levels, inked, frames }; },
+    getState() { return { motion, stage: clock < 0 ? 'rest' : clock < GATHER ? 'scatter' : clock < GATHERED ? 'gather' : clock < SCAN || clock >= END ? 'hold' : clock < FLASH ? 'scan' : clock < RIPPLE ? 'flash' : 'ripple', media: film ? 'video' : still ? 'image' : 'none', polarity: polarity(), masked: model.masked, separated: config.auto && !model.masked && model.clusters.length > 0 && !fallback, cols, rows, levels, inked, frames }; },
     destroy() {
       if (destroyed) return;
       destroyed = true; stillVersion++; filmVersion++;

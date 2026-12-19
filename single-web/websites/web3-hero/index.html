@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050912">
+<style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
+<script src="../cover.js"></script>
+<title>连接每一条链 让价值自由流动 · 跨链流动性协议</title>
+<meta name="description" content="面向下一代链上应用的跨链流动性协议：一次接入，资产与消息即可在多链之间安全、即时地结算。">
+<!-- 31Library 效果样式（原样引入一次），页面样式在其后覆盖 -->
+<link rel="stylesheet" href="effects/line-rise.css">
+<link rel="stylesheet" href="effects/roll-links.css">
+<link rel="stylesheet" href="effects/magnetic-button.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="hero" id="top">
+
+  <!-- 背景：31Library · 背景 / 光珠星环（Sequin Orrery），保持完整容器 -->
+  <div class="hero__bg library-sequin-orrery" role="group" data-i18n-aria="orrery"
+       aria-label="光珠星环：移动指针扭转光链，点击扩散冲击波；触屏按住移动，键盘按住 Enter 或空格"><canvas aria-hidden="true"></canvas></div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <header class="nav is-entering" id="nav">
+    <a class="brand" href="#top" aria-label="返回首页" data-i18n-aria="home">
+      <span class="brand__crop"><img src="../../../assets/images/websites/logo/logo-08.svg" alt="" width="220" height="80"></span>
+    </a>
+
+    <button class="nav__toggle" type="button" aria-label="菜单" data-i18n-aria="menu" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav__toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <!-- 导航：31Library · 文字 / 滚动链接（Roll Links）。脚本挂载后由组件生成按钮，
+         下面的链接是未加载脚本时的兜底，也是各项跳转地址的来源 -->
+    <nav class="nav__menu library-roll-links" id="nav-menu" data-appearance="dark" aria-label="主导航" data-i18n-aria="nav">
+      <a href="#protocol">协议</a>
+      <a href="#ecosystem">生态</a>
+      <a href="#developers">开发者</a>
+      <a href="#governance">治理</a>
+      <a href="#docs">文档</a>
+    </nav>
+
+    <!-- 中英文切换：一个按钮，点击在两种语言间切换 -->
+    <button class="lang" type="button" id="lang-switch" aria-label="切换语言，当前为中文" data-i18n-aria="lang">
+      <span class="lang__option" data-lang="zh" aria-hidden="true">中</span>
+      <span class="lang__option" data-lang="en" aria-hidden="true">EN</span>
+    </button>
+  </header>
+
+  <div class="hero__body">
+    <!-- 文字块：标题、说明、按钮作为一个整体靠右下角；它身后的暗层跟着这个块走 -->
+    <div class="hero__copy">
+    <!-- 标题：31Library · 文字 / 逐行上升（Line-by-line Rise）。只在入场时播放一次：
+         容器用 span 而不是组件默认的按钮，不接收悬停、点击和键盘操作 -->
+    <h1 class="hero__title"><span class="library-line-rise" id="hero-title" data-appearance="dark"><span class="library-line-rise-trigger"><span class="library-line-rise-content">连接每一条链
+让价值自由流动</span></span></span></h1>
+    <p class="hero__lead" data-i18n="lead">面向下一代链上应用的跨链流动性协议。一次接入，资产与消息即可在多链之间安全、即时地结算。</p>
+    <!-- 按钮：31Library · 按钮 / 磁吸按钮（Magnetic Button）。容器即磁吸感应区 -->
+    <div class="hero__cta library-magnetic-field" data-appearance="dark"><button class="library-magnetic-button" type="button" data-href="#developers"><span class="library-magnetic-label"><span data-i18n="cta">开始构建</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button><span class="library-magnetic-ripple" aria-hidden="true"></span></div>
+    </div>
+  </div>
+
+  <div class="marquee" role="region" aria-label="生态合作伙伴" data-i18n-aria="partners">
+    <div class="marquee__track">
+      <ul class="marquee__group">
+        <li><img src="../../../assets/images/websites/logo/logo-01.svg" alt="合作伙伴 01" data-partner="01" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-02.svg" alt="合作伙伴 02" data-partner="02" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-03.svg" alt="合作伙伴 03" data-partner="03" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-04.svg" alt="合作伙伴 04" data-partner="04" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-05.svg" alt="合作伙伴 05" data-partner="05" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-06.svg" alt="合作伙伴 06" data-partner="06" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-07.svg" alt="合作伙伴 07" data-partner="07" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-09.svg" alt="合作伙伴 09" data-partner="09" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-10.svg" alt="合作伙伴 10" data-partner="10" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-11.svg" alt="合作伙伴 11" data-partner="11" width="220" height="80"></li>
+        <li><img src="../../../assets/images/websites/logo/logo-12.svg" alt="合作伙伴 12" data-partner="12" width="220" height="80"></li>
+      </ul>
+      <!-- 第二组由脚本克隆，用于无缝循环 -->
+    </div>
+  </div>
+
+</section>
+
+<script src="sequin-orrery.js"></script>
+<script src="effects/line-rise.js"></script>
+<script src="effects/roll-links.js"></script>
+<script src="effects/button-runtime.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

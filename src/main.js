@@ -9,7 +9,7 @@ const entry = document.body.dataset.page;
 const root = new URL(document.body.dataset.root, location.href);
 const catalog = entry === 'catalog';
 const requested = new URLSearchParams(location.search).get('section');
-const section = ['components', 'blocks', 'lab'].includes(requested) ? requested : 'components';
+const section = ['components', 'blocks', 'websites', 'lab'].includes(requested) ? requested : 'components';
 
 async function mount() {
   const loadPage = catalog ? () => import('./pages/CatalogPage.vue') : pages['../' + entry.replace(/index\.html$/, 'Studio.vue')];

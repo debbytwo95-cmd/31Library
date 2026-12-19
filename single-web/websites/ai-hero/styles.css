@@ -1,0 +1,469 @@
+/* ============================================================
+   AI 模型平台首屏 · 背景：31Library 数据像素弧（Data Pixel Arc）
+   ============================================================ */
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../../../assets/fonts/inter-variable.woff2") format("woff2");
+}
+
+:root {
+    --ink: #030308;                 /* 与背景组件的 background 参数一致 */
+    --text: #ffffff;
+    --text-soft: rgba(255, 255, 255, .7);
+    --line: rgba(255, 255, 255, .14);
+    --accent-a: #22ff00;            /* 组件 baseColor */
+    --accent-b: #00ff7d;            /* 组件 accentColor */
+    --highlight: #eafff0;           /* 组件 highlight */
+    --gutter: clamp(20px, 5vw, 72px);
+    --font: Inter, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg { display: block; }
+
+/* ---------- 数据像素弧组件自带样式（原样，引入一次） ---------- */
+.library-data-pixel-arc{position:relative;isolation:isolate;overflow:hidden;width:100%;min-width:0;min-height:260px;aspect-ratio:3/2;background:var(--pixel-background,#030308);touch-action:pan-y;cursor:crosshair}
+.library-data-pixel-arc>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.library-data-pixel-arc:focus-visible{outline:2px solid #687a70;outline-offset:-4px}
+.library-data-pixel-arc>.pixel-fallback{position:relative;display:block;padding:24px;color:#b9c8bf;font:14px/1.6 system-ui}
+
+/* ---------- 首屏骨架 ---------- */
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--ink);
+}
+
+/* 背景铺满首屏：覆盖组件默认的 3:2 比例和最小高度 */
+.hero__bg.library-data-pixel-arc {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    cursor: default;
+}
+
+/* 不支持 WebGL 时的静态兜底：底部一团同色光晕，不显示组件的提示文字 */
+.hero__bg[data-renderer="unavailable"] {
+    background:
+        radial-gradient(60% 58% at 50% 100%, rgba(0, 255, 125, .5), rgba(34, 255, 0, .12) 55%, transparent 78%),
+        var(--ink);
+}
+.hero__bg > .pixel-fallback { display: none; }
+
+/* 文字可读性遮罩：只在标题区后面垫一层很淡的暗区，底部光带不受影响 */
+.hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(64% 34% at 50% 36%, rgba(3, 3, 8, .5), rgba(3, 3, 8, 0) 100%);
+}
+
+/* 内容层不拦截指针，背景才能持续收到悬停 / 按住反馈 */
+.nav, .hero__body { pointer-events: none; }
+.nav a, .nav button, .hero__body a, .hero__body button { pointer-events: auto; }
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* ---------- 入场：自上而下依次上浮淡入，只播一次 ---------- */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+[data-rise] {
+    animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards;
+    animation-delay: calc(var(--n, 0) * 70ms + 60ms);
+}
+/* 文案就位前（见 index.html <head> 的首帧脚本）先不显示、不起播；放开后入场动画从头播放 */
+.is-loading [data-rise] { opacity: 0; animation: none; }
+
+/* ---------- 按钮 ---------- */
+.btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn--solid { background: #fff; color: #05070a; }
+.btn--ghost {
+    border-color: var(--line);
+    background: rgba(12, 14, 20, .55);
+    color: var(--text);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+/* 顶栏按钮：绿色实底白字。悬停底色是很亮的 #00ff7d，白字在上面看不清，所以悬停时文字换成深色 */
+.btn--accent { background: #00cd23; color: #ffffff; }
+.btn--accent:hover { background: #00ff7d; color: #021207; }
+
+/* 标题下方两个按钮的悬停 = 31Library 曲线填充按钮（样式见 effects/curve-fill-button.css）。
+   尺寸、圆角、字体沿用页面按钮；填充色与顶栏按钮同为 #00cd23，填充后文字为白色，
+   想换颜色改这里的 --curve-fill、--curve-on-fill 即可。 */
+.hero__cta .library-curve-button {
+    --curve-radius: 11px;
+    --curve-fill: #00cd23;
+    --curve-on-fill: #fff;
+    font-family: var(--font);
+}
+/* 白底按钮填充后不留白色描边，两步：
+   1. 去掉 1px 透明边框，否则填充盖不到边框区域；
+   2. 圆角边缘是半透明的抗锯齿像素，填充盖在白底上时白色会从这一圈透出来。
+      所以填充铺满后（延迟 = 填充时长 500ms）把底色换成填充色；移出时立即换回白色，
+      退出动画露出的仍是白底。 */
+.hero__cta .library-curve-button.btn--solid {
+    border: 0;
+    transition: background-color 0s, transform .2s ease;
+}
+.hero__cta .library-curve-button.btn--solid.is-active {
+    background-color: var(--curve-fill);
+    transition: background-color 0s linear .5s, transform .2s ease;
+}
+.btn--sm { height: 38px; padding: 0 15px; border-radius: 10px; font-size: 14px; }
+:lang(zh) .btn { letter-spacing: .02em; }
+
+/* ---------- 导航 ---------- */
+/* 三栏：logo 靠左 · 导航居中 · 语言切换与按钮靠右 */
+.nav {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: clamp(14px, 2vw, 24px) var(--gutter);
+    padding-top: max(clamp(14px, 2vw, 24px), env(safe-area-inset-top));
+}
+
+/* logo 源文件为 220×80 画板，按图形实际范围（31,21 起 158×39）裁切 */
+.brand {
+    --k: .74;
+    display: block;
+    flex: none;
+    justify-self: start;
+    border-radius: 6px;
+}
+.brand__crop {
+    display: block;
+    width: calc(158px * var(--k));
+    height: calc(39px * var(--k));
+    overflow: hidden;
+}
+.brand__crop img {
+    width: calc(220px * var(--k));
+    height: calc(80px * var(--k));
+    max-width: none;
+    margin: calc(-21.5px * var(--k)) 0 0 calc(-31px * var(--k));
+}
+
+.nav__links {
+    display: flex;
+    align-items: center;
+    gap: clamp(2px, 1.2vw, 16px);
+}
+.nav__links a {
+    padding: 8px 12px;
+    border-radius: 9px;
+    color: var(--text-soft);
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s ease, background-color .2s ease;
+}
+.nav__links a:hover { color: var(--text); }
+:lang(zh) .nav__links a { letter-spacing: .02em; }
+
+.nav__actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 10px;
+}
+
+/* 中英文切换 */
+.lang {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+    height: 38px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(12, 14, 20, .55);
+    color: var(--text-soft);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: border-color .2s ease;
+}
+.lang:hover { border-color: rgba(255, 255, 255, .36); }
+.lang__option {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    height: 100%;
+    padding: 0 8px;
+    border-radius: 7px;
+    transition: background-color .2s ease, color .2s ease;
+}
+.lang__option.is-active { background: #fff; color: #05070a; }
+
+.nav__toggle {
+    position: relative;
+    display: none;
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+.nav__toggle-icon,
+.nav__toggle-icon::before,
+.nav__toggle-icon::after {
+    position: absolute;
+    width: 20px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .25s ease;
+}
+.nav__toggle-icon { top: 50%; left: 50%; margin: -.75px 0 0 -10px; background: transparent; }
+.nav__toggle-icon::before, .nav__toggle-icon::after { content: ""; left: 0; }
+.nav__toggle-icon::before { transform: translateY(-4px); }
+.nav__toggle-icon::after { transform: translateY(4px); }
+.nav.is-open .nav__toggle-icon::before { transform: rotate(45deg); }
+.nav.is-open .nav__toggle-icon::after { transform: rotate(-45deg); }
+
+/* ---------- 标题区 ---------- */
+/* 文字整体偏上（下内边距大于上内边距），把下半屏留给光带 */
+.hero__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(20px, 4vh, 48px) var(--gutter) clamp(120px, 34vh, 400px);
+    text-align: center;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    padding: 4px 13px 4px 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(12, 14, 20, .5);
+    color: rgba(255, 255, 255, .88);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: border-color .2s ease, color .2s ease;
+}
+.badge:hover { border-color: rgba(255, 255, 255, .36); color: #fff; }
+.badge__tag {
+    flex: none;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: linear-gradient(100deg, var(--accent-a), var(--accent-b));
+    color: #021207;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .06em;
+}
+.badge svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s ease;
+}
+.badge:hover svg { transform: translateX(3px); }
+
+.hero__title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    margin: clamp(16px, 2.6vh, 26px) 0 0;
+    font-size: clamp(2rem, min(6.2vw, 9.4vh), 4.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+.hero__title-line { display: block; max-width: 100%; }
+/* 英文字形更宽、没有中文的字面留白：收紧字距和行高 */
+:lang(en) .hero__title {
+    font-size: clamp(2rem, min(6.4vw, 9.8vh), 4.75rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+}
+
+/* 标题第二行 = 31Library 单词滚动（样式见 effects/word-roll.css）。
+   字体、字重、字距跟随页面标题；行高保留组件自己的 1.25（词槽高度按它裁切，改了前缀和滚动词会对不齐）。
+   组件会把配置里的像素字号写成行内样式，这里用 !important 让第二行始终和第一行同字号、一起自适应。
+   组件默认前缀是灰色、滚动词是白色；标题整句统一白色，想恢复灰色前缀删掉 --word-roll-muted 这行即可。 */
+.hero__title .library-word-roll {
+    --word-roll-muted: var(--word-roll-text);
+    /* 宽度必须保持组件默认的 100%：组件监听这个容器的尺寸变化并在变化时立刻结束动画，
+       如果让它随内容收缩，词槽宽度一动就会打断滚动 */
+    padding: 0;
+}
+.hero__title .library-word-roll-line {
+    font-family: inherit;
+    font-size: inherit !important;
+    font-weight: inherit;
+    letter-spacing: inherit;
+}
+/* 英文第一行行高 1.08，第二行是 1.25：上移一点，两行间距看起来一致 */
+:lang(en) .hero__title .library-word-roll { margin-top: -.1em; }
+
+/* 说明文字分两个意群，一句一行；窄屏放不下时各自在内部均衡换行 */
+.hero__lead {
+    max-width: 100%;
+    margin: clamp(14px, 2.4vh, 24px) 0 0;
+    color: var(--text-soft);
+    font-size: clamp(.9375rem, .45vw + .82rem, 1.125rem);
+    line-height: 1.7;
+}
+.hero__lead span { display: block; text-wrap: balance; }
+:lang(en) .hero__lead { line-height: 1.6; }
+
+.hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: clamp(22px, 3.6vh, 36px);
+}
+
+/* ---------- 自适应 ---------- */
+@media (max-width: 900px) {
+    .nav { display: flex; justify-content: space-between; }
+    .nav__toggle { display: block; }
+
+    /* 导航项收进下拉面板 */
+    .nav__links {
+        position: absolute;
+        top: 100%;
+        right: var(--gutter);
+        left: var(--gutter);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(10, 12, 18, .9);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(18px) saturate(140%);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+        animation: none;
+    }
+    .nav.is-open .nav__links {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition-delay: 0s;
+    }
+    .nav__links a { padding: 13px 14px; font-size: 16px; }
+    .nav__links a:hover { background: rgba(255, 255, 255, .07); }
+}
+
+/* 手机：顶栏只留 logo、语言切换、菜单；「免费试用」就在下方主按钮，不重复 */
+@media (max-width: 560px) {
+    .nav__cta { display: none; }
+    .brand { --k: .68; }
+    .hero__body { padding-bottom: clamp(120px, 30vh, 320px); }
+    .hero__cta { width: 100%; }
+    .badge { gap: 7px; padding-right: 11px; font-size: 12.5px; }
+}
+@media (max-width: 360px) {
+    .hero__cta .btn { flex: 1 1 100%; }
+}
+
+/* 横屏手机等矮视口：压缩纵向节奏，保证主按钮仍在首屏内 */
+@media (max-height: 520px) and (orientation: landscape) {
+    .nav { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 10px; }
+    .hero__body { padding-top: 8px; padding-bottom: clamp(28px, 14vh, 80px); }
+    .hero__title { margin-top: 10px; font-size: clamp(1.5rem, min(4.6vw, 10vh), 2.5rem); }
+    :lang(en) .hero__title { font-size: clamp(1.5rem, min(4.6vw, 10vh), 2.5rem); }
+    .hero__lead { margin-top: 8px; font-size: .875rem; line-height: 1.55; }
+    .hero__cta { margin-top: 14px; }
+    .btn { height: 40px; }
+    .badge { font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-rise] { animation: none; }
+    .btn, .badge, .badge svg, .lang, .lang__option, .nav__links, .nav__links a,
+    .nav__toggle-icon::before, .nav__toggle-icon::after { transition: none; }
+    .btn:active { transform: none; }
+}

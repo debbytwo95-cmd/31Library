@@ -1,0 +1,188 @@
+/* Build and run npm run preview first. Real input, normal motion and standalone delivery. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const http = require('node:http');
+const readCodeDocument = require('./read-code-document.cjs');
+const base = process.argv[2] || 'http://127.0.0.1:8181/31Library/';
+const relative = 'single-web/components/navigation/navbar-pill-studio/index.html';
+const detail = new URL(relative, base).href, output = path.join(require('node:os').tmpdir(), 'navbar-pill-check');
+const report = { checks: [], errors: [], badResponses: [], motion: [] };
+let browser, server;
+const pass = value => { report.checks.push(value); console.log('PASS:', value); };
+async function main() {
+    await fs.mkdir(output, { recursive: true });
+    browser = await chromium.launch({ headless: true, ...(process.platform === 'win32' ? { channel: 'msedge' } : {}) });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference', permissions: ['clipboard-read', 'clipboard-write'], acceptDownloads: true });
+    const observe = page => {
+        page.on('pageerror', error => report.errors.push(error.message));
+        page.on('response', response => { if (response.status() >= 400) report.badResponses.push([response.status(), response.url()]); });
+    };
+    const page = await context.newPage(); observe(page);
+    const ready = () => page.locator('body[data-library-ready=true]').waitFor();
+    const root = page.locator('#navbar-pill');
+    const legacy = new URL('single-web/blocks/navigation/navbar-pill-studio/', base);
+    for (const file of ['', 'index.html']) {
+        await page.goto(new URL(file + '?cover=1#preview-panel', legacy).href);
+        await page.waitForURL(detail + '?cover=1#preview-panel');
+        await ready();
+        assert.equal(await root.locator('a').count(), 4);
+        assert.equal(await page.locator('iframe').count(), 0);
+        assert.ok(await page.locator('.library-logo img').evaluate(img => img.complete && img.naturalWidth > 0));
+    }
+    pass('legacy directory and file redirect to the component without nested catalogs');
+    for (const entry of ['index.html', 'single-web/components/index.html']) {
+        await page.goto(new URL(entry, base).href); await ready();
+        assert.equal(await page.locator('.library-nav-item.active').textContent(), '组件');
+        await page.locator('[data-category=navigation]').click();
+        await page.locator('#search').fill('Navbar Pill');
+        await page.locator('[data-filter=hover]').click();
+        assert.equal(await page.locator('.card').count(), 1);
+        const card = page.locator('[data-project=navbar-pill-studio]');
+        const cover = card.frameLocator('iframe');
+        await cover.locator('body[data-library-ready=true]').waitFor();
+        await cover.locator('nav a').last().hover();
+        assert.equal(await cover.locator('a[data-highlight]').textContent(), 'Contact');
+        await page.locator('#search').hover();
+        assert.equal(await cover.locator('a[data-highlight]').textContent(), 'Home');
+        if (entry === 'index.html') await cover.locator('#navbar-pill').click();
+        else await card.locator('.card-info').click();
+        await page.waitForURL(detail); await ready();
+        await page.reload(); await ready();
+        assert.equal(await page.locator('[data-reference-source]').isVisible(), false);
+        await page.locator('.breadcrumbs a').first().click(); await ready();
+        assert.equal(await page.locator('#search').inputValue(), 'Navbar Pill');
+        assert.equal(await page.locator('[data-category=navigation]').getAttribute('aria-pressed'), 'true');
+        pass(entry);
+    }
+    await page.goto(detail); await ready(); await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(550);
+    await page.screenshot({ path:path.join(output,'desktop.png') });
+    const links = root.locator('a'), pill = root.locator('span');
+    const x = async () => (await pill.boundingBox()).x;
+    const start = await x(), end = (await links.last().boundingBox()).x;
+    await links.last().hover();
+    await page.waitForTimeout(95);
+    const mid = await x();
+    report.motion.push({ start, mid, end });
+    assert.ok(start < mid && mid < end);
+    await page.waitForTimeout(780);
+    assert.ok(Math.abs(await x() - end) < 1);
+    await page.mouse.move(0,0); await page.waitForTimeout(800);
+    assert.equal(await x(),start);
+    await links.nth(1).click(); await page.keyboard.press('Tab');
+    assert.equal(await root.locator('a[data-highlight]').textContent(),'Company');
+    await page.keyboard.press('Enter');
+    assert.equal(await root.locator('[aria-current]').textContent(),'Company');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await links.last().hover();
+    assert.ok(Math.abs(await x() - end) < 1);
+    pass('motion, return, keyboard and reduced motion');
+    const rows = page.locator('.np-row');
+    const current = root.locator('[aria-current]');
+    await rows.nth(2).locator('input[type=radio]').check();
+    assert.equal(await current.textContent(), 'Company');
+    await rows.first().locator('button').click();
+    assert.equal(await current.textContent(), 'Company');
+    await rows.nth(1).locator('button').click();
+    assert.equal(await current.textContent(), 'Contact');
+    await rows.last().locator('button').click();
+    assert.equal(await current.textContent(), 'About');
+    assert.ok(await rows.first().locator('button').isDisabled());
+    await page.locator('#reset').click();
+    assert.equal(await rows.count(), 4);
+    await page.locator('#np-add').click();
+    assert.equal(await rows.count(), 5);
+    await rows.last().locator('[name=np-label]').fill('项目 & 文档');
+    const field = rows.last().locator('[name=np-href]');
+    await field.fill('javascript:void(0)');
+    assert.equal(await links.last().getAttribute('href'),'#');
+    await field.fill('#docs');
+    await rows.last().locator('input[type=radio]').check();
+    assert.equal(await current.textContent(),'项目 & 文档');
+    assert.equal(await current.getAttribute('href'),'#docs');
+    await links.last().click();
+    assert.equal(page.url(),detail);
+    await page.screenshot({path:path.join(output,'editor.png')});
+    pass('add, edit, duplicate addresses, default removal, last item, preview and reset');
+    await page.locator('#size').press('End');
+    await page.locator('[data-stage-theme=dark]').click();
+    const { code } = await readCodeDocument(page);
+    for (const fragment of ['项目 & 文档','"href":"#docs"','"activeIndex":4','"size":18','"theme":"dark"','data:font/woff2','Inter font license']) assert.ok(code.includes(fragment),fragment);
+    await page.locator('#copy-prompt').click();
+    await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState === 'copied');
+    const prompt = await page.evaluate(() => navigator.clipboard.readText());
+    for (const value of ['项目 & 文档','"href":"#docs"','"activeIndex":4','"size":18']) assert.ok(prompt.includes(value));
+    await page.locator('#code-tab').click();
+    await page.locator('#reset').click();
+    assert.equal(await page.locator('#size').inputValue(),'13');
+    assert.ok(await page.locator('#code-panel').isVisible());
+    await page.locator('#preview-tab').click();
+    assert.equal(await root.getAttribute('data-appearance'),'dark');
+    assert.equal(await root.locator('[aria-current]').textContent(),'Home');
+    const footer = page.locator('.settings-footer');
+    const before = await footer.boundingBox();
+    await page.locator('.settings-scroll').evaluate(n => n.scrollTop = n.scrollHeight);
+    assert.deepEqual(await footer.boundingBox(),before);
+    const offline = await context.newPage(); observe(offline);
+    await offline.setContent('<main><a>Outside</a><header class="library-navbar-pill"></header>'+code+'</main>');
+    const pair = offline.locator('.library-navbar-pill');
+    assert.equal(await pair.first().locator('[aria-current]').getAttribute('href'),'#docs');
+    await pair.first().locator('a').nth(3).click();
+    assert.deepEqual(await pair.locator('[aria-current]').allTextContents(),['Contact','项目 & 文档']);
+    await pair.first().evaluate(n => n.libraryComponent.destroy());
+    assert.equal(await pair.first().locator('nav').count(),0);
+    await pair.first().evaluate(n => window.LibraryNavbarPill.mount(n));
+    assert.equal(await pair.first().locator('nav').count(),1);
+    await offline.evaluate(() => {
+        const header = document.createElement('header');
+        header.className = 'library-navbar-pill';
+        document.body.prepend(header);
+        document.body.style.minHeight = '200vh';
+        window.LibraryNavbarPill.mount(header, {
+            links: [{ label: 'Start', href: '#start' }, { label: 'End', href: '#end' }],
+            activeHref: '#end'
+        });
+        window.scrollTo(0, 300);
+    });
+    const sticky = offline.locator('body > header');
+    assert.equal((await sticky.boundingBox()).y, 0);
+    assert.equal(await sticky.locator('[aria-current]').textContent(), 'End');
+    await sticky.locator('a').first().click();
+    assert.equal(new URL(offline.url()).hash, '#start');
+    pass('delivery, reset, dual instances and teardown');
+    const touch = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true}); observe(touch);
+    await touch.goto(detail); await touch.locator('body[data-library-ready=true]').waitFor();
+    await touch.locator('#navbar-pill a').last().tap();
+    assert.equal(await touch.locator('#navbar-pill [aria-current]').textContent(),'Contact');
+    await touch.waitForTimeout(700);
+    assert.ok(await touch.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await touch.screenshot({path:path.join(output,'mobile.png')});
+    await touch.locator('#np-add').tap();
+    await touch.locator('.np-row input[type=radio]').last().tap();
+    assert.equal(await touch.locator('#navbar-pill [aria-current]').textContent(),'导航项 5');
+    assert.ok(await touch.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await touch.close();
+    pass('touch');
+    const dist = process.argv[3] ? path.resolve(process.argv[3]) : path.resolve(__dirname, '../dist');
+    server = http.createServer(async (req,res) => {
+        try {
+            const filename = path.resolve(dist, decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/31Library\//,''));
+            if (!filename.startsWith(dist + path.sep)) { res.writeHead(403); res.end(); return; }
+            const data = await fs.readFile(filename);
+            res.writeHead(200, { 'Content-Type':({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.ttf':'font/ttf','.woff2':'font/woff2'})[path.extname(filename)] || 'application/octet-stream' }); res.end(data);
+        } catch { res.writeHead(404); res.end(); }
+    });
+    await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+    await page.goto('http://127.0.0.1:' + server.address().port + '/31Library/' + relative); await ready();
+    assert.equal(await page.locator('meta[name=library-file-clipboard]').count(), 0);
+    const staticDoc = await readCodeDocument(page); assert.equal(staticDoc.filename, 'navbar-pill-component.md');
+    pass('static production subpath downloads complete Markdown without local capability');
+    assert.deepEqual(report.errors, []); assert.deepEqual(report.badResponses, []);
+    await context.close();
+}
+main().catch(error => { report.failure = error.stack; console.error(error); process.exitCode = 1; }).finally(async () => {
+    await fs.mkdir(output, { recursive:true }); await fs.writeFile(path.join(output,'report.json'), JSON.stringify(report,null,2));
+    await browser?.close(); if (server) await new Promise(resolve => server.close(resolve));
+});

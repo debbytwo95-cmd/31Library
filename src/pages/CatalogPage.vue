@@ -4,8 +4,11 @@ import { useSite } from '../site-context.js';
 import CatalogSidebar from '../components/CatalogSidebar.vue';
 import CatalogContent from '../components/CatalogContent.vue';
 
+import WebsiteIntro from '../components/WebsiteIntro.vue';
+import { websites } from '../websites.js';
+
 const site = useSite();
-const entries = window.LibraryCatalog;
+const entries = [...window.LibraryCatalog, ...websites];
 const componentCategories = window.LibraryCategories;
 const defaultCategory = componentCategories.find(item => item.id === 'button')?.id || componentCategories[0]?.id || 'all';
 const normalize = id => ({ buttons: 'button', backgrounds: 'background' }[id] || id);
@@ -19,14 +22,15 @@ let saved;
 try { saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); } catch { /* Optional storage. */ }
 const lab = computed(() => site.section.value === 'lab');
 const sectionItems = computed(() => entries.filter(item => item.section === site.section.value));
+const sectionHeading = computed(() => ({ components: '全部组件', blocks: '全部区块', websites: '网站', lab: '全部实验' })[site.section.value]);
 const categories = computed(() => {
   if (site.section.value === 'components' && componentCategories.length) return componentCategories;
-  const all = { id: 'all', label: lab.value ? '全部实验' : '全部区块' };
-  if (lab.value) return [all];
+  const all = { id: 'all', label: sectionHeading.value };
+  if (lab.value || site.section.value === 'websites') return [all];
   return [all, ...new Map(sectionItems.value.filter(item => item.category).map(item => [item.category, { id: item.category, label: item.categoryLabel || item.category }])).values()];
 });
 const heading = computed(() => categories.value.find(item => item.id === category.value)?.label || categories.value[0].label);
-const filters = computed(() => lab.value ? [...new Set(sectionItems.value.flatMap(item => item.technologies))].map(id => [id, id]) : Object.entries(interactions));
+const filters = computed(() => site.section.value === 'websites' ? [] : lab.value ? [...new Set(sectionItems.value.flatMap(item => item.technologies))].map(id => [id, id]) : Object.entries(interactions));
 const items = computed(() => {
   const q = site.query.value.trim().toLowerCase();
   return sectionItems.value.filter(item => (category.value === 'all' || item.category === category.value)
@@ -82,7 +86,9 @@ onBeforeUnmount(() => { window.removeEventListener('pagehide', save); window.rem
 
 <template>
   <main ref="main" class="main">
-    <CatalogSidebar :heading="lab ? '全部实验' : site.section.value === 'blocks' ? '全部区块' : '全部组件'" :categories="categories" :category="category" :entries="sectionItems" @select="selectCategory" />
-    <CatalogContent :heading="heading" :items="items" :filters="filters" :filter="filter" :lab="lab" :filtered="Boolean(site.query.value.trim()) || filter !== 'all'" @filter="filter = $event" @navigate="save" />
+    <CatalogSidebar v-if="site.section.value !== 'websites'" :heading="sectionHeading" :categories="categories" :category="category" :entries="sectionItems" @select="selectCategory" />
+    <CatalogContent :heading="heading" :items="items" :filters="filters" :filter="filter" :lab="lab" :filtered="Boolean(site.query.value.trim()) || filter !== 'all'" @filter="filter = $event" @navigate="save">
+      <template v-if="site.section.value === 'websites'" #intro><WebsiteIntro /></template>
+    </CatalogContent>
   </main>
 </template>

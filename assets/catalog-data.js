@@ -406,6 +406,70 @@ window.LibraryCatalog = [
     "href": "./single-web/components/gallery/paper-wind-tunnel-studio/index.html"
   },
   {
+    "id": "navbar-announce-studio",
+    "section": "components",
+    "category": "navigation",
+    "categoryLabel": "导航",
+    "title": "Navbar Announce · 公告导航",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "折叠公告并记住关闭状态，按公告标识更新消息。可编辑文案、链接、折叠时长与响应式导航菜单。",
+    "source": "Prestige UI · https://prestigeui.com/components/navbar-announce",
+    "keywords": "公告栏 通知 吸顶 折叠 菜单 navbar announce dismiss banner",
+    "previewHeight": 340,
+    "href": "./single-web/components/navigation/navbar-announce-studio/index.html"
+  },
+  {
+    "id": "navbar-condense-studio",
+    "section": "components",
+    "category": "navigation",
+    "categoryLabel": "导航",
+    "title": "Navbar Condense · 收缩导航",
+    "interactions": [
+      "scroll",
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "向下滚动时导航收窄为半透明悬浮条，回到顶部展开。可调整收放距离、宽度、圆角、时长与导航链接。",
+    "source": "Prestige UI · https://prestigeui.com/components/navbar-condense",
+    "keywords": "吸顶 滚动 悬浮 导航栏 菜单 navbar condense sticky",
+    "previewHeight": 340,
+    "href": "./single-web/components/navigation/navbar-condense-studio/index.html"
+  },
+  {
+    "id": "navbar-pill-studio",
+    "section": "components",
+    "category": "navigation",
+    "categoryLabel": "导航",
+    "title": "Navbar Pill · 胶囊导航",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "悬停或聚焦时胶囊弹性滑动并匹配文字宽度，点击选中，移出回到当前页。支持增删导航项、编辑文字和链接、指定默认项。",
+    "source": "Prestige UI · https://prestigeui.com/components/navbar-pill",
+    "keywords": "页面导航 胶囊 弹簧 navbar pill navigation sticky",
+    "previewHeight": 340,
+    "href": "./single-web/components/navigation/navbar-pill-studio/index.html"
+  },
+  {
     "id": "gradient-section-studio",
     "section": "blocks",
     "category": "section-transition",
@@ -1398,9 +1462,9 @@ window.LibraryCatalog = [
     "technologies": [
       "Canvas 2D"
     ],
-    "description": "把图片或视频印成一行行字符，自动分离主体与背景；换素材后轮廓依然清楚，指针划过字符散开再聚拢。",
+    "description": "散落的圆点汇聚成图片或视频，光线扫过后亮波扩散；自动分离主体与背景，换素材后轮廓依然清楚，指针划过圆点散开再聚拢。",
     "source": "用户提供的视频截图（网页首屏的点阵字符背景），原始链接待补充；仓库内以原生 Canvas 2D 实现",
-    "keywords": "ascii 字符 影像 图片 视频 点阵 半调 上传 背景 主体 轮廓 ascii media image video halftone dither canvas",
+    "keywords": "ascii 字符 影像 图片 视频 粒子 汇聚 扫描 抖动 点阵 半调 上传 背景 主体 轮廓 ascii media image video halftone dither canvas",
     "previewHeight": 180
   },
   {

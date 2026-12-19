@@ -1,0 +1,472 @@
+/* ============================================================
+   Web3 首屏 · 背景：31Library 光珠星环（Sequin Orrery）
+   ============================================================ */
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../../../assets/fonts/inter-variable.woff2") format("woff2");
+}
+
+:root {
+    --ink: #050912;
+    --text: #ffffff;
+    --text-soft: rgba(255, 255, 255, .72);
+    --line: rgba(255, 255, 255, .14);
+    --gutter: clamp(20px, 5vw, 72px);
+    --font: Inter, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg { display: block; }
+
+/* ---------- 光珠星环组件自带样式（引入一次） ---------- */
+.library-sequin-orrery{position:relative;isolation:isolate;overflow:hidden;width:100%;min-width:0;aspect-ratio:3/2;touch-action:pan-y;cursor:crosshair}
+.library-sequin-orrery>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.library-sequin-orrery:focus-visible{outline:2px solid #687a70;outline-offset:-4px}
+.library-sequin-orrery>.orrery-fallback{position:relative;display:block;padding:24px;color:#888;font:14px/1.6 system-ui}
+
+/* ---------- 首屏骨架 ---------- */
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--ink);
+}
+
+/* 背景铺满首屏：覆盖组件默认的 3:2 比例 */
+.hero__bg.library-sequin-orrery {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: auto;
+    height: auto;
+    aspect-ratio: auto;
+    cursor: default;
+}
+
+/* 不支持 WebGL2 时的静态兜底 */
+.hero__bg[data-renderer="unavailable"] {
+    background:
+        radial-gradient(90% 70% at 30% 36%, rgba(78, 116, 212, .55), transparent 70%),
+        radial-gradient(50% 40% at 72% 70%, rgba(224, 85, 44, .28), transparent 70%),
+        var(--ink);
+}
+.hero__bg > .orrery-fallback { display: none; }
+
+/* 文字可读性遮罩：顶部导航、底部 logo 带各压暗一层。
+   标题和说明文字身后的暗区不在这里，见 .hero__copy::before（跟着文字块走） */
+.hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, rgba(5, 9, 18, .62), rgba(5, 9, 18, 0) 22%),
+        linear-gradient(to top, rgba(5, 9, 18, .78), rgba(5, 9, 18, 0) 30%);
+}
+
+/* 内容层不拦截指针，背景才能持续收到悬停 / 点击反馈 */
+.nav, .hero__body, .marquee { pointer-events: none; }
+.nav a, .nav button, .hero__body a, .hero__body button, .hero__cta { pointer-events: auto; }
+
+/* ---------- 导航 ---------- */
+/* 三栏：logo 靠左 · 导航居中 · 语言切换靠右 */
+.nav {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: clamp(16px, 2.4vw, 28px) var(--gutter);
+    padding-top: max(clamp(16px, 2.4vw, 28px), env(safe-area-inset-top));
+}
+
+/* logo 源文件为 220×80 画板，按图形实际范围裁切 */
+.brand {
+    --k: .82;
+    display: block;
+    flex: none;
+    justify-self: start;
+    border-radius: 6px;
+}
+.brand__crop {
+    display: block;
+    width: calc(123px * var(--k));
+    height: calc(30px * var(--k));
+    overflow: hidden;
+}
+.brand__crop img {
+    width: calc(220px * var(--k));
+    height: calc(80px * var(--k));
+    max-width: none;
+    margin: calc(-25px * var(--k)) 0 0 calc(-49px * var(--k));
+}
+
+/* 导航 = 31Library 滚动链接。组件默认是竖排大字菜单，这里改为横排顶部导航：
+   字号用组件参数（16px），隐藏每项的小编号（16px 下只有约 5px，无法辨认）。 */
+.nav__menu.library-roll-links {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(0px, 1.2vw, 14px);
+    width: auto;
+    max-width: none;
+    font-family: var(--font);
+}
+:lang(zh) .nav__menu.library-roll-links { letter-spacing: .02em; }
+.nav__menu.library-roll-links .library-roll-links-item { padding: 9px 14px; white-space: nowrap; }
+.nav__menu.library-roll-links .library-roll-links-number { display: none; }
+.nav__menu a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--text-soft);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s ease, background-color .2s ease;
+}
+.nav__menu a:hover { color: var(--text); background: rgba(255, 255, 255, .1); }
+
+.nav__toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+.nav__toggle-icon,
+.nav__toggle-icon::before,
+.nav__toggle-icon::after {
+    position: absolute;
+    width: 20px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .25s ease, opacity .2s ease;
+}
+.nav__toggle { position: relative; }
+.nav__toggle-icon { top: 50%; left: 50%; margin: -.75px 0 0 -10px; background: transparent; }
+.nav__toggle-icon::before, .nav__toggle-icon::after { content: ""; left: 0; }
+.nav__toggle-icon::before { transform: translateY(-4px); }
+.nav__toggle-icon::after { transform: translateY(4px); }
+.nav.is-open .nav__toggle-icon::before { transform: rotate(45deg); }
+.nav.is-open .nav__toggle-icon::after { transform: rotate(-45deg); }
+
+/* 中英文切换 */
+.lang {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-self: end;
+    gap: 2px;
+    height: 36px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(8, 13, 26, .38);
+    color: var(--text-soft);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: border-color .2s ease;
+}
+.lang:hover { border-color: rgba(255, 255, 255, .34); }
+.lang__option {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 100%;
+    padding: 0 9px;
+    border-radius: 999px;
+    transition: background-color .2s ease, color .2s ease;
+}
+.lang__option.is-active { background: #fff; color: #070c18; }
+
+/* 导航 fadeUp 依次入场：logo → 各导航项 → 语言切换，逐个上浮淡入。
+   .is-entering 写在 HTML 上，入场结束后由脚本移除，只播一次。 */
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+.nav__menu > :nth-child(1) { --n: 1; }
+.nav__menu > :nth-child(2) { --n: 2; }
+.nav__menu > :nth-child(3) { --n: 3; }
+.nav__menu > :nth-child(4) { --n: 4; }
+.nav__menu > :nth-child(5) { --n: 5; }
+.nav__menu > :nth-child(n + 6) { --n: 6; }
+.nav .brand { --n: 0; }
+.nav .lang { --n: 6; }
+.nav .nav__toggle { --n: 7; }
+.nav.is-entering .brand,
+.nav.is-entering .nav__menu > *,
+.nav.is-entering .lang,
+.nav.is-entering .nav__toggle {
+    animation: fade-up .6s ease-in backwards;
+    animation-delay: calc(var(--n, 0) * 70ms + 80ms);
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* ---------- 标题区：文字块整体靠左下角，块内的文字和按钮左对齐 ---------- */
+.hero__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: clamp(32px, 6vh, 72px) var(--gutter);
+    text-align: left;
+}
+
+/* 文字块：宽度收缩到内容（标题 / 说明里较宽的那个），整体贴左下角；
+   块内标题、说明、按钮的左缘对齐。
+   ::before 是垫在文字身后的椭圆暗区：文字不用投影，靠它保证识别度；
+   它挂在文字块上，所以任何尺寸、任何语言下都跟着文字走，四周渐隐到透明 */
+.hero__copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100%;
+}
+.hero__copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -24%;
+    right: -20%;
+    bottom: -8%;
+    left: calc(var(--gutter) * -1 - 30%);
+    background: radial-gradient(closest-side, rgba(5, 9, 18, .56), rgba(5, 9, 18, .48) 50%, rgba(5, 9, 18, 0) 100%);
+    pointer-events: none;
+}
+
+.hero__title {
+    width: 100%;
+    margin: 0;
+    font-size: clamp(2rem, min(7.4vw, 11.5vh), 5.25rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .01em;
+}
+/* 进场动画开始前先不显示，避免「整段出现 → 再升起」的闪动（由脚本加、播放时移除） */
+.hero__title.is-pending { visibility: hidden; }
+
+/* 标题 = 31Library 逐行上升。字号、字体、颜色跟随页面标题（响应式），
+   段落宽度沿用组件的 width 参数；行高改为 1.2，逐行裁切的高度同步。 */
+.hero__title .library-line-rise { display: block; }
+.hero__title .library-line-rise .library-line-rise-trigger {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: inherit;
+    pointer-events: none; /* 只做入场，不响应悬停和点击 */
+}
+.hero__title .library-line-rise .library-line-rise-mask,
+.hero__title .library-line-rise .library-line-rise-line { min-height: 1.2em; }
+
+/* 标题强调词：衬线斜体（Georgia Italic，Windows / macOS / iOS 自带真斜体）。
+   用常规字重与无衬线粗体形成对比；字号略放大以对齐 x 高度；
+   行高设为 1，避免不同字体的度量把这一行撑高。 */
+.hero__title .hero__accent {
+    font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+    font-size: 1.08em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+/* 英文字形更宽：单独的字号与字距 */
+:lang(en) .hero__title {
+    font-size: clamp(1.5rem, min(7vw, 11vh), 5.25rem);
+    letter-spacing: -.025em;
+}
+:lang(en) .hero__lead { max-width: 38em; line-height: 1.65; }
+
+.hero__lead {
+    max-width: 34em;
+    margin: clamp(16px, 2.6vh, 28px) 0 0;
+    color: var(--text-soft);
+    font-size: clamp(.9375rem, .55vw + .8rem, 1.1875rem);
+    line-height: 1.75;
+    text-wrap: balance;
+}
+
+/* 按钮 = 31Library 磁吸按钮。容器是感应区：比按钮大一圈才能在靠近时吸附，
+   用负外边距抵消多出来的高度，排版上仍只占按钮自身的 56px。
+   按钮在感应区里居中，左侧同样用负外边距抵消，让按钮左缘和文字左缘对齐。 */
+.hero__cta.library-magnetic-field {
+    --field: 240px;
+    --gap: clamp(24px, 4.4vh, 44px);
+    flex: none;
+    width: min(100%, 320px);
+    height: var(--field);
+    min-height: 0;
+    margin: calc(var(--gap) - (var(--field) - 56px) / 2) 0 calc((var(--field) - 56px) / -2) calc((168px - min(100%, 320px)) / 2);
+}
+.hero__cta .library-magnetic-button { font-family: var(--font); }
+:lang(zh) .hero__cta .library-magnetic-button { letter-spacing: .02em; }
+
+/* ---------- 底部滚动 logo ---------- */
+.marquee {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: clamp(10px, 1.8vh, 20px) 0 max(clamp(14px, 2.6vh, 28px), env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee__track {
+    display: flex;
+    width: max-content;
+}
+.marquee__track.is-ready { animation: marquee 48s linear infinite; }
+/* logo 之间 20px 间距；每组末尾补同样的 20px，两组首尾相接处间距一致、循环无缝 */
+.marquee__group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 20px;
+    margin: 0;
+    padding: 0 20px 0 0;
+    list-style: none;
+}
+.marquee__group li { flex: none; }
+.marquee__group img {
+    width: auto;
+    height: clamp(52px, 5.2vw, 72px);
+    opacity: .78;
+}
+
+@keyframes marquee {
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ---------- 自适应 ---------- */
+@media (max-width: 960px) {
+    .nav { display: flex; gap: 6px; }
+    .nav__toggle { display: block; order: 3; }
+    .lang { order: 2; margin-left: auto; }
+
+    .nav__menu.library-roll-links {
+        position: absolute;
+        top: 100%;
+        right: var(--gutter);
+        left: var(--gutter);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(8, 13, 26, .86);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(18px) saturate(140%);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+    }
+    .nav.is-open .nav__menu.library-roll-links {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition-delay: 0s;
+    }
+    /* 折叠后导航项在菜单里：顶栏只剩 logo、语言、菜单按钮依次入场；
+       菜单每次展开时，导航项再依次 fadeUp */
+    .nav .lang { --n: 1; }
+    .nav .nav__toggle { --n: 2; }
+    .nav.is-entering .nav__menu > * { animation: none; }
+    .nav.is-open .nav__menu > * {
+        animation: fade-up .45s ease-in backwards;
+        animation-delay: calc(var(--n, 1) * 50ms);
+    }
+    .nav__menu a,
+    .nav__menu.library-roll-links .library-roll-links-item {
+        padding: 14px 16px;
+        border-radius: 12px;
+        font-size: 16px;
+    }
+}
+
+/* 手机和平板竖屏：说明文字提亮一档，配合文字块身后的暗区保证识别度 */
+@media (max-width: 960px) and (orientation: portrait) {
+    .hero__lead { color: rgba(255, 255, 255, .9); }
+}
+
+@media (max-width: 480px) {
+    .brand { --k: .74; }
+}
+
+/* 横屏手机等矮视口：标题并为一行、压缩纵向节奏，保证 logo 带仍在首屏内 */
+@media (max-height: 520px) and (orientation: landscape) {
+    .nav { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: 12px; }
+    .hero__body { padding-top: 12px; padding-bottom: 20px; }
+    .hero__title { font-size: clamp(1.5rem, min(5.2vw, 10vh), 2.75rem); }
+    :lang(en) .hero__title { font-size: clamp(1.25rem, min(3.9vw, 10vh), 2.75rem); }
+    .hero__lead { max-width: 52em; margin-top: 12px; color: rgba(255, 255, 255, .9); font-size: .875rem; line-height: 1.6; }
+    .hero__cta.library-magnetic-field { --field: 132px; --gap: 16px; }
+    .marquee { padding: 6px 0 max(10px, env(safe-area-inset-bottom)); }
+    .marquee__group img { height: 40px; }
+}
+
+/* 更矮的横屏（如 568×320）：再收紧一档 */
+@media (max-height: 360px) and (orientation: landscape) {
+    .nav { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; }
+    .hero__body { padding-top: 6px; padding-bottom: 14px; }
+    .hero__lead { margin-top: 8px; }
+    .hero__cta.library-magnetic-field { --gap: 12px; }
+    .marquee__group img { height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
+    .marquee::-webkit-scrollbar { display: none; }
+    .marquee__track.is-ready { animation: none; }
+    .marquee__group[aria-hidden="true"] { display: none; }
+    .nav__menu, .nav__menu a, .nav__toggle-icon::before, .nav__toggle-icon::after, .lang, .lang__option { transition: none; }
+    .nav.is-entering .brand, .nav.is-entering .nav__menu > *, .nav.is-entering .lang, .nav.is-entering .nav__toggle,
+    .nav.is-open .nav__menu > * { animation: none; }
+}

@@ -14,8 +14,10 @@ const emit = defineEmits(['filter', 'navigate']);
 
 <template>
   <section class="content catalog-content" aria-label="资源列表">
-    <div class="title"><h1>{{ heading }}</h1><p id="description">{{ items.length }} 个条目</p></div>
-    <div id="chips" class="chips" :aria-label="lab ? '技术筛选' : '交互筛选'"><button v-for="[id, label] in [['all', '全部'], ...filters]" :key="id" class="chip" :class="{ active: filter === id }" :data-filter="id" :aria-pressed="filter === id" @click="emit('filter', id)">{{ label }}</button></div>
+    <slot name="intro">
+      <div class="title"><h1>{{ heading }}</h1><p id="description">{{ items.length }} 个条目</p></div>
+    </slot>
+    <div v-if="filters.length" id="chips" class="chips" :aria-label="lab ? '技术筛选' : '交互筛选'"><button v-for="[id, label] in [['all', '全部'], ...filters]" :key="id" class="chip" :class="{ active: filter === id }" :data-filter="id" :aria-pressed="filter === id" @click="emit('filter', id)">{{ label }}</button></div>
     <div id="grid" class="grid"><CatalogCard v-for="item in items" :key="item.id" :item="item" :lab="lab" @navigate="emit('navigate')" /><div v-if="!items.length" class="empty">{{ filtered ? '没有找到匹配的条目，试试其他关键词或筛选。' : '这里的内容正在整理中。' }}</div></div>
   </section>
 </template>
@@ -34,6 +36,10 @@ const emit = defineEmits(['filter', 'navigate']);
     padding-bottom: var(--catalog-content-space-bottom);
 }
 
+.catalog-content:has(> .website-intro) {
+    --catalog-content-space-top: 100px;
+    gap: 80px;
+}
 .title h1 {
     margin: 0 0 var(--library-space-3);
     font-size: var(--library-text-3xl);
@@ -94,6 +100,10 @@ const emit = defineEmits(['filter', 'navigate']);
 @media (max-width: 1100px) {
     .catalog-content { --catalog-content-space-top: var(--library-space-10); }
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .catalog-content:only-child .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 700px) {
