@@ -12,8 +12,10 @@ defineProps({ prompt: Boolean, replay: Boolean });
       <button id="code-tab" class="tab" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1"><LibraryIcon name="code" />代码</button>
     </div>
     <slot />
-    <PromptCopyButton v-if="prompt" />
-    <CodeDocumentButton v-if="prompt" />
+    <div v-if="prompt" class="settings-actions">
+      <CodeDocumentButton footer />
+      <PromptCopyButton />
+    </div>
     <button v-if="replay" id="replay-animation" class="studio-replay" type="button" aria-label="重新播放当前动画" title="按当前参数重新播放动画"><LibraryIcon name="preview" width="14" /></button>
     <p v-if="prompt" id="delivery-status" class="delivery-status" role="status"></p>
   </div>

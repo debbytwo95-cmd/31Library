@@ -1,0 +1,24 @@
+.sb[data-kind=audio] {padding-bottom:34px;}
+.sb[data-kind=audio] .create{height:39px;padding:0 12px;background:#f7f5f1;color:#202123;margin:0 0 16px;}
+.sb[data-kind=audio] .create img,.sb[data-kind=audio] [data-do=play] img{filter:none;opacity:1;}
+.sb[data-kind=audio] [data-do=voice]{height:58px;}
+.sb[data-kind=audio] [data-do=voice]>.sb-icon{height:24px;width:24px;padding:6px;border-radius:50%;background:#aaa5;}
+.sb[data-kind=audio] [data-do=engine]{height:40px;}
+.sb[data-kind=audio] [data-do=engine] small{font-size:11px;}
+.sb[data-kind=audio] .sb-scroll hr{margin-bottom:0;}
+.sb[data-kind=audio] .player{padding:12px;}
+.sb[data-kind=audio] .player .sb-line{gap:9px;}
+.sb[data-kind=audio] [data-do=play]{background:#fff;width:31px;height:31px;border-radius:50%;}
+.sb[data-kind=audio] .credit{flex:1;}
+.sb[data-kind=audio] .wave{position:relative;display:flex;align-items:center;justify-content:space-between;height:42px;margin:8px 0 3px;}
+.sb[data-kind=audio] .wave i{width:2px;border-radius:2px;background:#676769;}
+.sb[data-kind=audio] .wave i.heard{background:#ecd4af;}
+.sb[data-kind=audio] .wave input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;}
+.sb[data-kind=audio] .wave:focus-within{outline:1px solid #ecd4af;}
+.sb[data-kind=audio] [data-do=credits]{margin-top:10px;font-size:12px;color:var(--muted);}
+.sb[data-kind=audio] .sb-ring{--line:#767676;}
+
+.sb[data-kind=audio] .sb-nav .sb-row {height:37px;}
+.sb[data-kind=audio] .sb-header {margin-bottom:21px;}
+.sb[data-kind=audio] .sb-heading {margin-bottom:5px;}
+.sb[data-kind=audio] .sb-footer {padding-top:13px;}

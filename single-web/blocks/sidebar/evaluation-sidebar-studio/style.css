@@ -1,0 +1,21 @@
+.sb[data-kind=evaluation] {padding-left:56px;padding-right:9px;}
+.sb[data-kind=evaluation] .rail {position:absolute;inset:0 auto 0 0;width:46px;background:#242529;color:white;display:flex;align-items:center;flex-direction:column;gap:12px;padding:24px 0;}
+.sb[data-kind=evaluation] .rail .sb-logo {width:26px;height:29px;margin:0 0 35px;}
+.sb[data-kind=evaluation] .rail .sb-icon {filter:invert(1);}
+.sb[data-kind=evaluation] .rail .sb-avatar {margin-top:auto;}
+.sb[data-kind=evaluation] [data-do=run]{height:48px;}
+.sb[data-kind=evaluation] progress {width:100%;height:8px;accent-color:#343539;margin:10px 0;}
+.sb[data-kind=evaluation] [data-do=compare]{margin-top:8px;background:#202123;color:white;}
+.sb[data-kind=evaluation] [data-do=compare] img{filter:invert(1);}
+.sb[data-kind=evaluation] hr {margin-bottom:4px;}
+
+.sb[data-kind=evaluation] .sb-header {margin-bottom:16px;}
+.sb[data-kind=evaluation] .sb-search {margin-bottom:16px;}
+.sb[data-kind=evaluation] .sb-heading {height:16px;margin-bottom:4px;}
+.sb[data-kind=evaluation] [data-do=run] {height:50px;margin-bottom:4px;}
+.sb[data-kind=evaluation] .sb-scroll hr {margin:18px 0 0;}
+.sb[data-kind=evaluation] .rail .sb-tool {width:33.5px;height:33.5px;}
+.sb[data-kind=evaluation] .rail {gap:8px;}
+.sb[data-kind=evaluation] .rail [data-do=add] {margin-top:auto;}
+.sb[data-kind=evaluation] .rail .sb-avatar {margin-top:0;}
+.sb[data-kind=evaluation] .sb-footer {padding-bottom:8px;}

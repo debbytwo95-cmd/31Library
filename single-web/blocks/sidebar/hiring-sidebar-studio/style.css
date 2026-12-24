@@ -1,0 +1,16 @@
+.sb[data-kind=hiring] .sb-nav button:first-child .sb-badge { background:var(--ink); color:var(--paper); }
+.sb[data-kind=hiring] [data-do=role] { font-weight:600; height:32px; }
+.sb[data-kind=hiring] [data-do=role] .sb-brand { width:26px; height:26px; padding:4px; border:1px solid var(--line); border-radius:7px; }
+.sb[data-kind=hiring] .pipeline { display:flex; height:8px; gap:2px; margin:11px 10px 9px; border-radius:5px; overflow:hidden; }
+.sb[data-kind=hiring] [data-do=stage] { height:35px; gap:17px; padding-left:15px; }
+.sb[data-kind=hiring] [data-do=stage] .sb-dot { width:9px; height:9px; }
+.sb[data-kind=hiring] [data-do=interview] { padding-inline:8px; height:54px; }
+.sb[data-kind=hiring] [data-do=interview] .sb-brand { width:32px; }
+.sb[data-kind=hiring] .sb-heading img { width:15px; }
+.sb[data-kind=hiring] [data-do=score] .sb-badge { color:#995821; background:#fff6e7; }
+.sb[data-kind=hiring] .sb-footer hr { margin:12px 0; }
+
+.sb[data-kind=hiring] [data-do=stage] {height:35px;}
+.sb[data-kind=hiring] .pipeline {margin-bottom:4px;}
+.sb[data-kind=hiring] .sb-heading {margin-top:23px;}
+.sb[data-kind=hiring] .sb-footer {padding-bottom:1px;}

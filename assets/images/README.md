@@ -45,7 +45,7 @@
 - `single-web/components/card/lanyard-badge-studio/`（Lanyard Badge · 挂绳工牌）：卡面默认使用 white-butterfly-blue（蓝底白蝶），可上传本地 PNG、JPG 或 WebP 替换，或移除图片使用渐变；封面与预览共用，复制代码与下载示例以 data URI 内嵌当前图片。
 
 - `single-web/components/gallery/depth-field-studio/`（Depth Field · 纵深图场）：36 张图片面片独立分配 apple-gradient-blur、orange-petals-macro、face-orange-petals-blur、white-flower-motion-blur、coral-bloom-grain、orange-lily-blur 六张 JPEG，封面与预览共用；复制代码与下载示例以 data URI 内嵌。
-- `single-web/motion-lab/sand-gather/`（Sand Gather · 聚沙成像）：画面槽可选 white-flower-motion-blur 作为“花影照片”，按亮度采样为沙点；默认序列不含照片。复制代码与下载示例仅在选中时以 data URI 内嵌。
+- `single-web/motion-lab/sand-gather/`（Sand Gather · 聚沙成像）：画面槽可选 white-flower-motion-blur 作为“花影照片”，按亮度采样为沙点；默认序列不含照片。复制代码与下载示例仅在选中时以 data URI 内嵌。
 
 - `single-web/components/background/ascii-media-studio/`（ASCII Media · 字符影像）：默认素材使用 orange-lily-blur，按区域取样印成字符点阵；封面与预览共用，代码文档以 data URI 内嵌当前图片。用户上传的图片与视频只在浏览器本地处理，不写入本目录。
 
@@ -54,6 +54,13 @@
 新增使用位置时，在上方列表中补充。新增图片时，使用描述画面内容的 kebab-case 文件名，并在表格中登记尺寸与宽高比；删除图片前，先确认没有页面仍在引用。
 
 - `single-web/components/gallery/curved-carousel-studio/`（Curved Carousel · 曲面轮播）：使用现有11种JPEG组成12个图片槽位（橙色百合重复），封面、预览与代码文档共用；离线文档内嵌同组图片。
+
+- `single-web/blocks/sidebar/research-sidebar-studio/`（研究侧边栏）使用 `face-orange-petals-blur.jpg` 作为账户头像，封面、预览与离线交付共用。
+
+- `single-web/blocks/sidebar/` 下其余九款侧边栏共用 `face-orange-petals-blur.jpg` 作为账户示例头像。音色、候选人和头像组使用 `face-orange-petals-blur.jpg`、`pink-petals-motion-blur.jpg`、`white-butterfly-blue.jpg` 和 `yellow-lily-sky.jpg`。
+- 仓储侧边栏的三张示例商品缩略图使用 `red-flower-motion-blur.jpg`、`white-flower-motion-blur.jpg` 和 `yellow-lily-sky.jpg`。建筑项目的封面与图纸示例使用 `white-butterfly-blue.jpg` 和 `clarity-blue-poster.jpg`。封面、预览和离线交付共用这些文件。
+
+- `single-web/blocks/sidebar/` 中音频制作、工作流、招聘、流量分析、模型评测、销售、仓储、建筑项目和日历共用 `face-orange-petals-blur.jpg` 作为账户头像，封面、预览和独立交付使用同一资源。
 
 ## 网站案例
 

@@ -29,6 +29,10 @@ window.LibraryCategories = [
     "label": "导航"
   },
   {
+    "id": "section-transition",
+    "label": "区块转场"
+  },
+  {
     "id": "slider",
     "label": "滑块"
   },

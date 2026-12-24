@@ -1,7 +1,8 @@
 {
   "checks": [
-    "index.html: blocks navigation/group/search/filter, real cover entry/reset, cover/title jump, return/reload and subpath",
-    "single-web/components/index.html: blocks navigation/group/search/filter, real cover entry/reset, cover/title jump, return/reload and subpath",
+    "index.html: components navigation/group/search/filter, real cover entry/reset, cover/title jump, return/reload and subpath",
+    "single-web/components/index.html: components navigation/group/search/filter, real cover entry/reset, cover/title jump, return/reload and subpath",
+    "legacy detail redirects with query and fragment",
     "inertia: visible scroll lag, finite settle and idle stop, immediate reversal, zero inertia direct follow and reset clears velocity",
     "shape inertia: centre/rim stretch, changing width, same-progress relaxation, independent end-arc flattening, reverse deformation and immediate reset",
     "normal motion: native wheel leading/covered/trailing/end, reverse reset, real button smooth navigation and idle stop",
@@ -43,63 +44,63 @@
     },
     {
       "phase": "inertial follow",
-      "progress": 0.04992577671280796,
+      "progress": 0.04985391603842734,
       "targetProgress": 0.2,
-      "velocity": 2.113592351912473,
+      "velocity": 2.11350577627139,
       "rendered": 4,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.06000741756991579,
-        "belly": 0.019557859374728204,
-        "deformation": 0.18121402071444037,
-        "entryArc": 0.8312140207144404,
-        "exitArc": 0.7587284124286643,
-        "entryPower": 2.234913649714657,
-        "exitPower": 0.9224856082857761,
+        "rim": 0.05992558457985542,
+        "belly": 0.01952388266883348,
+        "deformation": 0.18099962456137828,
+        "entryArc": 0.8309996245613783,
+        "exitArc": 0.7585997747368269,
+        "entryPower": 2.234399098947308,
+        "exitPower": 0.9223998498245513,
         "exitRim": 1.25,
-        "tailDepth": 2.008728412428664
+        "tailDepth": 2.008599774736827
       }
     },
     {
       "phase": "same-progress contour recovery",
-      "time": 2866.7,
-      "progress": 0.22240273880256917,
+      "time": 2903.1,
+      "progress": 0.22239813204213021,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.046030370381388734,
+      "velocity": 0.046104857780290005,
       "rendered": 109,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.22501730143098528,
-        "belly": 0.22048045142667957,
-        "deformation": 0.029035840027556506,
-        "entryArc": 0.6790358400275566,
-        "exitArc": 0.6674215040165339,
-        "entryPower": 1.8696860160661357,
-        "exitPower": 0.8616143360110226,
+        "rim": 0.2250168776636843,
+        "belly": 0.2204686003707773,
+        "deformation": 0.02910897467460476,
+        "entryArc": 0.6791089746746047,
+        "exitArc": 0.6674653848047629,
+        "entryPower": 1.8698615392190514,
+        "exitPower": 0.8616435898698419,
         "exitRim": 1.25,
-        "tailDepth": 1.9174215040165339
+        "tailDepth": 1.917465384804763
       }
     },
     {
       "phase": "leading edge",
-      "progress": 0.2345094424855239,
+      "progress": 0.23464903111666974,
       "targetProgress": 0.3,
-      "velocity": 1.3971960614282688,
-      "rendered": 252,
+      "velocity": 1.3945771482916487,
+      "rendered": 253,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.2519771986666227,
-        "belly": 0.1478549336111783,
-        "deformation": 0.4664677474483911,
-        "entryArc": 1.116467747448391,
-        "exitArc": 0.9298806484690347,
-        "entryPower": 2.9195225938761387,
-        "exitPower": 1.0365870989793564,
+        "rim": 0.25209805096825577,
+        "belly": 0.14802482805657208,
+        "deformation": 0.466248038644343,
+        "entryArc": 1.116248038644343,
+        "exitArc": 0.9297488231866058,
+        "entryPower": 2.9189952927464233,
+        "exitPower": 1.0364992154577373,
         "exitRim": 1.25,
-        "tailDepth": 2.1798806484690347
+        "tailDepth": 2.179748823186606
       },
       "color": [
         18,
@@ -110,22 +111,22 @@
     },
     {
       "phase": "covered",
-      "progress": 0.4561533388882728,
+      "progress": 0.45603619741304613,
       "targetProgress": 0.5,
-      "velocity": 0.9365399880735927,
+      "velocity": 0.9395469359836838,
       "rendered": 266,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.4679493070573352,
-        "belly": 0.39863611585009623,
-        "deformation": 0.31052309660843047,
-        "entryArc": 0.9605230966084305,
-        "exitArc": 0.8363138579650583,
-        "entryPower": 2.545255431860233,
-        "exitPower": 0.9742092386433722,
+        "rim": 0.46790897549881827,
+        "belly": 0.3974775542032046,
+        "deformation": 0.3155327674043494,
+        "entryArc": 0.9655327674043495,
+        "exitArc": 0.8393196604426096,
+        "entryPower": 2.5572786417704387,
+        "exitPower": 0.9762131069617397,
         "exitRim": 1.25,
-        "tailDepth": 2.086313857965058
+        "tailDepth": 2.0893196604426096
       },
       "color": [
         18,
@@ -136,22 +137,22 @@
     },
     {
       "phase": "trailing edge",
-      "progress": 0.8180827131130181,
+      "progress": 0.818082468434391,
       "targetProgress": 0.8251798561151079,
-      "velocity": 0.17406422127307866,
+      "velocity": 0.17407081737705196,
       "rendered": 280,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.8217114681323672,
-        "belly": 0.7863122053809799,
-        "deformation": 0.15858869712621498,
-        "entryArc": 0.8085886971262151,
-        "exitArc": 0.5899178246478428,
-        "entryPower": 2.180612873102916,
-        "exitPower": 0.9134354788504859,
-        "exitRim": 0.6291675350114214,
-        "tailDepth": 1.2190853596592643
+        "rim": 0.8217114358410094,
+        "belly": 0.7864012470891892,
+        "deformation": 0.15818964560815416,
+        "entryArc": 0.8081896456081542,
+        "exitArc": 0.5896783937370064,
+        "entryPower": 2.17965514945957,
+        "exitPower": 0.9132758582432616,
+        "exitRim": 0.6291675350114213,
+        "tailDepth": 1.2188459287484277
       },
       "color": [
         18,
@@ -163,7 +164,7 @@
   ],
   "shapeFrames": [
     {
-      "time": 2449.7,
+      "time": 2486.1,
       "progress": 0,
       "targetProgress": 0,
       "velocity": 0,
@@ -183,7 +184,7 @@
       }
     },
     {
-      "time": 2466.3,
+      "time": 2502.8,
       "progress": 0,
       "targetProgress": 0,
       "velocity": 0,
@@ -203,7 +204,7 @@
       }
     },
     {
-      "time": 2483.1,
+      "time": 2519.5,
       "progress": 0.00002975126196854479,
       "targetProgress": 0.0007194244604316547,
       "velocity": 0.0032003256314647815,
@@ -223,57 +224,57 @@
       }
     },
     {
-      "time": 2499.7,
-      "progress": 0.00009764609697052477,
+      "time": 2536.1,
+      "progress": 0.00009718063759623329,
       "targetProgress": 0.0007194244604316547,
-      "velocity": 0.0046570945487265595,
+      "velocity": 0.004652086887911164,
       "rendered": 87,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.00018009093235011545,
-        "belly": 0.00005147926387932475,
-        "deformation": 0.0008231146782130606,
-        "entryArc": 0.6508231146782131,
-        "exitArc": 0.6504938688069278,
-        "entryPower": 1.8019754752277113,
-        "exitPower": 0.8503292458712852,
+        "rim": 0.00017933063323175133,
+        "belly": 0.00005120952794221455,
+        "deformation": 0.0008199750738530354,
+        "entryArc": 0.650819975073853,
+        "exitArc": 0.6504919850443118,
+        "entryPower": 1.8019679401772473,
+        "exitPower": 0.8503279900295412,
         "exitRim": 1.25,
-        "tailDepth": 1.9004938688069277
+        "tailDepth": 1.9004919850443118
       }
     },
     {
-      "time": 2516.4,
-      "progress": 0.000179415106455672,
+      "time": 2552.9,
+      "progress": 0.0001789082844758594,
       "targetProgress": 0.0007194244604316547,
-      "velocity": 0.005068427601333967,
+      "velocity": 0.005068008624135555,
       "rendered": 88,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.0003033793034288073,
-        "belly": 0.00010205574461842712,
-        "deformation": 0.0012884707763864333,
-        "entryArc": 0.6512884707763864,
-        "exitArc": 0.6507730824658319,
-        "entryPower": 1.8030923298633275,
-        "exitPower": 0.8505153883105545,
+        "rim": 0.00030267319862323504,
+        "belly": 0.00010172263728790588,
+        "deformation": 0.0012860835925461067,
+        "entryArc": 0.6512860835925461,
+        "exitArc": 0.6507716501555277,
+        "entryPower": 1.8030866006221107,
+        "exitPower": 0.8505144334370184,
         "exitRim": 1.25,
-        "tailDepth": 1.900773082465832
+        "tailDepth": 1.9007716501555278
       }
     },
     {
-      "time": 2533.1,
-      "progress": 0.0002632850416229756,
+      "time": 2569.5,
+      "progress": 0.00026328504162297556,
       "targetProgress": 0.0007194244604316547,
       "velocity": 0.004907652893268993,
       "rendered": 89,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.00041135154121293147,
+        "rim": 0.0004113515412129315,
         "belly": 0.00016072262836379987,
-        "deformation": 0.0016040250422344423,
+        "deformation": 0.0016040250422344427,
         "entryArc": 0.6516040250422345,
         "exitArc": 0.6509624150253407,
         "entryPower": 1.8038496601013627,
@@ -283,30 +284,30 @@
       }
     },
     {
-      "time": 2549.7,
-      "progress": 0.009657424410968923,
+      "time": 2586.2,
+      "progress": 0.009557196683833619,
       "targetProgress": 0.2251798561151079,
-      "velocity": 1.0043142797529254,
+      "velocity": 1.0002370443917903,
       "rendered": 90,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.019405504882230418,
-        "belly": 0.004744381509729501,
-        "deformation": 0.09383118958400588,
-        "entryArc": 0.743831189584006,
-        "exitArc": 0.7062987137504035,
-        "entryPower": 2.0251948550016143,
-        "exitPower": 0.8875324758336023,
+        "rim": 0.019213655861574003,
+        "belly": 0.004693292135025673,
+        "deformation": 0.09293032784990932,
+        "entryArc": 0.7429303278499093,
+        "exitArc": 0.7057581967099457,
+        "entryPower": 2.0230327868397824,
+        "exitPower": 0.8871721311399637,
         "exitRim": 1.25,
-        "tailDepth": 1.9562987137504035
+        "tailDepth": 1.9557581967099456
       }
     },
     {
-      "time": 2566.5,
-      "progress": 0.03063465832147974,
+      "time": 2602.8,
+      "progress": 0.030634658321479685,
       "targetProgress": 0.2251798561151079,
-      "velocity": 1.4542884318686313,
+      "velocity": 1.454288431868631,
       "rendered": 91,
       "pending": true,
       "reducedMotion": false,
@@ -323,310 +324,310 @@
       }
     },
     {
-      "time": 2583.1,
-      "progress": 0.05650149261456397,
+      "time": 2619.5,
+      "progress": 0.05618458187079253,
       "targetProgress": 0.2251798561151079,
-      "velocity": 1.584679900300379,
+      "velocity": 1.5844233288886282,
       "rendered": 92,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.09533819835740412,
-        "belly": 0.03221963354400728,
-        "deformation": 0.4039588148057398,
-        "entryArc": 1.05395881480574,
-        "exitArc": 0.8923752888834439,
-        "entryPower": 2.7695011555337756,
-        "exitPower": 1.0115835259222958,
+        "rim": 0.09489704105283803,
+        "belly": 0.03201111444464952,
+        "deformation": 0.40246993029240646,
+        "entryArc": 1.0524699302924065,
+        "exitArc": 0.8914819581754438,
+        "entryPower": 2.7659278327017756,
+        "exitPower": 1.0109879721169626,
         "exitRim": 1.25,
-        "tailDepth": 2.1423752888834438
+        "tailDepth": 2.1414819581754436
       }
     },
     {
-      "time": 2599.8,
-      "progress": 0.08256400582489948,
+      "time": 2636.2,
+      "progress": 0.08241053909208898,
       "targetProgress": 0.2251798561151079,
-      "velocity": 1.5343466025238062,
+      "velocity": 1.5349875235364783,
       "rendered": 93,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.1288649142167011,
-        "belly": 0.050468197335824416,
-        "deformation": 0.5017389880376107,
-        "entryArc": 1.1517389880376108,
-        "exitArc": 0.9510433928225664,
-        "entryPower": 3.0041735712902655,
-        "exitPower": 1.0506955952150443,
+        "rim": 0.12868276199247197,
+        "belly": 0.05035411377770291,
+        "deformation": 0.5013033485745221,
+        "entryArc": 1.151303348574522,
+        "exitArc": 0.9507820091447132,
+        "entryPower": 3.003128036578853,
+        "exitPower": 1.0505213394298087,
         "exitRim": 1.25,
-        "tailDepth": 2.2010433928225663
+        "tailDepth": 2.2007820091447132
       }
     },
     {
-      "time": 2616.4,
-      "progress": 0.10708793311670055,
+      "time": 2652.8,
+      "progress": 0.1069486072600366,
       "targetProgress": 0.2251798561151079,
-      "velocity": 1.3927584457319977,
+      "velocity": 1.3937584733939046,
       "rendered": 94,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.15578600148775645,
-        "belly": 0.06981657887184595,
-        "deformation": 0.5502043047418272,
-        "entryArc": 1.2002043047418272,
-        "exitArc": 0.9801225828450963,
-        "entryPower": 3.1204903313803856,
-        "exitPower": 1.070081721896731,
+        "rim": 0.15564507800083116,
+        "belly": 0.06969999121505313,
+        "deformation": 0.5500485554289795,
+        "entryArc": 1.2000485554289795,
+        "exitArc": 0.9800291332573876,
+        "entryPower": 3.1201165330295506,
+        "exitPower": 1.0700194221715917,
         "exitRim": 1.25,
-        "tailDepth": 2.2301225828450963
+        "tailDepth": 2.2300291332573874
       }
     },
     {
-      "time": 2633.1,
-      "progress": 0.12875578285492148,
+      "time": 2669.5,
+      "progress": 0.12863425397994793,
       "targetProgress": 0.2251798561151079,
-      "velocity": 1.2147316688488856,
+      "velocity": 1.2158457983457482,
       "rendered": 95,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.1760754954828676,
-        "belly": 0.08900609983165944,
-        "deformation": 0.5572441321677323,
-        "entryArc": 1.2072441321677323,
-        "exitArc": 0.9843464793006393,
-        "entryPower": 3.1373859172025576,
-        "exitPower": 1.0728976528670928,
+        "rim": 0.1759706459707049,
+        "belly": 0.08889217611559025,
+        "deformation": 0.5573022070727337,
+        "entryArc": 1.2073022070727337,
+        "exitArc": 0.9843813242436402,
+        "entryPower": 3.1375252969745606,
+        "exitPower": 1.0729208828290935,
         "exitRim": 1.25,
-        "tailDepth": 2.2343464793006396
+        "tailDepth": 2.2343813242436403
       }
     },
     {
-      "time": 2649.8,
-      "progress": 0.14748708170493868,
+      "time": 2686.2,
+      "progress": 0.14738410617469713,
       "targetProgress": 0.2251798561151079,
-      "velocity": 1.0292096489027807,
+      "velocity": 1.0303010227092926,
       "rendered": 96,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.19103524283887913,
-        "belly": 0.1075516146495787,
-        "deformation": 0.5342952204115228,
-        "entryArc": 1.184295220411523,
-        "exitArc": 0.9705771322469137,
-        "entryPower": 3.082308528987655,
-        "exitPower": 1.063718088164609,
+        "rim": 0.1909595363289942,
+        "belly": 0.10744386375531798,
+        "deformation": 0.5345003044715279,
+        "entryArc": 1.1845003044715279,
+        "exitArc": 0.9707001826829167,
+        "entryPower": 3.082800730731667,
+        "exitPower": 1.063800121788611,
         "exitRim": 1.25,
-        "tailDepth": 2.2205771322469134
+        "tailDepth": 2.2207001826829167
       }
     },
     {
-      "time": 2666.5,
-      "progress": 0.1631914019122065,
+      "time": 2702.9,
+      "progress": 0.16310593378578656,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.8541825742622622,
+      "velocity": 0.8551800681225522,
       "rendered": 97,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.20172590910130764,
-        "belly": 0.12486603492847939,
-        "deformation": 0.4919031947061008,
-        "entryArc": 1.1419031947061007,
-        "exitArc": 0.9451419168236606,
-        "entryPower": 2.980567667294642,
-        "exitPower": 1.0467612778824402,
+        "rim": 0.20167236504714786,
+        "belly": 0.1247666517436102,
+        "deformation": 0.4921965651426411,
+        "entryArc": 1.1421965651426411,
+        "exitArc": 0.9453179390855846,
+        "entryPower": 2.9812717563423385,
+        "exitPower": 1.0468786260570564,
         "exitRim": 1.25,
-        "tailDepth": 2.1951419168236606
+        "tailDepth": 2.1953179390855846
       }
     },
     {
-      "time": 2683.2,
-      "progress": 0.17612162940342982,
+      "time": 2719.7,
+      "progress": 0.1760518037193745,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.6978203254893002,
+      "velocity": 0.6986934859492872,
       "rendered": 98,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.20922811984167228,
-        "belly": 0.1406701466196517,
-        "deformation": 0.4387710286209318,
-        "entryArc": 1.0887710286209318,
-        "exitArc": 0.9132626171725591,
-        "entryPower": 2.8530504686902365,
-        "exitPower": 1.0255084114483728,
+        "rim": 0.2091908440194014,
+        "belly": 0.14058033402219022,
+        "deformation": 0.4391072639821516,
+        "entryArc": 1.0891072639821515,
+        "exitArc": 0.913464358389291,
+        "entryPower": 2.853857433557164,
+        "exitPower": 1.0256429055928606,
         "exitRim": 1.25,
-        "tailDepth": 2.163262617172559
+        "tailDepth": 2.163464358389291
       }
     },
     {
-      "time": 2699.9,
-      "progress": 0.18661922001685133,
+      "time": 2736.3,
+      "progress": 0.1866192200168513,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.563029725654928,
+      "velocity": 0.5630297256549284,
       "rendered": 99,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.2144190893281761,
+        "rim": 0.21441908932817613,
         "belly": 0.1548278587153908,
-        "deformation": 0.38138387592182604,
-        "entryArc": 1.0313838759218261,
-        "exitArc": 0.8788303255530956,
-        "entryPower": 2.7153213022123825,
+        "deformation": 0.38138387592182627,
+        "entryArc": 1.0313838759218263,
+        "exitArc": 0.8788303255530958,
+        "entryPower": 2.715321302212383,
         "exitPower": 1.0025535503687304,
         "exitRim": 1.25,
-        "tailDepth": 2.1288303255530954
+        "tailDepth": 2.128830325553096
       }
     },
     {
-      "time": 2716.6,
-      "progress": 0.19504670547482839,
+      "time": 2753,
+      "progress": 0.19500170213459717,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.44972479832449486,
+      "velocity": 0.45034212516177335,
       "rendered": 100,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.21797063269262779,
-        "belly": 0.1673074016677706,
-        "deformation": 0.32424467855908595,
-        "entryArc": 0.9742446785590859,
-        "exitArc": 0.8445468071354516,
-        "entryPower": 2.578187228541806,
-        "exitPower": 0.9796978714236344,
+        "rim": 0.2179531880869908,
+        "belly": 0.16723761449176164,
+        "deformation": 0.3245796710094666,
+        "entryArc": 0.9745796710094666,
+        "exitArc": 0.8447478026056799,
+        "entryPower": 2.57899121042272,
+        "exitPower": 0.9798318684037867,
         "exitRim": 1.25,
-        "tailDepth": 2.0945468071354516
+        "tailDepth": 2.09474780260568
       }
     },
     {
-      "time": 2733.3,
-      "progress": 0.20175052895473697,
+      "time": 2769.6,
+      "progress": 0.20171487887848685,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.356248200145348,
+      "velocity": 0.35675342936786675,
       "rendered": 101,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.22037826696287485,
-        "belly": 0.17815048502680977,
-        "deformation": 0.27025780439081654,
-        "entryArc": 0.9202578043908165,
-        "exitArc": 0.81215468263449,
-        "entryPower": 2.4486187305379596,
-        "exitPower": 0.9581031217563266,
+        "rim": 0.2203664915212201,
+        "belly": 0.17809026505478287,
+        "deformation": 0.27056784938519823,
+        "entryArc": 0.9205678493851983,
+        "exitArc": 0.8123407096311189,
+        "entryPower": 2.449362838524476,
+        "exitPower": 0.9582271397540792,
         "exitRim": 1.25,
-        "tailDepth": 2.06215468263449
+        "tailDepth": 2.062340709631119
       }
     },
     {
-      "time": 2749.9,
-      "progress": 0.20704265891610918,
+      "time": 2786.4,
+      "progress": 0.20698652955286626,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.28023850229704944,
+      "velocity": 0.28105548673083547,
       "rendered": 102,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.2219979819692709,
-        "belly": 0.1874481402108941,
-        "deformation": 0.22111898725361157,
-        "entryArc": 0.8711189872536116,
-        "exitArc": 0.782671392352167,
-        "entryPower": 2.3306855694086677,
-        "exitPower": 0.9384475949014446,
+        "rim": 0.22198217623683766,
+        "belly": 0.18734547829991602,
+        "deformation": 0.22167486679629855,
+        "entryArc": 0.8716748667962986,
+        "exitArc": 0.7830049200777791,
+        "entryPower": 2.3320196803111166,
+        "exitPower": 0.9386699467185194,
         "exitRim": 1.25,
-        "tailDepth": 2.032671392352167
+        "tailDepth": 2.0330049200777793
       }
     },
     {
-      "time": 2766.6,
-      "progress": 0.21117155203421395,
+      "time": 2803,
+      "progress": 0.21117155203421392,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.21946670648162597,
+      "velocity": 0.2194667064816263,
       "rendered": 103,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.22307534162216072,
+        "rim": 0.22307534162216075,
         "belly": 0.19527893047694989,
-        "deformation": 0.17789703132934936,
-        "entryArc": 0.8278970313293494,
-        "exitArc": 0.7567382187976096,
-        "entryPower": 2.2269528751904386,
-        "exitPower": 0.9211588125317397,
+        "deformation": 0.17789703132934953,
+        "entryArc": 0.8278970313293496,
+        "exitArc": 0.7567382187976097,
+        "entryPower": 2.226952875190439,
+        "exitPower": 0.9211588125317398,
         "exitRim": 1.25,
         "tailDepth": 2.0067382187976097
       }
     },
     {
-      "time": 2783.3,
-      "progress": 0.21441411629313023,
+      "time": 2819.7,
+      "progress": 0.21439702870682334,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.17074628409336662,
+      "velocity": 0.17100550303445816,
       "rendered": 104,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.2237967383993837,
-        "belly": 0.20187488639131496,
-        "deformation": 0.1402998528516399,
-        "entryArc": 0.79029985285164,
-        "exitArc": 0.734179911710984,
-        "entryPower": 2.136719646843936,
-        "exitPower": 0.906119941140656,
+        "rim": 0.22379324289214692,
+        "belly": 0.20183893181348891,
+        "deformation": 0.14050759090341122,
+        "entryArc": 0.7905075909034113,
+        "exitArc": 0.7343045545420468,
+        "entryPower": 2.137218218168187,
+        "exitPower": 0.9062030363613645,
         "exitRim": 1.25,
-        "tailDepth": 1.984179911710984
+        "tailDepth": 1.9843045545420468
       }
     },
     {
-      "time": 2800,
-      "progress": 0.21693133741188692,
+      "time": 2836.4,
+      "progress": 0.2169181022109833,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.13224998979997843,
+      "velocity": 0.13245407762593886,
       "rendered": 105,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.22427397172355099,
-        "belly": 0.20732937319270292,
-        "deformation": 0.10844543059742762,
-        "entryArc": 0.7584454305974276,
-        "exitArc": 0.7150672583584566,
-        "entryPower": 2.0602690334338263,
-        "exitPower": 0.893378172238971,
+        "rim": 0.22427166466901038,
+        "belly": 0.20729982243816392,
+        "deformation": 0.10861979027741739,
+        "entryArc": 0.7586197902774174,
+        "exitArc": 0.7151718741664504,
+        "entryPower": 2.0606874966658015,
+        "exitPower": 0.893447916110967,
         "exitRim": 1.25,
-        "tailDepth": 1.9650672583584567
+        "tailDepth": 1.9651718741664506
       }
     },
     {
-      "time": 2816.6,
-      "progress": 0.21887729353258806,
+      "time": 2853.1,
+      "progress": 0.21886708233076363,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.1020321828762877,
+      "velocity": 0.10219189312921126,
       "rendered": 106,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.22458835736400184,
-        "belly": 0.21178595815176177,
-        "deformation": 0.08193535495833651,
-        "entryArc": 0.7319353549583365,
-        "exitArc": 0.6991612129750019,
-        "entryPower": 1.9966448519000077,
-        "exitPower": 0.8827741419833346,
+        "rim": 0.2245868406570983,
+        "belly": 0.21176196592556162,
+        "deformation": 0.08207919828183474,
+        "entryArc": 0.7320791982818348,
+        "exitArc": 0.6992475189691009,
+        "entryPower": 1.9969900758764034,
+        "exitPower": 0.8828316793127339,
         "exitRim": 1.25,
-        "tailDepth": 1.9491612129750018
+        "tailDepth": 1.9492475189691008
       }
     },
     {
-      "time": 2833.3,
-      "progress": 0.22036822511959234,
+      "time": 2869.8,
+      "progress": 0.2203682251195923,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.07857033004574167,
+      "velocity": 0.07857033004574182,
       "rendered": 107,
       "pending": true,
       "reducedMotion": false,
@@ -643,10 +644,10 @@
       }
     },
     {
-      "time": 2850,
-      "progress": 0.2215206390471984,
+      "time": 2886.4,
+      "progress": 0.22152063904719838,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.06022199948632892,
+      "velocity": 0.06022199948632912,
       "rendered": 108,
       "pending": true,
       "reducedMotion": false,
@@ -663,270 +664,270 @@
       }
     },
     {
-      "time": 2866.7,
-      "progress": 0.22240273880256917,
+      "time": 2903.1,
+      "progress": 0.22239813204213021,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.046030370381388734,
+      "velocity": 0.046104857780290005,
       "rendered": 109,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.22501730143098528,
-        "belly": 0.22048045142667957,
-        "deformation": 0.029035840027556506,
-        "entryArc": 0.6790358400275566,
-        "exitArc": 0.6674215040165339,
-        "entryPower": 1.8696860160661357,
-        "exitPower": 0.8616143360110226,
+        "rim": 0.2250168776636843,
+        "belly": 0.2204686003707773,
+        "deformation": 0.02910897467460476,
+        "entryArc": 0.6791089746746047,
+        "exitArc": 0.6674653848047629,
+        "entryPower": 1.8698615392190514,
+        "exitPower": 0.8616435898698419,
         "exitRim": 1.25,
-        "tailDepth": 1.9174215040165339
+        "tailDepth": 1.917465384804763
       }
     },
     {
-      "time": 2883.3,
-      "progress": 0.22307614596166134,
+      "time": 2919.8,
+      "progress": 0.2230726336041717,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.035094935574242106,
+      "velocity": 0.03515222931709664,
       "rendered": 110,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.22507472360521064,
-        "belly": 0.22221790061950292,
-        "deformation": 0.0182836671085294,
-        "entryArc": 0.6682836671085294,
-        "exitArc": 0.6609702002651177,
-        "entryPower": 1.8438808010604706,
-        "exitPower": 0.8573134668434117,
+        "rim": 0.22507444829199613,
+        "belly": 0.2222088358075605,
+        "deformation": 0.01833991990038797,
+        "entryArc": 0.668339919900388,
+        "exitArc": 0.6610039519402328,
+        "entryPower": 1.8440158077609312,
+        "exitPower": 0.8573359679601552,
         "exitRim": 1.25,
-        "tailDepth": 1.9109702002651177
+        "tailDepth": 1.9110039519402329
       }
     },
     {
-      "time": 2900.1,
-      "progress": 0.22358633352247426,
+      "time": 2936.4,
+      "progress": 0.22358633352247423,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.02674057005716207,
+      "velocity": 0.026740570057162363,
       "rendered": 111,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.22511181089037027,
-        "belly": 0.2235272608875024,
-        "deformation": 0.010141120018354322,
-        "entryArc": 0.6601411200183543,
-        "exitArc": 0.6560846720110126,
-        "entryPower": 1.8243386880440504,
-        "exitPower": 0.8540564480073417,
+        "rim": 0.22511181089037025,
+        "belly": 0.22352726088750244,
+        "deformation": 0.010141120018353968,
+        "entryArc": 0.660141120018354,
+        "exitArc": 0.6560846720110124,
+        "entryPower": 1.8243386880440495,
+        "exitPower": 0.8540564480073416,
         "exitRim": 1.25,
         "tailDepth": 1.9060846720110125
       }
     },
     {
-      "time": 2916.8,
-      "progress": 0.22397874474742027,
+      "time": 2953.1,
+      "progress": 0.22397468482020189,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.020266037609476314,
+      "velocity": 0.020333270767918982,
       "rendered": 112,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.22513612138590133,
-        "belly": 0.2245083570400635,
-        "deformation": 0.004017691813362134,
-        "entryArc": 0.6540176918133621,
-        "exitArc": 0.6524106150880173,
-        "entryPower": 1.809642460352069,
-        "exitPower": 0.8516070767253449,
+        "rim": 0.22513589020736077,
+        "belly": 0.22449843365517935,
+        "deformation": 0.00407972193396109,
+        "entryArc": 0.6540797219339611,
+        "exitArc": 0.6524478331603767,
+        "entryPower": 1.8097913326415067,
+        "exitPower": 0.8516318887735844,
         "exitRim": 1.25,
-        "tailDepth": 1.9024106150880173
+        "tailDepth": 1.9024478331603767
       }
     },
     {
-      "time": 2933.4,
-      "progress": 0.22427433349078382,
+      "time": 2969.8,
+      "progress": 0.22427125730890735,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.015355285006947703,
+      "velocity": 0.015406561608560812,
       "rendered": 113,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22520884245291453,
-        "deformation": -0.00018551256196239763,
-        "entryArc": 0.6498144874380376,
-        "exitArc": 0.6498886924628225,
-        "entryPower": 1.8004452301487097,
-        "exitPower": 0.8500742050247849,
+        "belly": 0.22520183807566171,
+        "deformation": -0.00014068454754436743,
+        "entryArc": 0.6498593154524557,
+        "exitArc": 0.6499155892714734,
+        "entryPower": 1.8003376429141065,
+        "exitPower": 0.8500562738190177,
         "exitRim": 1.25,
-        "tailDepth": 1.8998886924628224
+        "tailDepth": 1.8999155892714734
       }
     },
     {
-      "time": 2950,
-      "progress": 0.2244969459162331,
+      "time": 2986.5,
+      "progress": 0.22449578156648803,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.01163373784239963,
+      "velocity": 0.01165326240348464,
       "rendered": 114,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22569067581306343,
-        "deformation": -0.0032692460669153434,
-        "entryArc": 0.6467307539330847,
-        "exitArc": 0.6480384523598508,
-        "entryPower": 1.807846190560597,
-        "exitPower": 0.8513076984267661,
+        "belly": 0.22568831472144896,
+        "deformation": -0.003254135080582721,
+        "entryArc": 0.6467458649194173,
+        "exitArc": 0.6480475189516504,
+        "entryPower": 1.8078099241933985,
+        "exitPower": 0.851301654032233,
         "exitRim": 1.25,
-        "tailDepth": 1.8980384523598508
+        "tailDepth": 1.8980475189516504
       }
     },
     {
-      "time": 2966.7,
-      "progress": 0.22466547617625038,
+      "time": 3005.2,
+      "progress": 0.22466547617625035,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.008800190901630553,
+      "velocity": 0.008800190901630792,
       "rendered": 115,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22600603480244444,
-        "deformation": -0.005287543598953804,
-        "entryArc": 0.6447124564010462,
-        "exitArc": 0.6468274738406278,
-        "entryPower": 1.8126901046374893,
-        "exitPower": 0.8521150174395815,
+        "belly": 0.22600603480244447,
+        "deformation": -0.005287543598953981,
+        "entryArc": 0.644712456401046,
+        "exitArc": 0.6468274738406277,
+        "entryPower": 1.8126901046374897,
+        "exitPower": 0.8521150174395816,
         "exitRim": 1.25,
         "tailDepth": 1.8968274738406277
       }
     },
     {
-      "time": 2983.5,
-      "progress": 0.22479353258477047,
+      "time": 3019.9,
+      "progress": 0.22480658172365253,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.006635782348000473,
+      "velocity": 0.0064145850081242985,
       "rendered": 116,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22619477842772712,
-        "deformation": -0.006495502800762942,
-        "entryArc": 0.6435044971992371,
-        "exitArc": 0.6461026983195423,
-        "entryPower": 1.815589206721831,
-        "exitPower": 0.8525982011203052,
+        "belly": 0.22621034169999735,
+        "deformation": -0.0065951077432924166,
+        "entryArc": 0.6434048922567076,
+        "exitArc": 0.6460429353540246,
+        "entryPower": 1.8158282585839018,
+        "exitPower": 0.8526380430973169,
         "exitRim": 1.25,
-        "tailDepth": 1.8961026983195421
+        "tailDepth": 1.8960429353540245
       }
     },
     {
-      "time": 3000.1,
-      "progress": 0.22489052865051382,
+      "time": 3036.6,
+      "progress": 0.22489002939262823,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.004988329900155447,
+      "velocity": 0.004996830185421853,
       "rendered": 117,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22628731906378904,
-        "deformation": -0.007087762871559278,
-        "entryArc": 0.6429122371284407,
-        "exitArc": 0.6457473422770644,
-        "entryPower": 1.8170106308917424,
-        "exitPower": 0.8528351051486237,
+        "belly": 0.22628700200977547,
+        "deformation": -0.007085733725872423,
+        "entryArc": 0.6429142662741276,
+        "exitArc": 0.6457485597644765,
+        "entryPower": 1.8170057609420938,
+        "exitPower": 0.8528342934903489,
         "exitRim": 1.25,
-        "tailDepth": 1.8957473422770645
+        "tailDepth": 1.8957485597644765
       }
     },
     {
-      "time": 3016.7,
-      "progress": 0.22496264792167914,
+      "time": 3053.2,
+      "progress": 0.2249626479216791,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.0037578674977544477,
+      "velocity": 0.0037578674977546194,
       "rendered": 118,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22630885582779525,
-        "deformation": -0.00722559816119901,
-        "entryArc": 0.642774401838801,
-        "exitArc": 0.6456646411032806,
-        "entryPower": 1.8173414355868778,
+        "belly": 0.22630885582779528,
+        "deformation": -0.007225598161199187,
+        "entryArc": 0.6427744018388009,
+        "exitArc": 0.6456646411032805,
+        "entryPower": 1.817341435586878,
         "exitPower": 0.8528902392644796,
         "exitRim": 1.25,
-        "tailDepth": 1.8956646411032807
+        "tailDepth": 1.8956646411032805
       }
     },
     {
-      "time": 3033.5,
-      "progress": 0.22501694681100992,
+      "time": 3069.9,
+      "progress": 0.2250169468110099,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.0028275876711739327,
+      "velocity": 0.0028275876711741413,
       "rendered": 119,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22628140779943964,
-        "deformation": -0.007049930779723113,
-        "entryArc": 0.6429500692202769,
-        "exitArc": 0.6457700415321661,
-        "entryPower": 1.8169198338713355,
-        "exitPower": 0.8528199723118892,
+        "belly": 0.22628140779943967,
+        "deformation": -0.0070499307797232905,
+        "entryArc": 0.6429500692202768,
+        "exitArc": 0.645770041532166,
+        "entryPower": 1.816919833871336,
+        "exitPower": 0.8528199723118893,
         "exitRim": 1.25,
-        "tailDepth": 1.895770041532166
+        "tailDepth": 1.8957700415321659
       }
     },
     {
-      "time": 3050.2,
-      "progress": 0.2250582063729942,
+      "time": 3086.6,
+      "progress": 0.22505799439544058,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.002117949566346885,
+      "velocity": 0.0021216025416283374,
       "rendered": 120,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22622010446208565,
-        "deformation": -0.006657589420657573,
-        "entryArc": 0.6433424105793425,
-        "exitArc": 0.6460054463476055,
-        "entryPower": 1.8159782146095782,
-        "exitPower": 0.852663035768263,
+        "belly": 0.22622054250027004,
+        "deformation": -0.006660392865037679,
+        "entryArc": 0.6433396071349623,
+        "exitArc": 0.6460037642809774,
+        "entryPower": 1.8159849428760906,
+        "exitPower": 0.8526641571460151,
         "exitRim": 1.25,
-        "tailDepth": 1.8960054463476055
+        "tailDepth": 1.8960037642809775
       }
     },
     {
-      "time": 3066.8,
-      "progress": 0.2250889367333691,
+      "time": 3103.3,
+      "progress": 0.22508877784824635,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.0015874777913377923,
+      "velocity": 0.0015902254456294665,
       "rendered": 121,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22613833003293216,
-        "deformation": -0.006134233074075191,
-        "entryArc": 0.6438657669259248,
-        "exitArc": 0.6463194601555549,
-        "entryPower": 1.8147221593777805,
-        "exitPower": 0.85245369322963,
+        "belly": 0.22613886135996863,
+        "deformation": -0.006137633567108659,
+        "entryArc": 0.6438623664328914,
+        "exitArc": 0.6463174198597348,
+        "entryPower": 1.8147303205610608,
+        "exitPower": 0.8524550534268435,
         "exitRim": 1.25,
-        "tailDepth": 1.8963194601555549
+        "tailDepth": 1.8963174198597348
       }
     },
     {
-      "time": 3084.7,
-      "progress": 0.22511184039881518,
+      "time": 3120,
+      "progress": 0.22511184039881516,
       "targetProgress": 0.2251798561151079,
-      "velocity": 0.0011907703916437865,
+      "velocity": 0.001190770391644053,
       "rendered": 122,
       "pending": true,
       "reducedMotion": false,
@@ -943,7 +944,7 @@
       }
     },
     {
-      "time": 3100.2,
+      "time": 3136.7,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -952,18 +953,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22594153455133625,
-        "deformation": -0.00487474199186142,
-        "entryArc": 0.6451252580081386,
-        "exitArc": 0.6470751548048832,
-        "entryPower": 1.8116993807804675,
-        "exitPower": 0.8519498967967446,
+        "belly": 0.22594854893656932,
+        "deformation": -0.004919634057353051,
+        "entryArc": 0.645080365942647,
+        "exitArc": 0.6470482195655882,
+        "entryPower": 1.8118071217376475,
+        "exitPower": 0.8519678536229413,
         "exitRim": 1.25,
-        "tailDepth": 1.8970751548048832
+        "tailDepth": 1.8970482195655882
       }
     },
     {
-      "time": 3116.9,
+      "time": 3153.3,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -983,7 +984,7 @@
       }
     },
     {
-      "time": 3133.6,
+      "time": 3170,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -992,18 +993,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22575950089656627,
-        "deformation": -0.0037097266013335073,
-        "entryArc": 0.6462902733986665,
-        "exitArc": 0.6477741640392,
-        "entryPower": 1.8089033438432005,
-        "exitPower": 0.8514838906405334,
+        "belly": 0.2257600371507918,
+        "deformation": -0.0037131586283768673,
+        "entryArc": 0.6462868413716232,
+        "exitArc": 0.6477721048229739,
+        "entryPower": 1.8089115807081044,
+        "exitPower": 0.8514852634513507,
         "exitRim": 1.25,
-        "tailDepth": 1.8977741640392
+        "tailDepth": 1.8977721048229739
       }
     },
     {
-      "time": 3150.2,
+      "time": 3186.7,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1012,18 +1013,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22567344738802567,
-        "deformation": -0.0031589841466736603,
-        "entryArc": 0.6468410158533263,
-        "exitArc": 0.6481046095119958,
-        "entryPower": 1.8075815619520168,
-        "exitPower": 0.8512635936586694,
+        "belly": 0.22567394069164237,
+        "deformation": -0.003162141289820575,
+        "entryArc": 0.6468378587101794,
+        "exitArc": 0.6481027152261076,
+        "entryPower": 1.8075891390955694,
+        "exitPower": 0.8512648565159282,
         "exitRim": 1.25,
-        "tailDepth": 1.8981046095119958
+        "tailDepth": 1.8981027152261076
       }
     },
     {
-      "time": 3166.9,
+      "time": 3203.4,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1043,7 +1044,7 @@
       }
     },
     {
-      "time": 3183.6,
+      "time": 3220.1,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1063,7 +1064,7 @@
       }
     },
     {
-      "time": 3200.2,
+      "time": 3236.7,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1083,7 +1084,7 @@
       }
     },
     {
-      "time": 3217,
+      "time": 3253.3,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1103,7 +1104,7 @@
       }
     },
     {
-      "time": 3233.7,
+      "time": 3270.1,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1112,18 +1113,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22536440600632085,
-        "deformation": -0.0011811193037628343,
-        "entryArc": 0.6488188806962372,
-        "exitArc": 0.6492913284177423,
-        "entryPower": 1.8028346863290308,
-        "exitPower": 0.8504724477215051,
+        "belly": 0.22536491160327501,
+        "deformation": -0.0011843551242694873,
+        "entryArc": 0.6488156448757305,
+        "exitArc": 0.6492893869254384,
+        "entryPower": 1.802842452298247,
+        "exitPower": 0.8504737420497078,
         "exitRim": 1.25,
-        "tailDepth": 1.8992913284177422
+        "tailDepth": 1.8992893869254384
       }
     },
     {
-      "time": 3250.3,
+      "time": 3286.8,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1132,18 +1133,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22532565364384508,
-        "deformation": -0.0009331041839178767,
-        "entryArc": 0.6490668958160821,
-        "exitArc": 0.6494401374896493,
-        "entryPower": 1.802239450041403,
-        "exitPower": 0.8503732416735671,
+        "belly": 0.22532586601764998,
+        "deformation": -0.0009344633762692567,
+        "entryArc": 0.6490655366237308,
+        "exitArc": 0.6494393219742385,
+        "entryPower": 1.8022427121030462,
+        "exitPower": 0.8503737853505077,
         "exitRim": 1.25,
-        "tailDepth": 1.8994401374896492
+        "tailDepth": 1.8994393219742385
       }
     },
     {
-      "time": 3267.1,
+      "time": 3303.4,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1163,7 +1164,7 @@
       }
     },
     {
-      "time": 3283.7,
+      "time": 3320.1,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1172,18 +1173,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22526652960534643,
-        "deformation": -0.000554710337526565,
-        "entryArc": 0.6494452896624735,
-        "exitArc": 0.6496671737974841,
-        "entryPower": 1.8013313048100639,
-        "exitPower": 0.8502218841350107,
+        "belly": 0.22526681931606504,
+        "deformation": -0.0005565644861256658,
+        "entryArc": 0.6494434355138744,
+        "exitArc": 0.6496660613083246,
+        "entryPower": 1.8013357547667017,
+        "exitPower": 0.8502226257944503,
         "exitRim": 1.25,
-        "tailDepth": 1.899667173797484
+        "tailDepth": 1.8996660613083245
       }
     },
     {
-      "time": 3300.4,
+      "time": 3336.9,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1192,18 +1193,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 0.2251798561151079,
-        "belly": 0.22524483016735403,
-        "deformation": -0.0004158339343751649,
-        "entryArc": 0.6495841660656249,
-        "exitArc": 0.6497504996393749,
-        "entryPower": 1.8009980014425004,
-        "exitPower": 0.85016633357375,
+        "belly": 0.2252449476801031,
+        "deformation": -0.0004165860159693225,
+        "entryArc": 0.6495834139840307,
+        "exitArc": 0.6497500483904184,
+        "entryPower": 1.8009998064383264,
+        "exitPower": 0.8501666344063877,
         "exitRim": 1.25,
-        "tailDepth": 1.8997504996393748
+        "tailDepth": 1.8997500483904184
       }
     },
     {
-      "time": 3317,
+      "time": 3353.5,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1223,7 +1224,7 @@
       }
     },
     {
-      "time": 3333.6,
+      "time": 3370.2,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1243,7 +1244,7 @@
       }
     },
     {
-      "time": 3350.4,
+      "time": 3386.8,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1263,7 +1264,7 @@
       }
     },
     {
-      "time": 3367.1,
+      "time": 3403.5,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1283,7 +1284,7 @@
       }
     },
     {
-      "time": 3383.8,
+      "time": 3420.2,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1303,7 +1304,7 @@
       }
     },
     {
-      "time": 3400.6,
+      "time": 3436.9,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1323,7 +1324,7 @@
       }
     },
     {
-      "time": 3417.1,
+      "time": 3453.6,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1343,7 +1344,27 @@
       }
     },
     {
-      "time": 3433.8,
+      "time": 3470.3,
+      "progress": 0.2251798561151079,
+      "targetProgress": 0.2251798561151079,
+      "velocity": 0,
+      "rendered": 136,
+      "pending": false,
+      "reducedMotion": false,
+      "shape": {
+        "rim": 0.2251798561151079,
+        "belly": 0.2251798561151079,
+        "deformation": 0,
+        "entryArc": 0.65,
+        "exitArc": 0.65,
+        "entryPower": 1.8,
+        "exitPower": 0.85,
+        "exitRim": 1.25,
+        "tailDepth": 1.9
+      }
+    },
+    {
+      "time": 3486.9,
       "progress": 0.2251798561151079,
       "targetProgress": 0.2251798561151079,
       "velocity": 0,
@@ -1363,7 +1384,7 @@
       }
     },
     {
-      "time": 3450.5,
+      "time": 3503.6,
       "progress": 0.25722196525523067,
       "targetProgress": 1,
       "velocity": 3.446750705087569,
@@ -1383,7 +1404,7 @@
       }
     },
     {
-      "time": 3467.2,
+      "time": 3520.3,
       "progress": 0.32984340280625113,
       "targetProgress": 1,
       "velocity": 5.010297578280323,
@@ -1403,130 +1424,130 @@
       }
     },
     {
-      "time": 3483.8,
-      "progress": 0.4184099257678666,
+      "time": 3537,
+      "progress": 0.41840992576786906,
       "targetProgress": 1,
-      "velocity": 5.4586965266366825,
+      "velocity": 5.458696526636684,
       "rendered": 139,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.5519193659079334,
-        "belly": 0.33509389306915394,
+        "rim": 0.5519193659079369,
+        "belly": 0.3350938930691556,
         "deformation": 0.7,
         "entryArc": 1.35,
-        "exitArc": 1.043055450241869,
+        "exitArc": 1.0430554502418685,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 1.1485109846340342,
-        "tailDepth": 2.191566434875903
+        "exitRim": 1.1485109846340327,
+        "tailDepth": 2.1915664348759014
       }
     },
     {
-      "time": 3500.6,
-      "progress": 0.5082091811996172,
+      "time": 3553.6,
+      "progress": 0.5087378459430525,
       "targetProgress": 1,
-      "velocity": 5.287750876939074,
+      "velocity": 5.285542166050705,
       "rendered": 140,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.6675778574113752,
-        "belly": 0.3978853363586623,
+        "rim": 0.6682054660014352,
+        "belly": 0.3982781268629204,
         "deformation": 0.7,
         "entryArc": 1.35,
-        "exitArc": 1.0253869329849448,
+        "exitArc": 1.0252713530815045,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 1.0846927495656753,
-        "tailDepth": 2.1100796825506203
+        "exitRim": 1.0842806578031565,
+        "tailDepth": 2.109552010884661
       }
     },
     {
-      "time": 3517.2,
-      "progress": 0.5932173051680056,
+      "time": 3570.3,
+      "progress": 0.5927373635232998,
       "targetProgress": 1,
-      "velocity": 4.797693411274256,
+      "velocity": 4.801138745505844,
       "rendered": 141,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.7609574305445262,
-        "belly": 0.4648985588842487,
+        "rim": 0.7604719277165578,
+        "belly": 0.4644971040808924,
         "deformation": 0.7,
         "entryArc": 1.35,
-        "exitArc": 1.0047057961189396,
+        "exitArc": 1.004835682619922,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 1.011949368613352,
-        "tailDepth": 2.016655164732292
+        "exitRim": 1.0124002802290708,
+        "tailDepth": 2.017235962848993
       }
     },
     {
-      "time": 3533.9,
-      "progress": 0.6678569011875826,
+      "time": 3587.1,
+      "progress": 0.6678569011875846,
       "targetProgress": 1,
-      "velocity": 4.184377203112994,
+      "velocity": 4.184377203112977,
       "rendered": 142,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.8308553226784394,
-        "belly": 0.5309777977640876,
+        "rim": 0.8308553226784411,
+        "belly": 0.5309777977640895,
         "deformation": 0.7,
         "entryArc": 1.35,
-        "exitArc": 0.9822439929114415,
+        "exitArc": 0.982243992911441,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 0.9350149603059592,
-        "tailDepth": 1.9172589532174007
+        "exitRim": 0.9350149603059568,
+        "tailDepth": 1.9172589532173978
       }
     },
     {
-      "time": 3550.5,
-      "progress": 0.7323801278523461,
+      "time": 3603.7,
+      "progress": 0.7327344673674818,
       "targetProgress": 1,
-      "velocity": 3.545274372678266,
+      "velocity": 3.54151616161173,
       "rendered": 143,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.8823889994017555,
-        "belly": 0.5948434491782018,
+        "rim": 0.8826492624437167,
+        "belly": 0.595214369625662,
         "deformation": 0.7,
         "entryArc": 1.35,
-        "exitArc": 0.9582353210009642,
+        "exitArc": 0.9580883802054789,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 0.8549355346748733,
-        "tailDepth": 1.8131708556758375
+        "exitRim": 0.8544519178627143,
+        "tailDepth": 1.8125402980681933
       }
     },
     {
-      "time": 3567.3,
-      "progress": 0.7861815089639745,
+      "time": 3620.4,
+      "progress": 0.7864759150899824,
       "targetProgress": 1,
-      "velocity": 2.9457795149698853,
+      "velocity": 2.942343397930567,
       "rendered": 144,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.9190303915201339,
-        "belly": 0.654130210102472,
+        "rim": 0.9192148296658854,
+        "belly": 0.6544724826130828,
         "deformation": 0.7,
         "entryArc": 1.35,
-        "exitArc": 0.9334787679934924,
+        "exitArc": 0.933327833562164,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 0.7745249044441367,
-        "tailDepth": 1.708003672437629
+        "exitRim": 0.7740411416197721,
+        "tailDepth": 1.707368975181936
       }
     },
     {
-      "time": 3583.9,
-      "progress": 0.8310156374206163,
+      "time": 3637,
+      "progress": 0.8310156374206165,
       "targetProgress": 1,
-      "velocity": 2.4037187907175994,
+      "velocity": 2.4037187907175985,
       "rendered": 145,
       "pending": true,
       "reducedMotion": false,
@@ -1535,18 +1556,18 @@
         "belly": 0.7089023492958092,
         "deformation": 0.7,
         "entryArc": 1.35,
-        "exitArc": 0.9079493324703788,
+        "exitArc": 0.9079493324703789,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 0.693783671218642,
-        "tailDepth": 1.601733003689021
+        "exitRim": 0.6937836712186418,
+        "tailDepth": 1.6017330036890207
       }
     },
     {
-      "time": 3600.6,
-      "progress": 0.8669815864301476,
+      "time": 3653.7,
+      "progress": 0.8669815864301477,
       "targetProgress": 1,
-      "velocity": 1.9419647319800606,
+      "velocity": 1.94196473198006,
       "rendered": 146,
       "pending": true,
       "reducedMotion": false,
@@ -1558,15 +1579,15 @@
         "exitArc": 0.8826026936838427,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 0.6157284155261016,
-        "tailDepth": 1.4983311092099443
+        "exitRim": 0.6157284155261014,
+        "tailDepth": 1.498331109209944
       }
     },
     {
-      "time": 3617.3,
-      "progress": 0.8960498411413537,
+      "time": 3670.4,
+      "progress": 0.8960498411413538,
       "targetProgress": 1,
-      "velocity": 1.551239430268075,
+      "velocity": 1.5512394302680739,
       "rendered": 147,
       "pending": true,
       "reducedMotion": false,
@@ -1575,18 +1596,18 @@
         "belly": 0.8004059260523245,
         "deformation": 0.7,
         "entryArc": 1.35,
-        "exitArc": 0.8572656139339895,
+        "exitArc": 0.8572656139339896,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 0.539748524381068,
-        "tailDepth": 1.3970141383150576
+        "exitRim": 0.5397485243810676,
+        "tailDepth": 1.3970141383150572
       }
     },
     {
-      "time": 3633.9,
-      "progress": 0.9191738772834851,
+      "time": 3687,
+      "progress": 0.9191738772834852,
       "targetProgress": 1,
-      "velocity": 1.2288616651676736,
+      "velocity": 1.2288616651676725,
       "rendered": 148,
       "pending": true,
       "reducedMotion": false,
@@ -1595,18 +1616,18 @@
         "belly": 0.837786178418527,
         "deformation": 0.7,
         "entryArc": 1.35,
-        "exitArc": 0.8323190527541876,
+        "exitArc": 0.8323190527541877,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 0.46690740384682916,
-        "tailDepth": 1.2992264566010168
+        "exitRim": 0.46690740384682883,
+        "tailDepth": 1.2992264566010165
       }
     },
     {
-      "time": 3650.6,
+      "time": 3703.8,
       "progress": 0.9373324150411658,
       "targetProgress": 1,
-      "velocity": 0.968112240093447,
+      "velocity": 0.968112240093446,
       "rendered": 149,
       "pending": true,
       "reducedMotion": false,
@@ -1618,75 +1639,75 @@
         "exitArc": 0.808087423674285,
         "entryPower": 3.48,
         "exitPower": 1.13,
-        "exitRim": 0.3980096150921627,
-        "tailDepth": 1.2060970387664476
+        "exitRim": 0.39800961509216237,
+        "tailDepth": 1.2060970387664474
       }
     },
     {
-      "time": 3667.3,
-      "progress": 0.9516723027379836,
+      "time": 3720.4,
+      "progress": 0.9517479554509762,
       "targetProgress": 1,
-      "velocity": 0.7570902775042995,
+      "velocity": 0.7559642385579969,
       "rendered": 150,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.9927335822077792,
-        "belly": 0.8968430685628171,
-        "deformation": 0.6136992873277571,
-        "entryArc": 1.263699287327757,
-        "exitArc": 0.7326376858417293,
-        "entryPower": 3.2728782895866173,
-        "exitPower": 1.0954797149311029,
-        "exitRim": 0.33247587749234275,
-        "tailDepth": 1.065113563334072
+        "rim": 0.9927517421032984,
+        "belly": 0.8969919681753287,
+        "deformation": 0.6128625531390064,
+        "entryArc": 1.2628625531390063,
+        "exitArc": 0.7319962806419926,
+        "entryPower": 3.270870127533615,
+        "exitPower": 1.0951450212556026,
+        "exitRim": 0.3320951966109881,
+        "tailDepth": 1.0640914772529806
       }
     },
     {
-      "time": 3684,
+      "time": 3737.1,
       "progress": 0.962858262830164,
       "targetProgress": 1,
-      "velocity": 0.5890359518576432,
+      "velocity": 0.589035951857643,
       "rendered": 151,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.9952243364155071,
+        "rim": 0.995224336415507,
         "belly": 0.9195884931022266,
-        "deformation": 0.48406939720499553,
-        "entryArc": 1.1340693972049956,
-        "exitArc": 0.632006544118495,
-        "entryPower": 2.961766553291989,
-        "exitPower": 1.0436277588819982,
-        "exitRim": 0.27086643926815535,
-        "tailDepth": 0.9028729833866503
+        "deformation": 0.4840693972049948,
+        "entryArc": 1.134069397204995,
+        "exitArc": 0.6320065441184946,
+        "entryPower": 2.9617665532919872,
+        "exitPower": 1.043627758881998,
+        "exitRim": 0.2708664392681551,
+        "tailDepth": 0.9028729833866497
       }
     },
     {
-      "time": 3700.6,
+      "time": 3753.7,
       "progress": 0.9715422033767588,
       "targetProgress": 1,
-      "velocity": 0.4562430549474982,
+      "velocity": 0.4562430549474981,
       "rendered": 152,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.996872100308464,
+        "rim": 0.9968721003084638,
         "belly": 0.9383994682551527,
-        "deformation": 0.3742248451411918,
-        "entryArc": 1.024224845141192,
-        "exitArc": 0.5441399356334488,
-        "entryPower": 2.6981396283388603,
-        "exitPower": 0.9996899380564768,
-        "exitRim": 0.21322297166672666,
-        "tailDepth": 0.7573629073001754
+        "deformation": 0.37422484514119103,
+        "entryArc": 1.024224845141191,
+        "exitArc": 0.5441399356334483,
+        "entryPower": 2.6981396283388586,
+        "exitPower": 0.9996899380564764,
+        "exitRim": 0.21322297166672644,
+        "tailDepth": 0.7573629073001747
       }
     },
     {
-      "time": 3717.4,
+      "time": 3770.5,
       "progress": 0.978220305664263,
       "targetProgress": 1,
-      "velocity": 0.3525542096080454,
+      "velocity": 0.35255420960804534,
       "rendered": 153,
       "pending": true,
       "reducedMotion": false,
@@ -1698,15 +1719,15 @@
         "exitArc": 0.4686909979283148,
         "entryPower": 2.4799053635661927,
         "exitPower": 0.9633175605943655,
-        "exitRim": 0.15982559433226373,
-        "tailDepth": 0.6285165922605785
+        "exitRim": 0.1598255943322635,
+        "tailDepth": 0.6285165922605783
       }
     },
     {
-      "time": 3734.1,
+      "time": 3787.2,
       "progress": 0.983426264577371,
       "targetProgress": 1,
-      "velocity": 0.2706376461014607,
+      "velocity": 0.2706376461014606,
       "rendered": 154,
       "pending": true,
       "reducedMotion": false,
@@ -1718,15 +1739,15 @@
         "exitArc": 0.4033408108535472,
         "entryPower": 2.299130057361814,
         "exitPower": 0.9331883428936356,
-        "exitRim": 0.10965994431128168,
-        "tailDepth": 0.5130007551648289
+        "exitRim": 0.10965994431128145,
+        "tailDepth": 0.5130007551648287
       }
     },
     {
-      "time": 3750.8,
+      "time": 3803.8,
       "progress": 0.9873957833588258,
       "targetProgress": 1,
-      "velocity": 0.20743605857465455,
+      "velocity": 0.20743605857465452,
       "rendered": 155,
       "pending": true,
       "reducedMotion": false,
@@ -1738,35 +1759,35 @@
         "exitArc": 0.3481630990598765,
         "entryPower": 2.154565861727336,
         "exitPower": 0.9090943102878892,
-        "exitRim": 0.06353152941622309,
-        "tailDepth": 0.4116946284760996
+        "exitRim": 0.06353152941622286,
+        "tailDepth": 0.4116946284760994
       }
     },
     {
-      "time": 3767.4,
-      "progress": 0.9904341945192546,
+      "time": 3820.5,
+      "progress": 0.9904183264452513,
       "targetProgress": 1,
-      "velocity": 0.15855248627169574,
+      "velocity": 0.1588090605616957,
       "rendered": 156,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.9994401577312645,
-        "belly": 0.9838049595208073,
-        "deformation": 0.10006526854692624,
-        "entryArc": 0.7500652685469262,
-        "exitArc": 0.3015243192000883,
-        "entryPower": 2.040156644512623,
-        "exitPower": 0.8900261074187705,
-        "exitRim": 0.020976796414808707,
-        "tailDepth": 0.322501115614897
+        "rim": 0.9994386982518194,
+        "belly": 0.983764131496156,
+        "deformation": 0.10031722723624555,
+        "entryArc": 0.7503172272362456,
+        "exitArc": 0.30178053066564176,
+        "entryPower": 2.0407613453669895,
+        "exitPower": 0.8901268908944981,
+        "exitRim": 0.021221314898959287,
+        "tailDepth": 0.32300184556460104
       }
     },
     {
-      "time": 3784,
-      "progress": 0.9927416587582499,
+      "time": 3837.2,
+      "progress": 0.9927416587582498,
       "targetProgress": 1,
-      "velocity": 0.12108239860007577,
+      "velocity": 0.12108239860007593,
       "rendered": 157,
       "pending": true,
       "reducedMotion": false,
@@ -1775,118 +1796,118 @@
         "belly": 0.9897595125182286,
         "deformation": 0.06321575606785217,
         "entryArc": 0.7132157560678521,
-        "exitArc": 0.26246998028634105,
+        "exitArc": 0.2624699802863411,
         "entryPower": 1.9517178145628453,
         "exitPower": 0.8752863024271409,
-        "exitRim": -0.01795284411087289,
-        "tailDepth": 0.24451713617546816
+        "exitRim": -0.017952844110873,
+        "tailDepth": 0.2445171361754681
       }
     },
     {
-      "time": 3800.7,
-      "progress": 0.9945018868857582,
+      "time": 3853.8,
+      "progress": 0.9945111052840127,
       "targetProgress": 1,
-      "velocity": 0.09225978374454846,
+      "velocity": 0.09210822173527684,
       "rendered": 158,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.9997650362401009,
-        "belly": 0.9942784385475334,
-        "deformation": 0.03511422523243226,
-        "entryArc": 0.6851142252324323,
-        "exitArc": 0.22962940119161077,
-        "entryPower": 1.8842741405578374,
-        "exitPower": 0.8640456900929728,
-        "exitRim": -0.05370507438114369,
-        "tailDepth": 0.17592432681046707
+        "rim": 0.9997656524589901,
+        "belly": 0.9943018760251484,
+        "deformation": 0.03496816917658663,
+        "entryArc": 0.6849681691765866,
+        "exitArc": 0.22944838564510545,
+        "entryPower": 1.883923606023808,
+        "exitPower": 0.8639872676706346,
+        "exitRim": -0.05391120200997285,
+        "tailDepth": 0.1755371836351326
       }
     },
     {
-      "time": 3817.4,
+      "time": 3870.5,
       "progress": 0.9958487855444499,
       "targetProgress": 1,
-      "velocity": 0.07003814120517743,
+      "velocity": 0.07003814120517754,
       "rendered": 159,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 0.999848582079206,
-        "belly": 0.9976480202415327,
-        "deformation": 0.014083595761109536,
-        "entryArc": 0.6640835957611095,
-        "exitArc": 0.20188591986929,
-        "entryPower": 1.833800629826663,
-        "exitPower": 0.8556334383044438,
-        "exitRim": -0.08665749103244891,
-        "tailDepth": 0.11522842883684109
+        "belly": 0.9976480202415328,
+        "deformation": 0.014083595761108826,
+        "entryArc": 0.6640835957611089,
+        "exitArc": 0.20188591986928922,
+        "entryPower": 1.8338006298266611,
+        "exitPower": 0.8556334383044435,
+        "exitRim": -0.08665749103244985,
+        "tailDepth": 0.11522842883683937
       }
     },
     {
-      "time": 3834.1,
+      "time": 3887.3,
       "progress": 0.9968703318663317,
       "targetProgress": 1,
-      "velocity": 0.05306800388037138,
+      "velocity": 0.05306800388037185,
       "rendered": 160,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.999902577096492,
+        "rim": 0.9999025770964919,
         "belly": 1.0000717348828512,
-        "deformation": -0.0010826098326987223,
-        "entryArc": 0.6489173901673013,
-        "exitArc": 0.1785864534175784,
-        "entryPower": 1.802598263598477,
-        "exitPower": 0.8504330439330795,
-        "exitRim": -0.11677971456949399,
-        "tailDepth": 0.06180673884808441
+        "deformation": -0.0010826098326994326,
+        "entryArc": 0.6489173901673005,
+        "exitArc": 0.178586453417578,
+        "entryPower": 1.8025982635984787,
+        "exitPower": 0.8504330439330797,
+        "exitRim": -0.11677971456949404,
+        "tailDepth": 0.061806738848083964
       }
     },
     {
-      "time": 3850.7,
-      "progress": 0.9976437068946222,
+      "time": 3903.9,
+      "progress": 0.9976477175021606,
       "targetProgress": 1,
-      "velocity": 0.04013971088768713,
+      "velocity": 0.04007245828973106,
       "rendered": 161,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.9999374100729138,
-        "belly": 1.0017481355202345,
-        "deformation": -0.011588642862852085,
-        "entryArc": 0.6384113571371479,
-        "exitArc": 0.15897606059530986,
-        "entryPower": 1.827812742870845,
-        "exitPower": 0.8546354571451408,
-        "exitRim": -0.14426477952483568,
-        "tailDepth": 0.014711281070474175
+        "rim": 0.999937575945291,
+        "belly": 1.0017562723707905,
+        "deformation": -0.011639657123196655,
+        "entryArc": 0.6383603428768033,
+        "exitArc": 0.1588683903870908,
+        "entryPower": 1.827935177095672,
+        "exitPower": 0.8546558628492786,
+        "exitRim": -0.14442180103493119,
+        "tailDepth": 0.014446589352159617
       }
     },
     {
-      "time": 3867.5,
-      "progress": 0.9982251867126481,
+      "time": 3920.6,
+      "progress": 0.9982282204969014,
       "targetProgress": 1,
-      "velocity": 0.03036342511688755,
+      "velocity": 0.03031227405159748,
       "rendered": 162,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.9999597366605837,
-        "belly": 1.0028380416759441,
-        "deformation": -0.01842115209830695,
-        "entryArc": 0.631578847901693,
-        "exitArc": 0.1424995067079052,
-        "entryPower": 1.8442107650359367,
-        "exitPower": 0.8573684608393227,
-        "exitRim": -0.16915863718350807,
-        "tailDepth": -0.026659130475602866
+        "rim": 0.9999598436792618,
+        "belly": 1.0028431527505197,
+        "deformation": -0.01845317805605049,
+        "entryArc": 0.6315468219439495,
+        "exitArc": 0.1424082249491773,
+        "entryPower": 1.8442876273345212,
+        "exitPower": 0.8573812712224201,
+        "exitRim": -0.16930163767358328,
+        "tailDepth": -0.026893412724405985
       }
     },
     {
-      "time": 3884.1,
+      "time": 3937.3,
       "progress": 0.9986693109048604,
       "targetProgress": 1,
-      "velocity": 0.022856950655518633,
+      "velocity": 0.02285695065551819,
       "rendered": 163,
       "pending": true,
       "reducedMotion": false,
@@ -1895,38 +1916,38 @@
         "belly": 1.003493816380233,
         "deformation": -0.02236042483349081,
         "entryArc": 0.6276395751665093,
-        "exitArc": 0.12843511101002375,
+        "exitArc": 0.1284351110100238,
         "entryPower": 1.8536650196003779,
         "exitPower": 0.8589441699333963,
-        "exitRim": -0.19207316828481327,
-        "tailDepth": -0.06363805727478952
+        "exitRim": -0.19207316828481338,
+        "tailDepth": -0.06363805727478958
       }
     },
     {
-      "time": 3900.9,
-      "progress": 0.9989999714208875,
+      "time": 3954,
+      "progress": 0.9990016940439461,
       "targetProgress": 1,
-      "velocity": 0.017240898868002244,
+      "velocity": 0.017211570494870293,
       "rendered": 164,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0038108279112452,
-        "deformation": -0.024389298631969328,
-        "entryArc": 0.6256107013680307,
-        "exitArc": 0.11643352999751636,
-        "entryPower": 1.8585343167167265,
-        "exitPower": 0.8597557194527877,
-        "exitRim": -0.2126367923776023,
-        "tailDepth": -0.09620326238008595
+        "belly": 1.0038119311013332,
+        "deformation": -0.02439635904853219,
+        "entryArc": 0.6256036409514678,
+        "exitArc": 0.11636659132461244,
+        "entryPower": 1.8585512617164772,
+        "exitPower": 0.8597585436194128,
+        "exitRim": -0.21275474888862683,
+        "tailDepth": -0.09638815756401439
       }
     },
     {
-      "time": 3917.5,
+      "time": 3970.7,
       "progress": 0.9992518283420526,
       "targetProgress": 1,
-      "velocity": 0.012943959373374262,
+      "velocity": 0.01294395937337408,
       "rendered": 165,
       "pending": true,
       "reducedMotion": false,
@@ -1935,38 +1956,38 @@
         "belly": 1.003887580745043,
         "deformation": -0.024880516768274675,
         "entryArc": 0.6251194832317254,
-        "exitArc": 0.10597180167233496,
+        "exitArc": 0.10597180167233501,
         "entryPower": 1.8597132402438592,
         "exitPower": 0.8599522067073099,
-        "exitRim": -0.23151327760890789,
+        "exitRim": -0.23151327760890797,
         "tailDepth": -0.12554147593657294
       }
     },
     {
-      "time": 3934.2,
-      "progress": 0.9994388606018698,
+      "time": 3987.3,
+      "progress": 0.9994398337272339,
       "targetProgress": 1,
-      "velocity": 0.009739609468255816,
+      "velocity": 0.009722902529042633,
       "rendered": 166,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0037933413688576,
-        "deformation": -0.024277384760688393,
-        "entryArc": 0.6257226152393116,
-        "exitArc": 0.09698709934718941,
-        "entryPower": 1.858265723425652,
-        "exitPower": 0.8597109539042753,
-        "exitRim": -0.24840975570507998,
-        "tailDepth": -0.15142265635789057
+        "belly": 1.003792380721752,
+        "deformation": -0.024271236619212287,
+        "entryArc": 0.6257287633807878,
+        "exitArc": 0.09693651194977539,
+        "entryPower": 1.8582509678861094,
+        "exitPower": 0.8597084946476848,
+        "exitRim": -0.24850655658018955,
+        "tailDepth": -0.15157004463041418
       }
     },
     {
-      "time": 3950.9,
+      "time": 4004.7,
       "progress": 0.9995802487386682,
       "targetProgress": 1,
-      "velocity": 0.007307844352966119,
+      "velocity": 0.007307844352966061,
       "rendered": 167,
       "pending": true,
       "reducedMotion": false,
@@ -1975,135 +1996,135 @@
         "belly": 1.0035839400021456,
         "deformation": -0.022937216013731644,
         "entryArc": 0.6270627839862684,
-        "exitArc": 0.08905102193128316,
+        "exitArc": 0.08905102193128298,
         "entryPower": 1.855049318432956,
         "exitPower": 0.8591748864054927,
-        "exitRim": -0.26379541980850796,
-        "tailDepth": -0.1747443978772248
+        "exitRim": -0.2637954198085084,
+        "tailDepth": -0.17474439787722543
       }
     },
     {
-      "time": 3967.6,
-      "progress": 0.9996862820932425,
+      "time": 4020.6,
+      "progress": 0.9996900932404237,
       "targetProgress": 1,
-      "velocity": 0.005477517466116114,
+      "velocity": 0.0054116059097478126,
       "rendered": 168,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0033027886673085,
-        "deformation": -0.021137847470774317,
-        "entryArc": 0.6288621525292257,
-        "exitArc": 0.08201700911640147,
-        "entryPower": 1.8507308339298585,
-        "exitPower": 0.8584551389883097,
-        "exitRim": -0.27770224998616894,
-        "tailDepth": -0.19568524086976746
+        "belly": 1.0032899564727813,
+        "deformation": -0.0210557214258003,
+        "entryArc": 0.6289442785741998,
+        "exitArc": 0.0817393157055816,
+        "entryPower": 1.8505337314219208,
+        "exitPower": 0.8584222885703201,
+        "exitRim": -0.278254835459802,
+        "tailDepth": -0.1965155197542204
       }
     },
     {
-      "time": 3984.3,
-      "progress": 0.9997657208288145,
+      "time": 4037.3,
+      "progress": 0.9997653103131579,
       "targetProgress": 1,
-      "velocity": 0.0041015963906707534,
+      "velocity": 0.00410871878031997,
       "rendered": 169,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0029826048607657,
-        "deformation": -0.019088671108900713,
-        "entryArc": 0.6309113288910994,
-        "exitArc": 0.075722124943215,
-        "entryPower": 1.8458128106613618,
-        "exitPower": 0.8576354684435603,
-        "exitRim": -0.2902596804337731,
-        "tailDepth": -0.21453755549055809
+        "belly": 1.0029845868004033,
+        "deformation": -0.019101355522580833,
+        "entryArc": 0.6308986444774192,
+        "exitArc": 0.07575788904092376,
+        "entryPower": 1.845843253254194,
+        "exitPower": 0.8576405422090323,
+        "exitRim": -0.2901882599323632,
+        "tailDepth": -0.21443037089143943
       }
     },
     {
-      "time": 4001,
-      "progress": 0.9998251786709302,
+      "time": 4054,
+      "progress": 0.9998248715565621,
       "targetProgress": 1,
-      "velocity": 0.003068472037756806,
+      "velocity": 0.0030738168599763293,
       "rendered": 170,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0026475369663594,
-        "deformation": -0.016944236584700435,
-        "entryArc": 0.6330557634152996,
-        "exitArc": 0.07003747181477651,
-        "entryPower": 1.8406661678032812,
-        "exitPower": 0.8567776946338802,
-        "exitRim": -0.30158787776585383,
-        "tailDepth": -0.23155040595107731
+        "belly": 1.0026495504930584,
+        "deformation": -0.016957123155573583,
+        "entryArc": 0.6330428768444264,
+        "exitArc": 0.07006990794271711,
+        "entryPower": 1.8406970955733766,
+        "exitPower": 0.8567828492622294,
+        "exitRim": -0.30152347823267983,
+        "tailDepth": -0.23145357028996272
       }
     },
     {
-      "time": 4017.6,
-      "progress": 0.999869641522168,
+      "time": 4070.7,
+      "progress": 0.9998694119634512,
       "targetProgress": 1,
-      "velocity": 0.0022935844086109064,
+      "velocity": 0.002297591080572768,
       "rendered": 171,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0023148798746826,
-        "deformation": -0.014815231197968615,
-        "entryArc": 0.6351847688020315,
-        "exitArc": 0.0648617552173892,
-        "entryPower": 1.8355565548751247,
-        "exitPower": 0.8559260924791874,
-        "exitRim": -0.3117980374749063,
-        "tailDepth": -0.24693628225751713
+        "belly": 1.002316838832064,
+        "deformation": -0.014827768525209707,
+        "entryArc": 0.6351722314747903,
+        "exitArc": 0.06489139902793602,
+        "entryPower": 1.8355866444605033,
+        "exitPower": 0.8559311074100838,
+        "exitRim": -0.31174001906967763,
+        "tailDepth": -0.24684862004174163
       }
     },
     {
-      "time": 4034.2,
+      "time": 4087.4,
       "progress": 0.9999026915618427,
       "targetProgress": 1,
-      "velocity": 0.0017159788152076036,
+      "velocity": 0.0017159788152073879,
       "rendered": 172,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0019983705415296,
-        "deformation": -0.012789571465789608,
-        "entryArc": 0.6372104285342104,
-        "exitArc": 0.060143099508027174,
-        "entryPower": 1.830694971517895,
-        "exitPower": 0.8551158285863159,
-        "exitRim": -0.32094052404317913,
-        "tailDepth": -0.260797424535152
+        "belly": 1.0019983705415298,
+        "deformation": -0.012789571465791027,
+        "entryArc": 0.637210428534209,
+        "exitArc": 0.060143099508026335,
+        "entryPower": 1.8306949715178984,
+        "exitPower": 0.8551158285863164,
+        "exitRim": -0.3209405240431793,
+        "tailDepth": -0.260797424535153
       }
     },
     {
-      "time": 4050.9,
-      "progress": 0.9999274093529914,
+      "time": 4104,
+      "progress": 0.9999275375258654,
       "targetProgress": 1,
-      "velocity": 0.00128285354150218,
+      "velocity": 0.0012806045910968961,
       "rendered": 173,
       "pending": true,
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0017035618630725,
-        "deformation": -0.010902795923664145,
-        "entryArc": 0.6390972040763359,
-        "exitArc": 0.05578858360123095,
-        "entryPower": 1.826166710216794,
-        "exitPower": 0.8543611183694656,
-        "exitRim": -0.32917243620361103,
-        "tailDepth": -0.2733838526023801
+        "belly": 1.0017018619769553,
+        "deformation": -0.010891916652514055,
+        "entryArc": 0.6391080833474859,
+        "exitArc": 0.05576335391478802,
+        "entryPower": 1.8261405999660338,
+        "exitPower": 0.8543567666610056,
+        "exitRim": -0.3292194430791357,
+        "tailDepth": -0.27345608916434766
       }
     },
     {
-      "time": 4067.7,
+      "time": 4120.8,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2112,18 +2133,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0014333581800707,
-        "deformation": -0.009173492352452683,
-        "entryArc": 0.6408265076475473,
-        "exitArc": 0.05172775615818114,
-        "entryPower": 1.8220163816458865,
-        "exitPower": 0.8536693969409811,
-        "exitRim": -0.3366212289201518,
-        "tailDepth": -0.28489347276197063
+        "belly": 1.001433358180071,
+        "deformation": -0.009173492352454104,
+        "entryArc": 0.6408265076475459,
+        "exitArc": 0.051727756158180295,
+        "entryPower": 1.8220163816458899,
+        "exitPower": 0.8536693969409817,
+        "exitRim": -0.3366212289201519,
+        "tailDepth": -0.2848934727619716
       }
     },
     {
-      "time": 4084.4,
+      "time": 4137.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2132,18 +2153,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0011903808205453,
-        "deformation": -0.007618437251490207,
-        "entryArc": 0.6423815627485098,
-        "exitArc": 0.047928903397808836,
-        "entryPower": 1.8182842494035765,
-        "exitPower": 0.853047374900596,
-        "exitRim": -0.34335205393986545,
-        "tailDepth": -0.2954231505420566
+        "belly": 1.0011903808205456,
+        "deformation": -0.007618437251491628,
+        "entryArc": 0.6423815627485084,
+        "exitArc": 0.047928903397807865,
+        "entryPower": 1.81828424940358,
+        "exitPower": 0.8530473749005967,
+        "exitRim": -0.34335205393986573,
+        "tailDepth": -0.29542315054205787
       }
     },
     {
-      "time": 4101,
+      "time": 4154.1,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2152,18 +2173,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0009779125843292,
-        "deformation": -0.006258640539707016,
-        "entryArc": 0.643741359460293,
-        "exitArc": 0.04440817585079548,
-        "entryPower": 1.815020737295297,
-        "exitPower": 0.8525034562158827,
-        "exitRim": -0.3493577677121873,
-        "tailDepth": -0.3049495918613918
+        "belly": 1.0009779125843294,
+        "deformation": -0.006258640539708438,
+        "entryArc": 0.6437413594602915,
+        "exitArc": 0.04440817585079462,
+        "entryPower": 1.8150207372953002,
+        "exitPower": 0.8525034562158833,
+        "exitRim": -0.3493577677121874,
+        "tailDepth": -0.3049495918613928
       }
     },
     {
-      "time": 4117.7,
+      "time": 4170.8,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2172,18 +2193,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0007946089427264,
-        "deformation": -0.005085497233449133,
-        "entryArc": 0.6449145027665509,
-        "exitArc": 0.04113847893876293,
-        "entryPower": 1.8122051933602779,
-        "exitPower": 0.8520341988933796,
-        "exitRim": -0.35471631379427865,
-        "tailDepth": -0.3135778348555157
+        "belly": 1.0007946089427266,
+        "deformation": -0.005085497233450554,
+        "entryArc": 0.6449145027665495,
+        "exitArc": 0.04113847893876197,
+        "entryPower": 1.8122051933602814,
+        "exitPower": 0.8520341988933802,
+        "exitRim": -0.35471631379427887,
+        "tailDepth": -0.3135778348555169
       }
     },
     {
-      "time": 4134.3,
+      "time": 4187.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2192,18 +2213,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0006366247305725,
-        "deformation": -0.0040743982756637825,
-        "entryArc": 0.6459256017243362,
-        "exitArc": 0.038062406956009445,
-        "entryPower": 1.809778555861593,
-        "exitPower": 0.8516297593102655,
-        "exitRim": -0.3595523203977439,
-        "tailDepth": -0.32148991344173444
+        "belly": 1.0006366247305727,
+        "deformation": -0.004074398275665203,
+        "entryArc": 0.6459256017243348,
+        "exitArc": 0.03806240695600849,
+        "entryPower": 1.8097785558615966,
+        "exitPower": 0.8516297593102661,
+        "exitRim": -0.3595523203977441,
+        "tailDepth": -0.3214899134417356
       }
     },
     {
-      "time": 4151.1,
+      "time": 4204.1,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2212,18 +2233,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0005037349363004,
-        "deformation": -0.0032239035923225857,
-        "entryArc": 0.6467760964076774,
-        "exitArc": 0.0352022614460619,
-        "entryPower": 1.8077373686215743,
-        "exitPower": 0.851289561436929,
-        "exitRim": -0.363862086105049,
-        "tailDepth": -0.3286598246589871
+        "belly": 1.0005030026141564,
+        "deformation": -0.003219216730600749,
+        "entryArc": 0.6467807832693993,
+        "exitArc": 0.035185602817196,
+        "entryPower": 1.8077261201534418,
+        "exitPower": 0.8512876866922403,
+        "exitRim": -0.3638866481913067,
+        "tailDepth": -0.3287010453741107
       }
     },
     {
-      "time": 4167.8,
+      "time": 4220.8,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2232,18 +2253,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0003913318636404,
-        "deformation": -0.002504523927298408,
-        "entryArc": 0.6474954760727016,
-        "exitArc": 0.0324957737326731,
-        "entryPower": 1.8060108574255163,
-        "exitPower": 0.8510018095709193,
-        "exitRim": -0.36776918356849847,
-        "tailDepth": -0.3352734098358254
+        "belly": 1.000391940169018,
+        "deformation": -0.0025084170817152086,
+        "entryArc": 0.6474915829182848,
+        "exitArc": 0.03251134563682571,
+        "entryPower": 1.8060202009961166,
+        "exitPower": 0.8510033668326861,
+        "exitRim": -0.3677471877251081,
+        "tailDepth": -0.3352358420882824
       }
     },
     {
-      "time": 4184.4,
+      "time": 4237.6,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2252,18 +2273,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0002991088690487,
-        "deformation": -0.0019142967619117713,
-        "entryArc": 0.6480857032380882,
-        "exitArc": 0.02998234641425903,
-        "entryPower": 1.8045943122285883,
-        "exitPower": 0.8507657187047647,
-        "exitRim": -0.3712451764003668,
-        "tailDepth": -0.3412628299861078
+        "belly": 1.000299608159874,
+        "deformation": -0.0019174922231940173,
+        "entryArc": 0.648082507776806,
+        "exitArc": 0.02999689091783279,
+        "entryPower": 1.8046019813356657,
+        "exitPower": 0.8507669968892776,
+        "exitRim": -0.3712254888781463,
+        "tailDepth": -0.3412285979603135
       }
     },
     {
-      "time": 4201.1,
+      "time": 4254.1,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2272,18 +2293,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0002242655435816,
-        "deformation": -0.0014352994789220475,
-        "entryArc": 0.648564700521078,
-        "exitArc": 0.027649507906048247,
-        "entryPower": 1.803444718749413,
-        "exitPower": 0.8505741197915688,
-        "exitRim": -0.3743380074254006,
-        "tailDepth": -0.3466884995193523
+        "belly": 1.0002238607347074,
+        "deformation": -0.0014327087021271724,
+        "entryArc": 0.6485672912978728,
+        "exitArc": 0.027635937335942853,
+        "entryPower": 1.8034385008851053,
+        "exitPower": 0.8505730834808508,
+        "exitRim": -0.37435562014735285,
+        "tailDepth": -0.34671968281141
       }
     },
     {
-      "time": 4217.9,
+      "time": 4270.9,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2292,18 +2313,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0001635537203737,
-        "deformation": -0.0010467438103916038,
-        "entryArc": 0.6489532561896084,
-        "exitArc": 0.025460616642416712,
-        "entryPower": 1.80251218514494,
-        "exitPower": 0.8504186975241567,
-        "exitRim": -0.37712186021774347,
-        "tailDepth": -0.35166124357532674
+        "belly": 1.0001638781482554,
+        "deformation": -0.0010488201488342952,
+        "entryArc": 0.6489511798511657,
+        "exitArc": 0.025473268200584126,
+        "entryPower": 1.8025171683572023,
+        "exitPower": 0.8504195280595337,
+        "exitRim": -0.37710610053148313,
+        "tailDepth": -0.35163283233089904
       }
     },
     {
-      "time": 4234.4,
+      "time": 4287.6,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2312,18 +2333,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.000115027468385,
-        "deformation": -0.0007361757976639184,
-        "entryArc": 0.6492638242023361,
-        "exitArc": 0.0234104098312072,
-        "entryPower": 1.8017668219143934,
-        "exitPower": 0.8502944703190656,
-        "exitRim": -0.37962467409974227,
-        "tailDepth": -0.3562142642685351
+        "belly": 1.0001152831535869,
+        "deformation": -0.000737812182956077,
+        "entryArc": 0.6492621878170439,
+        "exitArc": 0.023422178494942544,
+        "entryPower": 1.8017707492390946,
+        "exitPower": 0.8502951248731824,
+        "exitRim": -0.3796105977938852,
+        "tailDepth": -0.3561884192989426
       }
     },
     {
-      "time": 4251.1,
+      "time": 4304.2,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2332,18 +2353,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0000776635390993,
-        "deformation": -0.0004970466502356885,
-        "entryArc": 0.6495029533497644,
-        "exitArc": 0.021537457182056977,
-        "entryPower": 1.8011929119605656,
-        "exitPower": 0.8501988186600943,
-        "exitRim": -0.38182193210232906,
-        "tailDepth": -0.3602844749202721
+        "belly": 1.0000774645672303,
+        "deformation": -0.0004957732302742102,
+        "entryArc": 0.6495042267697259,
+        "exitArc": 0.021526516024656467,
+        "entryPower": 1.8011898557526582,
+        "exitPower": 0.8501983092921097,
+        "exitRim": -0.3818345163136775,
+        "tailDepth": -0.360308000289021
       }
     },
     {
-      "time": 4267.8,
+      "time": 4320.9,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2352,18 +2373,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.0000484748229692,
-        "deformation": -0.00031023886700296547,
-        "entryArc": 0.649689761132997,
-        "exitArc": 0.019776351312461363,
-        "entryPower": 1.8007445732808072,
-        "exitPower": 0.8501240955468011,
+        "belly": 1.0000484748229697,
+        "deformation": -0.00031023886700580765,
+        "entryArc": 0.6496897611329943,
+        "exitArc": 0.019776351312459698,
+        "entryPower": 1.800744573280814,
+        "exitPower": 0.8501240955468023,
         "exitRim": -0.383809709184737,
-        "tailDepth": -0.36403335787227564
+        "tailDepth": -0.3640333578722773
       }
     },
     {
-      "time": 4284.5,
+      "time": 4337.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2372,18 +2393,18 @@
       "reducedMotion": false,
       "shape": {
         "rim": 1,
-        "belly": 1.000026412620614,
-        "deformation": -0.00016904077192947398,
-        "entryArc": 0.6498309592280705,
-        "exitArc": 0.01814338471363889,
-        "entryPower": 1.8004056978526308,
-        "exitPower": 0.8500676163087718,
+        "belly": 1.0000264126206144,
+        "deformation": -0.00016904077193231616,
+        "entryArc": 0.6498309592280677,
+        "exitArc": 0.018143384713637228,
+        "entryPower": 1.8004056978526377,
+        "exitPower": 0.8500676163087729,
         "exitRim": -0.3855844933560425,
-        "tailDepth": -0.3674411086424036
+        "tailDepth": -0.36744110864240526
       }
     },
     {
-      "time": 4301.1,
+      "time": 4354.3,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2395,15 +2416,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.01667033872616807,
+        "exitArc": 0.016679363442588194,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3871684839287046,
-        "tailDepth": -0.37049814520253654
+        "exitRim": -0.3871595262157564,
+        "tailDepth": -0.3704801627731682
       }
     },
     {
-      "time": 4318.2,
+      "time": 4371,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2415,15 +2436,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.015235955721204458,
+        "exitArc": 0.015227688120060449,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.38857366691792405,
-        "tailDepth": -0.3733377111967196
+        "exitRim": -0.3885816571407669,
+        "tailDepth": -0.3733539690207065
       }
     },
     {
-      "time": 4334.8,
+      "time": 4387.6,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2435,15 +2456,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.013883611917759815,
+        "exitArc": 0.013906301852041204,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.389863319900344,
-        "tailDepth": -0.3759797079825842
+        "exitRim": -0.3898419752175012,
+        "tailDepth": -0.37593567336545997
       }
     },
     {
-      "time": 4351.2,
+      "time": 4404.4,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2455,15 +2476,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.01268255932407204,
+        "exitArc": 0.012703342084747854,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39097826619463927,
-        "tailDepth": -0.37829570687056724
+        "exitRim": -0.3909592271624095,
+        "tailDepth": -0.3782558850776616
       }
     },
     {
-      "time": 4367.9,
+      "time": 4421,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2475,15 +2496,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.01159532451291314,
+        "exitArc": 0.011588981293129984,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39196129849005606,
-        "tailDepth": -0.38036597397714295
+        "exitRim": -0.3919669574488035,
+        "tailDepth": -0.38037797615567354
       }
     },
     {
-      "time": 4384.6,
+      "time": 4437.7,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2495,15 +2516,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.010581469275768559,
+        "exitArc": 0.01058146927576853,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39285407764835895,
-        "tailDepth": -0.38227260837259036
+        "exitRim": -0.39285407764835906,
+        "tailDepth": -0.3822726083725905
       }
     },
     {
-      "time": 4401.2,
+      "time": 4454.3,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2515,15 +2536,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00965406560274992,
+        "exitArc": 0.00965406560274994,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39364923485899334,
+        "exitRim": -0.3936492348589934,
         "tailDepth": -0.38399516925624344
       }
     },
     {
-      "time": 4418,
+      "time": 4471.1,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2535,15 +2556,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.008810854395593589,
+        "exitArc": 0.008810854395593565,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3943532307788426,
-        "tailDepth": -0.385542376383249
+        "exitRim": -0.3943532307788427,
+        "tailDepth": -0.3855423763832492
       }
     },
     {
-      "time": 4434.7,
+      "time": 4487.7,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2555,15 +2576,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.008030709659513795,
+        "exitArc": 0.008030709659513772,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39498743249417134,
-        "tailDepth": -0.38695672283465754
+        "exitRim": -0.39498743249417145,
+        "tailDepth": -0.3869567228346577
       }
     },
     {
-      "time": 4451.3,
+      "time": 4504.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2575,15 +2596,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.007322152811171497,
+        "exitArc": 0.007326208303589203,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39554823134838374,
-        "tailDepth": -0.38822607853721225
+        "exitRim": -0.39554506456236843,
+        "tailDepth": -0.3882188562587792
       }
     },
     {
-      "time": 4468,
+      "time": 4521.1,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2595,15 +2616,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.006678466795405888,
+        "exitArc": 0.00667476189288339,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39604431628104264,
-        "tailDepth": -0.38936584948563674
+        "exitRim": -0.39604713315690626,
+        "tailDepth": -0.38937237126402285
       }
     },
     {
-      "time": 4484.7,
+      "time": 4537.8,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2615,15 +2636,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.006086797295252294,
+        "exitArc": 0.006086797295252276,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3964883470572037,
-        "tailDepth": -0.3904015497619514
+        "exitRim": -0.3964883470572038,
+        "tailDepth": -0.3904015497619515
       }
     },
     {
-      "time": 4501.3,
+      "time": 4554.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2635,15 +2656,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.005546484629481118,
+        "exitArc": 0.005546484629481103,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3968831633622526,
-        "tailDepth": -0.3913366787327715
+        "exitRim": -0.3968831633622527,
+        "tailDepth": -0.3913366787327716
       }
     },
     {
-      "time": 4518,
+      "time": 4571.1,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2655,15 +2676,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.005056015661877045,
+        "exitArc": 0.005053193717992736,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39723215175154886,
-        "tailDepth": -0.39217613608967183
+        "exitRim": -0.3972341326219199,
+        "tailDepth": -0.3921809389039272
       }
     },
     {
-      "time": 4534.7,
+      "time": 4587.8,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2675,15 +2696,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.004605516364497932,
+        "exitArc": 0.004605516364497919,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39754428891220334,
-        "tailDepth": -0.39293877254770543
+        "exitRim": -0.3975442889122034,
+        "tailDepth": -0.3929387725477055
       }
     },
     {
-      "time": 4551.3,
+      "time": 4604.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2695,15 +2716,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.004194417276220468,
+        "exitArc": 0.004194417276220457,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3978216297934042,
-        "tailDepth": -0.39362721251718374
+        "exitRim": -0.39782162979340424,
+        "tailDepth": -0.3936272125171838
       }
     },
     {
-      "time": 4568,
+      "time": 4621.2,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2715,15 +2736,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0038215023952407395,
+        "exitArc": 0.0038193575529725807,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3980666075060828,
-        "tailDepth": -0.39424510511084204
+        "exitRim": -0.3980679975220931,
+        "tailDepth": -0.3942486399691205
       }
     },
     {
-      "time": 4584.8,
+      "time": 4637.9,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2735,15 +2756,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0034792092401270958,
+        "exitArc": 0.0034772530709762436,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39828556861191106,
-        "tailDepth": -0.394806359371784
+        "exitRim": -0.39828680298557284,
+        "tailDepth": -0.3948095499145966
       }
     },
     {
-      "time": 4601.4,
+      "time": 4654.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2755,15 +2776,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0031652748384092787,
+        "exitArc": 0.003165274838409287,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3984810881737479,
-        "tailDepth": -0.3953158133353386
+        "exitRim": -0.39848108817374794,
+        "tailDepth": -0.39531581333533866
       }
     },
     {
-      "time": 4618.1,
+      "time": 4671.2,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2775,15 +2796,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.002882455078109914,
+        "exitArc": 0.0028824550781099065,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39865259231346056,
-        "tailDepth": -0.39577013723535065
+        "exitRim": -0.3986525923134606,
+        "tailDepth": -0.3957701372353507
       }
     },
     {
-      "time": 4634.8,
+      "time": 4687.9,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2795,15 +2816,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0026230201232601037,
+        "exitArc": 0.0026230201232601102,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39880578754221774,
-        "tailDepth": -0.39618276741895764
+        "exitRim": -0.3988057875422178,
+        "tailDepth": -0.3961827674189577
       }
     },
     {
-      "time": 4651.5,
+      "time": 4704.6,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2815,15 +2836,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0023865743296039394,
+        "exitArc": 0.002386574329603945,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39894173288250856,
-        "tailDepth": -0.39655515855290463
+        "exitRim": -0.3989417328825086,
+        "tailDepth": -0.3965551585529047
       }
     },
     {
-      "time": 4668.1,
+      "time": 4721.3,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2835,15 +2856,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.002171121676712619,
+        "exitArc": 0.0021711216767126133,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39906234767087206,
-        "tailDepth": -0.39689122599415944
+        "exitRim": -0.3990623476708721,
+        "tailDepth": -0.3968912259941595
       }
     },
     {
-      "time": 4684.8,
+      "time": 4737.9,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2855,15 +2876,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.001975956411002643,
+        "exitArc": 0.0019748346967519135,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.399168737636712,
-        "tailDepth": -0.3971927812257094
+        "exitRim": -0.39916934087185146,
+        "tailDepth": -0.39719450617509955
       }
     },
     {
-      "time": 4701.4,
+      "time": 4754.6,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2875,15 +2896,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0017970624571745457,
+        "exitArc": 0.0017970624571745505,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39926369872555867,
-        "tailDepth": -0.39746663626838413
+        "exitRim": -0.3992636987255587,
+        "tailDepth": -0.3974666362683842
       }
     },
     {
-      "time": 4718.2,
+      "time": 4771.3,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2895,15 +2916,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0016350708947422052,
+        "exitArc": 0.0016341400117206718,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3993474307965791,
-        "tailDepth": -0.3977123599018369
+        "exitRim": -0.399347905476068,
+        "tailDepth": -0.39771376546434734
       }
     },
     {
-      "time": 4734.9,
+      "time": 4788,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2915,15 +2936,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0014857885719126809,
+        "exitArc": 0.0014857885719126774,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3994225630228365,
-        "tailDepth": -0.39793677445092385
+        "exitRim": -0.3994225630228366,
+        "tailDepth": -0.3979367744509239
       }
     },
     {
-      "time": 4751.5,
+      "time": 4804.7,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2935,7 +2956,7 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0013507275256438465,
+        "exitArc": 0.0013507275256438433,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.399488743213788,
@@ -2943,7 +2964,7 @@
       }
     },
     {
-      "time": 4768.3,
+      "time": 4821.3,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2955,15 +2976,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0012284884985694665,
+        "exitArc": 0.001227786228720384,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3995470685416224,
-        "tailDepth": -0.3983185800430529
+        "exitRim": -0.39954739910654985,
+        "tailDepth": -0.39831961287782947
       }
     },
     {
-      "time": 4784.9,
+      "time": 4838,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2975,15 +2996,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0011158948626575347,
+        "exitArc": 0.0011165339623494877,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39959937792272393,
-        "tailDepth": -0.3984834830600664
+        "exitRim": -0.3995990850107291,
+        "tailDepth": -0.3984825510483796
       }
     },
     {
-      "time": 4801.6,
+      "time": 4854.7,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -2995,7 +3016,7 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.001014657539553282,
+        "exitArc": 0.0010146575395532798,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3996451731108891,
@@ -3003,7 +3024,7 @@
       }
     },
     {
-      "time": 4818.3,
+      "time": 4871.4,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3015,7 +3036,7 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0009219659950272806,
+        "exitArc": 0.0009219659950272834,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.39968600233994345,
@@ -3023,7 +3044,7 @@
       }
     },
     {
-      "time": 4834.9,
+      "time": 4888,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3035,7 +3056,7 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0008376436700860714,
+        "exitArc": 0.0008376436700860741,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.39972216743170574,
@@ -3043,7 +3064,7 @@
       }
     },
     {
-      "time": 4851.6,
+      "time": 4904.8,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3055,15 +3076,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0007613838805912445,
+        "exitArc": 0.000761383880591243,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.39975401615094813,
-        "tailDepth": -0.39899263227035686
+        "tailDepth": -0.3989926322703569
       }
     },
     {
-      "time": 4868.3,
+      "time": 4921.4,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3075,15 +3096,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0006915914050854537,
+        "exitArc": 0.0006911931376669936,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39978239905533114,
-        "tailDepth": -0.3990908076502457
+        "exitRim": -0.39978255882402447,
+        "tailDepth": -0.3990913656863575
       }
     },
     {
-      "time": 4885,
+      "time": 4938.1,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3095,15 +3116,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.000628127263131543,
+        "exitArc": 0.0006281272631315448,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3998075290601967,
-        "tailDepth": -0.3991794017970651
+        "exitRim": -0.39980752906019673,
+        "tailDepth": -0.3991794017970652
       }
     },
     {
-      "time": 4901.7,
+      "time": 4954.8,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3115,15 +3136,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0005704253750803918,
+        "exitArc": 0.0005704253750803905,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39982977599128255,
-        "tailDepth": -0.39925935061620216
+        "exitRim": -0.3998297759912826,
+        "tailDepth": -0.3992593506162022
       }
     },
     {
-      "time": 4918.4,
+      "time": 4971.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3135,15 +3156,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0005179694245948159,
+        "exitArc": 0.0005179694245948147,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39984946803399746,
-        "tailDepth": -0.39933149860940265
+        "exitRim": -0.3998494680339975,
+        "tailDepth": -0.3993314986094027
       }
     },
     {
-      "time": 4935,
+      "time": 4988.1,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3155,15 +3176,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0004702885840220095,
+        "exitArc": 0.0004702885840220084,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39986689636628026,
-        "tailDepth": -0.3993966077822583
+        "exitRim": -0.3998668963662803,
+        "tailDepth": -0.39939660778225833
       }
     },
     {
-      "time": 4951.7,
+      "time": 5005.3,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3175,15 +3196,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00042720094451656167,
+        "exitArc": 0.00042720094451656064,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.39988223243251747,
-        "tailDepth": -0.39945503148800093
+        "exitRim": -0.3998822324325175,
+        "tailDepth": -0.399455031488001
       }
     },
     {
-      "time": 4968.5,
+      "time": 5021.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3195,15 +3216,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00038779794169562686,
+        "exitArc": 0.00038667541283414535,
         "entryPower": 1.8,
         "exitPower": 0.85,
-        "exitRim": -0.3998958890280129,
-        "tailDepth": -0.39950809108631724
+        "exitRim": -0.39989627268219075,
+        "tailDepth": -0.3995095972693566
       }
     },
     {
-      "time": 4986.5,
+      "time": 5038.2,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3215,15 +3236,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0003517907399802506,
+        "exitArc": 0.00035199495582996087,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
-        "tailDepth": -0.39964820926001965
+        "tailDepth": -0.39964800504417
       }
     },
     {
-      "time": 5004,
+      "time": 5054.8,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3235,15 +3256,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00031687921905860795,
+        "exitArc": 0.0003194668867720473,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
-        "tailDepth": -0.3996831207809413
+        "tailDepth": -0.3996805331132279
       }
     },
     {
-      "time": 5023.4,
+      "time": 5071.5,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3255,15 +3276,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0002862323165618958,
+        "exitArc": 0.00029008618840212474,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
-        "tailDepth": -0.399713767683438
+        "tailDepth": -0.39970991381159776
       }
     },
     {
-      "time": 5035.1,
+      "time": 5088.2,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3275,15 +3296,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0002556797359630244,
+        "exitArc": 0.0002632303827556476,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
-        "tailDepth": -0.3997443202640369
+        "tailDepth": -0.39973676961724425
       }
     },
     {
-      "time": 5051.8,
+      "time": 5104.9,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3295,7 +3316,7 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00023883929320138634,
+        "exitArc": 0.00023883929320138707,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
@@ -3303,7 +3324,7 @@
       }
     },
     {
-      "time": 5068.4,
+      "time": 5121.6,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3315,7 +3336,7 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00021668910319059927,
+        "exitArc": 0.00021668910319059994,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
@@ -3323,7 +3344,7 @@
       }
     },
     {
-      "time": 5085.3,
+      "time": 5138.3,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3335,15 +3356,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0001966908046107056,
+        "exitArc": 0.00019657605441557858,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
-        "tailDepth": -0.3998033091953892
+        "tailDepth": -0.3998034239455843
       }
     },
     {
-      "time": 5101.8,
+      "time": 5155,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3355,15 +3376,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0001782105589708333,
+        "exitArc": 0.00017831467922405344,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
-        "tailDepth": -0.3998217894410291
+        "tailDepth": -0.39982168532077583
       }
     },
     {
-      "time": 5118.5,
+      "time": 5171.6,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3375,15 +3396,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00016183076036208982,
+        "exitArc": 0.00016173618536777714,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
-        "tailDepth": -0.39983816923963783
+        "tailDepth": -0.3998382638146321
       }
     },
     {
-      "time": 5135.2,
+      "time": 5188.3,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3395,7 +3416,7 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00014677282700024146,
+        "exitArc": 0.0001467728270002412,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
@@ -3403,7 +3424,7 @@
       }
     },
     {
-      "time": 5151.9,
+      "time": 5204.9,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3415,7 +3436,7 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.0001331052400262181,
+        "exitArc": 0.00013310524002621785,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
@@ -3423,7 +3444,7 @@
       }
     },
     {
-      "time": 5168.6,
+      "time": 5221.7,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3435,15 +3456,15 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00012070080818155726,
+        "exitArc": 0.00012077156121154314,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
-        "tailDepth": -0.39987929919181836
+        "tailDepth": -0.39987922843878837
       }
     },
     {
-      "time": 5185.2,
+      "time": 5238.3,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3455,7 +3476,7 @@
         "belly": 1,
         "deformation": 0,
         "entryArc": 0.65,
-        "exitArc": 0.00010944384457654493,
+        "exitArc": 0.0001094438445765453,
         "entryPower": 1.8,
         "exitPower": 0.85,
         "exitRim": -0.3999999999999999,
@@ -3463,7 +3484,7 @@
       }
     },
     {
-      "time": 5201.9,
+      "time": 5255,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3483,7 +3504,7 @@
       }
     },
     {
-      "time": 5218.6,
+      "time": 5271.6,
       "progress": 1,
       "targetProgress": 1,
       "velocity": 0,
@@ -3503,7 +3524,7 @@
       }
     },
     {
-      "time": 5235.3,
+      "time": 5288.4,
       "progress": 0.9875937237591168,
       "targetProgress": 0.7,
       "velocity": -1.3345357883208138,
@@ -3523,47 +3544,47 @@
       }
     },
     {
-      "time": 5251.8,
-      "progress": 0.9594756741223707,
+      "time": 5305,
+      "progress": 0.9592815775632921,
       "targetProgress": 0.7,
-      "velocity": -1.9399202322589553,
+      "velocity": -1.942008426818966,
       "rendered": 244,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.9252191259423597,
-        "belly": 0.9786456268480965,
-        "deformation": -0.34192960579671594,
-        "entryArc": 0.3080703942032841,
-        "exitArc": -0.1941253070685039,
-        "entryPower": 2.6206310539121183,
-        "exitPower": 0.9867718423186864,
-        "exitRim": -0.37064800870781844,
-        "tailDepth": -0.5647733157763224
+        "rim": 0.9249020812100033,
+        "belly": 0.9785331469623221,
+        "deformation": -0.3432388208148403,
+        "entryArc": 0.3067611791851597,
+        "exitArc": -0.1948492493445105,
+        "entryPower": 2.6237731699556166,
+        "exitPower": 0.9872955283259361,
+        "exitRim": -0.37048717039160317,
+        "tailDepth": -0.5653364197361137
       }
     },
     {
-      "time": 5268.6,
-      "progress": 0.9256065722455847,
+      "time": 5321.7,
+      "progress": 0.9251839006079848,
       "targetProgress": 0.7,
-      "velocity": -2.113176433194139,
+      "velocity": -2.113534309756265,
       "rendered": 245,
       "pending": true,
       "reducedMotion": false,
       "shape": {
-        "rim": 0.8740799792370963,
-        "belly": 0.9577204506073369,
-        "deformation": -0.5352990167695396,
-        "entryArc": 0.11470098323046041,
+        "rim": 0.8734908304701874,
+        "belly": 0.957442754494116,
+        "deformation": -0.537292313753143,
+        "entryArc": 0.11270768624685701,
         "exitArc": -0.25,
-        "entryPower": 3.084717640246895,
-        "exitPower": 1.0641196067078158,
-        "exitRim": -0.339804963217206,
-        "tailDepth": -0.589804963217206
+        "entryPower": 3.089501553007543,
+        "exitPower": 1.0649169255012572,
+        "exitRim": -0.3393835230817397,
+        "tailDepth": -0.5893835230817397
       }
     },
     {
-      "time": 5285.2,
+      "time": 5338.4,
       "progress": 0,
       "targetProgress": 0,
       "velocity": 0,
@@ -3574,17 +3595,17 @@
         "rim": 0,
         "belly": 0,
         "deformation": 0,
-        "entryArc": -0.018296564703325635,
+        "entryArc": -0.01887844261175997,
         "exitArc": -0.25,
-        "entryPower": 3.4039117552879814,
-        "exitPower": 1.1173186258813304,
-        "exitRim": -0.3012667223714769,
-        "tailDepth": -0.5512667223714769
+        "entryPower": 3.405308262268224,
+        "exitPower": 1.117551377044704,
+        "exitRim": -0.3010205917856127,
+        "tailDepth": -0.5510205917856127
       }
     }
   ],
   "tailRecovery": {
-    "visibleMs": 200.19999999999982,
+    "visibleMs": 200.0999999999999,
     "frames": 13
   },
   "touchBounds": {

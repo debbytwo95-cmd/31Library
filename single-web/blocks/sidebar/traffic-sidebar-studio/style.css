@@ -1,0 +1,27 @@
+.sb[data-kind=traffic] { padding-bottom:40px; }
+.sb[data-kind=traffic] .live { padding:15px 12px 12px; color:var(--muted); height:209px; margin-bottom:15px; }
+.sb[data-kind=traffic] .live .sb-line:first-child>span { color:var(--positive); font-size:12px; }
+.sb[data-kind=traffic] .visitors { margin:8px 0; }
+.sb[data-kind=traffic] .visitors strong { font-size:25px; font-weight:500; color:var(--ink); letter-spacing:-.05em; }
+.sb[data-kind=traffic] .heat { display:flex; gap:2px; }
+.sb[data-kind=traffic] .heat button { display:grid; gap:2px; flex:1; border-radius:2px; transition:transform .2s; }
+.sb[data-kind=traffic] .heat button:hover { transform:translateY(-3px); }
+.sb[data-kind=traffic] .heat span { height:7px; width:100%; border-radius:1.5px; }
+.sb[data-kind=traffic] .axis { margin:12px 0 10px; }
+.sb[data-kind=traffic] .key { gap:5px; }
+.sb[data-kind=traffic] .key span { margin-left:auto; }
+.sb[data-kind=traffic] .key i { width:9px; height:9px; border-radius:2px; }
+.sb[data-kind=traffic] .sb-nav .sb-row { height:40px; }
+.sb[data-kind=traffic] [data-do=report] { height:42px; }
+.sb[data-kind=traffic] canvas { width:54px; height:19px; }
+.sb[data-kind=traffic] [data-do=report] .sb-mono { min-width:45px; text-align:right; font-size:12px; }
+.sb[data-kind=traffic] hr { margin:12px 0 0; }
+.sb[data-kind=traffic] [data-do=connection] .offline { background:#666; }
+.sb[data-kind=traffic] [data-do=connection] .sb-brand { width:23px; height:23px; }
+.sb[data-kind=traffic] [data-do=connection] img { background:white; border-radius:4px; }
+
+.sb[data-kind=traffic] .sb-header {margin-bottom:21px;}
+.sb[data-kind=traffic] .sb-nav + .sb-heading {margin-top:22px;}
+.sb[data-kind=traffic] [data-do=connection] {height:37px;}
+.sb[data-kind=traffic] .sb-footer {padding-bottom:0;}
+.sb[data-kind=traffic] .sb-account {height:36px;}

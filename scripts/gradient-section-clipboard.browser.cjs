@@ -9,7 +9,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8181/31Library/';
     try {
         const page = await browser.newPage({ acceptDownloads:true });
         const downloads = []; page.on('download', d => downloads.push(d.suggestedFilename()));
-        await page.goto(new URL('single-web/blocks/section-transition/gradient-section-studio/index.html',base).href);
+        await page.goto(new URL('single-web/components/section-transition/gradient-section-studio/index.html',base).href);
         await page.locator('body[data-library-ready=true]').waitFor();
         await page.locator('#first').fill('Native attachment');
         const written = page.waitForResponse(r => r.url().endsWith('/__31library/file-clipboard') && r.request().method() === 'POST');

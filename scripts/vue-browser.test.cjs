@@ -348,8 +348,23 @@ async function main() {
     await page.waitForFunction(({ id, tone }) => document.querySelector('.card[data-project="' + id + '"]')?.dataset.coverTone === tone, { id, tone });
     const colors = await card.locator('.card-info').evaluate(node => [node, node.querySelector('p')].filter(Boolean).map(node => getComputedStyle(node).color));
     assert.ok(colors.every(color => color === (tone === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(24, 24, 28)')), id + ': title and attributes use the surface contrast color');
+    const caption = card.locator('.card-info');
+    const gradient = await caption.evaluate(node => {
+      const style = getComputedStyle(node, '::before');
+      return { background: style.backgroundImage, pointerEvents: style.pointerEvents, rgb: getComputedStyle(node).getPropertyValue('--card-caption-rgb').trim() };
+    });
+    assert.match(gradient.background, /linear-gradient/);
+    assert.equal(gradient.pointerEvents, 'none', id + ': caption gradient preserves cover interactions');
+    const rgb = gradient.rgb.split(/\s+/).map(Number);
+    assert.equal(rgb.length, 3);
+    assert.ok(rgb.every(value => Number.isFinite(value) && value >= 0 && value <= 255));
+    assert.equal(rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722 < 128, tone === 'dark', id + ': gradient follows cover tone');
+    await card.hover({ position: { x: 5, y: 5 } });
+    await page.waitForFunction(id => getComputedStyle(document.querySelector('.card[data-project="' + id + '"] .card-info')).opacity === '1', id);
+    await page.mouse.move(1, 1);
+    await page.waitForFunction(id => getComputedStyle(document.querySelector('.card[data-project="' + id + '"] .card-info')).opacity === '0', id);
   }
-  pass('overlay metadata: no bottom region, 16px insets and primary/white text for actual light/dark cover surfaces');
+  pass('overlay metadata: 16px insets, matching surface gradients, readable light/dark text and hover reveal without blocking cover interactions');
   await checkCategoryHighlight();
   await checkCatalogScrolling();
   await ready(base);

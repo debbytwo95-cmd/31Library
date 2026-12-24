@@ -191,7 +191,7 @@
     {
       "id": "navbar-announce-studio",
       "filename": "navbar-announce-component.md",
-      "bytes": 501248
+      "bytes": 501760
     },
     {
       "id": "navbar-condense-studio",
@@ -456,7 +456,7 @@
     {
       "id": "fluid-glow",
       "filename": "fluid-glow-component.md",
-      "bytes": 13880
+      "bytes": 13872
     }
   ]
 }

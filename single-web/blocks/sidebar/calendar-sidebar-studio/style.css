@@ -1,0 +1,22 @@
+.sb[data-kind=calendar] .month{height:31px;padding:0 7px;gap:3px;}
+.sb[data-kind=calendar] .month strong{font-size:16px;margin-right:auto;}
+.sb[data-kind=calendar] .month .sb-tool{width:23px;}
+.sb[data-kind=calendar] .week,.sb[data-kind=calendar] .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;}
+.sb[data-kind=calendar] .week{font:11px ui-monospace,monospace;color:var(--muted);margin:17px 0 4px;}
+.sb[data-kind=calendar] .days button{position:relative;justify-content:center;justify-self:center;width:28px;height:28px;margin:4px 0;border-radius:50%;font-size:13px;font-weight:400;}
+.sb[data-kind=calendar] .days button[aria-pressed=true]{background:var(--ink);color:var(--paper);}
+.sb[data-kind=calendar] .days .other{opacity:.35;}
+.sb[data-kind=calendar] .marked:not([aria-pressed=true]):after{content:"";position:absolute;bottom:-1px;width:4px;height:4px;border-radius:50%;background:var(--positive);}
+.sb[data-kind=calendar] .meeting{height:54px;padding-inline:4px;gap:6px;}
+.sb[data-kind=calendar] .meeting .sb-label{border-left:3px solid var(--stripe);padding-left:7px;}
+.sb[data-kind=calendar] .no-events{padding:5px 9px;}
+.sb[data-kind=calendar] .apps{justify-content:flex-start;gap:8px;padding:0 8px;}
+.sb[data-kind=calendar] .apps img{padding:5px;background:white;border:1px solid var(--line);border-radius:7px;width:29px;height:29px;}
+.sb[data-kind=calendar] .apps button{margin-left:auto;color:var(--muted);}
+.sb[data-kind=calendar] .sb-footer hr{margin:10px 0;}
+
+.sb[data-kind=calendar] .sb-header {margin-bottom:22px;}
+.sb[data-kind=calendar] .week {margin-top:9px;height:20px;align-items:center;}
+.sb[data-kind=calendar] .days button {height:28px;margin:4px 0;}
+.sb[data-kind=calendar] .meeting {height:58px;}
+.sb[data-kind=calendar] .apps img:last-of-type {width:46px;}

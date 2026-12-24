@@ -17,6 +17,17 @@ function luminance(hex) {
 }
 function contrast(a,b) { const x=luminance(a), y=luminance(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
 
+test('public icon index resolves to local SVGs with case-sensitive names', () => {
+    const files = new Set(fs.readdirSync('assets/icons').filter(file => file.endsWith('.svg')));
+    const guide = fs.readFileSync('assets/icons/README.md', 'utf8');
+    const entries = [...guide.matchAll(/\[([\w-]+)\]\(\.\/([\w-]+\.svg)\)/g)];
+    assert.ok(entries.length > 0);
+    for (const [, name, file] of entries) {
+        assert.equal(file, name + '.svg');
+        assert.ok(files.has(file), 'Missing icon: ' + file);
+    }
+});
+
 test('public styles reference valid, defined tokens without foundation cycles', () => {
     const declared = new Set();
     for (const css of sheets) for (const match of css.matchAll(/(--library-[^:;{}()\s]+)\s*:/g)) {
@@ -104,6 +115,10 @@ test('all live pages mount the shared Vue shell without project overrides', () =
             assert.match(studio, /<StudioToolbar(?:\s|\/?>)/, page);
             assert.match(studio, /class="studio-viewport"/, page);
             assert.match(studio, /<SettingsPanel\b|<StudioToolbar prompt\s*\/>/, page);
+            if (page.includes('/blocks/')) {
+                assert.doesNotMatch(studio, /<SettingsPanel\b/, page);
+                assert.match(studio, /<StudioToolbar prompt\s*\/>/, page);
+            }
             assert.doesNotMatch(studio, /<DownloadGuide\b/, page);
             assert.doesNotMatch(studio, /class="library-(?:header|footer)"/, page);
         }

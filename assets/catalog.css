@@ -75,8 +75,10 @@ a:focus-visible {
 }
 
 .card-info {
+    --card-caption-rgb: 247 247 248;
     position: absolute;
     z-index: 1;
+    isolation: isolate;
     inset: auto var(--library-space-4) var(--library-space-4);
     display: flex;
     flex-direction: column;
@@ -87,7 +89,17 @@ a:focus-visible {
     transition: opacity var(--library-duration-fast) var(--library-ease-page);
 }
 
+.card-info::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -40px calc(-1 * var(--library-space-4)) calc(-1 * var(--library-space-4));
+    pointer-events: none;
+    background: linear-gradient(to top, rgb(var(--card-caption-rgb) / .98), rgb(var(--card-caption-rgb) / .94) 55%, rgb(var(--card-caption-rgb) / .65) 78%, rgb(var(--card-caption-rgb) / 0));
+}
+
 .card[data-cover-tone="dark"] .card-info {
+    --card-caption-rgb: 24 24 28;
     color: var(--library-text-on-inverse);
 }
 

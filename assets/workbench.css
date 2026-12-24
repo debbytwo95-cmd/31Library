@@ -270,6 +270,10 @@ html:not([data-cover]) .main-shell .settings-scroll > .intro > .intro-copy > spa
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--library-space-2);
 }
+.main-shell .demo-toolbar > .settings-actions {
+    width: min(100%, calc(var(--library-settings-width) - 2 * var(--library-space-5)));
+    margin-inline-start: auto;
+}
 .main-shell .settings-actions > button {
     width: 100%;
     min-width: 0;
@@ -278,12 +282,12 @@ html:not([data-cover]) .main-shell .settings-scroll > .intro > .intro-copy > spa
     justify-content: center;
     white-space: nowrap;
 }
-.main-shell .settings-footer #copy-prompt {
+.main-shell .settings-actions #copy-prompt {
     background: var(--library-bg-inverse);
     border-color: var(--library-bg-inverse);
     color: var(--library-text-on-inverse);
 }
-.main-shell .settings-footer #copy-prompt:hover:not(:disabled) {
+.main-shell .settings-actions #copy-prompt:hover:not(:disabled) {
     background: var(--library-bg-inverse-hover);
     border-color: var(--library-bg-inverse-hover);
 }

@@ -1,0 +1,22 @@
+@import url("../../../assets/workbench-base.css");
+@import url("sidebar.css");
+@font-face {
+    font-family: SidebarInter;
+    font-weight: 100 900;
+    src: url("../../../assets/fonts/inter-variable.woff2") format("woff2");
+}
+.stage .field { container-type:size; display:flex; align-items:center; justify-content:center; touch-action:auto; }
+.stage[data-theme=light] { --stage-bg:#efefed; }
+.stage[data-theme=dark] { --stage-bg:#161616; }
+.stage .sb { height:100%; max-height:952px; }
+html[data-cover] .stage .sb { zoom:.42; height:94%; }
+html:not([data-cover]) .stage .field { padding:12px; }
+@container (max-height:780px) {
+    html:not([data-cover]) .stage .sb { zoom:.84; }
+}
+@container (max-width:500px) {
+    html:not([data-cover]) .stage .sb { zoom:.86; height:100%; }
+}
+@media (max-width:1023px) {
+    html:not([data-cover]) .main-shell .workspace #preview-panel.stage > .field { min-height:650px; flex:none; height:650px; padding:46px 0 8px; }
+}

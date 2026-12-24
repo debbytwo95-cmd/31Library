@@ -470,10 +470,226 @@ window.LibraryCatalog = [
     "href": "./single-web/components/navigation/navbar-pill-studio/index.html"
   },
   {
-    "id": "gradient-section-studio",
+    "id": "research-sidebar-studio",
     "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Research Sidebar · 研究侧边栏",
+    "interactions": [
+      "hover",
+      "press",
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "折叠笔记目录，筛选研究历史，切换模型、数据来源与工作区。",
+    "source": "用户提供的研究侧边栏 · Logoipsum，企业标识来自 https://svgl.app/directory/ai",
+    "keywords": "侧栏 导航 研究 折叠 下拉 sidebar notebook claude",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/research-sidebar-studio/index.html"
+  },
+  {
+    "id": "audio-sidebar-studio",
+    "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Audio Sidebar · 音频制作侧边栏",
+    "interactions": [
+      "hover",
+      "press",
+      "drag"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS",
+      "Web Audio"
+    ],
+    "description": "选择音色和引擎，控制试听进度与播放速度。",
+    "source": "用户提供的 Figma 侧边栏设计 https://www.figma.com/design/GXpJQtwCryFHTBvDyfBNqn/?node-id=9-2",
+    "keywords": "侧栏 导航 侧边栏 audio 音频制作 选择音色和引擎，控制试听进度与播放速度。",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/audio-sidebar-studio/index.html"
+  },
+  {
+    "id": "workflow-sidebar-studio",
+    "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Workflow Sidebar · 工作流侧边栏",
+    "interactions": [
+      "hover",
+      "press",
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "搜索置顶工作流，切换运行状态，查看每小时的执行次数。",
+    "source": "用户提供的 Figma 侧边栏设计 https://www.figma.com/design/GXpJQtwCryFHTBvDyfBNqn/?node-id=9-3",
+    "keywords": "侧栏 导航 侧边栏 workflow 工作流 搜索置顶工作流，切换运行状态，查看每小时的执行次数。",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/workflow-sidebar-studio/index.html"
+  },
+  {
+    "id": "hiring-sidebar-studio",
+    "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Hiring Sidebar · 招聘侧边栏",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "切换招聘视图和岗位，查看候选人分布与当天的面试安排。",
+    "source": "用户提供的 Figma 侧边栏设计 https://www.figma.com/design/GXpJQtwCryFHTBvDyfBNqn/?node-id=9-4",
+    "keywords": "侧栏 导航 侧边栏 hiring 招聘 切换招聘视图和岗位，查看候选人分布与当天的面试安排。",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/hiring-sidebar-studio/index.html"
+  },
+  {
+    "id": "traffic-sidebar-studio",
+    "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Traffic Sidebar · 流量分析侧边栏",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "切换数据视图，探索每小时的访客热力图和已保存的报告。",
+    "source": "用户提供的 Figma 侧边栏设计 https://www.figma.com/design/GXpJQtwCryFHTBvDyfBNqn/?node-id=9-5",
+    "keywords": "侧栏 导航 侧边栏 traffic 流量分析 切换数据视图，探索每小时的访客热力图和已保存的报告。",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/traffic-sidebar-studio/index.html"
+  },
+  {
+    "id": "evaluation-sidebar-studio",
+    "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Model Evaluation Sidebar · 模型评测侧边栏",
+    "interactions": [
+      "hover",
+      "press",
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "选择参与评测的模型，搜索最近的运行记录并对比结果。",
+    "source": "用户提供的 Figma 侧边栏设计 https://www.figma.com/design/GXpJQtwCryFHTBvDyfBNqn/?node-id=9-6",
+    "keywords": "侧栏 导航 侧边栏 evaluation 模型评测 选择参与评测的模型，搜索最近的运行记录并对比结果。",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/evaluation-sidebar-studio/index.html"
+  },
+  {
+    "id": "sales-sidebar-studio",
+    "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Sales Sidebar · 销售侧边栏",
+    "interactions": [
+      "hover",
+      "press",
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "切换销售视图，查看季度目标和本周预计成交的订单。",
+    "source": "用户提供的 Figma 侧边栏设计 https://www.figma.com/design/GXpJQtwCryFHTBvDyfBNqn/?node-id=9-7",
+    "keywords": "侧栏 导航 侧边栏 sales 销售 切换销售视图，查看季度目标和本周预计成交的订单。",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/sales-sidebar-studio/index.html"
+  },
+  {
+    "id": "warehouse-sidebar-studio",
+    "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Warehouse Sidebar · 仓储侧边栏",
+    "interactions": [
+      "hover",
+      "press",
+      "input"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "切换仓库，筛选订单与库存，查看拣货进度。",
+    "source": "用户提供的 Figma 侧边栏设计 https://www.figma.com/design/GXpJQtwCryFHTBvDyfBNqn/?node-id=9-8",
+    "keywords": "侧栏 导航 侧边栏 warehouse 仓储 切换仓库，筛选订单与库存，查看拣货进度。",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/warehouse-sidebar-studio/index.html"
+  },
+  {
+    "id": "architecture-sidebar-studio",
+    "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Architecture Sidebar · 建筑项目侧边栏",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "切换项目，展开图纸目录，查看图纸版本与审阅状态。",
+    "source": "用户提供的 Figma 侧边栏设计 https://www.figma.com/design/GXpJQtwCryFHTBvDyfBNqn/?node-id=9-9",
+    "keywords": "侧栏 导航 侧边栏 architecture 建筑项目 切换项目，展开图纸目录，查看图纸版本与审阅状态。",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/architecture-sidebar-studio/index.html"
+  },
+  {
+    "id": "calendar-sidebar-studio",
+    "section": "blocks",
+    "category": "sidebar",
+    "categoryLabel": "侧边栏",
+    "title": "Calendar Sidebar · 日历侧边栏",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Vue",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "切换月份并选择日期，查看当天的日程和本地时间。",
+    "source": "用户提供的 Figma 侧边栏设计 https://www.figma.com/design/GXpJQtwCryFHTBvDyfBNqn/?node-id=9-11",
+    "keywords": "侧栏 导航 侧边栏 calendar 日历 切换月份并选择日期，查看当天的日程和本地时间。",
+    "previewHeight": 480,
+    "href": "./single-web/blocks/sidebar/calendar-sidebar-studio/index.html"
+  },
+  {
+    "id": "gradient-section-studio",
+    "section": "components",
     "category": "section-transition",
-    "categoryLabel": "区块转场",
     "title": "Gradient Section · 渐变区块转场",
     "interactions": [
       "hover",
@@ -490,7 +706,7 @@ window.LibraryCatalog = [
     "source": "Julian Fella 的 Gradient Section Transition：https://visualexplorer.app/p/one-of-my-favorite-animations-from-our-new-annnima-6c7ef6；原帖 https://x.com/juli_fella/status/2123482530040971658。根据可见循环视频独立实现明暗曲面与苔绿光晕，未取得原始源码，原始触发方式无法确认；采用真实滚动驱动，封面移入展开、移出复位，无闲置循环。",
     "keywords": "区块 转场 渐变 柔边 曲面 苔绿 光晕 滚动 惯性 阻尼 gradient section transition inertia annnimate julian fella",
     "previewHeight": 340,
-    "href": "./single-web/blocks/section-transition/gradient-section-studio/index.html"
+    "href": "./single-web/components/section-transition/gradient-section-studio/index.html"
   },
   {
     "id": "heater-logo-studio",
@@ -1316,6 +1532,25 @@ window.LibraryCatalog = [
     "source": "https://designbookmark.com/motion#db-hold-button",
     "keywords": "长按 确认 按钮 进度 回弹 发布 hold button press confirm progress",
     "previewHeight": 216
+  },
+  {
+    "id": "halftone-cube-studio",
+    "section": "components",
+    "category": "background",
+    "href": "./single-web/components/background/halftone-cube-studio/index.html",
+    "title": "Halftone Cube · 半调立方体",
+    "interactions": [
+      "hover",
+      "press"
+    ],
+    "technologies": [
+      "Canvas 2D",
+      "JavaScript"
+    ],
+    "description": "等距立方体由半调网点显影，随指针转向，点击逐级拆成小方块再合拢。",
+    "source": "https://prestigeui.com/backgrounds/background-cube",
+    "keywords": "半调 网点 立方体 拆分 阴影 背景 halftone cube grid canvas",
+    "previewHeight": 180
   },
   {
     "id": "halftone-horizon-studio",

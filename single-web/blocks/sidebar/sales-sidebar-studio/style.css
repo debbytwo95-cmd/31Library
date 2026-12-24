@@ -1,0 +1,29 @@
+.sb[data-kind=sales] { padding-bottom:40px; }
+.sb[data-kind=sales] .target { margin-top:19px; }
+.sb[data-kind=sales] .target .sb-line:first-child { color:var(--muted); }
+.sb[data-kind=sales] .target .sb-line:first-child small { font:500 11px SidebarInter,sans-serif; color:var(--positive); }
+.sb[data-kind=sales] .amount { justify-content:flex-start; gap:6px; margin:6px 0 8px; }
+.sb[data-kind=sales] .amount b { font-size:24px; font-weight:600; letter-spacing:-.045em; }
+.sb[data-kind=sales] .amount span { margin-left:auto; }
+.sb[data-kind=sales] .ticks { display:flex; height:21px; align-items:center; gap:2px; }
+.sb[data-kind=sales] .ticks span { height:15px; background:#dfdfdd; flex:1; border-radius:1px; animation:sb-show .3s var(--ease); }
+.sb[data-kind=sales] .ticks span:nth-child(5n+1) { height:21px; }
+.sb[data-kind=sales] .ticks .filled { background:#4b4d4b; }
+.sb[data-kind=sales][data-theme=dark] .ticks .filled { background:#84b299; }
+.sb[data-kind=sales] .fold { display:grid; grid-template-rows:1fr; transition:grid-template-rows .3s var(--ease),opacity .2s; }
+.sb[data-kind=sales] .fold>div { min-height:0; overflow:hidden; }
+.sb[data-kind=sales] [aria-expanded=false]+.fold { grid-template-rows:0fr; visibility:hidden; opacity:0; transition: grid-template-rows .3s var(--ease),opacity .2s,visibility 0s .3s; }
+.sb[data-kind=sales] [data-do=deals][aria-expanded=false] img { transform:rotate(-90deg); }
+.sb[data-kind=sales] [data-do=deal] { height:59px; }
+.sb[data-kind=sales] [data-do=deal] .sb-label:last-child { text-align:right; flex:none; }
+.sb[data-kind=sales] .client { display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--line); border-radius:9px; }
+.sb[data-kind=sales] .client:has(img) { background:white; }
+.sb[data-kind=sales] .client img { width:20px; height:20px; }
+.sb[data-kind=sales] hr { margin:14px 0 0; }
+.sb[data-kind=sales] [data-do=service] { height:36px; }
+
+.sb[data-kind=sales] .sb-header {margin-bottom:21px;}
+.sb[data-kind=sales] .sb-tabs {margin-bottom:17px;}
+.sb[data-kind=sales] [data-do=deals] {margin:22px 0 9px;}
+.sb[data-kind=sales] [data-do=deal] {height:60px;}
+.sb[data-kind=sales] .sb-scroll hr + .sb-heading {margin-top:12px;}

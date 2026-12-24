@@ -1,0 +1,21 @@
+.sb[data-kind=workflow] { padding-bottom:43px; }
+.sb[data-kind=workflow] .flow { padding:8px 12px 12px; margin-bottom:8px; }
+.sb[data-kind=workflow] .flow .sb-line:last-child { margin-top:5px; gap:5px; }
+.sb[data-kind=workflow] .flow .sb-line:last-child span { display:grid; place-items:center; width:28px; height:28px; border:1px solid var(--line); border-radius:8px; }
+.sb[data-kind=workflow] .flow .sb-icon { width:11px; opacity:.4; }
+.sb[data-kind=workflow] .flow .sb-brand { width:15px; height:15px; }
+.sb[data-kind=workflow] .flow small { margin-left:auto; }
+.sb[data-kind=workflow] .health { color:var(--positive); font:500 11px SidebarInter,sans-serif; }
+.sb[data-kind=workflow] .hours { display:flex; height:40px; gap:2px; padding:0 9px; }
+.sb[data-kind=workflow] .hours button { flex:1; align-items:flex-end; }
+.sb[data-kind=workflow] .hours span { width:100%; background:#678674; border-radius:2px; transform-origin:bottom; transition:transform .2s; }
+.sb[data-kind=workflow] .hours button:nth-child(13) span { background:#c59448; }
+.sb[data-kind=workflow] .hours button:hover span { transform:scaleY(1.14); }
+.sb[data-kind=workflow] .axis,.sb[data-kind=workflow] .stats { color:var(--muted); margin:4px 9px 0; }
+.sb[data-kind=workflow] .stats { margin-top:9px; }
+.sb[data-kind=workflow] .sb-footer hr { margin:14px 0 10px; }
+.sb[data-kind=workflow] .sb-account .sb-icon { width:28px; height:28px; padding:5px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+
+.sb[data-kind=workflow] .sb-heading {height:16px;margin-bottom:5px;}
+.sb[data-kind=workflow] .sb-nav + .sb-heading {margin-top:23px;}
+.sb[data-kind=workflow] .flow {min-height:83px;}

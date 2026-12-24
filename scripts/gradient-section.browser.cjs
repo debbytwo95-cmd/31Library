@@ -8,7 +8,7 @@ const { pathToFileURL } = require('node:url');
 const readCodeDocument = require('./read-code-document.cjs');
 const { writeExample } = require('./code-document-example.cjs');
 const base = process.argv[2] || 'http://127.0.0.1:8181/31Library/';
-const relative = 'single-web/blocks/section-transition/gradient-section-studio/index.html';
+const relative = 'single-web/components/section-transition/gradient-section-studio/index.html';
 const detail = new URL(relative, base).href, output = path.resolve(__dirname, '../output/gradient-section');
 const report = { checks: [], errors: [], badResponses: [], motion: [] };
 let browser, server;
@@ -34,6 +34,8 @@ async function main() {
     for (const entry of ['index.html', 'single-web/components/index.html']) {
         await page.goto(new URL(entry, base).href); await ready();
         await page.locator('.library-nav-item').filter({ hasText: '区块' }).click();
+        assert.equal(await page.locator('[data-category=section-transition]').count(), 0);
+        await page.locator('.library-nav-item').filter({ hasText: '组件' }).click();
         await page.locator('[data-category=section-transition]').click();
         await page.locator('#search').fill('Gradient Section');
         await page.locator('[data-filter=scroll]').click();
@@ -56,16 +58,19 @@ async function main() {
         assert.equal(await card.evaluate(n => getComputedStyle(n).boxShadow), 'none');
         if (entry === 'index.html') await cover.locator('#gradient-section').click(); else await card.locator('.card-info').click();
         await page.waitForURL(detail); await ready();
-        assert.equal(await page.locator('.breadcrumbs a').first().textContent(), '区块');
-        assert.equal(await page.locator('.library-nav-item.active').textContent(), '区块');
+        assert.equal(await page.locator('.breadcrumbs a').first().textContent(), '组件');
+        assert.equal(await page.locator('.library-nav-item.active').textContent(), '组件');
         await page.reload(); await ready();
         await page.locator('.breadcrumbs a').first().click(); await ready();
         assert.equal(await page.locator('#search').inputValue(), 'Gradient Section');
         assert.equal(await page.locator('[data-category=section-transition]').getAttribute('aria-pressed'), 'true');
         await page.reload(); await ready();
         assert.equal(await page.locator('.card').count(), 1);
-        pass(entry + ': blocks navigation/group/search/filter, real cover entry/reset, cover/title jump, return/reload and subpath');
+        pass(entry + ': components navigation/group/search/filter, real cover entry/reset, cover/title jump, return/reload and subpath');
     }
+    await page.goto(new URL('single-web/blocks/section-transition/gradient-section-studio/index.html?legacy=1#intro', base).href);
+    await page.waitForURL(detail + '?legacy=1#intro'); await ready();
+    pass('legacy detail redirects with query and fragment');
     await page.goto(detail); await ready(); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(250);
     const initial = await state(); assert.equal(initial.progress, 0);
     await page.waitForTimeout(250); assert.equal((await state()).rendered, initial.rendered, 'no idle draw loop');
@@ -215,6 +220,7 @@ async function main() {
     await page.locator('#copy-prompt').click();
     await page.waitForFunction(() => document.getElementById('copy-prompt').dataset.copyState === 'copied');
     const prompt = await page.evaluate(() => navigator.clipboard.readText());
+    assert.ok(prompt.includes('属于组件 / 区块转场'));
     assert.ok(prompt.includes('"curve":28') && prompt.includes('"inertia":280') && prompt.includes('"elasticity":45') && prompt.includes('"recovery":950') && prompt.includes('临界阻尼') && prompt.includes('长弧变浅、展平再退出') && prompt.includes('#9d73ab') && prompt.includes('无自动循环'));
     await fs.writeFile(path.join(output, 'gradient-section-component.md'), markdown);
     await fs.writeFile(path.join(output, 'prompt.txt'), prompt);

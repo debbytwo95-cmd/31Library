@@ -29,20 +29,23 @@ export function useStudioRuntime(scripts) {
     if (button) stage.style.setProperty('--cover-component-height', button.offsetHeight + 'px');
     // The effect surface can differ from the workbench theme (e.g. a dark canvas).
     let tone = stage.dataset.coverTone || stage.dataset.theme || 'light';
-    if (!stage.dataset.coverTone) {
+    let channels;
+    {
       // A button's own fill is foreground; its caption sits on the cover stage.
       const surface = site.category === 'button' ? stage : stage.querySelector('.field > *');
       const configured = surface?.libraryComponent?.getConfig?.().background;
       const background = getComputedStyle(surface || stage).backgroundColor;
-      const channels = /^#[\da-f]{6}$/i.test(configured)
+      channels = /^#[\da-f]{6}$/i.test(configured)
         ? configured.slice(1).match(/../g).map(channel => parseInt(channel, 16))
         : background.match(/[\d.]+/g)?.map(Number);
+      if (!channels || channels.length < 3 || (channels.length > 3 && channels[3] !== 1)) channels = getComputedStyle(stage).backgroundColor.match(/[\d.]+/g)?.map(Number);
       if (channels?.length >= 3 && (channels.length === 3 || channels[3] === 1)) {
         const brightness = channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
-        tone = brightness < 128 ? 'dark' : 'light';
-      }
+        if (!stage.dataset.coverTone) tone = brightness < 128 ? 'dark' : 'light';
+        else if ((brightness < 128) !== (tone === 'dark')) channels = tone === 'dark' ? [24, 24, 28] : [247, 247, 248];
+      } else channels = tone === 'dark' ? [24, 24, 28] : [247, 247, 248];
     }
-    parent.postMessage({ type: 'library:cover-size', height: stage.offsetHeight, tone }, location.origin);
+    parent.postMessage({ type: 'library:cover-size', height: stage.offsetHeight, tone, background: channels.slice(0, 3) }, location.origin);
   }
   function open(event) {
     if (event.target.closest('button')) parent.postMessage({ type: 'library:cover-open' }, location.origin);
