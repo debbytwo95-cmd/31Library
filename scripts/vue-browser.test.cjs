@@ -9,7 +9,7 @@ const readCodeDocument = require('./read-code-document.cjs');
 const root = path.resolve(__dirname, '..');
 const dist = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root, 'dist');
 const output = process.env.LIBRARY_BROWSER_OUTPUT || path.join(root, 'output/vue-migration');
-const report = { checks: [], errors: [], badResponses: [], downloads: [] };
+const report = { checks: [], errors: [], badResponses: [], downloads: [], blockedExternalRequests: [] };
 const pass = value => { report.checks.push(value); console.log('PASS:', value); };
 const prefixes = ['/31Library/', '/another-repository/'];
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
@@ -37,8 +37,24 @@ async function main() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = 'http://127.0.0.1:' + server.address().port;
   const base = origin + prefixes[0];
-  browser = await chromium.launch({ headless: true, ...(process.platform === 'win32' ? { channel: 'msedge' } : {}) });
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'], acceptDownloads: true });
+  browser = await chromium.launch({
+    headless: true,
+    args: ['--disable-background-networking', '--disable-component-update', '--disable-domain-reliability', '--metrics-recording-only', '--disable-sync', '--no-first-run', '--no-pings'],
+    ...(process.platform === 'win32' ? { channel: 'msedge' } : {})
+  });
+  // All fixtures, assets and examples are local. Never send test-page data to
+  // an external telemetry, analytics, CDN or other remote endpoint.
+  async function localContext(options) {
+    const context = await browser.newContext({ ...options, serviceWorkers: 'block' });
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) || ['data:', 'blob:', 'about:'].includes(url.protocol)) return route.continue();
+      report.blockedExternalRequests.push(url.origin);
+      return route.abort('blockedbyclient');
+    });
+    return context;
+  }
+  const context = await localContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'], acceptDownloads: true });
   const page = await context.newPage();
   page.on('pageerror', error => report.errors.push({ url: page.url(), message: error.message }));
   page.on('response', response => { if (response.status() >= 400) report.badResponses.push([response.status(), response.url()]); });
@@ -297,9 +313,67 @@ async function main() {
       Math.round(node.getBoundingClientRect().top - document.querySelector('.library-header').getBoundingClientRect().bottom),
       Math.round(document.querySelector('#grid').getBoundingClientRect().top - node.getBoundingClientRect().bottom)];
   });
-  assert.deepEqual(typography, ['48px', '15px', 6, 100, 80]);
+  assert.deepEqual(typography, ['56px', '15px', 20, 0, 40]);
   assert.equal(await page.locator('.website-intro h1 span').count(), 2);
   assert.match(await page.locator('.website-intro h1 span').last().evaluate(node => getComputedStyle(node).backgroundImage), /linear-gradient/);
+  const dots = page.locator('.website-intro canvas');
+  const pixels = () => dots.evaluate(canvas => {
+    const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+    let hash = 2166136261;
+    for (let i = 3; i < data.length; i += 4) hash = Math.imul(hash ^ data[i], 16777619);
+    return hash >>> 0;
+  });
+  assert.equal(await dots.getAttribute('aria-hidden'), 'true');
+  assert.equal(await dots.evaluate(node => getComputedStyle(node).pointerEvents), 'none');
+  await page.mouse.move(5, 20);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
+  // Warm Chromium's readback backend before comparing rasterized subpixel dots.
+  // Otherwise its GPU-to-CPU switch changes antialiasing after the first read.
+  await pixels(); await pixels(); await pixels();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForTimeout(60);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForTimeout(60);
+  const restingDots = await pixels();
+  await page.waitForTimeout(200);
+  assert.notEqual(await pixels(), restingDots, 'hero background flows without pointer input');
+  const heroBox = await page.locator('.website-intro').boundingBox();
+  const patchAlpha = () => dots.evaluate(canvas => {
+    const x = Math.round(canvas.width * .18), y = Math.round(canvas.height * .55);
+    const side = Math.min(112, canvas.width, canvas.height);
+    const data = canvas.getContext('2d').getImageData(Math.max(0, x - side / 2), Math.max(0, y - side / 2), side, side).data;
+    let alpha = 0;
+    for (let i = 3; i < data.length; i += 4) alpha += data[i];
+    return alpha;
+  });
+  const calmPatch = await patchAlpha();
+  await page.mouse.move(heroBox.x + heroBox.width * .18, heroBox.y + heroBox.height * .55);
+  await page.waitForTimeout(250);
+  const hoverPatch = await patchAlpha();
+  assert.ok(hoverPatch > calmPatch * 1.15, 'real hover adds a clear local response over the ambient wave');
+  await page.screenshot({ path: path.join(output, 'website-hero-hover.png') });
+  await page.mouse.move(5, 20);
+  await page.waitForTimeout(1400);
+  assert.ok(await patchAlpha() < hoverPatch * .9, 'local hover response dissipates after leaving');
+  const flowingDots = await pixels();
+  await page.waitForTimeout(200);
+  assert.notEqual(await pixels(), flowingDots, 'ambient wave continues after pointer departure');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForTimeout(100);
+  const staticDots = await pixels();
+  await page.mouse.move(heroBox.x + 100, heroBox.y + 200);
+  await page.waitForTimeout(200);
+  assert.equal(await pixels(), staticDots, 'reduced motion keeps a static background');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(200);
+  const mobileHero = await dots.evaluate(canvas => ({ width: canvas.getBoundingClientRect().width, buffer: canvas.width, overflow: document.documentElement.scrollWidth > innerWidth }));
+  assert.ok(mobileHero.width > 250 && mobileHero.width <= 390 && mobileHero.buffer > 0);
+  assert.equal(mobileHero.overflow, false, 'website intro fits the mobile viewport');
+  await page.screenshot({ path: path.join(output, 'website-hero-mobile.png') });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  pass('website hero: spacious copy, ambient flow, local hover and recovery, reduced motion and mobile sizing');
   await page.getByRole('button', { name: '浏览网站' }).click();
   for (const card of await page.locator('.website').all()) {
     const preview = card.frameLocator('iframe');
@@ -601,7 +675,7 @@ async function main() {
   await page.screenshot({ path: path.join(output, 'catalog-mobile.png'), fullPage: true });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'mobile catalog has no horizontal overflow');
   pass('desktop/mobile layouts and shared alignment');
-  const touchContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const touchContext = await localContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   try {
     const touchPage = await touchContext.newPage();
     for (const entry of ['index.html', 'single-web/components/index.html']) {

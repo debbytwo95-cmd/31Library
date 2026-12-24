@@ -1,9 +1,12 @@
 <script setup>
-import { nextTick } from 'vue';
+import { nextTick, ref } from 'vue';
 import { useSite } from '../site-context.js';
 import { websites } from '../websites.js';
+import { useHeroDots } from '../composables/useHeroDots.js';
 
 const site = useSite();
+const hero = ref(), dots = ref();
+useHeroDots(hero, dots);
 async function browse() {
   site.query.value = '';
   await nextTick();
@@ -14,7 +17,8 @@ async function browse() {
 </script>
 
 <template>
-  <div class="title website-intro">
+  <div ref="hero" class="title website-intro">
+    <canvas ref="dots" class="hero-dots" aria-hidden="true"></canvas>
     <button class="announcement" type="button" @click="browse">
       <span class="brands" aria-hidden="true">
         <img v-for="id in ['08', '09', '12']" :key="id" :src="site.href('assets/images/websites/logo/logo-' + id + '.svg')" alt="">
@@ -35,9 +39,15 @@ async function browse() {
 
 <style scoped>
 .website-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     container-type: inline-size;
+    padding: 150px 24px 104px;
     text-align: center;
 }
+.hero-dots { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.website-intro > :not(canvas) { position: relative; z-index: 1; }
 .announcement, .actions > * {
     display: inline-flex;
     align-items: center;
@@ -61,7 +71,7 @@ async function browse() {
 .brands img + img { margin-left: -10px; background: linear-gradient(145deg, #9d6cf9, #32058b); }
 .brands img:last-child { background: linear-gradient(145deg, #020307, #00794a); }
 .announcement strong { font-size: 10px; line-height: 20px; padding: 0 7px; color: white; background: #354fcd; border-radius: 999px; }
-.website-intro h1 { margin: 26px 0 6px; font-size: min(48px, 12cqw); line-height: 1.2; letter-spacing: -.04em; font-weight: 700; }
+.website-intro h1 { margin: 40px 0 20px; font-size: min(56px, 12cqw); line-height: 1.2; letter-spacing: -.04em; font-weight: 700; }
 h1 span { display: block; width: fit-content; margin-inline: auto; padding-left: .5em; }
 h1 span:last-child {
     background: linear-gradient(90deg, #ff7800 10%, #146bff 92%);
@@ -69,7 +79,7 @@ h1 span:last-child {
     color: transparent;
 }
 .website-intro p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--library-text-secondary); text-wrap: balance; }
-.actions { display: flex; gap: 10px; justify-content: center; margin: 28px 0 13px; }
+.actions { display: flex; gap: 10px; justify-content: center; margin: 36px 0 20px; }
 .actions > * { min-height: 48px; padding: 0 24px; font-size: 15px; font-weight: 600; }
 .actions button { color: white; border-color: #18181c; background: linear-gradient(#303034, #101013); box-shadow: inset 0 1px #ffffff40, 0 6px 12px -5px #11132650; }
 .actions button img { filter: invert(1); }
@@ -78,6 +88,9 @@ h1 span:last-child {
 .actions button:hover { background: #101013; }
 small { display: block; color: var(--library-text-secondary); font-size: 13px; line-height: 20px; }
 @media (max-width: 700px) {
+    .website-intro { padding: 64px 12px 48px; }
+    .website-intro h1 { margin-block: 32px 20px; }
+    .actions { margin-block: 28px 20px; }
     .announcement { gap: 6px; padding-inline: 10px; font-size: 12px; }
     .brands { display: none; }
     .actions > * { padding-inline: 16px; gap: 6px; }
@@ -89,5 +102,5 @@ small { display: block; color: var(--library-text-secondary); font-size: 13px; l
 @container (max-width: 300px) {
     .categories { display: none; }
 }
-@media (forced-colors: active) { h1 span:last-child { color: CanvasText; } }
+@media (forced-colors: active) { h1 span:last-child { color: CanvasText; } .hero-dots { display: none; } }
 </style>

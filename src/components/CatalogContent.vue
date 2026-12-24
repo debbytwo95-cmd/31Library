@@ -37,8 +37,8 @@ const emit = defineEmits(['filter', 'navigate']);
 }
 
 .catalog-content:has(> .website-intro) {
-    --catalog-content-space-top: 100px;
-    gap: 80px;
+    --catalog-content-space-top: 0px;
+    gap: 40px;
 }
 .title h1 {
     margin: 0 0 var(--library-space-3);
@@ -109,6 +109,7 @@ const emit = defineEmits(['filter', 'navigate']);
 @media (max-width: 700px) {
     .catalog-content { --catalog-content-space-top: 0px; width: 100%; gap: 22px; }
     .title h1 { font-size: 26px; }
+    .catalog-content:has(> .website-intro) { gap: 32px; }
 }
 
 @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } }

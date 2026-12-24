@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "index.html: independently adjustable index/display top and bottom spacing",
+    "index.html: categories, search, filters, cover, detail/return, keyboard and sections",
+    "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
+    "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections"
+  ],
+  "errors": [],
+  "badResponses": [],
+  "downloads": [],
+  "failure": "AssertionError [ERR_ASSERTION]: dots return to their exact initial field after leaving\n+ actual - expected\n\n+ 1624709841\n- 1744967255\n\n    at main (G:\\31Library\\scripts\\vue-browser.test.cjs:325:10)"
+}

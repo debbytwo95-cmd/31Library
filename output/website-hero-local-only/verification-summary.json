@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "index.html: independently adjustable index/display top and bottom spacing",
+    "index.html: categories, search, filters, cover, detail/return, keyboard and sections",
+    "single-web/components/index.html: independently adjustable index/display top and bottom spacing",
+    "single-web/components/index.html: categories, search, filters, cover, detail/return, keyboard and sections",
+    "website hero: spacious copy, real hover dot field, exact return, reduced motion and mobile sizing",
+    "website typography and live English covers with hover and reset",
+    "both indexes: fixed 4:3 live covers, aligned row-major grids and 3/2/1 responsive columns",
+    "overlay metadata: 16px insets, matching surface gradients, readable light/dark text and hover reveal without blocking cover interactions"
+  ],
+  "staticCheck": "passed: 84 projects, 509 pages and resources",
+  "unitTests": {
+    "passed": 160,
+    "failed": 0
+  },
+  "build": "passed",
+  "fullBrowserRegression": "blocked by automatic approval review",
+  "blockReason": "Edge/test runtime attempted an external Visual Studio telemetry request with unknown payload, despite local-only page routing and background telemetry suppression flags."
+}

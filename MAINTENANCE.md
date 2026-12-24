@@ -116,6 +116,8 @@ node scripts/design.test.cjs
 
 日常制作在仓库根目录运行 `npm run dev`，默认地址为 `http://127.0.0.1:8080/`。检查仓库子路径时，先 `npm run build`，另开终端执行 `npm run preview`，再运行 `node scripts/check.mjs http://127.0.0.1:8181/31Library/`。不要用静态服务直接托管 Vue 源码。构建后 `npm run test:browser` 自行启动仅提供真实文件的临时 HTTP 服务，在 `/31Library/` 与另一仓库子路径检查全部工作台，结果和截图写入 `output/vue-migration/`；Windows 使用 Edge，其他系统需先安装 Playwright Chromium。
 
+该完整浏览器回归设置禁用后台联网与遥测的浏览器启动参数，仅允许测试页面访问本机回环地址；页面外部请求直接中止，来源记录在报告的 `blockedExternalRequests` 中，测试期间不临时加载远程资源。页面拦截不覆盖宿主或浏览器运行时的独立网络连接；如果自动审批仍检测到外部遥测，应停止并注明完整回归未完成。网站索引的介绍区检查无悬停局部聚拢与游移、真实悬停吸附方向、自动吸附与鼠标重叠及快速反向移动时的规则点距和无折叠形变、移出后继续流动、隐藏暂停、减少动态效果和窄屏排版，截图为 `website-hero-hover.png` 与 `website-hero-mobile.png`。
+
 `npm test` 会先渲染真实 Vue 工作台，为现有运行时测试提供控件；单独执行 `node scripts/runtime.test.cjs` 等入口也会自动渲染。缓存位于 `.cache/`，不入库。子项目的独立 React 源码检查仍需安装对应项目开发依赖，顶层构建直接使用已入库的效果引擎。
 
 参考包含 React、Tailwind 或 TypeScript 环境时，按 [参考技术栈与运行验收](./STANDARDS.md#参考技术栈与运行验收) 检查实际接入。独立子项目从干净安装到编译、挂载及导出均需可重复，CI 需包含对应步骤；浏览器还要在正常动态效果设置下真实触发新组件，观察运动与复位，再验证减少动态效果，不能只测静态或降动效结果。
